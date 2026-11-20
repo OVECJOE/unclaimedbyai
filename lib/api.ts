@@ -1,5 +1,3 @@
-export const API_BASE = ""
-
 const CONFIGURED_API_ORIGIN = process.env.NEXT_PUBLIC_API_URL
 
 if (!CONFIGURED_API_ORIGIN && process.env.NODE_ENV === "production") {
@@ -10,12 +8,12 @@ if (!CONFIGURED_API_ORIGIN && process.env.NODE_ENV === "production") {
 
 export const API_ORIGIN = CONFIGURED_API_ORIGIN ?? "http://127.0.0.1:8007"
 
-// In the browser a relative path is correct: it goes through the same-origin
-// rewrite proxy so the session cookie lands on the frontend domain. On the
-// server there is no origin to resolve a relative URL against, so Node's
-// fetch would throw "Failed to parse URL". Server Components and server
-// actions must therefore use the absolute API origin.
-const DEFAULT_BASE = typeof window === "undefined" ? API_ORIGIN : API_BASE
+// Browser and server both call the API origin directly. There is no
+// same-origin rewrite: proxying every call through the frontend host
+// burned its serverless CPU on pure pass-through. The session cookie is
+// scoped to the shared parent domain by the API (COOKIE_DOMAIN), so it
+// reaches both the frontend host and the API host.
+const DEFAULT_BASE = API_ORIGIN
 
 export class ApiError extends Error {
   status: number

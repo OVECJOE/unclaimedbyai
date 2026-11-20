@@ -32,6 +32,7 @@ import {
   type SearchResultsPayload,
   type SearchSummaryPayload,
 } from "@/lib/api"
+import { API_ORIGIN } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import { track } from "@/lib/analytics"
 import { announceCompletion } from "@/lib/sound/announce"
@@ -277,7 +278,7 @@ export default function LiveSearch({
 
   // Live results ride a single server-sent-events connection while the
   // run is active: one request narrates the whole settle instead of a
-  // triple-poll every 1.5 seconds. Same-origin through the Next rewrite,
+  // triple-poll every 1.5 seconds. Credentialed against the API origin,
   // so the session cookie and the anonymous id behave exactly as they
   // do for polling. If anything along the way cannot stream — an old
   // backend, a buffering proxy, a dropped connection — the interval
@@ -291,7 +292,8 @@ export default function LiveSearch({
     if (filters.q) params.set("q", filters.q)
     if (sid) params.set("anon_session_id", sid)
     const source = new EventSource(
-      `/api/v1/searches/${searchId}/stream?${params.toString()}`
+      `${API_ORIGIN}/api/v1/searches/${searchId}/stream?${params.toString()}`,
+      { withCredentials: true }
     )
     const standDown = () => {
       streamingRef.current = false

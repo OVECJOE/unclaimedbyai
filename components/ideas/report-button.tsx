@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { toast } from "sonner"
+import { API_ORIGIN } from "@/lib/api"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -31,7 +32,7 @@ export default function ReportButton({ slug }: { slug: string }) {
     setSending(true)
     try {
       const res = await fetch(
-        `/api/v1/public/ideas/${encodeURIComponent(slug)}/report`,
+        `${API_ORIGIN}/api/v1/public/ideas/${encodeURIComponent(slug)}/report`,
         {
           method: "POST",
           headers: { "content-type": "application/json" },
