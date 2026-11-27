@@ -517,7 +517,7 @@ export const FAQS: {
     id: "how-do-credits-work",
     question: "How do credits work?",
     answer:
-      `Credits are the pay-as-you-go layer on top of the free plan. Research costs 3, a search past your monthly allowance costs 2, and re-checking a name costs 1. The first check on every name is always free. Credits never expire, cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs, and they only buy those three things: research, searches and re-checks.`,
+      `Credits are the pay-as-you-go layer on top of the free plan. Research costs 3, a search past your monthly allowance costs 2, and re-checking a name costs 1. The first check on every name is free, within a daily fair-use limit. Credits never expire, cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs, and they only buy those three things: research, searches and re-checks.`,
     body: (
       <FaqAnswer lead="Credits are the pay-as-you-go layer on top of the free plan. Three things cost them, and nothing else does.">
         <FaqExample
@@ -526,7 +526,7 @@ export const FAQS: {
             ["market research", "3 credits"],
             ["search (past allowance)", "2 credits"],
             ["re-check a name", "1 credit"],
-            ["first check, every name", "free, always"],
+            ["first check, every name", "free, daily fair use"],
           ]}
         />
         <p className="text-base leading-7">
@@ -546,7 +546,7 @@ export const FAQS: {
     id: "is-unclaimedbyai-free-to-use",
     question: "Is UnclaimedbyAI free to use?",
     answer:
-      `Yes, and the free tier is a real product, not a demo. Every account starts with one sandbox, three searches a month, three idea runs a day, and the first check on every name costs nothing. When you need more, credits buy research, searches and re-checks without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: ten sandboxes, fifty searches, five checks per name, twenty idea runs a day, and the watchlist.`,
+      `Yes, and the free tier is a real product, not a demo. Every account starts with one sandbox, three searches a month, three idea runs a day, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy research, searches and re-checks without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: ten sandboxes, fifty searches, five checks per name, twenty idea runs a day, and the watchlist.`,
     body: (
       <FaqAnswer lead="Yes, and the free tier is a real product, not a demo that ends at the good part.">
         <FaqExample
@@ -555,7 +555,7 @@ export const FAQS: {
             ["sandbox", "1"],
             ["searches", "3 a month"],
             ["idea runs", "3 a day"],
-            ["first check, every name", "free, always"],
+            ["first check, every name", "free, daily fair use"],
             ["card required", "no"],
           ]}
         />

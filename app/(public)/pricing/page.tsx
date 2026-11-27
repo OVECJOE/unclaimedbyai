@@ -101,7 +101,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const COSTS = [
-  { action: "First check on any name", credits: "Free", note: "Always, on every plan" },
+  { action: "First check on any name", credits: "Free", note: "Every plan, within daily fair use" },
   { action: "Re-check a name", credits: "1", note: "Availability is what changes" },
   { action: "Search past your allowance", credits: "2", note: "A generated, checked shortlist" },
   { action: "Research an idea", credits: "3", note: "Competitors, demand, channels, money" },
@@ -252,7 +252,8 @@ export default async function PricingPage() {
             className="text-center text-sm text-muted-foreground"
           >
             Pro bills monthly and cancels from Billing; the plan stays active
-            until the period ends. Credits never expire, on any plan.
+            until the period ends. Credits never expire, on any plan. Free
+            first checks have a daily fair-use limit, higher on Pro.
           </p>
         </div>
       </section>
