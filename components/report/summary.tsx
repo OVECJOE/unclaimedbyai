@@ -1,86 +1,117 @@
-import type { ReportView, Tone } from "@/lib/report-view"
+import { TabsList, TabsTrigger } from "@/components/ui/tabs"
+import type { ChatState, ReportView, Tone } from "@/lib/report-view"
 import { cn } from "@/lib/utils"
 
-const BAR: Record<Tone, string> = {
-  good: "bg-green-600 dark:bg-green-400",
-  warn: "bg-amber-500",
-  bad: "bg-destructive",
-  none: "bg-border",
+export type ReportTab = "domains" | "handles" | "apps" | "chatbots"
+
+const WORD: Record<Tone, string> = {
+  good: "text-green-700 dark:text-green-400",
+  warn: "text-amber-700 dark:text-amber-400",
+  bad: "text-destructive",
+  none: "text-muted-foreground",
+}
+
+const CHAT_WORD: Record<ChatState, string> = {
+  unsure: "Unsure",
+  known: "Known",
+  faint: "Vaguely",
+  similar: "Lookalike",
+  new: "Unheard of",
 }
 
 function tiles(view: ReportView) {
-  const { apps } = view
+  const { apps, com, free } = view
+
   return [
     {
-      href: "#domains",
-      label: "Domains",
-      value: `${view.free.length}/${view.domains.length}`,
-      caption:
-        view.com?.status === "available"
-          ? "free, .com included"
-          : view.com?.status === "taken"
-            ? "free, .com taken"
-            : "free",
+      tab: "domains" as const,
+      label: "Web address",
+      value:
+        com?.status === "available"
+          ? ".com free"
+          : com?.status === "taken"
+            ? ".com taken"
+            : ".com unsure",
+      caption: `${free.length} of ${view.domains.length} free`,
       tone: view.tones.domains,
     },
     {
-      href: "#handles",
-      label: "Handles",
-      value: `${view.openHandles}/${view.countedHandles}`,
-      caption: "free",
+      tab: "handles" as const,
+      label: "Usernames",
+      value: view.openHandles ? `${view.openHandles} free` : "None free",
+      caption: `${view.takenHandles} of ${view.countedHandles} taken`,
       tone: view.tones.handles,
     },
     {
-      href: "#apps",
+      tab: "apps" as const,
       label: "App Store",
-      value: apps ? String(apps.length) : "–",
+      value: !apps
+        ? "Unsure"
+        : view.rivals
+          ? "In use"
+          : apps.length
+            ? "Lookalike"
+            : "Free",
       caption: !apps
         ? "not checked"
         : view.rivals
-          ? `${view.rivals === 1 ? "one does" : `${view.rivals} do`} a similar job`
-          : apps.length === 1
-            ? "app with a close name"
-            : "apps with a close name",
+          ? `${view.rivals} with a similar job`
+          : apps.length
+            ? `${apps.length} close, other job`
+            : "no app with this name",
       tone: view.tones.apps,
     },
     {
-      href: "#chatbots",
+      tab: "chatbots" as const,
       label: "Chatbots",
-      value: view.answered ? `${view.knowing}/${view.answered}` : "–",
-      caption: view.answered ? "already know the name" : "no answer",
+      value: CHAT_WORD[view.chat],
+      caption: view.answered
+        ? `${view.knowing} of ${view.answered} know it`
+        : "none answered",
       tone: view.tones.ai,
     },
   ]
 }
 
-/** The four answers at a glance; each one jumps to its detail. */
+/** The check the page should open on: the worst news first. */
+export function firstTab(view: ReportView): ReportTab {
+  const list = tiles(view)
+  return (
+    list.find((tile) => tile.tone === "bad") ??
+    list.find((tile) => tile.tone === "warn") ??
+    list[0]
+  ).tab
+}
+
+/** The four answers at a glance; choosing one shows its detail below. */
 export default function ReportSummary({ view }: { view: ReportView }) {
   return (
-    <nav
+    <TabsList
       aria-label="Check results"
-      className="grid grid-cols-2 gap-px border bg-border md:grid-cols-4"
+      className="grid w-full grid-cols-2 gap-px border bg-border p-0 group-data-horizontal/tabs:h-auto md:grid-cols-4"
     >
       {tiles(view).map((tile) => (
-        <a
-          key={tile.href}
-          href={tile.href}
-          className="group relative bg-card p-4 pt-5 transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        <TabsTrigger
+          key={tile.tab}
+          value={tile.tab}
+          className="h-full min-w-0 flex-col items-start justify-start gap-0 border-0 bg-card p-2.5 text-left tracking-normal whitespace-normal normal-case after:bg-primary group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-1 hover:bg-muted sm:p-4 data-active:bg-card data-active:after:opacity-100 dark:data-active:bg-card"
         >
-          <span
-            aria-hidden="true"
-            className={cn("absolute inset-x-0 top-0 h-1", BAR[tile.tone])}
-          />
-          <span className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase group-hover:text-primary">
+          <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
             {tile.label}
           </span>
-          <span className="mt-2 block font-heading text-4xl leading-none font-semibold tabular-nums">
+          <span
+            className={cn(
+              "mt-1 font-heading text-2xl leading-none font-semibold sm:mt-2 sm:text-4xl",
+              WORD[tile.tone]
+            )}
+          >
             {tile.value}
           </span>
-          <span className="mt-1 block text-xs text-muted-foreground">
+          <span className="mt-1 text-xs font-normal text-muted-foreground">
             {tile.caption}
           </span>
-        </a>
+        </TabsTrigger>
       ))}
-    </nav>
+    </TabsList>
   )
 }

@@ -68,7 +68,7 @@ export function ScoreGauge({
         <span className={cn("text-xl font-semibold", textByTier[tier])}>
           {score}
         </span>
-        <span className="text-[10px] text-muted-foreground">/100</span>
+        <span className="text-[10px] text-muted-foreground">of 100</span>
       </div>
     </div>
   )

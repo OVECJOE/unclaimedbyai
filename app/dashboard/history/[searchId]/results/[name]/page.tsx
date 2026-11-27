@@ -2,7 +2,11 @@ import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
 import { Suspense } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import {
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  ArrowUpRight01Icon,
+} from "@hugeicons/core-free-icons"
 import { ScoreGauge } from "@/components/app/score-gauge"
 import AppStoreMatches from "@/components/dashboard/app-store-matches"
 import CopySummaryButton from "@/components/dashboard/copy-summary-button"
@@ -15,9 +19,11 @@ import NameList, { type ListedName } from "@/components/report/name-list"
 import RunCheck from "@/components/report/run-check"
 import ScoreBreakdown from "@/components/report/score-breakdown"
 import ReportSection from "@/components/report/section"
-import ReportSummary from "@/components/report/summary"
+import ReportSummary, { firstTab } from "@/components/report/summary"
 import { TierBadge } from "@/components/tier-badge"
 import { Button } from "@/components/ui/button"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { registrarLink } from "@/lib/affiliate"
 import { CHECKS } from "@/components/chat/copy"
 import { apiServer } from "@/lib/api-server"
 import {
@@ -130,14 +136,19 @@ export default async function SearchResultNamePage({
   }
 
   const view = report ? readReport(report) : null
-  const step = view ? nextStep(view) : null
+  const step = view ? nextStep(view, nameItem.name) : null
+  const domain = `${nameItem.name.toLowerCase()}.com`
+  const buyHref = step?.buy
+    ? (registrarLink("report-domains", domain)?.href ??
+      `https://www.namecheap.com/domains/registration/results.aspx?domain=${domain}`)
+    : null
   const tier = report ? toTier(report.overall_risk_level) : null
   const older = report !== null && report.attempt_no !== latest?.attempt_no
   const keeper = report !== null && report.overall_score >= 80
   const summaryText =
     report && view && step
       ? [
-          `${nameItem.name}: ${report.overall_score}/100 (${tier})`,
+          `${nameItem.name}: ${report.overall_score} out of 100, ${tier}`,
           `Domains free: ${view.free.length ? view.free.map((d) => d.domain).join(", ") : "none"}`,
           `Handles free: ${view.openHandles} of ${view.countedHandles}`,
           view.apps
@@ -153,9 +164,9 @@ export default async function SearchResultNamePage({
   const others = (
     <div className="border bg-card">
       <div className="flex items-baseline justify-between gap-3 px-4 py-3">
-        <h2 className={EYEBROW}>Names on this search · {listed.length}</h2>
+        <h2 className={EYEBROW}>Names on this search: {listed.length}</h2>
         <Link href={backHref} className="text-xs text-primary underline">
-          See all
+          Compare all
         </Link>
       </div>
       <NameList names={listed} current={nameItem.id} />
@@ -164,7 +175,7 @@ export default async function SearchResultNamePage({
 
   return (
     <>
-      <div className="px-4 pt-4 pb-8 md:pt-8">
+      <div className="px-4 pt-2 pb-8 md:pt-8">
         <div className="mx-auto max-w-7xl space-y-4 md:space-y-6">
           <Suspense fallback={null}>
             <PaymentFlag />
@@ -172,7 +183,7 @@ export default async function SearchResultNamePage({
 
           <Link
             href={backHref}
-            className="flex min-h-11 items-center gap-2 text-sm text-primary md:min-h-0"
+            className="flex min-h-8 items-center gap-2 text-sm text-primary md:min-h-0"
           >
             <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4 shrink-0" />
             <span className="truncate">{search.query}</span>
@@ -188,137 +199,162 @@ export default async function SearchResultNamePage({
             </p>
           ) : null}
 
-          <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-4 border bg-card p-4 sm:p-6 md:gap-x-8">
-            <div className="min-w-0 space-y-2">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h1 className="min-w-0 font-heading text-5xl leading-none font-semibold break-words text-primary md:text-7xl dark:text-foreground">
-                  {nameItem.name}
-                </h1>
-                <WatchButton
-                  name={nameItem.name}
-                  searchId={id}
-                  watchId={watch?.id ?? null}
-                />
+          <div>
+            <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3 border bg-card p-3 sm:p-6 md:gap-x-8">
+              <div className="min-w-0 space-y-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h1 className="min-w-0 font-heading text-5xl leading-none font-semibold break-words text-primary md:text-7xl dark:text-foreground">
+                    {nameItem.name}
+                  </h1>
+                  <WatchButton
+                    name={nameItem.name}
+                    searchId={id}
+                    watchId={watch?.id ?? null}
+                  />
+                </div>
+                {nameItem.about ? (
+                  <p className="line-clamp-2 max-w-prose text-sm text-muted-foreground md:line-clamp-none md:text-lg">
+                    {nameItem.about}
+                  </p>
+                ) : null}
               </div>
-              {nameItem.about ? (
-                <p className="max-w-prose text-muted-foreground md:text-lg">
-                  {nameItem.about}
-                </p>
-              ) : null}
-            </div>
-            {report && tier ? (
-              <div className="flex flex-col items-center gap-2">
-                <ScoreGauge score={report.overall_score} tier={tier} />
-                <TierBadge tier={tier} />
-              </div>
-            ) : null}
-            <p className="col-span-full border-t pt-3 text-sm">
-              {report ? (
-                <>
-                  {report.judgment}{" "}
-                  <span className="text-muted-foreground">
-                    Checked {formatDateTime(report.created_at)}.
+              {report && tier ? (
+                <div className="flex flex-col items-center gap-2">
+                  <span className="sm:hidden">
+                    <ScoreGauge
+                      score={report.overall_score}
+                      tier={tier}
+                      size={72}
+                    />
                   </span>
-                </>
-              ) : (
-                <span className="text-muted-foreground">
+                  <span className="hidden sm:block">
+                    <ScoreGauge score={report.overall_score} tier={tier} />
+                  </span>
+                  <TierBadge tier={tier} />
+                </div>
+              ) : null}
+              {report ? null : (
+                <p className="col-span-full border-t pt-3 text-sm text-muted-foreground">
                   Not checked yet. Run the check to see who already has this
                   name.
-                </span>
+                </p>
               )}
-            </p>
-          </header>
+            </header>
 
-          {report && view && step ? (
-            <>
-              <ReportSummary view={view} />
-              <nav
-                aria-label="Jump to"
-                className="sticky top-14 z-20 -mx-4 flex gap-1 overflow-x-auto border-y bg-background/95 px-4 py-1 backdrop-blur-sm md:top-0 lg:hidden"
+            {report && view && step ? (
+              // The answer, joined to the name it is about.
+              <section
+                id="next-step"
+                aria-labelledby="next-step-title"
+                className="space-y-3 border border-t-0 border-primary/40 bg-primary/5 p-3 sm:space-y-4 sm:p-6"
               >
-                {[
-                  ["next-step", "Next step"],
-                  ["domains", "Domains"],
-                  ["handles", "Handles"],
-                  ["apps", "App Store"],
-                  ["chatbots", "Chatbots"],
-                  ["this-check", "Check again"],
-                ].map(([anchor, label]) => (
-                  <a
-                    key={anchor}
-                    href={`#${anchor}`}
-                    className="flex min-h-10 shrink-0 items-center px-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase hover:text-primary"
+                <div className="space-y-1">
+                  {keeper ? (
+                    <p className="text-xs font-semibold tracking-wider text-primary uppercase">
+                      A keeper
+                    </p>
+                  ) : null}
+                  <h2
+                    id="next-step-title"
+                    className="font-heading text-2xl font-semibold md:text-4xl"
                   >
-                    {label}
-                  </a>
-                ))}
-              </nav>
-            </>
-          ) : null}
+                    {step.title}
+                  </h2>
+                  <p className="max-w-prose text-sm text-muted-foreground md:text-base">
+                    {step.body}
+                  </p>
+                </div>
+                {view.free.length && view.verdict !== "hard" ? (
+                  <div className="hidden sm:block">
+                    <Domains
+                      items={view.free.slice(0, 3)}
+                      placement={keeper ? "keeper-card" : "report-domains"}
+                    />
+                  </div>
+                ) : null}
+                <div className="flex flex-wrap items-center gap-2">
+                  {buyHref ? (
+                    <Button size="lg" className="w-full sm:w-auto" asChild>
+                      <a
+                        href={buyHref}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                      >
+                        Get {domain}
+                        <HugeiconsIcon icon={ArrowUpRight01Icon} />
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button size="lg" className="w-full sm:w-auto" asChild>
+                      <Link href={backHref}>See your other names</Link>
+                    </Button>
+                  )}
+                  <CopySummaryButton text={summaryText} />
+                  <p className="min-w-0 flex-1 text-right text-xs text-muted-foreground">
+                    <span className="sm:hidden">
+                      Checked {formatDateTime(report.created_at).split(",")[0]}.
+                    </span>
+                    <span className="hidden sm:inline">
+                      Checked {formatDateTime(report.created_at)}.{" "}
+                    </span>
+                    <a
+                      href="#this-check"
+                      className="block text-primary underline sm:inline"
+                    >
+                      Check again
+                    </a>
+                  </p>
+                </div>
+              </section>
+            ) : null}
+          </div>
 
           <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="min-w-0 space-y-4 md:space-y-6">
-              {report && view && step ? (
+              {report && view ? (
                 <>
-                  <section
-                    id="next-step"
-                    aria-labelledby="next-step-title"
-                    className="scroll-mt-32 space-y-4 border border-primary/40 bg-primary/5 p-4 sm:p-6 lg:scroll-mt-6"
+                  <Tabs
+                    key={report.id}
+                    defaultValue={firstTab(view)}
+                    className="gap-4 md:gap-6"
                   >
-                    <div className="space-y-1">
-                      <p className="text-xs font-semibold tracking-wider text-primary uppercase">
-                        {keeper
-                          ? "A keeper. What to do next"
-                          : "What to do next"}
-                      </p>
-                      <h2
-                        id="next-step-title"
-                        className="font-heading text-3xl font-semibold"
+                    <ReportSummary view={view} />
+                    <TabsContent value="domains">
+                      <ReportSection
+                        id="domains"
+                        title="Web addresses"
+                        note="Tap one to see it at a registrar"
                       >
-                        {step.title}
-                      </h2>
-                      <p className="max-w-prose text-sm text-muted-foreground">
-                        {step.body}
-                      </p>
-                    </div>
-                    {view.free.length && view.verdict !== "hard" ? (
-                      <Domains
-                        items={view.free.slice(0, 3)}
-                        placement={keeper ? "keeper-card" : "report-domains"}
-                      />
-                    ) : null}
-                    <div className="flex flex-wrap gap-2">
-                      <CopySummaryButton text={summaryText} />
-                      <Button variant="ghost" size="sm" asChild>
-                        <Link href={backHref}>Compare with other names</Link>
-                      </Button>
-                    </div>
-                  </section>
-
-                  <ReportSection
-                    id="domains"
-                    title="Domains"
-                    note="Tap one to see it at a registrar"
-                  >
-                    <DomainBoard view={view} />
-                  </ReportSection>
-                  <ReportSection
-                    id="handles"
-                    title="Social handles"
-                    note={`${view.openHandles} free, ${view.takenHandles} taken`}
-                  >
-                    <HandleList socials={report.socials} />
-                  </ReportSection>
-                  <ReportSection id="apps" title="App Store">
-                    <AppStoreMatches name={nameItem.name} apps={report.apps} />
-                  </ReportSection>
-                  <ReportSection id="chatbots" title="What chatbots think">
-                    <ChatbotAnswers
-                      rows={report.ai}
-                      verdict={view.verdict}
-                      answered={view.answered}
-                    />
-                  </ReportSection>
+                        <DomainBoard view={view} />
+                      </ReportSection>
+                    </TabsContent>
+                    <TabsContent value="handles">
+                      <ReportSection
+                        id="handles"
+                        title="Social usernames"
+                        note={`${view.openHandles} free, ${view.takenHandles} taken`}
+                      >
+                        <HandleList socials={report.socials} />
+                      </ReportSection>
+                    </TabsContent>
+                    <TabsContent value="apps">
+                      <ReportSection id="apps" title="App Store">
+                        <AppStoreMatches
+                          name={nameItem.name}
+                          apps={report.apps}
+                        />
+                      </ReportSection>
+                    </TabsContent>
+                    <TabsContent value="chatbots">
+                      <ReportSection id="chatbots" title="What chatbots think">
+                        <ChatbotAnswers
+                          rows={report.ai}
+                          verdict={view.verdict}
+                          answered={view.answered}
+                        />
+                      </ReportSection>
+                    </TabsContent>
+                  </Tabs>
                   <p className="text-xs text-muted-foreground">
                     No check can tell you a name is clear of trademarks. Search
                     your trademark office before you commit.
@@ -363,6 +399,7 @@ export default async function SearchResultNamePage({
                 <>
                   <div className="space-y-4 border bg-card p-4">
                     <h2 className={EYEBROW}>How the score adds up</h2>
+                    <p className="text-sm">{report.judgment}</p>
                     <ScoreBreakdown pillars={report.pillars} />
                   </div>
                   <div
@@ -401,7 +438,7 @@ export default async function SearchResultNamePage({
                             >
                               <span>{formatDateTime(item.created_at)}</span>
                               <span className="tabular-nums">
-                                {item.overall_score}/100
+                                {item.overall_score} of 100
                               </span>
                             </Link>
                           </li>
@@ -429,7 +466,7 @@ export default async function SearchResultNamePage({
               <Link
                 key={item.id}
                 href={item.href}
-                className={`flex min-h-14 min-w-0 items-center gap-2 bg-background px-4 ${index ? "justify-end text-right" : ""}`}
+                className={`flex min-h-12 min-w-0 items-center gap-2 bg-background px-4 ${index ? "justify-end text-right" : ""}`}
               >
                 {index ? null : (
                   <HugeiconsIcon

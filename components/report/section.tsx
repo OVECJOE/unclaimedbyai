@@ -12,11 +12,7 @@ export default function ReportSection({
   children: React.ReactNode
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className="scroll-mt-32 border bg-card lg:scroll-mt-6"
-    >
+    <section id={id} aria-labelledby={`${id}-title`} className="border bg-card">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b px-4 py-3 sm:px-5">
         <h2 id={`${id}-title`} className="font-heading text-2xl font-semibold">
           {title}

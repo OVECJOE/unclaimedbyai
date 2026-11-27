@@ -104,14 +104,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.4,
     })),
-    {
-      url: `${SITE_URL}/ideas`,
-      lastModified: ideas.items[0]
-        ? new Date(ideas.items[0].updated_at)
-        : lastModified,
-      changeFrequency: "daily" as const,
-      priority: 0.7,
-    },
+    ...(ideas.items.length
+      ? [
+          {
+            url: `${SITE_URL}/ideas`,
+            lastModified: ideas.items[0]
+              ? new Date(ideas.items[0].updated_at)
+              : lastModified,
+            changeFrequency: "daily" as const,
+            priority: 0.7,
+          },
+        ]
+      : []),
     ...ideas.items.map((item) => ({
       url: `${SITE_URL}/ideas/${item.slug}`,
       lastModified: new Date(item.updated_at),

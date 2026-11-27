@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { redirect } from "next/navigation"
 import RegistryField from "@/components/fields/registry-field"
 import IdeaCardLink from "@/components/ideas/idea-card"
 import { JsonLd } from "@/components/app/json-ld"
@@ -18,6 +19,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function IdeasIndexPage() {
   const { items, total } = await listIdeas(48)
+  // Hidden until someone publishes: an empty list only wastes a visit.
+  if (!items.length) redirect("/")
 
   return (
     <>
@@ -53,20 +56,13 @@ export default async function IdeasIndexPage() {
 
       <section className="px-4 py-12">
         <div className="mx-auto max-w-5xl">
-          {items.length > 0 ? (
-            <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
-              {items.map((item) => (
-                <li key={item.slug}>
-                  <IdeaCardLink item={item} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="border border-dashed p-10 text-center text-muted-foreground">
-              No idea reports yet. Run a search and publish yours from its
-              results page.
-            </p>
-          )}
+          <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+            {items.map((item) => (
+              <li key={item.slug}>
+                <IdeaCardLink item={item} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

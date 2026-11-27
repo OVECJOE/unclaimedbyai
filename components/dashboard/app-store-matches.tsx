@@ -44,9 +44,13 @@ export default function AppStoreMatches({
                   {app.title}
                 </a>
                 <p className="text-xs text-muted-foreground">
-                  {[app.seller, app.genre].filter(Boolean).join(" · ")}
-                  {" · "}
-                  {app.match === "exact" ? "same name" : "close name"}
+                  {[
+                    app.seller,
+                    app.genre,
+                    app.match === "exact" ? "same name" : "close name",
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
                 </p>
               </div>
               <Badge

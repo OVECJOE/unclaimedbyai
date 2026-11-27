@@ -1,5 +1,5 @@
 import type { CheckReport } from "./api"
-import { aiVerdict, isSelfCheck, type AiVerdict } from "./result-mappers"
+import { aiVerdict, isSelfCheck } from "./result-mappers"
 
 export type Tone = "good" | "warn" | "bad" | "none"
 
@@ -16,11 +16,9 @@ function share(open: number, total: number): Tone {
   return open > 0 ? "warn" : "bad"
 }
 
-const AI_TONE: Record<AiVerdict, Tone> = {
-  clean: "good",
-  minor: "warn",
-  hard: "bad",
-}
+/** What the chatbots themselves showed. The stored verdict also counts app
+ *  matches, so it cannot stand in for this. */
+export type ChatState = "unsure" | "known" | "faint" | "similar" | "new"
 
 /** Everything the report page says about one check, worked out once so
  *  the summary, the sections and the copied text can never disagree. */
@@ -48,7 +46,28 @@ export function readReport(report: CheckReport) {
   const apps = report.apps?.status === "ok" ? report.apps.matches : null
   const rivals = apps?.filter((app) => app.related).length ?? 0
 
+  const strong = answered.some((row) => (row.collision_confidence ?? 0) >= 85)
+  // A verdict against the name with no app and no chatbot knowing it comes
+  // from a similar brand the chatbots named.
+  const chat: ChatState = !answered.length
+    ? "unsure"
+    : strong || knowing >= 2
+      ? "known"
+      : knowing
+        ? "faint"
+        : verdict !== "clean" && !rivals
+          ? "similar"
+          : "new"
+  const chatTone: Record<ChatState, Tone> = {
+    unsure: "none",
+    known: "bad",
+    faint: "warn",
+    similar: verdict === "hard" ? "bad" : "warn",
+    new: "good",
+  }
+
   return {
+    chat,
     domains,
     free,
     taken,
@@ -64,52 +83,83 @@ export function readReport(report: CheckReport) {
     rivals,
     tones: {
       domains:
-        com?.status === "taken" ? "warn" : share(free.length, domains.length),
+        com?.status === "available"
+          ? "good"
+          : com?.status === "taken"
+            ? "bad"
+            : "warn",
       handles: share(openHandles, counted.length),
       apps:
         apps === null ? "none" : rivals ? "bad" : apps.length ? "warn" : "good",
-      ai: answered.length || verdict === "hard" ? AI_TONE[verdict] : "none",
+      ai: chatTone[chat],
     } satisfies Record<string, Tone>,
   }
 }
 
 export type ReportView = ReturnType<typeof readReport>
 
-/** What to do, in the order people decide: whether the name is already
- *  someone else's, then the .com, then the rest. */
-export function nextStep(view: ReportView): { title: string; body: string } {
-  const { com, free, verdict, rivals, takenHandles } = view
+const plural = (count: number, one: string, many: string) =>
+  `${count} ${count === 1 ? one : many}`
+
+/** The answer and what to do about it, in the order people decide: whether
+ *  the name is already someone else's, then the .com, then the rest. */
+export function nextStep(
+  view: ReportView,
+  name: string
+): { title: string; body: string; buy: boolean } {
+  const { com, free, verdict, rivals, takenHandles, knowing } = view
+  const domain = `${name.toLowerCase()}.com`
+  const handles = takenHandles
+    ? ` ${plural(takenHandles, "username is", "usernames are")} taken.`
+    : ""
   if (verdict === "hard") {
     return {
-      title: "Think twice: this name is already spoken for",
+      title: "Pick another name",
       body: rivals
-        ? "An app doing a similar job goes by this name or close to it. Read the matches below before you commit."
-        : "A chatbot ties this name to something that already exists. Read what they said below before you commit.",
+        ? "An app doing the same kind of work already uses this name or one close to it."
+        : knowing
+          ? "Chatbots already connect this name to something else."
+          : "Chatbots say a very similar business already exists.",
+      buy: false,
     }
   }
   if (com?.status === "available") {
+    if (verdict === "minor") {
+      return {
+        title: "You can take it, with care",
+        body: `${domain} was free. ${knowing ? "A chatbot partly knows the name." : "It sounds close to another brand."}${handles}`,
+        buy: true,
+      }
+    }
+    if (!view.answered) {
+      return {
+        title: "The .com is free",
+        body: `No chatbot answered, so check again before you commit to the name.${handles}`,
+        buy: true,
+      }
+    }
     return {
-      title: "Register the .com now",
-      body:
-        takenHandles > 0
-          ? `It was free when we checked. ${takenHandles} social ${takenHandles === 1 ? "handle is" : "handles are"} already taken, so claim the others soon.`
-          : "It was free when we checked. Then claim the handles before someone else does.",
+      title: "Take it",
+      body: `${domain} was free, so register it now.${handles}`,
+      buy: true,
     }
   }
-  const comNews =
+  const title =
     com?.status === "taken"
       ? "The .com is taken"
-      : "We could not confirm the .com"
+      : "We couldn’t confirm the .com"
   if (free.length > 0) {
     const shown = free.slice(0, 3).map((d) => `.${d.tld}`)
     const more = free.length - shown.length
     return {
-      title: comNews,
+      title,
       body: `${shown.join(", ")}${more > 0 ? ` and ${more} more` : ""} ${free.length === 1 ? "was" : "were"} free, if that works for your business.`,
+      buy: false,
     }
   }
   return {
-    title: "No free domain found",
-    body: "Only keep this name if you can buy one, or pick another from your results.",
+    title,
+    body: "We found no free web address. Keep this name only if you can buy one.",
+    buy: false,
   }
 }

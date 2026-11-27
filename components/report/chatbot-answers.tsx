@@ -129,7 +129,7 @@ export default function ChatbotAnswers({
                         {brand.what ? (
                           <span className="text-muted-foreground">
                             {" "}
-                            · {brand.what}
+                            {brand.what}
                           </span>
                         ) : null}
                       </li>

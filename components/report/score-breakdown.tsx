@@ -1,13 +1,12 @@
 import type { CheckReport } from "@/lib/api"
 
 const PILLARS = [
-  { type: "domain", label: "Domains", weight: 40, href: "#domains" },
-  { type: "social", label: "Social handles", weight: 30, href: "#handles" },
+  { type: "domain", label: "Web addresses", weight: 40 },
+  { type: "social", label: "Usernames", weight: 30 },
   {
     type: "ai_association",
-    label: "AI and App Store",
+    label: "Chatbots and App Store",
     weight: 30,
-    href: "#chatbots",
   },
 ]
 
@@ -23,13 +22,12 @@ export default function ScoreBreakdown({
         if (!pillar) return null
         return (
           <li key={item.type}>
-            <a href={item.href} className="group block">
+            <div>
               <span className="flex items-baseline justify-between gap-3 text-sm">
-                <span className="group-hover:text-primary">
+                <span>
                   {item.label}
-                  <span className="text-xs text-muted-foreground">
-                    {" "}
-                    · {item.weight}% of the score
+                  <span className="block text-xs text-muted-foreground">
+                    counts for {item.weight}%
                   </span>
                 </span>
                 <span className="font-semibold tabular-nums">
@@ -42,7 +40,7 @@ export default function ScoreBreakdown({
                   style={{ width: `${pillar.score}%` }}
                 />
               </span>
-            </a>
+            </div>
           </li>
         )
       })}

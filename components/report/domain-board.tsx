@@ -41,7 +41,7 @@ export default function DomainBoard({ view }: { view: ReportView }) {
       {groups.map((group) => (
         <div key={group.title} className="space-y-2">
           <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-            {group.title} · {group.items.length}
+            {group.title}: {group.items.length}
           </h3>
           <Domains items={group.items} size={group.size} />
         </div>
