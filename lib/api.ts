@@ -181,6 +181,14 @@ export type BriefAttributes = {
   audience?: string
   tone?: string
   category?: string
+  /** What a web search found in this market before naming started. */
+  market?: {
+    competitors?: string[]
+    customer_words?: string[]
+    crowded?: string[]
+  }
+  /** How many names short of a full list the search ended. */
+  shortfall?: number
 }
 
 export type SearchDetail = SearchItem & {

@@ -108,7 +108,7 @@ export const FAQS: {
           points={[
             [
               "Generate",
-              "describe what you are building and four naming studios suggest names from different angles, with an editor ranking them",
+              "describe what you are building and three naming studios suggest names from different angles, with an editor ranking them",
             ],
             [
               "Check",
@@ -435,13 +435,13 @@ export const FAQS: {
     id: "how-does-idea-generation-actually-work",
     question: "How does the name generation actually work?",
     answer:
-      "Your brief is sharpened into a short positioning, four naming studios suggest names from different angles at once, and an editor scores them. Each candidate's .com and some of its handles are looked up while that happens, so names that are already taken drop down the list. A search gives you a shortlist of up to twelve names, and free accounts get three searches a month.",
+      "Your brief is sharpened into a short positioning, three naming studios suggest names from different angles at once, and an editor scores them. Each candidate's .com and some of its handles are looked up while that happens, so names that are already taken drop down the list. A search gives you a shortlist of up to twelve names, and free accounts get three searches a month.",
     body: (
-      <FaqAnswer lead="Four studios work from different angles, an editor ranks the results, and availability is looked up before you see them.">
+      <FaqAnswer lead="Three studios work from different angles, an editor ranks the results, and availability is looked up before you see them.">
         <FaqExample
           label="One search"
           rows={[
-            ["studios", "4, each with a different naming strategy"],
+            ["studios", "3, each with a different naming strategy"],
             ["shortlist", "up to 12 names"],
             ["editor", "scores every candidate and drops duplicates"],
             ["free allowance", "3 searches a month"],
@@ -450,7 +450,7 @@ export const FAQS: {
         <p className="text-base leading-7">
           Why not one model and forty names? Because{" "}
           <strong>one model in one mood produces one flavor of name</strong>.
-          Four perspectives produce a range you can actually choose within.
+          Three perspectives produce a range you can actually choose within.
         </p>
       </FaqAnswer>
     ),

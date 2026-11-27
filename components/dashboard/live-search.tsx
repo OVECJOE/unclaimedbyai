@@ -409,6 +409,13 @@ export default function LiveSearch({
             as they arrive.
           </p>
         ) : null}
+        {header.generation.status === "ready" &&
+        header.brief_attributes?.shortfall ? (
+          <p className="text-sm text-muted-foreground">
+            This list is {header.brief_attributes.shortfall} short. We only list
+            names whose .com we confirmed unregistered, and ran out of tries.
+          </p>
+        ) : null}
         {header.generation.status === "failed" && !noNamesYet ? (
           <p className="text-sm text-destructive" role="alert">
             {header.generation.error ??

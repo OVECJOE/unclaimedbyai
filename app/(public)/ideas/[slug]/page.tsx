@@ -429,7 +429,7 @@ export default async function IdeaPage({ params }: PageProps) {
               Find out which of your names survives.
             </h2>
             <p className="text-muted-foreground md:text-lg">
-              Describe your idea and four naming studios suggest names. Every
+              Describe your idea and three naming studios suggest names. Every
               one is checked live for domains, handles and chatbot confusion
               before you see it.
             </p>

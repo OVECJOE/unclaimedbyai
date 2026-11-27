@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 export const SITE_NAME = "Unclaimed by AI"
 export const SITE_URL = "https://www.unclaimedbyai.com"
 export const SITE_DESCRIPTION =
-  "A name checker for founders and creators. Check any name against live .com registration, real social handles, and what GPT, Claude, and Perplexity already associate with it, all before you register. No name yet? Four naming studios generate options worth checking."
+  "A name checker for founders and creators. Check any name against live .com registration, real social handles, and what GPT, Claude, and Perplexity already associate with it, all before you register. No name yet? Three naming studios generate options worth checking."
 export const OG_PATH = "/og-image.png?v=2"
 
 export const FREE_SEARCHES = 3
@@ -156,7 +156,7 @@ export const homeJsonLd = {
   "@id": `${SITE_URL}/#webapp`,
   name: SITE_NAME,
   url: SITE_URL,
-  description: `A name checker for founders and creators. Every name gets screened against live .com registration, social handles, and AI associations across GPT, Claude, and Perplexity before you register, and every check comes back with its receipts. If you don't have a name yet, four naming studios generate names from your brief, an editor keeps the strongest ones, and every survivor gets the same screening. You get ${FREE_SEARCHES} free searches, and the first check on every name is free.`,
+  description: `A name checker for founders and creators. Every name gets screened against live .com registration, social handles, and AI associations across GPT, Claude, and Perplexity before you register, and every check comes back with its receipts. If you don't have a name yet, three naming studios generate names from your brief, an editor keeps the strongest ones, and every survivor gets the same screening. You get ${FREE_SEARCHES} free searches, and the first check on every name is free.`,
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Name checker",
   operatingSystem: "Web",
