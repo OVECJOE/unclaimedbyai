@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { SocialIcon } from "@/components/dashboard/social-icons"
+import AppStoreMatches from "@/components/dashboard/app-store-matches"
 import {
   Table,
   TableBody,
@@ -436,6 +437,7 @@ export default async function SearchResultNamePage({
                 <TabsTrigger value="domains">Domains</TabsTrigger>
                 <TabsTrigger value="social-handles">Social Handles</TabsTrigger>
                 <TabsTrigger value="ai-association">AI Association</TabsTrigger>
+                <TabsTrigger value="apps">Apps</TabsTrigger>
               </TabsList>
             </div>
             <TabsContent value="overview">
@@ -631,6 +633,14 @@ export default async function SearchResultNamePage({
                       so open the profile to see. It does not affect the score.
                     </p>
                   ) : null}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="apps">
+              <Card size="sm">
+                <CardContent>
+                  <AppStoreMatches name={nameItem.name} apps={report.apps} />
                 </CardContent>
               </Card>
             </TabsContent>

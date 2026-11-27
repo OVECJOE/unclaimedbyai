@@ -19,13 +19,15 @@ export type AiVerdict = "clean" | "minor" | "hard"
 
 /** The verdict the check stored, read from its AI pillar so the screens
  *  never re-judge raw model confidences by their own rules. A check no
- *  model answered reads as clean. */
+ *  model answered reads as clean unless an app collided. */
 export function aiVerdict(report: CheckReport): AiVerdict {
   const pillar = report.pillars.find(
     (item) => item.pillar_type === "ai_association"
   )
-  if (!pillar || pillar.items_passed === 0) return "clean"
+  if (!pillar) return "clean"
+  // A matching app makes a check hard even when no model answered.
   if (pillar.score <= 15) return "hard"
+  if (pillar.items_passed === 0) return "clean"
   return pillar.score <= 60 ? "minor" : "clean"
 }
 

@@ -56,7 +56,9 @@ export function factsOf(report: CheckReport): Facts {
     answered: answers.length,
     lookalike:
       aiVerdict(report) === "hard"
-        ? (answers.flatMap((row) => row.similar_brands ?? [])[0]?.name ?? null)
+        ? (report.apps?.matches.find((app) => app.related)?.title ??
+          answers.flatMap((row) => row.similar_brands ?? [])[0]?.name ??
+          null)
         : null,
   }
 }

@@ -47,6 +47,7 @@ const STEP_LABELS: Record<string, string> = {
   domains: "Checking domains",
   socials: "Checking handles",
   ai: "Consulting AI models",
+  app_stores: "Searching the App Store",
   scoring: "Scoring",
 }
 

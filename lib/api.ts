@@ -229,6 +229,19 @@ export type CheckReport = {
     error: string | null
     checked_at: string
   }[]
+  /** App Store matches; null on checks made before apps were looked at. */
+  apps?: {
+    status: "ok" | "unavailable"
+    matches: {
+      title: string
+      seller: string
+      genre: string
+      url: string
+      match: "exact" | "near"
+      /** Does a similar job, so it counts as a collision. */
+      related: boolean
+    }[]
+  } | null
 }
 
 export function getMe(timeoutMs?: number): Promise<ApiUser> {
