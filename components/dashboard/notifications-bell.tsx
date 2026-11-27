@@ -161,15 +161,14 @@ export default function NotificationsBell({
             Watch activity
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Sweeps recheck your names every few hours. Alerts also go by
-            email.
+            Sweeps recheck your names every few hours. Alerts also go by email.
           </p>
         </div>
         <div className="max-h-80 overflow-y-auto">
           {items.length === 0 ? (
             <p className="px-4 py-6 text-sm text-muted-foreground">
-              Nothing yet. Star a name in any report and its sweeps show up
-              here — and in your inbox the moment something gets claimed.
+              Nothing yet. Star a name in any report and its sweeps show up here
+              — and in your inbox the moment something gets claimed.
             </p>
           ) : (
             <ul className="divide-y">
@@ -193,7 +192,7 @@ export default function NotificationsBell({
         </div>
         <div className="border-t p-2">
           <Link
-            href="/dashboard/playground/watchlist"
+            href="/dashboard/watchlist"
             className="block px-2 py-1.5 text-xs text-primary underline-offset-4 hover:underline"
           >
             Open the watchlist

@@ -39,8 +39,8 @@ const PERKS = [
   },
   {
     index: "02",
-    title: "Generation and the studio",
-    body: "Four naming studios for your brief, and a sandbox of researched ideas.",
+    title: "Names from your brief",
+    body: "Four naming studios suggest names, and each one is checked before you pick.",
   },
   {
     index: "03",
@@ -141,16 +141,16 @@ export default async function AuthPage({
             </p>
             <h1
               data-field-avoid
-              className="font-heading text-5xl leading-[1.02] tracking-tight text-balance md:text-6xl">
-              Your names are{" "}
-              <span className="text-primary">waiting.</span>
+              className="font-heading text-5xl leading-[1.02] tracking-tight text-balance md:text-6xl"
+            >
+              Your names are <span className="text-primary">waiting.</span>
             </h1>
             <p
               data-field-avoid
               className="max-w-md text-lg text-muted-foreground"
             >
-              One account for everything. Signing in and creating an account
-              are the same step.
+              One account for everything. Signing in and creating an account are
+              the same step.
             </p>
           </div>
           <ul data-field-avoid className="hidden divide-y border-y lg:block">

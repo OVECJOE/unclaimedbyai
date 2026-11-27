@@ -17,7 +17,6 @@ const TIERS = [
     lines: [
       "First check on every name, free",
       `${FREE_SEARCHES} searches a month`,
-      "3 idea runs a day, 1 sandbox",
     ],
     cta: "Start free",
     href: "/auth",
@@ -28,8 +27,8 @@ const TIERS = [
     price: formatPrice(PRO_PRICE),
     cadence: "a month, cancel any time",
     lines: [
-      `${PRO_LIMITS.max_searches} searches a month, ${PRO_LIMITS.max_sandboxes} sandboxes`,
-      `${PRO_LIMITS.max_generation_runs} idea runs a day`,
+      `${PRO_LIMITS.max_searches} searches a month`,
+      `${PRO_LIMITS.max_checks_per_name} checks per name`,
       "Watchlist, rechecked every few hours",
     ],
     cta: "Go Pro",
@@ -40,7 +39,7 @@ const TIERS = [
     name: "Credits",
     price: `from ${formatPrice(cheapestCredit)}`,
     cadence: "per credit, never expire",
-    lines: ["Re-check a name: 1 credit", "Extra search: 2 credits", "Market research: 3 credits"],
+    lines: ["Re-check a name: 1 credit", "Extra search: 2 credits"],
     cta: "See packs",
     href: "/pricing#credits",
     featured: false,

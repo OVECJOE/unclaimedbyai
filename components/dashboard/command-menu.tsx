@@ -15,9 +15,8 @@ import {
   CommandDialog,
 } from "@/components/ui/command"
 import {
-  canvasHref,
   historyNavItem,
-  playgroundNavItems,
+  watchlistNavItem,
   topNavItems,
 } from "@/components/dashboard/nav"
 import { directCheck, listSearches, type SearchItem } from "@/lib/api"
@@ -32,8 +31,7 @@ export const OPEN_EVENT = "uba:open-command-menu"
 const PAGES: Page[] = [
   topNavItems[0],
   historyNavItem,
-  { href: canvasHref, label: "Canvas", icon: playgroundNavItems[0].icon },
-  ...playgroundNavItems,
+  watchlistNavItem,
   ...topNavItems.slice(1),
 ]
 

@@ -54,25 +54,20 @@ function StatCard({
 }
 
 /**
- * The five numbers the home page leads with. Each card is a link to
+ * The three numbers the home page leads with. Each card is a link to
  * where the number is acted on, because a stat that cannot be acted on
  * is decoration.
- *
- * Columns step 2, 3, 5 across the breakpoints: the dashboard's 240px
- * rail eats the left of every viewport above md, so three cards wait
- * until lg has the room and five wait until xl, which keeps every note
- * readable instead of wrapping one word per line.
  */
 export default function StatsRow({ stats }: { stats: MeStats }) {
   const searchesPct =
     stats.searches_limit > 0
-      ? Math.min(100, Math.round((stats.searches_used / stats.searches_limit) * 100))
+      ? Math.min(
+          100,
+          Math.round((stats.searches_used / stats.searches_limit) * 100)
+        )
       : 0
   return (
-    <div
-      data-tour="stats"
-      className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5"
-    >
+    <div data-tour="stats" className="grid gap-3 sm:grid-cols-3">
       <StatCard
         label="Searches"
         value={`${stats.searches_used}/${stats.searches_limit}`}
@@ -81,27 +76,15 @@ export default function StatsRow({ stats }: { stats: MeStats }) {
         meter={searchesPct}
       />
       <StatCard
-        label="Sandboxes"
-        value={String(stats.sandboxes)}
-        note="Idea collections you hold."
-        href="/dashboard/playground/sandboxes"
-      />
-      <StatCard
-        label="Ideas"
-        value={String(stats.ideas)}
-        note="Generated or written by hand."
-        href="/dashboard/playground"
-      />
-      <StatCard
         label="Checks"
         value={String(stats.checks)}
         note="Name checks run this month."
-        href="/dashboard/playground/watchlist?tab=browse"
+        href="/dashboard/watchlist?tab=browse"
       />
       <StatCard
         label="Credits"
         value={String(stats.credits)}
-        note="Spend on research, searches, re-checks."
+        note="Spend on searches and re-checks."
         href="/dashboard/billing"
       />
     </div>

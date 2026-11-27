@@ -76,11 +76,10 @@ export default function DashboardTour() {
       animate: !reduced,
       smoothScroll: true,
       allowClose: true,
-      // The drop zone and the board's cards only exist once a sandbox
-      // holds ideas; skipping keeps the tour honest on empty accounts.
+      // Skipping keeps the tour honest when a page has nothing to point at.
       skipMissingElement: true,
-      // The canvas page suspends behind a skeleton, so its anchors do
-      // not exist in the first paint. Wait for them instead of letting
+      // A page can suspend behind a skeleton, so its anchors may not
+      // exist in the first paint. Wait for them instead of letting
       // driver skip every step and end the run on arrival.
       waitForElement: 4000,
       overlayColor: "rgb(0 0 0)",

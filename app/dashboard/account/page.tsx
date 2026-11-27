@@ -6,19 +6,17 @@ import {
   DeleteAccount,
 } from "@/components/dashboard/account"
 import ApiKeysSection from "@/components/dashboard/account/api-keys-section"
-import SignalsForm from "@/components/dashboard/account/signals-form"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { getMeServer, apiServer, isLoggedOut } from "@/lib/api-server"
-import type { Preferences, SignalProfile } from "@/lib/api"
+import type { Preferences } from "@/lib/api"
 
 export const dynamic = "force-dynamic"
 
 const TABS = [
   { value: "profile", label: "Profile" },
-  { value: "signals", label: "Steer" },
   { value: "notifications", label: "Notifications" },
   { value: "api", label: "API" },
 ] as const
@@ -40,24 +38,12 @@ export default async function AccountPage({
   })
   if (!user) redirect("/auth")
 
-  const [prefsResult, signalsResult] = await Promise.allSettled([
-    apiServer<Preferences>("/api/v1/preferences"),
-    apiServer<SignalProfile>("/api/v1/me/signals"),
-  ])
-  if (prefsResult.status === "rejected") {
-    if (isLoggedOut(prefsResult.reason)) redirect("/auth")
-    throw prefsResult.reason
-  }
-  if (
-    signalsResult.status === "rejected" &&
-    isLoggedOut(signalsResult.reason)
-  ) {
-    redirect("/auth")
-  }
-  const prefs = prefsResult.value
-  const signals =
-    signalsResult.status === "fulfilled" ? signalsResult.value : null
-  const signalsFailed = signalsResult.status === "rejected"
+  const prefs = await apiServer<Preferences>("/api/v1/preferences").catch(
+    (error: unknown) => {
+      if (isLoggedOut(error)) redirect("/auth")
+      throw error
+    }
+  )
 
   return (
     <>
@@ -98,9 +84,6 @@ export default async function AccountPage({
                 <ProfileForm fullName={user.full_name} email={user.email} />
                 <Separator orientation="horizontal" />
                 <DeleteAccount />
-              </TabsContent>
-              <TabsContent value="signals">
-                <SignalsForm initial={signals} loadFailed={signalsFailed} />
               </TabsContent>
               <TabsContent value="notifications">
                 <PreferencesForm initial={prefs} />

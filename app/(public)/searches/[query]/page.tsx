@@ -161,9 +161,7 @@ export default async function PublicSearchPage({ params }: PageProps) {
                     : `Sign in to watch ${topPick.name.name}. We recheck its domains and handles every few hours and email you the moment something changes. Watching is free.`}
                 </p>
                 <Button variant="outline" asChild>
-                  <Link
-                    href={user ? "/dashboard/playground/watchlist" : "/auth"}
-                  >
+                  <Link href={user ? "/dashboard/watchlist" : "/auth"}>
                     {user ? "Open your watchlist" : "Sign in to watch it"}
                   </Link>
                 </Button>

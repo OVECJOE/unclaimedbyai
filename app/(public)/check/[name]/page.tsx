@@ -216,7 +216,7 @@ export default async function CheckNamePage({
                 </p>
               </div>
               <Button variant="outline" asChild>
-                <Link href={user ? "/dashboard/playground/watchlist" : "/auth"}>
+                <Link href={user ? "/dashboard/watchlist" : "/auth"}>
                   {user ? "Open your watchlist" : "Sign in to watch it"}
                 </Link>
               </Button>

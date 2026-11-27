@@ -31,14 +31,6 @@ const ACTIONS = [
     max: 50,
     initial: 4,
   },
-  {
-    key: "research",
-    label: "Ideas to research in depth",
-    hint: "3 credits each: competitors, demand, channels, money.",
-    cost: 3,
-    max: 20,
-    initial: 2,
-  },
 ] as const
 
 type Key = (typeof ACTIONS)[number]["key"]
@@ -49,7 +41,7 @@ function money(amount: number) {
 
 /**
  * "Which pack do I need?" answered with arithmetic instead of a guess.
- * Three sliders for the three things credits buy; the cheapest way to
+ * Two sliders for the two things credits buy; the cheapest way to
  * cover the total is computed from the same packs checkout sells, and
  * Pro is suggested only when the searches alone would cost more than a
  * month of it.
@@ -65,7 +57,6 @@ export default function CreditCalculator({
   const [values, setValues] = useState<Record<Key, number>>({
     rechecks: ACTIONS[0].initial,
     searches: ACTIONS[1].initial,
-    research: ACTIONS[2].initial,
   })
 
   const total = ACTIONS.reduce(

@@ -75,19 +75,12 @@ const EXAMPLE_SHORTLIST = {
   ],
 }
 
-const RESEARCH = [
-  ["Competitors", "7 found, 2 close ones"],
-  ["Demand", "growing"],
-  ["Where buyers are", "Reddit, YouTube"],
-  ["How it makes money", "subscription"],
-]
-
 /**
- * What else the product does once the first check is done. Three
+ * What else the product does once the first check is done. Two
  * plain rows, each a sentence and a picture, instead of a grid of
  * matching icon cards. The name ideas come from a real search when
- * there is one; the studio and watchlist are private to each account,
- * so their pictures are labelled as examples.
+ * there is one; the watchlist is private to each account, so its
+ * picture is labelled as an example.
  */
 export default function Suite({ latest }: { latest: Specimen | null }) {
   const shortlist =
@@ -103,7 +96,7 @@ export default function Suite({ latest }: { latest: Specimen | null }) {
           align="start"
           eyebrow="More than a check"
           title="No name yet? Start from your idea."
-          lede="Checking a name is free. When you need more, the same account helps you find a name, or even the idea, and keeps an eye on the names you like."
+          lede="Checking a name is free. When you need more, the same account helps you find a name and keeps an eye on the names you like."
         />
 
         <GsapReveal stagger={0.08} className="divide-y border-y">
@@ -127,24 +120,6 @@ export default function Suite({ latest }: { latest: Specimen | null }) {
                     <span className={cn("tabular-nums", scoreTone(item.score))}>
                       {item.score}/100
                     </span>
-                  </li>
-                ))}
-              </ul>
-            </Picture>
-          </Feature>
-
-          <Feature
-            title="Find a business idea worth naming"
-            body="Not sure what to build? Tell us what you're good at and who you want to help. We suggest ideas and research each one: who else does it, whether people want it, and how it could make money."
-            href="/auth"
-            cta="Find an idea"
-          >
-            <Picture label="Example research on one idea">
-              <ul className="space-y-1.5">
-                {RESEARCH.map(([label, value]) => (
-                  <li key={label} className="flex justify-between gap-3">
-                    <span className="text-muted-foreground">{label}</span>
-                    <span className="truncate">{value}</span>
                   </li>
                 ))}
               </ul>

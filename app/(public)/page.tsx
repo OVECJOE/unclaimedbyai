@@ -62,7 +62,7 @@ export default async function Page() {
           is this (hero, with a real result), why does it matter, what
           exactly do I get, what else is there, is it real, how does it
           compare, what does it cost. */}
-      <Hero signedIn={signedIn} names={fieldNames} />
+      <Hero names={fieldNames} />
       <LandGrabs />
 
       <section className="border-b px-4 py-20 md:py-28">

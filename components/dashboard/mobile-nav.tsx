@@ -7,21 +7,19 @@ import { cn } from "@/lib/utils"
 import {
   historyNavItem,
   isActivePath,
-  playgroundIcon,
   topNavItems,
+  watchlistNavItem,
 } from "@/components/dashboard/nav"
 
 /**
  * The phone shell: a fixed bottom bar, four destinations, thumb reach.
- * Playground lands on the canvas, which opens the last-used sandbox or
- * the sandboxes list on its own, so the bar stays one link deep.
  */
 export default function MobileNav() {
   const pathname = usePathname()
   const items = [
     ...topNavItems.slice(0, 1),
     historyNavItem,
-    { href: "/dashboard/playground", label: "Playground", icon: playgroundIcon },
+    watchlistNavItem,
     ...topNavItems.slice(1, 2),
   ]
 

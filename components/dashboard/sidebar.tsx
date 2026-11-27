@@ -1,11 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  ChevronDownIcon,
   Compass01Icon,
   Logout02Icon,
   UserIcon,
@@ -22,12 +21,10 @@ import { cn } from "@/lib/utils"
 import type { ApiUser } from "@/lib/api"
 import { signOut } from "@/app/dashboard/actions"
 import {
-  canvasHref,
   historyNavItem,
   isActivePath,
-  playgroundIcon,
-  playgroundNavItems,
   topNavItems,
+  watchlistNavItem,
 } from "@/components/dashboard/nav"
 
 export function UserAvatar({ user }: { user?: ApiUser | null }) {
@@ -59,25 +56,11 @@ function linkClass(active: boolean): string {
 
 /**
  * The desktop shell: one persistent rail, so the dashboard stops paying
- * for a header on every page. The Playground group folds because two
- * destinations do not deserve permanent vertical space, and its header
- * is the canvas itself, which is where the fold usually leads anyway.
+ * for a header on every page.
  */
 export default function DashboardSidebar({ user }: { user?: ApiUser | null }) {
   const pathname = usePathname()
-  const playgroundActive = isActivePath(pathname, canvasHref)
-  const [open, setOpen] = useState(playgroundActive)
   const [signingOut, setSigningOut] = useState(false)
-  const router = useRouter()
-
-  const playgroundToggle = () => {
-    setOpen((value) => {
-      if (pathname === canvasHref) return !value
-      return true
-    })
-    if (pathname !== canvasHref) router.push(canvasHref)
-  }
-
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r bg-background md:flex">
       <div className="flex items-center justify-between border-b px-4 py-5">
@@ -107,70 +90,19 @@ export default function DashboardSidebar({ user }: { user?: ApiUser | null }) {
           Home
         </Link>
 
-        <Link
-          href={historyNavItem.href}
-          aria-current={
-            isActivePath(pathname, historyNavItem.href) ? "page" : undefined
-          }
-          className={linkClass(isActivePath(pathname, historyNavItem.href))}
-        >
-          <HugeiconsIcon icon={historyNavItem.icon} className="size-4" />
-          {historyNavItem.label}
-        </Link>
-
-        {/* The whole row toggles the group: the label is not a
-            destination of its own, Canvas is the first child link, and
-            hiding the toggle behind the chevron made the fold look
-            dead. */}
-        <button
-          type="button"
-          onClick={playgroundToggle}
-          aria-expanded={open}
-          className={cn(linkClass(playgroundActive), "w-full")}
-        >
-          <HugeiconsIcon icon={playgroundIcon} className="size-4" />
-          <span className="flex-1 text-left">Playground</span>
-          <HugeiconsIcon
-            icon={ChevronDownIcon}
-            className={cn(
-              "size-4 transition-transform",
-              open ? "rotate-0" : "-rotate-90"
-            )}
-          />
-        </button>
-        {open ? (
-          <div className="border-l-2 border-transparent">
-            <Link
-              href={canvasHref}
-              aria-current={pathname === canvasHref ? "page" : undefined}
-              className={cn(
-                "block py-2 pr-4 pl-11 text-sm transition-colors",
-                pathname === canvasHref
-                  ? "font-medium text-primary"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              Canvas
-            </Link>
-            {playgroundNavItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={
-                  isActivePath(pathname, item.href) ? "page" : undefined
-                }
-                className={cn(
-                  "block py-2 pr-4 pl-11 text-sm transition-colors",
-                  isActivePath(pathname, item.href)
-                    ? "font-medium text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        ) : null}
+        {[historyNavItem, watchlistNavItem].map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={
+              isActivePath(pathname, item.href) ? "page" : undefined
+            }
+            className={linkClass(isActivePath(pathname, item.href))}
+          >
+            <HugeiconsIcon icon={item.icon} className="size-4" />
+            {item.label}
+          </Link>
+        ))}
 
         {topNavItems.slice(1).map((item) => (
           <Link

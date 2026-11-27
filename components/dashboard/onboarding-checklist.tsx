@@ -20,10 +20,10 @@ type SetupStep = {
  */
 export default function OnboardingChecklist({
   searchesUsed,
-  sandboxesCount,
+  checksRun,
 }: {
   searchesUsed: number
-  sandboxesCount: number
+  checksRun: number
 }) {
   const steps: SetupStep[] = [
     {
@@ -41,11 +41,11 @@ export default function OnboardingChecklist({
       cta: "Start a search",
     },
     {
-      id: "sandbox",
-      title: "Tuck a name into a sandbox",
-      done: sandboxesCount > 0,
-      href: "/dashboard/playground/sandboxes",
-      cta: "Open playground",
+      id: "check",
+      title: "Check one exact name",
+      done: checksRun > 0,
+      href: "/",
+      cta: "Check a name",
     },
   ]
 
@@ -78,9 +78,15 @@ export default function OnboardingChecklist({
           <li key={step.id} className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               {step.done ? (
-                <HugeiconsIcon icon={CheckmarkCircle01Icon} className="size-4 text-primary" />
+                <HugeiconsIcon
+                  icon={CheckmarkCircle01Icon}
+                  className="size-4 text-primary"
+                />
               ) : (
-                <HugeiconsIcon icon={CircleIcon} className="size-4 text-muted-foreground" />
+                <HugeiconsIcon
+                  icon={CircleIcon}
+                  className="size-4 text-muted-foreground"
+                />
               )}
               <span
                 className={

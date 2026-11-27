@@ -36,7 +36,8 @@ function openTab(url: string): void {
 
 function errorMessage(error: unknown): string {
   if (error instanceof ApiError) {
-    if (error.status === 401) return "That key was rejected. Copy it again from Account → API keys."
+    if (error.status === 401)
+      return "That key was rejected. Copy it again from Account → API keys."
     if (error.status === 429) {
       return error.retryAfter
         ? `Rate-limited. Try again in ${error.retryAfter}s.`
@@ -52,7 +53,10 @@ export default function App() {
   const [apiKey, setApiKey] = useState<string | null>(null)
   const [keyDraft, setKeyDraft] = useState("")
   const [text, setText] = useState("")
-  const [override, setOverride] = useState<{ for: string; kind: TextKind } | null>(null)
+  const [override, setOverride] = useState<{
+    for: string
+    kind: TextKind
+  } | null>(null)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<ScreenResult | null>(null)
@@ -157,20 +161,19 @@ export default function App() {
   }, [text, override, apiKey])
 
   const overridden = override !== null && override.for === text
-  const kind: TextKind = overridden
-    ? override.kind
-    : (verdict?.kind ?? "name")
-  const reason = text.trim().length === 0
-    ? "Nothing to read yet."
-    : overridden
-      ? "Overruled — your call."
-      : classifying
-        ? "Reading it…"
-        : verdict
-          ? verdict.reason
-          : classifyFailed
-            ? "Couldn't reach the classifier — pick a mode below."
-            : "Pick a mode if you'd rather not wait."
+  const kind: TextKind = overridden ? override.kind : (verdict?.kind ?? "name")
+  const reason =
+    text.trim().length === 0
+      ? "Nothing to read yet."
+      : overridden
+        ? "Overruled — your call."
+        : classifying
+          ? "Reading it…"
+          : verdict
+            ? verdict.reason
+            : classifyFailed
+              ? "Couldn't reach the classifier — pick a mode below."
+              : "Pick a mode if you'd rather not wait."
 
   async function saveKey(): Promise<void> {
     const key = keyDraft.trim()
@@ -237,7 +240,7 @@ export default function App() {
 
   function routeToStudio(): void {
     const brief = encodeURIComponent(text.trim().slice(0, 400))
-    const mode = kind === "rough" ? "studio" : "idea"
+    const mode = "idea"
     playSound("launch", `extension-route:${mode}:${brief}`)
     openTab(`${SITE}/?mode=${mode}&brief=${brief}`)
   }
@@ -378,11 +381,13 @@ export default function App() {
               Nothing to show yet.
             </h1>
             <p className="text-sm text-muted-foreground">
-              The checks either failed or are still in flight — the full
-              report has them.
+              The checks either failed or are still in flight — the full report
+              has them.
             </p>
             <div className="flex flex-col gap-2">
-              <Button onClick={() => openTab(`${SITE}/results/${result.searchId}`)}>
+              <Button
+                onClick={() => openTab(`${SITE}/results/${result.searchId}`)}
+              >
                 Open full report
               </Button>
               <Button variant="outline" onClick={reset}>
@@ -449,7 +454,7 @@ export default function App() {
           ) : (
             <>
               <Button className="w-full" onClick={routeToStudio}>
-                {kind === "rough" ? "Shape it in the studio" : "Name it with the studios"}
+                Name it with the studios
               </Button>
               <p className="text-center text-xs text-muted-foreground">
                 Opens unclaimedbyai.com with your text prefilled.
@@ -461,9 +466,7 @@ export default function App() {
             <button
               type="button"
               className="block w-full"
-              onClick={() =>
-                openTab(`${SITE}/dashboard/playground/watchlist`)
-              }
+              onClick={() => openTab(`${SITE}/dashboard/playground/watchlist`)}
             >
               <Badge className="w-full justify-center">
                 {notices} new watch {notices === 1 ? "event" : "events"}
@@ -481,9 +484,7 @@ function Header({ notices = 0 }: { notices?: number }) {
     <header className="flex items-center justify-between gap-3 border-b pb-4">
       <Logo />
       {notices > 0 ? (
-        <span className="text-xs text-muted-foreground">
-          {notices} unseen
-        </span>
+        <span className="text-xs text-muted-foreground">{notices} unseen</span>
       ) : null}
     </header>
   )

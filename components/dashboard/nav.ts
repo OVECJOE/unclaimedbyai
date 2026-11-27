@@ -1,7 +1,6 @@
 import {
   Clock01Icon,
   CreditCardIcon,
-  Folder02Icon,
   Home01Icon,
   UserIcon,
   Watch01Icon,
@@ -26,27 +25,14 @@ export const historyNavItem: NavItem = {
   icon: Clock01Icon,
 }
 
-export const playgroundNavItems: NavItem[] = [
-  {
-    href: "/dashboard/playground/sandboxes",
-    label: "Sandboxes",
-    icon: Folder02Icon,
-  },
-  {
-    href: "/dashboard/playground/watchlist",
-    label: "Watchlist",
-    icon: Watch01Icon,
-  },
-]
-
-/** One icon for Playground on the rail and the phone bar. */
-export const playgroundIcon = Folder02Icon
-
-export const canvasHref = "/dashboard/playground"
+export const watchlistNavItem: NavItem = {
+  href: "/dashboard/watchlist",
+  label: "Watchlist",
+  icon: Watch01Icon,
+}
 
 /**
- * A link is active when the pathname is inside its section. The canvas
- * and its two subsections share one Playground section, and Home only
+ * A link is active when the pathname is inside its section. Home only
  * matches the bare /dashboard route so the section links never light it
  * up by prefix.
  */

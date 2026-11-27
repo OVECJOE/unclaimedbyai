@@ -57,7 +57,7 @@ const PRINCIPLES = [
   {
     index: "04",
     title: "Free where it matters",
-    body: `The first check on every name is free, forever. Credits buy depth when you need it and never expire. If you live in the tool, Pro adds sandboxes, searches and the watchlist for $${PRO_PRICE} a month. Cancel from the billing page, no phone call.`,
+    body: `The first check on every name is free, forever. Credits buy depth when you need it and never expire. If you live in the tool, Pro adds more searches, more re-checks and the watchlist for $${PRO_PRICE} a month. Cancel from the billing page, no phone call.`,
   },
 ]
 
@@ -82,10 +82,7 @@ function Chapter({
 }) {
   return (
     <section
-      className={cn(
-        "border-b px-4 py-20 md:py-28",
-        tinted && "bg-sidebar"
-      )}
+      className={cn("border-b px-4 py-20 md:py-28", tinted && "bg-sidebar")}
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2 md:gap-20">
         <GsapReveal className={cn("space-y-6", reverse && "md:order-2")}>
@@ -241,9 +238,9 @@ export default function AboutPage() {
       >
         <p>
           WIPO&apos;s cybersquatting docket set its{" "}
-          <strong>all-time record in 2025</strong>: 6,282 cases, on top of
-          three straight record-ish years before it. Pick a name that brushes
-          against someone else&apos;s mark and this chart is where you end up.
+          <strong>all-time record in 2025</strong>: 6,282 cases, on top of three
+          straight record-ish years before it. Pick a name that brushes against
+          someone else&apos;s mark and this chart is where you end up.
         </p>
       </Chapter>
 
@@ -255,8 +252,8 @@ export default function AboutPage() {
         chart={<ChatGptGrowthChart />}
       >
         <p>
-          <strong>900 million people</strong> ask ChatGPT something every
-          week, four times the count of two years ago. Whatever a model already
+          <strong>900 million people</strong> ask ChatGPT something every week,
+          four times the count of two years ago. Whatever a model already
           associates with your name, that&apos;s what it tells all of them. No
           domain search on earth catches that collision. So we run it: three
           models, one question, independent answers.
@@ -312,7 +309,10 @@ export default function AboutPage() {
             className="mx-auto w-fit text-center text-sm text-muted-foreground"
           >
             Questions for us?{" "}
-            <Link href="/contact" className="text-primary underline underline-offset-4">
+            <Link
+              href="/contact"
+              className="text-primary underline underline-offset-4"
+            >
               Write in
             </Link>
             . A human reads every message.

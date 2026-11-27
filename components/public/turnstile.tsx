@@ -121,7 +121,7 @@ export function useTurnstile(action: string) {
         return await attempt((await waitForToken(2500)) ?? undefined)
       } catch (error) {
         // Only a real Turnstile rejection earns a retry. The API also
-        // uses 403 for product limits (one free run, one sandbox), and
+        // uses 403 for product limits (such as one free search), and
         // those must surface their own message instead of demanding a
         // second captcha solve that cannot help.
         const rejected =

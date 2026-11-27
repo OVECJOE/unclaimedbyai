@@ -123,16 +123,6 @@ export default async function BillingPage({
                     used={plan.used_searches}
                     max={plan.max_searches}
                   />
-                  <UsageBar
-                    label="Sandboxes"
-                    used={plan.used_sandboxes}
-                    max={plan.max_sandboxes}
-                  />
-                  <UsageBar
-                    label="Idea runs today"
-                    used={plan.used_generation_runs}
-                    max={plan.max_generation_runs}
-                  />
                 </div>
               </div>
             </div>
@@ -146,8 +136,8 @@ export default async function BillingPage({
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {user.credits > 0
-                  ? `Enough for ${user.credits} re-checks, ${Math.floor(user.credits / 2)} extra searches, or ${Math.floor(user.credits / 3)} in-depth research reports.`
-                  : "A re-check costs 1, an extra search 2, and in-depth research 3."}
+                  ? `Enough for ${user.credits} re-checks or ${Math.floor(user.credits / 2)} extra searches.`
+                  : "A re-check costs 1 credit and an extra search 2."}
               </p>
             </div>
             <div className="border p-5">

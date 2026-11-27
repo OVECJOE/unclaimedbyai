@@ -95,7 +95,7 @@ export const FAQS: {
     id: "what-is-unclaimedbyai",
     question: "What is UnclaimedbyAI, exactly?",
     answer:
-      "A naming studio for the age of AI. Describe what you are building and it generates name ideas in a sandbox; pick one and it turns that idea into names; then it checks your shortlist across domains, social handles, and what ChatGPT, Claude and Perplexity already associate with each name. You can also skip generation and check a name you already have. Generate, check, watch: one place, from blank page to claimed name.",
+      "A naming studio for the age of AI. Describe what you are building and it suggests a shortlist of names, then checks them across domains, social handles, and what ChatGPT, Claude and Perplexity already associate with each name. You can also skip generation and check a name you already have. Generate, check, watch: one place, from blank page to claimed name.",
     body: (
       <FaqAnswer lead="A naming studio for the age of AI. One place, from a blank page to a claimed name.">
         <p className="text-base leading-7">
@@ -108,11 +108,11 @@ export const FAQS: {
           points={[
             [
               "Generate",
-              "describe what you are building and a sandbox fills with name ideas, four studios arguing from different angles and a judge keeping the strongest",
+              "describe what you are building and four naming studios suggest names from different angles, with an editor ranking them",
             ],
             [
               "Check",
-              "turn an idea into names, then check the shortlist live: domains by RDAP, handles on five platforms, and what three AI models already believe the name means",
+              "check the shortlist live: domains by RDAP, handles on five platforms, and what three AI models already believe the name means",
             ],
             [
               "Watch",
@@ -432,84 +432,25 @@ export const FAQS: {
       "Domains get registered and handles get claimed every day, so a result that was clear last week may have changed by the time you are ready to commit. Running a final check just before you register the domain or announce the name gives you fresh results from every source, and a re-check repeats all three checks from scratch.",
   },
   {
-    id: "what-is-a-sandbox",
-    question: "What exactly is a sandbox?",
-    answer:
-      "A sandbox is a collection of ideas, in the same way a search is a collection of names. Describe what you are building, and it becomes the room where that brief's names get generated, researched and turned into searches. Each sandbox carries its own steer, so a weekend baking idea and a serious invoicing idea never share the same eight answers.",
-    body: (
-      <FaqAnswer lead="A sandbox is a collection of ideas, the way a search is a collection of names.">
-        <p className="text-base leading-7">
-          Describe what you are building, and the sandbox becomes the room where
-          that brief&apos;s names get generated, researched and turned into
-          searches. Everything about the project stays in one place instead of
-          scattered across a history list.
-        </p>
-        <p className="text-base leading-7">
-          Each sandbox carries its own <strong>steer</strong>, the eight answers
-          about your skills, time, budget and audience that shape generation. A
-          weekend baking idea and a serious invoicing idea never have to share
-          the same steer, and you can override any answer for one sandbox
-          without touching the account default.
-        </p>
-      </FaqAnswer>
-    ),
-  },
-  {
     id: "how-does-idea-generation-actually-work",
     question: "How does the name generation actually work?",
     answer:
-      "Four studios generate from different angles at once, then a judge keeps the strongest names and drops the duplicates. You pick how many ideas a run yields, from four to eight, and can steer a run with a seed phrase. Free accounts get three runs a day. The point is spread, not volume: one model in one mood produces one flavor of name, and a list of forty names from one mood is forty versions of the same idea.",
+      "Your brief is sharpened into a short positioning, four naming studios suggest names from different angles at once, and an editor scores them. Each candidate's .com and some of its handles are looked up while that happens, so names that are already taken drop down the list. A search gives you a shortlist of up to twelve names, and free accounts get three searches a month.",
     body: (
-      <FaqAnswer lead="Four studios argue from different angles, and a judge keeps the strongest. You never see the argument, only the shortlist.">
+      <FaqAnswer lead="Four studios work from different angles, an editor ranks the results, and availability is looked up before you see them.">
         <FaqExample
-          label="One run"
+          label="One search"
           rows={[
             ["studios", "4, each with a different naming strategy"],
-            ["ideas per run", "you pick, 4 to 8"],
-            ["judge", "keeps the strongest, drops duplicates"],
-            ["free allowance", "3 runs a day, refilled by the clock"],
+            ["shortlist", "up to 12 names"],
+            ["editor", "scores every candidate and drops duplicates"],
+            ["free allowance", "3 searches a month"],
           ]}
         />
         <p className="text-base leading-7">
           Why not one model and forty names? Because{" "}
-          <strong>one model in one mood produces one flavor of name</strong>. A
-          list of forty from a single perspective is forty versions of the same
-          idea. Four perspectives produce a range you can actually choose
-          within.
-        </p>
-        <p className="text-base leading-7">
-          You can also steer a run with a seed, a phrase like &quot;something in
-          fintech&quot;, and the studios bend toward it without narrowing to it.
-        </p>
-      </FaqAnswer>
-    ),
-  },
-  {
-    id: "what-do-i-get-from-market-research",
-    question: "What do I get from a market research report?",
-    answer:
-      "A paid, per-idea artifact for three credits: who else plays in the space and how crowded it is, whether people are searching for this and the trend, where the buyers are and how to reach them, and how the idea earns money with rough price points. It is one-shot with a paid refresh: a new purchase creates a new version and keeps the old one readable, and a failed research is refunded automatically.",
-    body: (
-      <FaqAnswer lead="Four sections, bought per idea, written by the same models that generate the names with a research brief.">
-        <FaqPoints
-          points={[
-            ["Competitors", "who else plays here, and how crowded it is"],
-            ["Demand", "whether people are searching for this, and the trend"],
-            [
-              "Audience channels",
-              "where the buyers already are and how to reach them",
-            ],
-            [
-              "Monetization",
-              "how the idea earns money, with rough price points",
-            ],
-          ]}
-        />
-        <p className="text-base leading-7">
-          It is <strong>one-shot with a paid refresh</strong>: a new purchase
-          creates a new version and keeps the old one readable, so the history
-          of what you paid for survives. If research fails to generate, the
-          credits come back automatically. No ticket, no email.
+          <strong>one model in one mood produces one flavor of name</strong>.
+          Four perspectives produce a range you can actually choose within.
         </p>
       </FaqAnswer>
     ),
@@ -517,28 +458,27 @@ export const FAQS: {
   {
     id: "how-do-credits-work",
     question: "How do credits work?",
-    answer:
-      `Credits are the pay-as-you-go layer on top of the free plan. Research costs 3, a search past your monthly allowance costs 2, and re-checking a name costs 1. The first check on every name is free, within a daily fair-use limit. Credits never expire, cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs, and they only buy those three things: research, searches and re-checks.`,
+    answer: `Credits are the pay-as-you-go layer on top of the free plan. A search past your monthly allowance costs 2, and re-checking a name costs 1. The first check on every name is free, within a daily fair-use limit. Credits never expire, cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs, and they only buy those two things: searches and re-checks.`,
     body: (
-      <FaqAnswer lead="Credits are the pay-as-you-go layer on top of the free plan. Three things cost them, and nothing else does.">
+      <FaqAnswer lead="Credits are the pay-as-you-go layer on top of the free plan. Two things cost them, and nothing else does.">
         <FaqExample
           label="What things cost"
           rows={[
-            ["market research", "3 credits"],
             ["search (past allowance)", "2 credits"],
             ["re-check a name", "1 credit"],
             ["first check, every name", "free, daily fair use"],
           ]}
         />
         <p className="text-base leading-7">
-          They cost <strong>
+          They cost{" "}
+          <strong>
             {"$"}
             {BASE_RATE.toFixed(2)} each
           </strong>
-          at the single rate and less in
-          packs, they never expire, and they only buy those three things. The
-          monthly search allowance on your plan always spends first; credits
-          pick up when it runs dry, so running out of plan never blocks you.
+          at the single rate and less in packs, they never expire, and they only
+          buy those two things. The monthly search allowance on your plan always
+          spends first; credits pick up when it runs dry, so running out of plan
+          never blocks you.
         </p>
       </FaqAnswer>
     ),
@@ -546,30 +486,26 @@ export const FAQS: {
   {
     id: "is-unclaimedbyai-free-to-use",
     question: "Is UnclaimedbyAI free to use?",
-    answer:
-      `Yes, and the free tier is a real product, not a demo. Every account starts with one sandbox, three searches a month, three idea runs a day, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy research, searches and re-checks without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: ten sandboxes, fifty searches, five checks per name, twenty idea runs a day, and the watchlist.`,
+    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches and re-checks without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, and the watchlist.`,
     body: (
       <FaqAnswer lead="Yes, and the free tier is a real product, not a demo that ends at the good part.">
         <FaqExample
           label="Free, from day one"
           rows={[
-            ["sandbox", "1"],
             ["searches", "3 a month"],
-            ["idea runs", "3 a day"],
             ["first check, every name", "free, daily fair use"],
             ["card required", "no"],
           ]}
         />
         <p className="text-base leading-7">
-          When you need more than that, <strong>credits</strong> buy research,
-          extra searches and re-checks with no subscription attached. And{" "}
+          When you need more than that, <strong>credits</strong> buy extra
+          searches and re-checks with no subscription attached. And{" "}
           <strong>
             Pro, at {"$"}
             {PRO_PRICE} a month
           </strong>
-          , is for people who live in the
-          tool: ten sandboxes, fifty searches a month, five checks per name,
-          twenty idea runs a day, and the watchlist.
+          , is for people who live in the tool: fifty searches a month, five
+          checks per name, and the watchlist.
         </p>
         <p className="text-base leading-7">
           The distinction is simple. Credits are for occasional depth. Pro is
@@ -583,12 +519,12 @@ export const FAQS: {
     id: "do-you-train-on-my-ideas-or-briefs",
     question: "Do you train on my ideas or briefs?",
     answer:
-      "No. Your briefs and ideas are yours. Generation and research run through third-party model providers, so the text you type is sent to them to answer the request, which the privacy policy states plainly. We do not use your content to train models, and the providers we use do not train on API traffic by default.",
+      "No. Your briefs and ideas are yours. Generation runs through third-party model providers, so the text you type is sent to them to answer the request, which the privacy policy states plainly. We do not use your content to train models, and the providers we use do not train on API traffic by default.",
     body: (
       <FaqAnswer lead="No. Your briefs and ideas are yours, and we do not train models on them.">
         <p className="text-base leading-7">
-          To generate names and research, your text is sent to third-party model
-          providers, because that is where the models live. That is a
+          To generate names, your text is sent to third-party model providers,
+          because that is where the models live. That is a
           <strong> request</strong>, not training data, and the privacy policy
           states it plainly rather than burying it.
         </p>
@@ -604,14 +540,13 @@ export const FAQS: {
     id: "what-happens-to-my-work-if-i-stop-paying",
     question: "What happens to my work if I stop paying for Pro?",
     answer:
-      "It stays yours. Your sandboxes, ideas, searches and check history all survive; you drop to the free tier's limits, which means one sandbox and the monthly free search allowance. Nothing is deleted and nothing is held hostage. Buy credits or re-subscribe and the same account picks up where it left off.",
+      "It stays yours. Your searches and check history all survive; you drop to the free tier's limits, which means the monthly free search allowance. Nothing is deleted and nothing is held hostage. Buy credits or re-subscribe and the same account picks up where it left off.",
     body: (
       <FaqAnswer lead="It stays yours. Nothing is deleted and nothing is held hostage.">
         <p className="text-base leading-7">
-          Your sandboxes, ideas, searches and check history all survive the
-          downgrade. You drop to the free tier&apos;s limits: one sandbox and
-          the monthly free search allowance. The rest of your work is still
-          there, readable.
+          Your searches and check history all survive the downgrade. You drop to
+          the free tier&apos;s limits, including the monthly free search
+          allowance. The rest of your work is still there, readable.
         </p>
         <p className="text-base leading-7">
           Buy credits or re-subscribe later and the{" "}

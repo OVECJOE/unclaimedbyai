@@ -4,7 +4,6 @@ import UpgradeButton from "@/components/dashboard/upgrade-button"
 import DashboardPrompter from "@/components/dashboard/dashboard-prompter"
 import StatsRow from "@/components/dashboard/stats-row"
 import ActivityChart from "@/components/dashboard/activity-chart"
-import RecentSandboxes from "@/components/dashboard/recent-sandboxes"
 import DailyNameCard from "@/components/dashboard/daily-name-card"
 import OnboardingChecklist from "@/components/dashboard/onboarding-checklist"
 import RecentChecks from "@/components/dashboard/recent-checks"
@@ -15,9 +14,8 @@ import {
   type CheckedList,
   type MeStats,
   type PlanInfo,
-  type Sandbox,
-  type SignalProfile,
 } from "@/lib/api"
+import { PRO_LIMITS } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
 
@@ -33,19 +31,13 @@ function greeting(name: string | null, email: string): string {
  * Every fetch fires together so the page paints in one pass.
  */
 export default async function DashboardHomePage() {
-  const [user, stats, plan, sandboxes, signals, checked] = await Promise.all([
+  const [user, stats, plan, checked] = await Promise.all([
     getMeServer().catch((error: unknown) => {
       if (error instanceof ApiError && error.status === 401) return null
       throw error
     }),
     apiServer<MeStats>("/api/v1/me/stats").catch((): MeStats | null => null),
     apiServer<PlanInfo>("/api/v1/plan").catch((): PlanInfo | null => null),
-    apiServer<{ items: Sandbox[] }>("/api/v1/sandboxes?page_size=3").catch(
-      (): { items: Sandbox[] } | null => null
-    ),
-    apiServer<SignalProfile>("/api/v1/me/signals").catch(
-      (): SignalProfile | null => null
-    ),
     apiServer<CheckedList>("/api/v1/names/checked?page_size=6").catch(
       (): CheckedList | null => null
     ),
@@ -53,10 +45,6 @@ export default async function DashboardHomePage() {
   if (!user) redirect("/auth")
 
   const isPro = plan?.tier === "pro"
-  const hasSignals = Boolean(
-    signals && Object.values(signals).some((value) => value)
-  )
-
   return (
     <section className="px-4 py-10">
       <div className="mx-auto max-w-7xl space-y-8">
@@ -74,7 +62,8 @@ export default async function DashboardHomePage() {
             !isPro ? (
               <>
                 <p className="max-w-56 text-sm text-muted-foreground">
-                  Pro removes the sandbox cap and adds the watchlist.
+                  Pro gives you {PRO_LIMITS.max_searches} searches a month and
+                  the watchlist.
                 </p>
                 <UpgradeButton />
               </>
@@ -86,7 +75,7 @@ export default async function DashboardHomePage() {
 
         <OnboardingChecklist
           searchesUsed={stats?.searches_used ?? 0}
-          sandboxesCount={sandboxes?.items?.length ?? 0}
+          checksRun={stats?.checks ?? 0}
         />
 
         {/* Two stacked columns, so the short prompter is followed by the
@@ -101,7 +90,7 @@ export default async function DashboardHomePage() {
                 are the surface. It fills the column so its edges line up
                 with the chart below. */}
             <div className="order-1 min-w-0 [&_form]:max-w-none">
-              <DashboardPrompter hasSignals={hasSignals} />
+              <DashboardPrompter />
             </div>
             <div data-tour="activity" className="order-3 min-w-0 border p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -133,7 +122,7 @@ export default async function DashboardHomePage() {
                   Names you checked
                 </h2>
                 <Link
-                  href="/dashboard/playground/watchlist?tab=browse"
+                  href="/dashboard/watchlist?tab=browse"
                   className="text-sm text-primary underline"
                 >
                   See all
@@ -145,21 +134,6 @@ export default async function DashboardHomePage() {
               <DailyNameCard userKey={user.id ? String(user.id) : user.email} />
             </div>
           </div>
-        </div>
-
-        <div data-tour="recent-sandboxes" className="space-y-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-heading text-2xl font-semibold">
-              Recent sandboxes
-            </h2>
-            <Link
-              href="/dashboard/playground/sandboxes"
-              className="text-sm text-primary underline"
-            >
-              All sandboxes
-            </Link>
-          </div>
-          <RecentSandboxes sandboxes={sandboxes?.items ?? []} />
         </div>
       </div>
     </section>

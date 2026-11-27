@@ -9,8 +9,6 @@ import useTypewriter from "@/hooks/typewriter"
 import { track } from "@/lib/analytics"
 import { playSound } from "@/lib/sound/engine"
 import { cn } from "@/lib/utils"
-import type { SignalProfile } from "@/lib/api"
-import SignalFields from "@/components/playground/signal-fields"
 
 const EXAMPLES = [
   "A pay-per-report tool that checks if a name is taken",
@@ -23,7 +21,7 @@ const EXAMPLES = [
   "A language exchange app for travelers",
 ]
 
-export type PrompterMode = "idea" | "studio" | "name"
+export type PrompterMode = "idea" | "name"
 
 export const PROMPTER_NAME_MODE_EVENT = "prompter:name-mode"
 
@@ -42,11 +40,6 @@ const MODES: { value: PrompterMode; label: string; hint: string }[] = [
     value: "idea",
     label: "Idea",
     hint: "Turn a rough idea into a set of name candidates.",
-  },
-  {
-    value: "studio",
-    label: "Studio",
-    hint: "Business ideas shaped by your skills, edge, and audience.",
   },
   {
     value: "name",
@@ -83,38 +76,25 @@ function ModePill({
 }
 
 /**
- * The prompter: one box, three intentions. Idea runs the brief through
- * the naming pipeline and promises names. Studio builds a sandbox of
- * business ideas, collecting the steer inline for visitors who have no
- * account profile to copy it from. Name checks one exact name. The
- * mode pills sit inside the box so the choice is part of the typing,
- * not a setting above it.
+ * The prompter: one box, two intentions. Idea runs the brief through
+ * the naming pipeline and promises names. Name checks one exact name.
+ * The mode pills sit inside the box so the choice is part of the
+ * typing, not a setting above it.
  */
 export default function Prompter({
   onSubmit,
   pending = false,
   defaultValue = "",
   defaultMode = "idea",
-  showSignalFields = false,
 }: {
-  onSubmit?: (
-    value: string,
-    mode: PrompterMode,
-    signals?: Partial<SignalProfile>
-  ) => void
+  onSubmit?: (value: string, mode: PrompterMode) => void
   pending?: boolean
   defaultValue?: string
-  /** Which tab opens first — the extension hands a rough brief to the
-   *  studio and an idea to the studios through the URL. */
+  /** Which tab opens first, set by the extension through the URL. */
   defaultMode?: PrompterMode
-  /** Studio mode collects the eight signals inline when true, which is
-   *  only right for visitors without an account steer to inherit. */
-  showSignalFields?: boolean
 }) {
   const [value, setValue] = useState(defaultValue)
   const [mode, setMode] = useState<PrompterMode>(defaultMode)
-  const [signals, setSignals] = useState<Partial<SignalProfile>>({})
-  const [signalsExpanded, setSignalsExpanded] = useState(false)
   const ghostText = useTypewriter(
     EXAMPLES,
     mode !== "name" && value.length === 0
@@ -153,11 +133,7 @@ export default function Prompter({
     // sounds like the idea it was born from, and never twice the same.
     playSound("launch", `${mode}:${value.trim()}`)
     track("prompter_submit", mode)
-    if (mode === "name" || !showSignalFields) {
-      onSubmit?.(value.trim(), mode)
-      return
-    }
-    onSubmit?.(value.trim(), mode, signals)
+    onSubmit?.(value.trim(), mode)
   }
 
   function switchMode(next: PrompterMode) {
@@ -233,34 +209,6 @@ export default function Prompter({
             className="min-h-16 resize-none border-0 bg-transparent p-0 shadow-none focus-visible:ring-0"
           />
 
-          {mode === "studio" && showSignalFields ? (
-            <div className="mt-3 space-y-3 border-t pt-3">
-              <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
-                Steer the strategy studios
-              </p>
-              <SignalFields
-                signals={signals}
-                onChange={setSignals}
-                expanded={signalsExpanded}
-              />
-              <button
-                type="button"
-                onClick={() => setSignalsExpanded((current) => !current)}
-                className="text-xs text-primary underline"
-              >
-                {signalsExpanded
-                  ? "Hide details"
-                  : "Answer more for sharper ideas"}
-              </button>
-            </div>
-          ) : null}
-          {mode === "studio" && !showSignalFields ? (
-            <p className="mt-3 border-t pt-3 text-xs text-muted-foreground">
-              Your account steer shapes these ideas. Adjust it any time in
-              Account.
-            </p>
-          ) : null}
-
           <div className="mt-2 flex items-center justify-between gap-3">
             <span className="flex items-center gap-2 text-xs text-muted-foreground">
               <span id="prompt-limit" className="tabular-nums">
@@ -294,9 +242,7 @@ export default function Prompter({
                   : "Check this name"
                 : pending
                   ? "Starting…"
-                  : mode === "studio"
-                    ? "Generate with steer"
-                    : "Generate names"}
+                  : "Generate names"}
               <HugeiconsIcon icon={ArrowUpIcon} className="size-4" />
             </Button>
           </div>

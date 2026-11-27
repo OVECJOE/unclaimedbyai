@@ -104,7 +104,6 @@ const COSTS = [
   { action: "First check on any name", credits: "Free", note: "Every plan, within daily fair use" },
   { action: "Re-check a name", credits: "1", note: "Availability is what changes" },
   { action: "Search past your allowance", credits: "2", note: "A generated, checked shortlist" },
-  { action: "Research an idea", credits: "3", note: "Competitors, demand, channels, money" },
 ]
 
 function Benefit({ children }: { children: React.ReactNode }) {
@@ -152,8 +151,6 @@ export default async function PricingPage() {
       benefits: [
         "First check on every name stays free",
         `${FREE_SEARCHES} searches a month`,
-        "3 idea runs a day",
-        "1 sandbox to hold your ideas",
       ],
       cta: signedIn ? "Open your dashboard" : "Start free",
       href: signedIn ? "/dashboard" : "/auth",
@@ -189,9 +186,9 @@ export default async function PricingPage() {
           <SectionHeader
             as="h1"
             eyebrow="Pricing"
-            title="Ideas are free."
+            title="Checking is free."
             accent="Depth costs pocket change."
-            lede="Generate ideas and check names without paying anything. When an idea earns your attention, research it properly and keep its availability fresh, on Pro or with credits you buy once."
+            lede="Generate names and check them without paying anything. When you need more searches or fresher results, use Pro or credits you buy once."
           />
 
           <div
@@ -306,7 +303,7 @@ export default async function PricingPage() {
                       <Benefit>{pack.credits} credits, yours until spent</Benefit>
                       <Benefit>
                         Up to {pack.credits} re-checks, or{" "}
-                        {Math.floor(pack.credits / 3)} research runs
+                        {Math.floor(pack.credits / 2)} extra searches
                       </Benefit>
                     </ul>
                     {user ? (

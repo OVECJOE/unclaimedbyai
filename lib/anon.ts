@@ -30,7 +30,9 @@ function readCookie(): string | null {
     const match = document.cookie
       .split("; ")
       .find((row) => row.startsWith(`${ANON_COOKIE}=`))
-    return match ? decodeURIComponent(match.slice(ANON_COOKIE.length + 1)) : null
+    return match
+      ? decodeURIComponent(match.slice(ANON_COOKIE.length + 1))
+      : null
   } catch {
     return null
   }
@@ -45,7 +47,7 @@ function writeCookie(value: string): void {
 }
 
 // One id per page load when storage is blocked (private modes), so a
-// sandbox created in this tab is the same one the next call reads.
+// search created in this tab is the same one the next call reads.
 let memorySessionId: string | null = null
 
 export function getAnonSessionId(): string {

@@ -8,10 +8,8 @@ import LetterField from "@/components/fields/letter-field"
  * box is the only thing to do here; the field makes you want to.
  */
 export default function Hero({
-  signedIn,
   names,
 }: {
-  signedIn: boolean
   /** Names to hide in the field, from recent real checks. */
   names: string[]
 }) {
@@ -46,7 +44,7 @@ export default function Hero({
 
         <div className="mt-10 space-y-5">
           <div data-field-avoid className="mx-auto max-w-prose">
-            <PrompterCta signedIn={signedIn} />
+            <PrompterCta />
           </div>
           <div data-field-avoid className="mx-auto w-fit max-w-2xl">
             <ExampleChips />

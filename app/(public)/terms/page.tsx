@@ -91,7 +91,7 @@ const sections: LegalSection[] = [
   {
     id: "credits-payments",
     title: "Credits and payments",
-    plain: `You start with ${FREE_SEARCHES} free searches a month, one sandbox, and a free first check on every name. Credits buy extra searches, research and re-checks and never expire. Pro is a monthly subscription that renews until you cancel.`,
+    plain: `You start with ${FREE_SEARCHES} free searches a month and a free first check on every name. Credits buy extra searches and re-checks and never expire. Pro is a monthly subscription that renews until you cancel.`,
     body: (
       <>
         <p>
@@ -100,16 +100,16 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Credits</strong> are pay-as-you-go and never expire. Market
-            research costs 3 credits, a search past your monthly allowance costs
-            2, and re-checking a name costs 1. Pack prices are on the{" "}
+            <strong>Credits</strong> are pay-as-you-go and never expire. A
+            search past your monthly allowance costs 2 and re-checking a name
+            costs 1. Pack prices are on the{" "}
             <Link href="/pricing">pricing page</Link>.
           </li>
           <li>
             <strong>Pro</strong> is a monthly subscription at the price on the
             pricing page. It renews each month until you cancel, which you can
-            do yourself from the billing page. Its allowances (sandboxes,
-            searches, checks per name, idea runs) reset every billing period.
+            do yourself from the billing page. Its allowances (searches and
+            checks per name) reset every billing period.
           </li>
         </ul>
         <p>Some details that matter:</p>

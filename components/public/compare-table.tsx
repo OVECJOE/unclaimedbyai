@@ -11,7 +11,6 @@ const ROWS: { label: string; cells: [Cell, Cell, Cell, Cell] }[] = [
   { label: "Social usernames on 5 platforms", cells: [true, false, false, false] },
   { label: "What AI chatbots already say about it", cells: [true, false, false, false] },
   { label: "Suggests names from your idea", cells: [true, true, false, false] },
-  { label: "Research on your business idea", cells: [true, false, false, false] },
   { label: "Tells you if a name gets taken", cells: [true, false, false, false] },
   { label: "Shows where every answer came from", cells: [true, false, "partly", true] },
   { label: "Price to start", cells: ["Free", "Free", "Free", "$400+"] },

@@ -20,10 +20,8 @@ export const CURRENCY_SYMBOL = "$"
  * subscription.
  */
 export const PRO_LIMITS = {
-  max_sandboxes: 10,
   max_searches: 50,
   max_checks_per_name: 5,
-  max_generation_runs: 20,
 } as const
 
 export function formatPrice(amount: number): string {
@@ -34,23 +32,18 @@ export function formatPrice(amount: number): string {
 export function creditPackBenefits(credits: number): string[] {
   return [
     `${credits} credits, yours until spent`,
-    "Research a market for 3 credits",
     "Run a search for 2 credits",
     "Re-check a name for 1 credit",
   ]
 }
 
 export function proBenefits(limits: {
-  max_sandboxes: number
   max_searches: number
   max_checks_per_name: number
-  max_generation_runs: number
 }): string[] {
   return [
-    `${limits.max_sandboxes} sandboxes to build ideas in`,
     `${limits.max_searches} searches a month`,
     `${limits.max_checks_per_name} checks per name, so availability stays fresh`,
-    `${limits.max_generation_runs} idea runs a day`,
     "Watchlist, so a name you love gets re-checked for you",
   ]
 }
@@ -80,7 +73,7 @@ const planSummary = PLANS.map(
   (plan) => `${plan.credits} for ${formatPrice(plan.amount)}`
 )
 
-export const PRICING_DESCRIPTION = `Start free with ${FREE_SEARCHES} searches a month and a free first check on every name. Buy credits to research markets, run extra searches, and re-check names: ${planSummary
+export const PRICING_DESCRIPTION = `Start free with ${FREE_SEARCHES} searches a month and a free first check on every name. Buy credits to run extra searches and re-check names: ${planSummary
   .slice(0, -1)
   .join(", ")}, or ${planSummary[planSummary.length - 1]}.`
 
@@ -150,7 +143,7 @@ export const siteJsonLd = {
 export const offersJsonLd = PLANS.map((plan) => ({
   "@type": "Offer",
   name: plan.title,
-  description: `${plan.credits} credits, yours until spent. Research a market for 3, run a search for 2, re-check a name for 1.`,
+  description: `${plan.credits} credits, yours until spent. Run a search for 2, re-check a name for 1.`,
   price: plan.amount,
   priceCurrency: CURRENCY,
   url: `${SITE_URL}/pricing`,

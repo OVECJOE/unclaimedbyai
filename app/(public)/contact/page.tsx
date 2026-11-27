@@ -92,7 +92,7 @@ const QUICK_ANSWERS = [
     icon: CreditCardIcon,
     question: "How do credits work?",
     answer:
-      "Research costs 3, a search past your allowance 2, a re-check 1. Pro covers the rest.",
+      "A search past your allowance costs 2, a re-check 1. Pro raises both allowances.",
     href: "/pricing",
     cta: "See pricing",
   },
