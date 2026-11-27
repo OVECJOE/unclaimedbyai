@@ -1,5 +1,6 @@
 "use client"
 
+import ChatView from "@/components/chat/chat-view"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import {
@@ -149,7 +150,14 @@ export default function LiveSearch({
   }, [sid])
 
   const generating = header.generation.status === "generating"
-  const active = generating || pending.length > 0
+  const rounds = header.rounds ?? []
+  // Searches made from a brief read as a conversation. Single-name checks,
+  // and searches older than saved rounds, keep the plain results page.
+  const chat = rounds.length > 0
+  const active =
+    generating ||
+    rounds.some((round) => round.status === "generating") ||
+    pending.length > 0
 
   // The settle is the emotional peak of the whole product, so it is
   // sounded like one: a shimmer when the first names land, a warm
@@ -326,6 +334,92 @@ export default function LiveSearch({
 
   const results = items.map(toNameResultFromPayload)
   const noNamesYet = header.name_count === 0
+  const publish =
+    historyHref &&
+    header.generation.status === "ready" &&
+    header.checked_count >= 3 ? (
+      <PublishDialog
+        searchId={searchId}
+        query={header.query}
+        names={items.map((item) => ({ id: item.id, name: item.name }))}
+      />
+    ) : null
+  const pausedNotice = paused ? (
+    <div
+      role="alert"
+      className="flex flex-wrap items-center justify-between gap-3 border border-destructive/40 bg-destructive/5 p-3 text-sm"
+    >
+      <span>
+        {expired
+          ? "Your session ended. Sign in again to keep this search live — nothing below has changed."
+          : "Live updates paused — we lost the connection. What you see is the last loaded snapshot."}
+      </span>
+      {expired ? (
+        <Button size="sm" asChild>
+          <Link href="/auth">Sign in</Link>
+        </Button>
+      ) : (
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            failuresRef.current = 0
+            setPaused(false)
+          }}
+        >
+          Resume updates
+        </Button>
+      )}
+    </div>
+  ) : null
+  const shortage = (
+    <ShortageDialog
+      open={creditShortage}
+      kind="credits"
+      onOpenChange={(next) => {
+        if (!next) setCreditShortage(false)
+      }}
+    />
+  )
+  function changed() {
+    refresh().catch(() => {
+      // Poll loop picks it up on the next tick.
+    })
+  }
+
+  if (chat) {
+    return (
+      <>
+        <ChatView
+          searchId={searchId}
+          sid={sid}
+          homeHref={homeHref}
+          header={header}
+          rounds={rounds}
+          summary={summary}
+          results={results}
+          pending={pending}
+          filters={filters}
+          onFilters={applyFilters}
+          watched={watched}
+          onChanged={changed}
+          onShortage={sid ? undefined : () => setCreditShortage(true)}
+          meta={
+            <>
+              <span>
+                {header.name_count} {header.name_count === 1 ? "name" : "names"}
+              </span>
+              <span>{formatDateTime(header.created_at)}</span>
+              {publish}
+            </>
+          }
+          notice={pausedNotice}
+          banner={banner}
+        />
+        {shortage}
+      </>
+    )
+  }
 
   return (
     <div className="space-y-8">
@@ -371,17 +465,7 @@ export default function LiveSearch({
           <span className="text-xs text-muted-foreground">
             {formatDateTime(header.created_at)}
           </span>
-          {historyHref &&
-          header.generation.status === "ready" &&
-          header.checked_count >= 3 ? (
-            <span className="ml-2">
-              <PublishDialog
-                searchId={searchId}
-                query={header.query}
-                names={items.map((item) => ({ id: item.id, name: item.name }))}
-              />
-            </span>
-          ) : null}
+          {publish ? <span className="ml-2">{publish}</span> : null}
         </div>
         {header.brief_summary || header.brief_attributes ? (
           <div className="space-y-1.5">
@@ -494,34 +578,7 @@ export default function LiveSearch({
             </div>
           </div>
           <div className="space-y-5">
-            {paused ? (
-              <div
-                role="alert"
-                className="flex flex-wrap items-center justify-between gap-3 border border-destructive/40 bg-destructive/5 p-3 text-sm"
-              >
-                <span>
-                  {expired
-                    ? "Your session ended. Sign in again to keep this search live — nothing below has changed."
-                    : "Live updates paused — we lost the connection. What you see is the last loaded snapshot."}
-                </span>
-                {expired ? (
-                  <Button size="sm" asChild>
-                    <Link href="/auth">Sign in</Link>
-                  </Button>
-                ) : (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      failuresRef.current = 0
-                      setPaused(false)
-                    }}
-                  >
-                    Resume updates
-                  </Button>
-                )}
-              </div>
-            ) : null}
+            {pausedNotice}
             <SearchResultsToolbar
               q={filters.q}
               availableOnly={filters.availableOnly}
@@ -537,23 +594,13 @@ export default function LiveSearch({
               detailBase={detailBase}
               watched={watched}
               onShortage={sid ? undefined : () => setCreditShortage(true)}
-              onMutation={() => {
-                refresh().catch(() => {
-                  // Poll loop picks it up on the next tick.
-                })
-              }}
+              onMutation={changed}
             />
             {banner}
           </div>
         </>
       )}
-      <ShortageDialog
-        open={creditShortage}
-        kind="credits"
-        onOpenChange={(next) => {
-          if (!next) setCreditShortage(false)
-        }}
-      />
+      {shortage}
     </div>
   )
 }

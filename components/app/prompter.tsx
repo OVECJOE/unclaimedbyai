@@ -8,6 +8,7 @@ import { ArrowUpIcon } from "@hugeicons/core-free-icons"
 import useTypewriter from "@/hooks/typewriter"
 import { track } from "@/lib/analytics"
 import { playSound } from "@/lib/sound/engine"
+import { GLASS } from "@/lib/glass"
 import { cn } from "@/lib/utils"
 
 const EXAMPLES = [
@@ -151,101 +152,95 @@ export default function Prompter({
         submit()
       }}
     >
-      <div className="group relative overflow-hidden border border-border bg-card transition-colors focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15 dark:border-primary/30 dark:bg-secondary/40">
+      <div
+        className={cn(
+          GLASS,
+          "p-3 transition-colors focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15"
+        )}
+      >
         <div
-          aria-hidden="true"
-          className="prompter-aura z-0 opacity-75 transition-opacity duration-500 group-focus-within:opacity-100"
+          role="group"
+          aria-label="What do you want to do"
+          className="mb-2 flex flex-wrap items-center gap-1.5"
         >
-          <span className="prompter-blob prompter-blob-blue" />
-          <span className="prompter-blob prompter-blob-violet" />
-          <span className="prompter-blob prompter-blob-coral" />
-          <span className="prompter-blob prompter-blob-amber" />
+          {MODES.map((option) => (
+            <ModePill
+              key={option.value}
+              label={option.label}
+              active={mode === option.value}
+              onClick={() => switchMode(option.value)}
+            />
+          ))}
         </div>
-        <div className="relative z-10 p-3">
-          <div
-            role="group"
-            aria-label="What do you want to do"
-            className="mb-2 flex flex-wrap items-center gap-1.5"
-          >
-            {MODES.map((option) => (
-              <ModePill
-                key={option.value}
-                label={option.label}
-                active={mode === option.value}
-                onClick={() => switchMode(option.value)}
-              />
-            ))}
-          </div>
-          <p className="mb-2 text-start text-xs text-muted-foreground">
-            {MODES.find((option) => option.value === mode)?.hint}
-          </p>
-          <Textarea
-            id="prompt"
-            name="prompt"
-            data-sound-keys
-            rows={2}
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={(event) => {
-              if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
-                event.preventDefault()
-                submit()
-              }
-            }}
-            maxLength={mode === "name" ? 60 : 400}
-            aria-label={
-              mode === "name"
-                ? "The exact name to check"
-                : "Describe what you're building"
+        <p className="mb-2 text-start text-xs text-muted-foreground">
+          {MODES.find((option) => option.value === mode)?.hint}
+        </p>
+        <Textarea
+          id="prompt"
+          name="prompt"
+          data-sound-keys
+          rows={2}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(event) => {
+            if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+              event.preventDefault()
+              submit()
             }
-            aria-describedby="prompt-limit"
-            placeholder={
-              mode === "name"
-                ? "e.g. Nexuare"
-                : value.length === 0
-                  ? ghostText
-                  : undefined
-            }
-            className="min-h-16 resize-none border-0 bg-transparent p-0 shadow-none focus-visible:ring-0"
-          />
+          }}
+          maxLength={mode === "name" ? 60 : 400}
+          aria-label={
+            mode === "name"
+              ? "The exact name to check"
+              : "Describe what you're building"
+          }
+          aria-describedby="prompt-limit"
+          placeholder={
+            mode === "name"
+              ? "e.g. Nexuare"
+              : value.length === 0
+                ? ghostText
+                : undefined
+          }
+          className="min-h-16 resize-none border-0 bg-transparent p-0 shadow-none focus-visible:ring-0"
+        />
 
-          <div className="mt-2 flex items-center justify-between gap-3">
-            <span className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span id="prompt-limit" className="tabular-nums">
-                {mode === "name"
-                  ? value.length >= 40
-                    ? `${value.length}/60`
-                    : null
-                  : value.length >= 360
-                    ? `${value.length}/400`
-                    : null}
-              </span>
-              <span className="hidden items-center gap-1 sm:flex">
-                <kbd className="border bg-muted px-1 font-mono text-[10px]">
-                  Ctrl
-                </kbd>
-                <span>+</span>
-                <kbd className="border bg-muted px-1 font-mono text-[10px]">
-                  Enter
-                </kbd>
-              </span>
-            </span>
-            <Button
-              type="submit"
-              disabled={!value.trim() || pending}
-              data-sound="none"
-              className="gap-2"
-            >
+        <div className="mt-2 flex items-center justify-between gap-3">
+          <span className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span id="prompt-limit" className="tabular-nums">
               {mode === "name"
-                ? pending
-                  ? "Checking…"
-                  : "Check this name"
-                : pending
-                  ? "Starting…"
-                  : "Generate names"}
-              <HugeiconsIcon icon={ArrowUpIcon} className="size-4" />
-            </Button>
-          </div>
+                ? value.length >= 40
+                  ? `${value.length}/60`
+                  : null
+                : value.length >= 360
+                  ? `${value.length}/400`
+                  : null}
+            </span>
+            <span className="hidden items-center gap-1 sm:flex">
+              <kbd className="border bg-muted px-1 font-mono text-[10px]">
+                Ctrl
+              </kbd>
+              <span>+</span>
+              <kbd className="border bg-muted px-1 font-mono text-[10px]">
+                Enter
+              </kbd>
+            </span>
+          </span>
+          <Button
+            type="submit"
+            disabled={!value.trim() || pending}
+            data-sound="none"
+            className="gap-2"
+          >
+            {mode === "name"
+              ? pending
+                ? "Checking…"
+                : "Check this name"
+              : pending
+                ? "Starting…"
+                : "Generate names"}
+            <HugeiconsIcon icon={ArrowUpIcon} className="size-4" />
+          </Button>
         </div>
       </div>
     </form>

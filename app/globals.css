@@ -457,12 +457,10 @@
   }
 }
 
-/* Hero prompter aura: a Gemini-style boiling gradient, several hue
-   blobs drifting on incommensurate loops behind the glass so the mix
-   never repeats, brightening when the field takes focus. Each blob's
-   gradient fades out inside its own box (closest-side), so it is soft
-   without a blur filter: a 52px blur re-rendered every frame the hero
-   field animated beneath it, which halved the frame rate. */
+/* Boiling aura behind the billing upsell: hue blobs drifting on
+   incommensurate loops behind glass. Each blob's gradient fades out
+   inside its own box (closest-side), so it is soft without a blur
+   filter, which would be re-rendered every frame. */
 .prompter-aura {
   position: absolute;
   inset: -30%;
@@ -473,19 +471,6 @@
   position: absolute;
   border-radius: 9999px;
   will-change: transform;
-}
-
-.prompter-blob-blue {
-  width: 60%;
-  height: 75%;
-  left: -8%;
-  top: -25%;
-  background: radial-gradient(
-    closest-side,
-    #4285f4 0%,
-    rgba(66, 133, 244, 0) 100%
-  );
-  animation: prompter-boil-a 15s ease-in-out infinite;
 }
 
 .prompter-blob-violet {
@@ -499,19 +484,6 @@
     rgba(155, 114, 203, 0) 100%
   );
   animation: prompter-boil-b 18s ease-in-out infinite;
-}
-
-.prompter-blob-coral {
-  width: 50%;
-  height: 60%;
-  left: 25%;
-  bottom: -30%;
-  background: radial-gradient(
-    closest-side,
-    #d96570 0%,
-    rgba(217, 101, 112, 0) 100%
-  );
-  animation: prompter-boil-c 13s ease-in-out infinite;
 }
 
 .prompter-blob-amber {
@@ -550,19 +522,6 @@
   }
   70% {
     transform: translate3d(8%, -8%, 0) scale(1.2);
-  }
-}
-
-@keyframes prompter-boil-c {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(0.95);
-  }
-  30% {
-    transform: translate3d(10%, -12%, 0) scale(1.15);
-  }
-  65% {
-    transform: translate3d(-12%, -4%, 0) scale(1);
   }
 }
 

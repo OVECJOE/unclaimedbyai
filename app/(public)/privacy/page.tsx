@@ -116,8 +116,9 @@ const sections: LegalSection[] = [
           several AI models what they already associate with your name, and
           their answers become part of your results. We reach them through a
           service called OpenRouter. When you ask us to suggest names, your
-          description goes to AI companies the same way, and one of them
-          searches the web with it to see what else is in your market.
+          description, and any changes you ask for afterwards, go to AI
+          companies the same way, and one of them searches the web with your
+          description to see what else is in your market.
         </p>
         <p>
           That means{" "}

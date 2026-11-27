@@ -22,6 +22,7 @@ const REASON_LABELS: Record<string, string> = {
   purchase: "Credit pack purchase",
   search_created: "Search",
   recheck: "Re-check",
+  round: "New round of names",
   refund: "Refund — that one didn't go through",
   adjustment: "Adjustment",
   legacy_conversion: "Converted balance",

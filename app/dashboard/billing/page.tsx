@@ -137,7 +137,7 @@ export default async function BillingPage({
               <p className="mt-1 text-xs text-muted-foreground">
                 {user.credits > 0
                   ? `Enough for ${user.credits} re-checks or ${Math.floor(user.credits / 2)} extra searches.`
-                  : "A re-check costs 1 credit and an extra search 2."}
+                  : "A re-check or a new round costs 1 credit and an extra search 2."}
               </p>
             </div>
             <div className="border p-5">

@@ -435,7 +435,7 @@ export const FAQS: {
     id: "how-does-idea-generation-actually-work",
     question: "How does the name generation actually work?",
     answer:
-      "Your brief is sharpened into a short positioning, three naming studios suggest names from different angles at once, and an editor scores them. Each candidate's .com and some of its handles are looked up while that happens, so names that are already taken drop down the list. A search gives you a shortlist of up to twelve names, and free accounts get three searches a month.",
+      "Your brief is sharpened into a short positioning, three naming studios suggest names from different angles at once, and an editor scores them. Each candidate's .com and some of its handles are looked up while that happens, and a name that fails is dropped, with the reason shown. You watch each step as it happens, then ask for changes in another round if you want. A search gives you a shortlist of up to twelve names, and free accounts get three searches a month.",
     body: (
       <FaqAnswer lead="Three studios work from different angles, an editor ranks the results, and availability is looked up before you see them.">
         <FaqExample
@@ -444,6 +444,7 @@ export const FAQS: {
             ["studios", "3, each with a different naming strategy"],
             ["shortlist", "up to 12 names"],
             ["editor", "scores every candidate and drops duplicates"],
+            ["new rounds", "2 free per search with an account"],
             ["free allowance", "3 searches a month"],
           ]}
         />
@@ -458,14 +459,15 @@ export const FAQS: {
   {
     id: "how-do-credits-work",
     question: "How do credits work?",
-    answer: `Credits are the pay-as-you-go layer on top of the free plan. A search past your monthly allowance costs 2, and re-checking a name costs 1. The first check on every name is free, within a daily fair-use limit. Credits never expire, cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs, and they only buy those two things: searches and re-checks.`,
+    answer: `Credits are the pay-as-you-go layer on top of the free plan. A search past your monthly allowance costs 2, re-checking a name costs 1, and so does a new round of names after the 2 free ones on each search. The first check on every name is free, within a daily fair-use limit. Credits never expire, cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs, and they only buy those three things: searches, re-checks and new rounds.`,
     body: (
-      <FaqAnswer lead="Credits are the pay-as-you-go layer on top of the free plan. Two things cost them, and nothing else does.">
+      <FaqAnswer lead="Credits are the pay-as-you-go layer on top of the free plan. Three things cost them, and nothing else does.">
         <FaqExample
           label="What things cost"
           rows={[
             ["search (past allowance)", "2 credits"],
             ["re-check a name", "1 credit"],
+            ["new round (after 2 free)", "1 credit"],
             ["first check, every name", "free, daily fair use"],
           ]}
         />
@@ -476,9 +478,9 @@ export const FAQS: {
             {BASE_RATE.toFixed(2)} each
           </strong>
           at the single rate and less in packs, they never expire, and they only
-          buy those two things. The monthly search allowance on your plan always
-          spends first; credits pick up when it runs dry, so running out of plan
-          never blocks you.
+          buy those three things. The monthly search allowance on your plan
+          always spends first; credits pick up when it runs dry, so running out
+          of plan never blocks you.
         </p>
       </FaqAnswer>
     ),
@@ -486,7 +488,7 @@ export const FAQS: {
   {
     id: "is-unclaimedbyai-free-to-use",
     question: "Is UnclaimedbyAI free to use?",
-    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches and re-checks without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, and the watchlist.`,
+    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches, re-checks and new rounds without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, and the watchlist.`,
     body: (
       <FaqAnswer lead="Yes, and the free tier is a real product, not a demo that ends at the good part.">
         <FaqExample
@@ -499,7 +501,7 @@ export const FAQS: {
         />
         <p className="text-base leading-7">
           When you need more than that, <strong>credits</strong> buy extra
-          searches and re-checks with no subscription attached. And{" "}
+          searches, re-checks and new rounds with no subscription attached. And{" "}
           <strong>
             Pro, at {"$"}
             {PRO_PRICE} a month

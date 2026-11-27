@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -43,13 +43,31 @@ export default function CompareBar({
   onClear: () => void
 }) {
   const [open, setOpen] = useState(false)
-  if (!chosen.length) return null
+  const barRef = useRef<HTMLDivElement>(null)
+  const shown = chosen.length > 0
+  // The chat page's composer sits at the foot too, so say how much room
+  // the bar takes.
+  useEffect(() => {
+    const bar = barRef.current
+    if (!shown || !bar) return
+    const root = document.documentElement.style
+    const observer = new ResizeObserver(() => {
+      root.setProperty("--compare-space", `${bar.offsetHeight}px`)
+    })
+    observer.observe(bar)
+    return () => {
+      observer.disconnect()
+      root.removeProperty("--compare-space")
+    }
+  }, [shown])
+  if (!shown) return null
 
   const best = [...chosen].sort((a, b) => b.score - a.score)[0]
 
   return (
     <>
       <div
+        ref={barRef}
         role="region"
         aria-label="Your shortlist"
         className="fixed inset-x-0 bottom-[calc(4rem_+_env(safe-area-inset-bottom))] z-40 border-t bg-background/95 backdrop-blur-sm md:bottom-0 md:left-60"

@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation"
 import { Suspense } from "react"
+import SearchFrame from "@/components/chat/frame"
 import LiveSearch from "@/components/dashboard/live-search"
 import { SearchDetailSkeleton } from "@/components/skeletons/shared"
 import { ApiError, type WatchList } from "@/lib/api"
@@ -41,21 +42,23 @@ async function SearchLiveBlock({
   for (const item of watches?.items ?? []) watched[item.name] = item.id
 
   return (
-    <LiveSearch
-      key={`${availableOnly}-${sort}-${q ?? ""}`}
-      searchId={searchId}
-      availableOnly={availableOnly}
-      sort={sort}
-      q={q}
-      homeHref="/dashboard"
-      homeLabel="Dashboard"
-      historyHref="/dashboard/history"
-      initialWatched={watched}
-      initialHeader={header}
-      initialSummary={summary}
-      initialItems={data.items}
-      initialPending={data.pending}
-    />
+    <SearchFrame chat={Boolean(header.rounds?.length)}>
+      <LiveSearch
+        key={`${availableOnly}-${sort}-${q ?? ""}`}
+        searchId={searchId}
+        availableOnly={availableOnly}
+        sort={sort}
+        q={q}
+        homeHref="/dashboard"
+        homeLabel="Dashboard"
+        historyHref="/dashboard/history"
+        initialWatched={watched}
+        initialHeader={header}
+        initialSummary={summary}
+        initialItems={data.items}
+        initialPending={data.pending}
+      />
+    </SearchFrame>
   )
 }
 
@@ -75,17 +78,19 @@ export default async function HistorySearchPage({
   const q = query.q || undefined
 
   return (
-    <section className="px-4 py-10">
-      <div className="mx-auto max-w-7xl">
-        <Suspense fallback={<SearchDetailSkeleton />}>
-          <SearchLiveBlock
-            searchId={id}
-            availableOnly={availableOnly}
-            sort={sort}
-            q={q}
-          />
-        </Suspense>
-      </div>
-    </section>
+    <Suspense
+      fallback={
+        <SearchFrame>
+          <SearchDetailSkeleton />
+        </SearchFrame>
+      }
+    >
+      <SearchLiveBlock
+        searchId={id}
+        availableOnly={availableOnly}
+        sort={sort}
+        q={q}
+      />
+    </Suspense>
   )
 }

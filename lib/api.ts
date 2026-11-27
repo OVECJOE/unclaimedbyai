@@ -191,6 +191,86 @@ export type BriefAttributes = {
   shortfall?: number
 }
 
+export type IdeaOutcome =
+  | "listed"
+  | "spare"
+  | "com_taken"
+  | "handles_taken"
+  | "hard"
+  | "close"
+  | "no_answer"
+
+/** One name a studio proposed, and what became of it. */
+export type TraceIdea = {
+  name: string
+  studio: "coined" | "blends" | "borrowed" | "stretch"
+  /** 0 for the first pass, then one per retry. */
+  pass: number
+  /** Null while it is still being checked. */
+  outcome: IdeaOutcome | null
+  /** The product it copies, when that is why it was dropped. */
+  detail?: string
+  score?: number
+  why?: string
+  say?: string
+}
+
+/** What a naming run did. A section stays null until it has happened. */
+export type RunTrace = {
+  brief: Pick<
+    BriefAttributes,
+    "summary" | "audience" | "tone" | "category"
+  > | null
+  market: NonNullable<BriefAttributes["market"]> | null
+  ideas: TraceIdea[]
+  retries: number
+  screened: boolean
+  stopped: boolean
+  shortfall?: number
+}
+
+export type SearchRound = {
+  number: number
+  request: string | null
+  status: "generating" | "ready" | "failed"
+  error: string | null
+  trace: RunTrace | null
+}
+
+/** Whether another round can be asked for, and what it costs. */
+export type Refine = {
+  free_left: number
+  free: number
+  cost: number
+  blocked: "unavailable" | "running" | "limit" | "sign_in" | "credits" | null
+}
+
+export function requestRound(
+  searchId: number,
+  input: {
+    request: string
+    anon_session_id?: string
+    cf_turnstile_token?: string
+  }
+): Promise<{ rounds: SearchRound[]; refine: Refine }> {
+  return apiRequest(`/api/v1/searches/${searchId}/rounds`, {
+    method: "POST",
+    body: input,
+    timeoutMs: 30000,
+  })
+}
+
+export function stopRound(
+  searchId: number,
+  anonSessionId?: string
+): Promise<{ stopped: boolean }> {
+  return apiRequest(`/api/v1/searches/${searchId}/stop`, {
+    method: "POST",
+    body: anonSessionId ? { anon_session_id: anonSessionId } : {},
+    timeoutMs: 20000,
+  })
+}
+
 export type SearchDetail = SearchItem & {
   names: NameItem[]
   brief_summary?: string | null
@@ -360,6 +440,8 @@ export type SearchHeader = {
   brief_summary?: string | null
   brief_attributes?: BriefAttributes | null
   created_at: string
+  rounds?: SearchRound[]
+  refine?: Refine | null
 }
 
 export function getSearchHeader(

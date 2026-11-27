@@ -19,6 +19,7 @@ export default function CookieBanner() {
   const choice = dismissed ?? stored
 
   useEffect(() => {
+    const root = document.documentElement.style
     if (!mounted || choice) {
       document.body.style.paddingBottom = ""
       return
@@ -27,11 +28,14 @@ export default function CookieBanner() {
     if (!banner) return
     const observer = new ResizeObserver(() => {
       document.body.style.paddingBottom = `${banner.offsetHeight + 24}px`
+      // Anything pinned to the foot of the page sits above the notice.
+      root.setProperty("--cookie-space", `${banner.offsetHeight + 24}px`)
     })
     observer.observe(banner)
     return () => {
       observer.disconnect()
       document.body.style.paddingBottom = ""
+      root.removeProperty("--cookie-space")
     }
   }, [mounted, choice])
 

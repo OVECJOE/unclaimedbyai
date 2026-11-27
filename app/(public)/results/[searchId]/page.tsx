@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
+import SearchFrame from "@/components/chat/frame"
 import LiveSearch from "@/components/dashboard/live-search"
 import { TableSkeleton } from "@/components/skeletons/shared"
 import { ApiError } from "@/lib/api"
@@ -22,18 +23,20 @@ export const metadata: Metadata = {
 
 function LinkNotice({ title, body }: { title: string; body: string }) {
   return (
-    <div className="mx-auto max-w-prose space-y-4 border border-dashed p-10 text-center">
-      <h1 className="font-heading text-3xl font-semibold">{title}</h1>
-      <p className="text-sm text-muted-foreground">{body}</p>
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button asChild>
-          <Link href="/dashboard">Start your own search</Link>
-        </Button>
-        <SignInToClaim href="/auth" variant="outline">
-          Sign in
-        </SignInToClaim>
+    <SearchFrame>
+      <div className="mx-auto max-w-prose space-y-4 border border-dashed p-10 text-center">
+        <h1 className="font-heading text-3xl font-semibold">{title}</h1>
+        <p className="text-sm text-muted-foreground">{body}</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button asChild>
+            <Link href="/dashboard">Start your own search</Link>
+          </Button>
+          <SignInToClaim href="/auth" variant="outline">
+            Sign in
+          </SignInToClaim>
+        </div>
       </div>
-    </div>
+    </SearchFrame>
   )
 }
 
@@ -86,34 +89,36 @@ async function SearchLiveBlock({
   }
 
   return (
-    <LiveSearch
-      key={`${availableOnly}-${sort}-${q ?? ""}`}
-      searchId={searchId}
-      sid={sid ?? undefined}
-      availableOnly={availableOnly}
-      sort={sort}
-      q={q}
-      homeHref="/"
-      homeLabel="Home"
-      initialHeader={header}
-      initialSummary={summary}
-      initialItems={data.items}
-      initialPending={data.pending}
-      banner={
-        <div className="flex flex-col items-center gap-3 border border-dashed p-6 text-center">
-          <p className="font-heading text-xl">Keep these names.</p>
-          <p className="max-w-prose text-sm text-muted-foreground">
-            Sign in and this search moves into your dashboard history
-            automatically.
-          </p>
-          <SignInToClaim
-            href={`/auth?next=${encodeURIComponent(`/results/${searchId}`)}`}
-          >
-            Sign in to save
-          </SignInToClaim>
-        </div>
-      }
-    />
+    <SearchFrame chat={Boolean(header.rounds?.length)}>
+      <LiveSearch
+        key={`${availableOnly}-${sort}-${q ?? ""}`}
+        searchId={searchId}
+        sid={sid ?? undefined}
+        availableOnly={availableOnly}
+        sort={sort}
+        q={q}
+        homeHref="/"
+        homeLabel="Home"
+        initialHeader={header}
+        initialSummary={summary}
+        initialItems={data.items}
+        initialPending={data.pending}
+        banner={
+          <div className="flex flex-col items-center gap-3 border border-dashed p-6 text-center">
+            <p className="font-heading text-xl">Keep these names.</p>
+            <p className="max-w-prose text-sm text-muted-foreground">
+              Sign in and this search moves into your dashboard history
+              automatically.
+            </p>
+            <SignInToClaim
+              href={`/auth?next=${encodeURIComponent(`/results/${searchId}`)}`}
+            >
+              Sign in to save
+            </SignInToClaim>
+          </div>
+        }
+      />
+    </SearchFrame>
   )
 }
 
@@ -136,18 +141,20 @@ export default async function PublicResultsPage({
   const q = query.q || undefined
 
   return (
-    <section className="px-4 py-10">
-      <div className="mx-auto max-w-7xl">
-        <Suspense fallback={<TableSkeleton />}>
-          <SearchLiveBlock
-            searchId={id}
-            sid={sid}
-            availableOnly={availableOnly}
-            sort={sort}
-            q={q}
-          />
-        </Suspense>
-      </div>
-    </section>
+    <Suspense
+      fallback={
+        <SearchFrame>
+          <TableSkeleton />
+        </SearchFrame>
+      }
+    >
+      <SearchLiveBlock
+        searchId={id}
+        sid={sid}
+        availableOnly={availableOnly}
+        sort={sort}
+        q={q}
+      />
+    </Suspense>
   )
 }

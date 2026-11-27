@@ -80,6 +80,62 @@ type ResultsTableProps = {
   watched?: Record<string, number>
   onMutation?: () => void
   onShortage?: () => void
+  /** Open a name where you are, instead of going to its report page. */
+  onOpenName?: (name: string) => void
+  /** A shortlist shared by several tables; its owner shows the bar. */
+  shortlist?: { names: string[]; toggle: (name: string) => void }
+  /** "Check all" covers only the names in this table. */
+  scoped?: boolean
+}
+
+/** What a click on a checked name's row does: open it here, or follow
+ *  the link to its report. */
+function RowTarget({
+  name,
+  href,
+  onOpen,
+}: {
+  name: string
+  href: string
+  onOpen?: (name: string) => void
+}) {
+  if (onOpen) {
+    return (
+      <button
+        type="button"
+        onClick={() => onOpen(name)}
+        aria-label={`View ${name} details`}
+        className="absolute inset-0 z-0 cursor-pointer"
+      />
+    )
+  }
+  return (
+    <Link
+      href={href}
+      aria-label={`View ${name} details`}
+      className="absolute inset-0 z-0"
+    />
+  )
+}
+
+/** An unchecked name: a button when it can be opened here. */
+function PendingNameLabel({
+  name,
+  onOpen,
+}: {
+  name: string
+  onOpen?: (name: string) => void
+}) {
+  if (!onOpen) return <span className="truncate">{name}</span>
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(name)}
+      className="cursor-pointer truncate underline-offset-4 hover:text-primary hover:underline"
+    >
+      {name}
+    </button>
+  )
 }
 
 function AnimatedScore({ value }: { value: number }) {
@@ -148,6 +204,11 @@ const AI_VERDICT_TONE: Record<string, string> = {
   hard: "bg-destructive/10 text-destructive",
 }
 
+export function toggleShortlist(current: string[], name: string) {
+  if (current.includes(name)) return current.filter((entry) => entry !== name)
+  return current.length >= COMPARE_MAX ? current : [...current, name]
+}
+
 function ShortlistToggle({
   name,
   chosen,
@@ -198,12 +259,14 @@ function NameRow({
   showWatch,
   watchId,
   shortlist,
+  onOpen,
 }: {
   result: NameResult
   searchId: string
   detailBase?: string | null
   showWatch?: boolean
   watchId?: number
+  onOpen?: (name: string) => void
   shortlist?: {
     chosen: boolean
     full: boolean
@@ -227,11 +290,7 @@ function NameRow({
     >
       <TableCell className="max-w-[10rem] min-w-28 md:max-w-none">
         {clickable ? (
-          <Link
-            href={href}
-            aria-label={`View ${result.name} details`}
-            className="absolute inset-0 z-0"
-          />
+          <RowTarget name={result.name} href={href} onOpen={onOpen} />
         ) : null}
         <span
           className={`flex items-center gap-3 font-medium transition-colors ${clickable ? "group-hover:text-primary" : ""}`}
@@ -317,6 +376,7 @@ function PendingRow({
   onCancel,
   showWatch,
   watchId,
+  onOpen,
 }: {
   item: PendingName
   searchId: string
@@ -327,6 +387,7 @@ function PendingRow({
   onCancel: (nameId: number) => void
   showWatch?: boolean
   watchId?: number
+  onOpen?: (name: string) => void
 }) {
   const job = item.job
   const snapshot = job?.snapshot ?? null
@@ -352,7 +413,7 @@ function PendingRow({
               <HugeiconsIcon icon={BrandfetchIcon} className="size-4" />
             </AvatarFallback>
           </Avatar>
-          <span className="truncate">{item.name}</span>
+          <PendingNameLabel name={item.name} onOpen={onOpen} />
           {showWatch ? (
             <WatchButton
               name={item.name}
@@ -510,12 +571,14 @@ function MobileNameCard({
   showWatch,
   watchId,
   shortlist,
+  onOpen,
 }: {
   result: NameResult
   searchId: string
   detailBase?: string | null
   showWatch?: boolean
   watchId?: number
+  onOpen?: (name: string) => void
   shortlist?: {
     chosen: boolean
     full: boolean
@@ -529,11 +592,7 @@ function MobileNameCard({
   return (
     <div className="group relative space-y-3 p-4">
       {clickable ? (
-        <Link
-          href={href}
-          aria-label={`View ${result.name} details`}
-          className="absolute inset-0 z-0"
-        />
+        <RowTarget name={result.name} href={href} onOpen={onOpen} />
       ) : null}
       <div className="flex items-start justify-between gap-3">
         <span
@@ -606,6 +665,7 @@ function MobilePendingCard({
   onCancel,
   showWatch,
   watchId,
+  onOpen,
 }: {
   item: PendingName
   searchId: string
@@ -616,6 +676,7 @@ function MobilePendingCard({
   onCancel: (nameId: number) => void
   showWatch?: boolean
   watchId?: number
+  onOpen?: (name: string) => void
 }) {
   const job = item.job
   const snapshot = job?.snapshot ?? null
@@ -631,7 +692,9 @@ function MobilePendingCard({
           onCheckedChange={(value) => onSelect(item.id, value === true)}
           aria-label={`Select ${item.name} for checking`}
         />
-        <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
+        <span className="flex min-w-0 flex-1 font-medium">
+          <PendingNameLabel name={item.name} onOpen={onOpen} />
+        </span>
         {showWatch ? (
           <WatchButton
             name={item.name}
@@ -695,11 +758,15 @@ export default function ResultsTable({
   watched = {},
   onMutation,
   onShortage,
+  onOpenName,
+  shortlist,
+  scoped,
 }: ResultsTableProps) {
   const [expanded, setExpanded] = useState(false)
   const [selected, setSelected] = useState<number[]>([])
   const [firing, setFiring] = useState(false)
-  const [shortlisted, setShortlisted] = useState<string[]>([])
+  const [ownShortlist, setOwnShortlist] = useState<string[]>([])
+  const shortlisted = shortlist?.names ?? ownShortlist
   // Anonymous spend calls need a Turnstile token, and this page is the
   // only surface where people can act without ever having seen the
   // landing widget, so it carries its own (invisible unless challenged).
@@ -717,14 +784,10 @@ export default function ResultsTable({
       ? {
           chosen: shortlisted.includes(name),
           full: shortlisted.length >= COMPARE_MAX,
-          onToggle: (target: string) =>
-            setShortlisted((current) =>
-              current.includes(target)
-                ? current.filter((entry) => entry !== target)
-                : current.length >= COMPARE_MAX
-                  ? current
-                  : [...current, target]
-            ),
+          onToggle:
+            shortlist?.toggle ??
+            ((target: string) =>
+              setOwnShortlist((current) => toggleShortlist(current, target))),
         }
       : undefined
 
@@ -792,7 +855,11 @@ export default function ResultsTable({
             checkAllNames(Number(searchId), {
               ...anonInput(),
               cf_turnstile_token: token,
-              ...(validSelected.length > 0 ? { name_ids: validSelected } : {}),
+              ...(validSelected.length > 0
+                ? { name_ids: validSelected }
+                : scoped
+                  ? { name_ids: pending.map((item) => item.id) }
+                  : {}),
             }),
           { waitMs: 15000 }
         )
@@ -885,6 +952,7 @@ export default function ResultsTable({
       onCancel: (nameId: number) => void cancelOne(nameId),
       showWatch,
       watchId: watched[item.name],
+      onOpen: onOpenName,
     }
   }
 
@@ -904,6 +972,7 @@ export default function ResultsTable({
               showWatch={showWatch}
               watchId={watched[result.name]}
               shortlist={shortlistFor(result.name)}
+              onOpen={onOpenName}
             />
           ))}
           {visiblePending.map((item) => (
@@ -919,6 +988,7 @@ export default function ResultsTable({
                   showWatch={showWatch}
                   watchId={watched[result.name]}
                   shortlist={shortlistFor(result.name)}
+                  onOpen={onOpenName}
                 />
               ))
             : null}
@@ -961,7 +1031,7 @@ export default function ResultsTable({
       </div>
 
       {/* Desktop: the full table. */}
-      <div className="scroll-fade hidden w-full overflow-x-auto lg:block">
+      <div className="hidden w-full scroll-fade overflow-x-auto lg:block">
         <Table className="min-w-[680px]">
           <TableHeader>
             <TableRow>
@@ -1040,6 +1110,7 @@ export default function ResultsTable({
                 showWatch={showWatch}
                 watchId={watched[result.name]}
                 shortlist={shortlistFor(result.name)}
+                onOpen={onOpenName}
               />
             ))}
             {visiblePending.map((item) => (
@@ -1057,6 +1128,7 @@ export default function ResultsTable({
                   showWatch={showWatch}
                   watchId={watched[result.name]}
                   shortlist={shortlistFor(result.name)}
+                  onOpen={onOpenName}
                 />
               ))}
               {hiddenPending.map((item) => (
@@ -1067,18 +1139,16 @@ export default function ResultsTable({
         </Table>
       </div>
 
-      {canShortlist ? (
+      {canShortlist && !shortlist ? (
         <CompareBar
           chosen={results.filter((result) => shortlisted.includes(result.name))}
           detailHref={(name) =>
             `/dashboard/history/${searchId}/results/${encodeURIComponent(name)}`
           }
           onRemove={(name) =>
-            setShortlisted((current) =>
-              current.filter((entry) => entry !== name)
-            )
+            setOwnShortlist((current) => toggleShortlist(current, name))
           }
-          onClear={() => setShortlisted([])}
+          onClear={() => setOwnShortlist([])}
         />
       ) : null}
 
