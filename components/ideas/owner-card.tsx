@@ -53,7 +53,7 @@ export default function OwnerCard({
         </div>
       </div>
       {note ? (
-        <blockquote className="border-l-2 border-primary pl-4 text-lg text-pretty">
+        <blockquote className="bg-primary/5 p-4 text-lg text-pretty">
           {note}
         </blockquote>
       ) : null}

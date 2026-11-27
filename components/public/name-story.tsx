@@ -372,7 +372,7 @@ export default function NameStory({ story }: { story: NameStoryData }) {
             >
               <div className="space-y-5">
                 {story.chatbots.quote ? (
-                  <figure className="space-y-3 border-l-2 border-primary pl-5">
+                  <figure className="space-y-3 bg-primary/5 p-5">
                     <blockquote
                       ref={quote}
                       data-full={story.chatbots.quote.text}

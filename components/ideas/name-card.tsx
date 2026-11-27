@@ -55,8 +55,8 @@ export default function NameCard({
 
       <p
         className={cn(
-          "border-l-2 pl-3 text-sm",
-          clean ? "border-primary" : "border-amber-500"
+          "px-3 py-2 text-sm",
+          clean ? "bg-primary/5" : "bg-amber-500/10"
         )}
       >
         {verdictLine(entry)}

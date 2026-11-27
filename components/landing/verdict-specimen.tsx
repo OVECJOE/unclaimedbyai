@@ -139,7 +139,7 @@ export default function VerdictSpecimen({
                 {selected ? (
                   <span
                     aria-hidden
-                    className="absolute inset-x-0 bottom-0 h-0.5 bg-primary md:inset-y-0 md:right-auto md:left-0 md:h-auto md:w-0.5"
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-primary md:hidden"
                   />
                 ) : null}
                 <span className="font-heading text-lg">{item.name}</span>

@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils"
 import CompanyCard from "./company-card"
 
 const toneClass = {
-  info: "border-primary",
-  tip: "border-foreground",
-  warning: "border-destructive",
+  info: "bg-primary/5",
+  tip: "bg-muted",
+  warning: "bg-destructive/10",
 } as const
 
 type Tone = keyof typeof toneClass
@@ -21,10 +21,7 @@ function Callout({
 }) {
   return (
     <aside
-      className={cn(
-        "border-s-4 bg-muted p-4 [&>p+p]:mt-3",
-        toneClass[tone] ?? toneClass.info
-      )}
+      className={cn("p-4 [&>p+p]:mt-3", toneClass[tone] ?? toneClass.info)}
     >
       {children}
     </aside>

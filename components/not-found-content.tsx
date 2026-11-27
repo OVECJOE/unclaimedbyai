@@ -85,7 +85,7 @@ export default function NotFoundContent() {
               possible noun someone could think of.
             </p>
 
-            <div className="mt-6 border-l-2 border-primary pl-4">
+            <div className="mt-6 bg-primary/5 p-4">
               <p className="font-heading text-xl leading-7 text-foreground">
                 Boring but exactly what people search for.
               </p>

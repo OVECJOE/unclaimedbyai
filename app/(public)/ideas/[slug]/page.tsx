@@ -241,7 +241,7 @@ export default async function IdeaPage({ params }: PageProps) {
                     </ul>
                   </div>
                 ) : closest ? (
-                  <p className="border-l-2 border-amber-500 pl-3 text-sm">
+                  <p className="bg-amber-500/10 px-3 py-2 text-sm">
                     The closest call was{" "}
                     <a
                       href={`#name-${closest.name.id}`}
@@ -302,10 +302,7 @@ export default async function IdeaPage({ params }: PageProps) {
               story.quotes[0].name === trap.name.name ? (
                 <ul className="space-y-3">
                   {story.quotes.map((quote) => (
-                    <li
-                      key={quote.ai.model}
-                      className="border-l-2 border-primary pl-4"
-                    >
+                    <li key={quote.ai.model} className="bg-primary/5 p-4">
                       <p className="text-lg text-pretty">
                         &ldquo;{quote.ai.association}&rdquo;
                       </p>

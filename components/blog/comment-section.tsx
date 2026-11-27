@@ -61,7 +61,7 @@ function CommentItem({
           ) : null}
         </div>
         {comment.replies.length ? (
-          <div className="space-y-4 border-l-2 border-border pt-4 pl-4">
+          <div className="space-y-4 pt-4 pl-6">
             {comment.replies.map((reply) => (
               <CommentItem
                 key={reply.id}

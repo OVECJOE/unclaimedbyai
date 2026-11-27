@@ -90,7 +90,11 @@ export default function TableOfContents({ items }: { items: TocItem[] }) {
           aria-label="Table of contents"
           className="max-h-[45vh] overflow-y-auto border-b px-4 py-2"
         >
-          <TocList items={items} active={active} onNavigate={() => setOpen(false)} />
+          <TocList
+            items={items}
+            active={active}
+            onNavigate={() => setOpen(false)}
+          />
         </nav>
       </details>
       <nav
@@ -124,11 +128,11 @@ function TocList({
             aria-current={active === item.id ? "true" : undefined}
             onClick={onNavigate}
             className={cn(
-              "flex gap-2 border-l-2 py-1.5 pr-2 text-sm transition-colors",
+              "flex gap-2 py-1.5 pr-2 text-sm transition-colors",
               item.depth === 3 ? "pl-7" : "pl-3",
               active === item.id
-                ? "border-primary font-medium text-foreground"
-                : "border-transparent text-muted-foreground hover:border-ring hover:text-foreground"
+                ? "bg-primary/10 font-medium text-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             )}
           >
             <span className="font-mono text-xs leading-5 text-muted-foreground">

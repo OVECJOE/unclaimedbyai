@@ -47,10 +47,10 @@ export function UserAvatar({ user }: { user?: ApiUser | null }) {
 
 function linkClass(active: boolean): string {
   return cn(
-    "flex items-center gap-3 border-l-2 px-4 py-2 text-sm transition-colors",
+    "flex items-center gap-3 px-4 py-2 text-sm transition-colors",
     active
-      ? "border-primary bg-primary/5 font-medium text-primary"
-      : "border-transparent text-muted-foreground hover:bg-accent hover:text-foreground"
+      ? "bg-primary/10 font-medium text-primary"
+      : "text-muted-foreground hover:bg-accent hover:text-foreground"
   )
 }
 

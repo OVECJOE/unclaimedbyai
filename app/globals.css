@@ -221,10 +221,10 @@
     margin-block-start: 0.625rem;
   }
   .blog-prose :where(blockquote) {
-    border-inline-start: 2px solid var(--primary);
+    background: color-mix(in oklch, var(--primary) 5%, transparent);
     color: color-mix(in oklch, var(--foreground) 80%, transparent);
-    padding-block: 0.25rem;
-    padding-inline-start: 1.25rem;
+    padding-block: 0.75rem;
+    padding-inline: 1.25rem;
   }
   .blog-prose :where(hr) {
     border-color: var(--border);

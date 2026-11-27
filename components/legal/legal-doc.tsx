@@ -147,7 +147,7 @@ export default function LegalDoc({
                   >
                     {section.title}
                   </h2>
-                  <p className="mt-4 border-l-2 border-primary pl-4 text-xl font-medium text-pretty">
+                  <p className="mt-4 bg-primary/5 p-4 text-xl font-medium text-pretty">
                     {section.plain}
                   </p>
                   <div className="blog-prose mt-5">{section.body}</div>
