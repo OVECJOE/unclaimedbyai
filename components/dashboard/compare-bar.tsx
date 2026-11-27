@@ -100,8 +100,8 @@ export default function CompareBar({
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[90vh] gap-0 overflow-y-auto p-0 sm:max-w-5xl">
-          <DialogHeader className="border-b p-5">
+        <DialogContent className="max-h-[90dvh] grid-cols-[minmax(0,1fr)] gap-0 overflow-x-hidden overflow-y-auto p-0 sm:max-w-5xl">
+          <DialogHeader className="border-b p-5 pe-16">
             <DialogTitle className="font-heading text-2xl">
               Side by side
             </DialogTitle>
@@ -110,11 +110,14 @@ export default function CompareBar({
               the only thing that matters, so read the last row too.
             </DialogDescription>
           </DialogHeader>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[40rem] border-collapse text-sm">
+          <div className="relative overflow-x-auto overscroll-x-contain">
+            <table
+              className="w-full border-separate border-spacing-0 text-sm [&_tr>*]:border-b [&_tr>:first-child]:sticky [&_tr>:first-child]:left-0 [&_tr>:first-child]:z-10 [&_tr>:first-child]:w-28 [&_tr>:first-child]:max-w-28 [&_tr>:first-child]:border-r [&_tr>:first-child]:bg-popover sm:[&_tr>:first-child]:w-36 sm:[&_tr>:first-child]:max-w-36"
+              style={{ minWidth: `${7 + chosen.length * 11}rem` }}
+            >
               <thead>
-                <tr className="border-b">
-                  <th className="w-32 p-4 text-left text-xs font-semibold tracking-widest text-muted-foreground uppercase" />
+                <tr>
+                  <td />
                   {chosen.map((result) => (
                     <th key={result.name} className="p-4 text-left align-top">
                       <span className="block font-heading text-xl font-normal">
@@ -134,7 +137,7 @@ export default function CompareBar({
                   ))}
                 </tr>
               </thead>
-              <tbody className="[&_td]:p-4 [&_td]:align-top [&_th]:p-4 [&_th]:text-left [&_th]:align-top [&_th]:text-xs [&_th]:font-semibold [&_th]:tracking-widest [&_th]:text-muted-foreground [&_th]:uppercase [&>tr]:border-b">
+              <tbody className="[&_td]:p-4 [&_td]:align-top [&_th]:p-3 [&_th]:text-left [&_th]:align-top [&_th]:text-xs [&_th]:font-semibold [&_th]:tracking-wider [&_th]:text-muted-foreground [&_th]:uppercase sm:[&_th]:p-4 sm:[&_th]:tracking-widest">
                 <tr>
                   <th scope="row">Overall</th>
                   {chosen.map((result) => (
@@ -199,7 +202,7 @@ export default function CompareBar({
                   })}
                 </tr>
                 <tr>
-                  <th scope="row" />
+                  <td />
                   {chosen.map((result) => (
                     <td key={result.name}>
                       <Button asChild size="sm" variant="outline">
