@@ -94,7 +94,7 @@ export default function ReportSummary({ view }: { view: ReportView }) {
         <TabsTrigger
           key={tile.tab}
           value={tile.tab}
-          className="h-full min-w-0 flex-col items-start justify-start gap-0 border-0 bg-card p-2.5 text-left tracking-normal whitespace-normal normal-case after:bg-primary group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-1 hover:bg-muted sm:p-4 data-active:bg-card data-active:after:opacity-100 dark:data-active:bg-card"
+          className="h-full min-w-0 flex-col items-start justify-start gap-0 border-0 bg-card p-2.5 text-left tracking-normal whitespace-normal normal-case hover:bg-muted sm:p-4 data-active:bg-[color-mix(in_oklch,var(--primary)_10%,var(--card))] dark:data-active:bg-[color-mix(in_oklch,var(--primary)_10%,var(--card))]"
         >
           <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
             {tile.label}

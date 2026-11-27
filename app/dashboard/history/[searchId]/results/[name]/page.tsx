@@ -246,7 +246,7 @@ export default async function SearchResultNamePage({
               <section
                 id="next-step"
                 aria-labelledby="next-step-title"
-                className="space-y-3 border border-t-0 border-primary/40 bg-primary/5 p-3 sm:space-y-4 sm:p-6"
+                className="space-y-3 border border-t-0 bg-primary/5 p-3 sm:space-y-4 sm:p-6"
               >
                 <div className="space-y-1">
                   {keeper ? (
