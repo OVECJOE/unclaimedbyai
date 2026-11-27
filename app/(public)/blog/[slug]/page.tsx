@@ -178,7 +178,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               : "From reading to naming."}
           </h2>
           <p className="text-sm text-muted-foreground">
-            One brief runs four naming studios, and every survivor is screened
+            One brief runs three naming studios, and every survivor is screened
             live against .com registration, real handles, and AI associations
             before it reaches you.
           </p>
