@@ -36,7 +36,7 @@ const faqJsonLdData = {
 export const metadata: Metadata = pageMetadata({
   title: "Name checker: is this name taken?",
   description:
-    "Check any name against live .com registration, real social handles, and what GPT, Claude, and Perplexity already associate with it, all before you register. No name yet? Three naming studios generate a scored shortlist, and every name in it gets checked the same way. The first check on every name is free.",
+    "Check any name against live .com registration, real social handles, and what GPT, Claude, and Perplexity already associate with it, all before you register. No name yet? Four naming studios generate a scored shortlist, and every name in it gets checked the same way. The first check on every name is free.",
   path: "/",
 })
 

@@ -40,7 +40,7 @@ const PERKS = [
   {
     index: "02",
     title: "Generation and the studio",
-    body: "Three naming studios for your brief, and a sandbox of researched ideas.",
+    body: "Four naming studios for your brief, and a sandbox of researched ideas.",
   },
   {
     index: "03",
