@@ -19,7 +19,7 @@ import { accountAvatarUrl } from "@/lib/avatar"
 import { useTourStore } from "@/lib/store/tour"
 import { cn } from "@/lib/utils"
 import type { ApiUser } from "@/lib/api"
-import { signOut } from "@/app/dashboard/actions"
+import { signOut } from "@/lib/sign-out"
 import {
   historyNavItem,
   isActivePath,

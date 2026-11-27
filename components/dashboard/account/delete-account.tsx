@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import {
@@ -14,11 +13,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { deleteAccount } from "@/app/dashboard/account/actions"
+import { signOut } from "@/lib/sign-out"
 
 export default function DeleteAccount() {
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState(false)
-  const router = useRouter()
 
   async function confirm() {
     setPending(true)
@@ -29,8 +28,8 @@ export default function DeleteAccount() {
         setPending(false)
         return
       }
-      router.push("/")
-      router.refresh()
+      // Clears the session cookie and leaves the dashboard.
+      await signOut()
     } catch {
       toast.error("We couldn't delete your account. Try again.")
       setPending(false)

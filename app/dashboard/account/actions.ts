@@ -65,7 +65,5 @@ export async function deleteAccount(): Promise<{ error: string | null }> {
   if (!res.ok) {
     return { error: "We couldn't delete your account. Try again." }
   }
-  const jar = await cookies()
-  jar.delete("sid")
   return { error: null }
 }

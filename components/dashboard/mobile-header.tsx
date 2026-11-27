@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useTourStore } from "@/lib/store/tour"
 import type { ApiUser } from "@/lib/api"
-import { signOut } from "@/app/dashboard/actions"
+import { signOut } from "@/lib/sign-out"
 import { OPEN_EVENT } from "@/components/dashboard/command-menu"
 
 export default function MobileHeader({ user }: { user: ApiUser }) {
