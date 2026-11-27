@@ -89,49 +89,62 @@ export default async function DashboardHomePage() {
           sandboxesCount={sandboxes?.items?.length ?? 0}
         />
 
-        {/* The prompter wears no card: its own bordered box and aura are
-            the surface. min-w-0 lets the columns shrink below their
-            content's first-paint width on narrow screens. */}
-        <div className="grid items-start gap-6 lg:grid-cols-[1.2fr_1fr] [&>*]:min-w-0">
-          <DashboardPrompter hasSignals={hasSignals} />
-          <div className="space-y-4">
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="font-heading text-2xl font-semibold">
-                Names you checked
-              </h2>
-              <Link
-                href="/dashboard/playground/watchlist?tab=browse"
-                className="text-sm text-primary underline"
-              >
-                See all
-              </Link>
+        {/* Two stacked columns, so the short prompter is followed by the
+            activity chart instead of leaving a hole beside the longer
+            list. On phones the wrappers dissolve (contents) and the
+            order classes put the list right after the prompter.
+            min-w-0 lets the columns shrink below their content's
+            first-paint width on narrow screens. */}
+        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start">
+          <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
+            {/* The prompter wears no card: its own bordered box and aura
+                are the surface. It fills the column so its edges line up
+                with the chart below. */}
+            <div className="order-1 min-w-0 [&_form]:max-w-none">
+              <DashboardPrompter hasSignals={hasSignals} />
             </div>
-            <RecentChecks items={checked?.items ?? []} />
-          </div>
-        </div>
-
-        <div className="grid items-start gap-6 lg:grid-cols-[1.2fr_1fr] [&>*]:min-w-0">
-          <div data-tour="activity" className="border p-5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-heading text-xl font-semibold">Last 30 days</h2>
-              <p className="text-xs text-muted-foreground">
-                <span className="inline-block size-2 bg-primary align-middle" />{" "}
-                Searches{"  "}
-                <span className="inline-block size-2 bg-[var(--chart-2)] align-middle" />{" "}
-                Checks
-              </p>
-            </div>
-            <div className="mt-4">
-              {stats ? (
-                <ActivityChart days={stats.activity} />
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  Activity could not be loaded.
+            <div data-tour="activity" className="order-3 min-w-0 border p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-heading text-xl font-semibold">
+                  Last 30 days
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  <span className="inline-block size-2 bg-primary align-middle" />{" "}
+                  Searches{"  "}
+                  <span className="inline-block size-2 bg-[var(--chart-2)] align-middle" />{" "}
+                  Checks
                 </p>
-              )}
+              </div>
+              <div className="mt-4">
+                {stats ? (
+                  <ActivityChart days={stats.activity} />
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    Activity could not be loaded.
+                  </p>
+                )}
+              </div>
             </div>
           </div>
-          <DailyNameCard userKey={user.id ? String(user.id) : user.email} />
+          <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
+            <div className="order-2 min-w-0 border bg-card">
+              <div className="flex items-baseline justify-between gap-3 border-b px-5 py-3">
+                <h2 className="font-heading text-xl font-semibold">
+                  Names you checked
+                </h2>
+                <Link
+                  href="/dashboard/playground/watchlist?tab=browse"
+                  className="text-sm text-primary underline"
+                >
+                  See all
+                </Link>
+              </div>
+              <RecentChecks items={checked?.items ?? []} />
+            </div>
+            <div className="order-4 min-w-0">
+              <DailyNameCard userKey={user.id ? String(user.id) : user.email} />
+            </div>
+          </div>
         </div>
 
         <div data-tour="recent-sandboxes" className="space-y-4">

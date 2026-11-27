@@ -1,5 +1,21 @@
 export { cn } from "cn"
 
+/** "Nov 27", with the year added only when it isn't this one. */
+export function formatShortDate(value: string | Date): string {
+  const date = value instanceof Date ? value : new Date(value)
+
+  if (Number.isNaN(date.getTime())) {
+    return ""
+  }
+
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year:
+      date.getFullYear() === new Date().getFullYear() ? undefined : "numeric",
+  }).format(date)
+}
+
 export function formatDateTime(value: string | Date): string {
   const date = value instanceof Date ? value : new Date(value)
 
