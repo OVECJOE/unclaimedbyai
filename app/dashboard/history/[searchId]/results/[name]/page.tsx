@@ -48,6 +48,7 @@ import {
   type SearchDetail,
   type WatchList,
 } from "@/lib/api"
+import { aiVerdict, isSelfCheck } from "@/lib/result-mappers"
 
 export const dynamic = "force-dynamic"
 
@@ -213,33 +214,32 @@ export default async function SearchResultNamePage({
   // this high plus a verified-open domain is the warmest moment in the
   // product, and it evaporates the moment someone else notices it.
   const firstFree = freeDomains[0] ?? null
-  const availableSocials = report.socials.filter(
+  const countedSocials = report.socials.filter((s) => !isSelfCheck(s))
+  const availableSocials = countedSocials.filter(
     (s) => s.status === "available"
   ).length
   const totalDomains = report.domains.length
-  const totalSocials = report.socials.length
-  const verdict = toVerdict(
-    report.ai.some((row) => (row.collision_confidence ?? 0) >= 70)
-      ? "hard"
-      : report.ai.some((row) => (row.collision_confidence ?? 0) >= 30)
-        ? "minor"
-        : "clean"
-  )
+  const totalSocials = countedSocials.length
+  const verdict = toVerdict(aiVerdict(report))
 
   const domainStatus = checkStatus(availableDomains, totalDomains)
   const socialStatus = checkStatus(availableSocials, totalSocials)
 
-  const associating = report.ai.filter((row) => row.association).length
+  const associating = report.ai.filter(
+    (row) => !row.error && (row.collision_confidence ?? 0) > 0
+  ).length
   // More associations is worse news, so the chip names the risk rather
   // than a bare High/Medium/Low with no noun.
-  const associationLabel =
-    associating === 0
-      ? "No collision risk"
-      : associating === 1
-        ? "Minor collision risk"
-        : "High collision risk"
-  const associationChipClass =
-    associating === 0 ? CHIP_GREEN : associating === 1 ? CHIP_AMBER : CHIP_RED
+  const associationLabel = {
+    Clean: "No collision risk",
+    Minor: "Minor collision risk",
+    Hard: "High collision risk",
+  }[verdict]
+  const associationChipClass = {
+    Clean: CHIP_GREEN,
+    Minor: CHIP_AMBER,
+    Hard: CHIP_RED,
+  }[verdict]
 
   const availabilityCopy =
     availableDomains === totalDomains
@@ -254,10 +254,10 @@ export default async function SearchResultNamePage({
   const comFree = com?.status === "available"
   const handleTaken = report.socials.filter((s) => s.status === "taken").length
   const step = comFree
-    ? associating >= 2
+    ? verdict === "Hard"
       ? {
           title: "The .com is free, but read the AI tab first",
-          body: "Chatbots already connect this name to something else. Check what they say before you commit.",
+          body: "This name collides with something that already exists. Check what the chatbots say before you commit.",
         }
       : {
           title: "Register the .com now",
@@ -595,15 +595,26 @@ export default async function SearchResultNamePage({
                             </span>
                           </TableCell>
                           <TableCell>
-                            <span
-                              className={
-                                social.status === "available"
-                                  ? "font-medium text-green-600"
-                                  : "text-muted-foreground"
-                              }
-                            >
-                              {social.status.replace("_", " ")}
-                            </span>
+                            {isSelfCheck(social) ? (
+                              <a
+                                href={`https://www.instagram.com/${encodeURIComponent(social.handle)}/`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium text-primary underline underline-offset-4"
+                              >
+                                Check it yourself
+                              </a>
+                            ) : (
+                              <span
+                                className={
+                                  social.status === "available"
+                                    ? "font-medium text-green-600"
+                                    : "text-muted-foreground"
+                                }
+                              >
+                                {social.status.replace("_", " ")}
+                              </span>
+                            )}
                           </TableCell>
                           <TableCell className="text-end">
                             <span className="text-xs text-muted-foreground">
@@ -614,6 +625,12 @@ export default async function SearchResultNamePage({
                       ))}
                     </TableBody>
                   </Table>
+                  {report.socials.some(isSelfCheck) ? (
+                    <p className="pt-3 text-xs text-muted-foreground">
+                      Instagram gives no reliable answer to an automated check,
+                      so open the profile to see. It does not affect the score.
+                    </p>
+                  ) : null}
                 </CardContent>
               </Card>
             </TabsContent>
@@ -645,6 +662,18 @@ export default async function SearchResultNamePage({
                               ? "Couldn't check this model"
                               : (row.association ?? "No strong association")}
                           </p>
+                          {row.similar_brands?.length ? (
+                            <p className="text-xs text-muted-foreground">
+                              Similar names:{" "}
+                              {row.similar_brands
+                                .map((brand) =>
+                                  brand.what
+                                    ? `${brand.name} (${brand.what})`
+                                    : brand.name
+                                )
+                                .join(", ")}
+                            </p>
+                          ) : null}
                         </div>
                         <p className="shrink-0 text-end">
                           {row.error ? (

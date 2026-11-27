@@ -47,7 +47,7 @@ const PRINCIPLES = [
   {
     index: "02",
     title: "Honest about limits",
-    body: "Where an exact answer doesn't exist (X and Instagram have no public API for this), we label the result a best guess. A truthful maybe beats a fake green checkmark.",
+    body: "Where an exact answer doesn't exist (X has no public API for this), we label the result a best guess. A truthful maybe beats a fake green checkmark.",
   },
   {
     index: "03",

@@ -90,9 +90,13 @@ function AvailabilityMark({
   const dimmed = available
     ? "text-foreground"
     : "text-muted-foreground opacity-60"
+  const title =
+    platform === "instagram" && available === null
+      ? "instagram: check it yourself"
+      : platform
   if (icon) {
     return (
-      <span title={platform} className="inline-flex">
+      <span title={title} className="inline-flex">
         <HugeiconsIcon
           icon={icon}
           strokeWidth={2}

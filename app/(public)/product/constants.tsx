@@ -132,7 +132,7 @@ export const FAQS: {
     id: "what-does-unclaimedbyai-check-when-i-enter-a-name",
     question: "What does UnclaimedbyAI check when I enter a name?",
     answer:
-      "It runs three checks together. It looks up whether the matching domain is registered on .com, .ai, .io and .co, it checks whether the same handle is free on GitHub, X, Instagram, TikTok and YouTube, and it asks ChatGPT, Claude and Perplexity whether they already associate the name with an existing company or product. Each result comes with the evidence behind it, so you can judge the risk yourself.",
+      "It runs three checks together. It looks up whether the matching domain is registered on .com, .ai, .io and .co, it checks whether the same handle is free on GitHub, X, TikTok and YouTube with a link to check Instagram yourself, and it asks ChatGPT, Claude and Perplexity whether they already associate the name with an existing company or product. Each result comes with the evidence behind it, so you can judge the risk yourself.",
     body: (
       <FaqAnswer lead="Three checks, run together, in front of you. Not a score pulled out of a black box.">
         <FaqPoints
@@ -143,7 +143,7 @@ export const FAQS: {
             ],
             [
               "Social handles",
-              "free or taken on GitHub, X, Instagram, TikTok and YouTube",
+              "free or taken on GitHub, X, TikTok and YouTube, plus an Instagram link",
             ],
             [
               "AI associations",
@@ -191,14 +191,15 @@ export const FAQS: {
     id: "are-the-social-handle-results-accurate",
     question: "Are the social handle results accurate?",
     answer:
-      "GitHub publishes a public API that gives a definite yes or no, so those results are exact. X, Instagram, TikTok and YouTube offer nothing comparable, so we load the public profile page and label the result a best guess. A best guess is usually right, but confirm it on the platform itself before you commit to a handle in your branding.",
+      "GitHub publishes a public API that gives a definite yes or no, so those results are exact. X, TikTok and YouTube offer nothing comparable, so we load the public profile page and label the result a best guess. Instagram gives no reliable answer, so we link you to the profile to check it yourself. A best guess is usually right, but confirm it on the platform itself before you commit to a handle in your branding.",
     body: (
-      <FaqAnswer lead="It depends on the platform, and we label which is which rather than pretending all five answers are equal.">
+      <FaqAnswer lead="It depends on the platform, and we label which is which rather than pretending every answer is equal.">
         <FaqExample
-          label="Two kinds of answer"
+          label="Three kinds of answer"
           rows={[
             ["GitHub", "public API, exact yes or no"],
-            ["X · Instagram · TikTok · YouTube", "live page check, best guess"],
+            ["X · TikTok · YouTube", "live page check, best guess"],
+            ["Instagram", "a link, you check it"],
           ]}
         />
         <p className="text-base leading-7">

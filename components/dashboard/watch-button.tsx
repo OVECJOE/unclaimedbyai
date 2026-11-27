@@ -49,7 +49,6 @@ export const TLD_OPTIONS = [
 export const PLATFORM_OPTIONS = [
   "github",
   "x",
-  "instagram",
   "tiktok",
   "youtube",
   "linkedin",

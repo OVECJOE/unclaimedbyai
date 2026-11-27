@@ -224,6 +224,8 @@ export type CheckReport = {
     association_category: string | null
     association: string | null
     collision_confidence: number | null
+    /** Existing names the model says look or sound like this one. */
+    similar_brands?: { name: string; what: string }[]
     error: string | null
     checked_at: string
   }[]

@@ -15,14 +15,33 @@ export function toTier(level: string): GradeTier {
     : "Okay"
 }
 
-function associationFor(report: CheckReport): NameResult["aiAssociation"] {
-  const confidences = report.ai
-    .map((row) => row.collision_confidence ?? 0)
-    .filter((value) => value > 0)
-  const max = Math.max(0, ...confidences)
-  if (max >= 70) return "High"
-  if (max >= 30) return "Medium"
-  return "Low"
+export type AiVerdict = "clean" | "minor" | "hard"
+
+/** The verdict the check stored, read from its AI pillar so the screens
+ *  never re-judge raw model confidences by their own rules. A check no
+ *  model answered reads as clean. */
+export function aiVerdict(report: CheckReport): AiVerdict {
+  const pillar = report.pillars.find(
+    (item) => item.pillar_type === "ai_association"
+  )
+  if (!pillar || pillar.items_passed === 0) return "clean"
+  if (pillar.score <= 15) return "hard"
+  return pillar.score <= 60 ? "minor" : "clean"
+}
+
+const ASSOCIATION_LABELS = {
+  clean: "Low",
+  minor: "Medium",
+  hard: "High",
+} as const
+
+/** A handle nobody could confirm and that we leave to the person. */
+export function isSelfCheck(social: { platform: string; status: string }) {
+  return (
+    social.platform === "instagram" &&
+    social.status !== "available" &&
+    social.status !== "taken"
+  )
 }
 
 export function toNameResult(
@@ -54,7 +73,7 @@ export function toNameResult(
             ? false
             : null,
     })),
-    aiAssociation: associationFor(report),
+    aiAssociation: ASSOCIATION_LABELS[aiVerdict(report)],
   }
 }
 

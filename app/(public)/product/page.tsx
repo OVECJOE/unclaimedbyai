@@ -225,9 +225,7 @@ export default async function ProductPage() {
                       className="flex items-center justify-between gap-4"
                     >
                       <span>{row.domain}</span>
-                      <span
-                        className={row.available ? TONE.open : TONE.taken}
-                      >
+                      <span className={row.available ? TONE.open : TONE.taken}>
                         {row.available ? "open" : "taken"}
                       </span>
                     </div>
@@ -288,13 +286,13 @@ export default async function ProductPage() {
           >
             <p>
               GitHub has a public API that gives a straight yes or no, so those
-              results are exact. X, Instagram, TikTok and YouTube don&apos;t
-              offer one, so we load the live profile page and label the answer
-              a best guess.
+              results are exact. X, TikTok and YouTube don&apos;t offer one, so
+              we load the live profile page and label the answer a best guess.
+              Instagram we link for you to check yourself.
             </p>
             <p>
-              We&apos;d rather tell you where the limit is than show you a
-              green checkmark we can&apos;t back up.
+              We&apos;d rather tell you where the limit is than show you a green
+              checkmark we can&apos;t back up.
             </p>
           </Chapter>
 
@@ -336,9 +334,9 @@ export default async function ProductPage() {
               and your reputation.
             </p>
             <p>
-              So we ask three models the same question, separately, and show
-              you what each one says. When they disagree, you see the split
-              instead of an average.
+              So we ask three models the same question, separately, and show you
+              what each one says. When they disagree, you see the split instead
+              of an average.
             </p>
           </Chapter>
         </div>

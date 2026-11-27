@@ -1,5 +1,6 @@
 import type { CheckReport } from "@/lib/api"
 import { COLLISION_AT, count } from "@/lib/ideas"
+import { aiVerdict } from "@/lib/result-mappers"
 
 /**
  * The answer to "is this name still free?", read straight off one
@@ -17,6 +18,8 @@ type Facts = {
   peak: number
   confused: CheckReport["ai"]
   answered: number
+  /** A nearly identical existing name decided the AI verdict. */
+  lookalike: string | null
 }
 
 export function factsOf(report: CheckReport): Facts {
@@ -51,6 +54,10 @@ export function factsOf(report: CheckReport): Facts {
       (row) => (row.collision_confidence ?? 0) >= COLLISION_AT
     ),
     answered: answers.length,
+    lookalike:
+      aiVerdict(report) === "hard"
+        ? (answers.flatMap((row) => row.similar_brands ?? [])[0]?.name ?? null)
+        : null,
   }
 }
 
@@ -82,6 +89,8 @@ export function answerLine(report: CheckReport): string {
   }
   if (facts.confused.length > 0) {
     problems.push("a chatbot already ties it to another brand")
+  } else if (facts.lookalike) {
+    problems.push("a very similar name already exists")
   }
   if (problems.length === 0) {
     return `Yes. ${
@@ -197,13 +206,17 @@ export function storyFrom(
         answered.length === 0
           ? "The chatbots didn't answer."
           : facts.confused.length === 0
-            ? "No chatbot confuses it."
+            ? facts.lookalike
+              ? "A very similar name exists."
+              : "No chatbot confuses it."
             : `${cap(count(facts.confused.length))} of ${count(answered.length)} chatbots link it to a brand.`,
       sub:
         answered.length === 0
           ? "The chatbot check didn't finish for this name. Run a fresh check to try again."
           : facts.confused.length === 0
-            ? "We asked what they already know about the name. None tied it to another brand."
+            ? facts.lookalike
+              ? "None tied the exact name to a brand, but a nearly identical one is already in use."
+              : "We asked what they already know about the name. None tied it to another brand."
             : "Asked about this name, the strongest answer was:",
       models: answered
         .map((row) => row.model)
