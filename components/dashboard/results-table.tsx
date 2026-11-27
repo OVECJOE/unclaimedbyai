@@ -816,6 +816,9 @@ export default function ResultsTable({
       setSelected([])
       onMutation?.()
     } catch (error) {
+      // Earlier rounds may have started checks before this one was
+      // refused (a spent daily allowance), so refresh to show them.
+      onMutation?.()
       if (error instanceof ApiError && error.status === 402 && onShortage) {
         onShortage()
       } else {
