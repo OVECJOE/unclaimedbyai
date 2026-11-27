@@ -119,7 +119,10 @@ export default function DashboardSidebar({ user }: { user?: ApiUser | null }) {
         ))}
       </nav>
 
-      {user ? (
+      {/* Home and Billing show the balance themselves. */}
+      {user &&
+      pathname !== "/dashboard" &&
+      pathname !== "/dashboard/billing" ? (
         <Link
           href="/dashboard/billing"
           className="mx-4 mb-4 block border p-3 transition-colors hover:border-primary/50"

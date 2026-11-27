@@ -110,7 +110,7 @@ export function DomainGrowthChart() {
           axisLine={false}
           tick={axisTick}
           width={44}
-          domain={[250, 420]}
+          domain={[0, 450]}
           tickFormatter={(value: number) => `${value}M`}
         />
         <ChartTooltip
@@ -161,7 +161,7 @@ export function DisputeFilingsChart() {
           axisLine={false}
           tick={axisTick}
           width={44}
-          domain={[4800, 6500]}
+          domain={[0, 7000]}
           tickFormatter={(value: number) => value.toLocaleString("en-US")}
         />
         <ChartTooltip

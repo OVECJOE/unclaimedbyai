@@ -98,7 +98,9 @@ async function HistoryList({
     items = clamped.items
   }
   const cards = items.map((item) => toCardProps(item))
-  const filtered = Boolean(filters.q || filters.from || filters.to || filters.quality)
+  const filtered = Boolean(
+    filters.q || filters.from || filters.to || filters.quality
+  )
 
   return (
     <div className="space-y-5">
@@ -117,11 +119,25 @@ async function HistoryList({
             <p className="max-w-prose text-sm text-muted-foreground">
               {filtered
                 ? "Try removing a filter, or start a new search."
-                : "Describe what you're building and we'll suggest names and check if they're taken. Names you checked one at a time are on your Watchlist page."}
+                : "Describe what you're building and we'll suggest names with a free .com. "}
+              {filtered ? null : (
+                <>
+                  Names you checked one at a time are under{" "}
+                  <Link
+                    href="/dashboard/watchlist?tab=browse"
+                    className="text-primary underline"
+                  >
+                    Watchlist
+                  </Link>
+                  .
+                </>
+              )}
             </p>
           </div>
           <Button asChild>
-            <Link href={filtered ? "/dashboard/history" : "/dashboard?mode=idea"}>
+            <Link
+              href={filtered ? "/dashboard/history" : "/dashboard?mode=idea"}
+            >
               {filtered ? "Clear filters" : "Start a search"}
             </Link>
           </Button>

@@ -9,7 +9,11 @@ import { TierBadge } from "@/components/tier-badge"
 import { TONE } from "@/components/public/section-header"
 import ReportRows from "@/components/landing/report-rows"
 import { Button } from "@/components/ui/button"
-import { EXAMPLE_SPECIMENS, type Row, type Specimen } from "@/lib/landing-reports"
+import {
+  EXAMPLE_SPECIMENS,
+  type Row,
+  type Specimen,
+} from "@/lib/landing-reports"
 import { cn } from "@/lib/utils"
 
 const CYCLE_MS = 6500
@@ -87,16 +91,14 @@ export default function VerdictSpecimen({
   }, [auto, visible, items.length])
 
   return (
-    <div
-      ref={ref}
-      className="overflow-hidden border border-border bg-border"
-    >
+    <div ref={ref} className="overflow-hidden border border-border bg-border">
       {/* Window bar */}
       <div className="flex items-center justify-between gap-3 border-b bg-sidebar px-4 py-2.5">
         <p className="truncate text-sm text-muted-foreground">
           {specimen.query ? (
             <>
-              Found for: <span className="text-foreground">{specimen.query}</span>
+              Found for:{" "}
+              <span className="text-foreground">{specimen.query}</span>
             </>
           ) : (
             "Made-up examples, to show what a check tells you"
@@ -203,7 +205,10 @@ export default function VerdictSpecimen({
             </div>
           </div>
 
-          <div key={specimen.name} className="grid gap-px lg:grid-cols-3">
+          <div
+            key={specimen.name}
+            className="grid gap-px sm:grid-cols-2 xl:grid-cols-4"
+          >
             <Column
               title="Website addresses"
               source="Checked live"
@@ -212,7 +217,7 @@ export default function VerdictSpecimen({
             />
             <Column
               title="Social usernames"
-              source="5 platforms"
+              source="4 checked, 1 link"
               rows={specimen.handles}
               offset={2}
             />
@@ -222,12 +227,18 @@ export default function VerdictSpecimen({
               rows={specimen.ai}
               offset={4}
             />
+            <Column
+              title="App Store"
+              source="US store"
+              rows={specimen.apps}
+              offset={6}
+            />
           </div>
 
           <div className="flex flex-col gap-3 bg-sidebar p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p className="text-sm text-muted-foreground">
               {real
-                ? "A real check someone ran. Yours shows the same three answers."
+                ? "A real check someone ran. Yours shows the same kinds of answers."
                 : "Made-up example. Your own check shows real results."}
             </p>
             {specimen.href ? (

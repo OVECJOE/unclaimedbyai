@@ -80,6 +80,8 @@ export default function DashboardPrompter() {
         key={prefill ? "prefilled" : "prompter"}
         defaultValue={prefill?.brief ?? ""}
         defaultMode={prefill?.mode ?? "idea"}
+        // Arriving with a mode asked for: put the cursor in the box.
+        autoFocus={Boolean(prefill)}
         onSubmit={(value, mode) =>
           mode === "name" ? void runNameCheck(value) : void onSubmit(value)
         }

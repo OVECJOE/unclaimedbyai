@@ -87,12 +87,14 @@ export default function Prompter({
   pending = false,
   defaultValue = "",
   defaultMode = "idea",
+  autoFocus = false,
 }: {
   onSubmit?: (value: string, mode: PrompterMode) => void
   pending?: boolean
   defaultValue?: string
   /** Which tab opens first, set by the extension through the URL. */
   defaultMode?: PrompterMode
+  autoFocus?: boolean
 }) {
   const [value, setValue] = useState(defaultValue)
   const [mode, setMode] = useState<PrompterMode>(defaultMode)
@@ -177,6 +179,7 @@ export default function Prompter({
         </p>
         <Textarea
           id="prompt"
+          autoFocus={autoFocus}
           name="prompt"
           data-sound-keys
           rows={2}

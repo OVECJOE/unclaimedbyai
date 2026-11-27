@@ -1,5 +1,6 @@
 import { get } from "@vercel/blob"
 import { NextResponse } from "next/server"
+import { blobAuth } from "@/lib/blog/blob"
 
 export const revalidate = 86400
 
@@ -19,7 +20,10 @@ export async function GET(_request: Request, { params }: Params) {
   }
 
   try {
-    const result = await get(pathname.join("/"), { access: "private" })
+    const result = await get(pathname.join("/"), {
+      access: "private",
+      ...blobAuth(),
+    })
     if (!result || result.statusCode !== 200 || !result.stream) {
       return NextResponse.json({ error: "Not found" }, { status: 404 })
     }
@@ -30,7 +34,9 @@ export async function GET(_request: Request, { params }: Params) {
         "Cache-Control": "public, max-age=31536000, immutable",
       },
     })
-  } catch {
+  } catch (error) {
+    // Without this a broken store looks like a missing picture.
+    console.error("Blog image could not be read:", error)
     return NextResponse.json({ error: "Not found" }, { status: 404 })
   }
 }

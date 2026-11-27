@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useEffect, useState } from "react"
 import Logo from "@/components/app/logo"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Menu09Icon } from "@hugeicons/core-free-icons"
@@ -15,6 +16,7 @@ import {
   SheetTitle,
   SheetClose,
 } from "@/components/ui/sheet"
+import { getMe } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
@@ -26,6 +28,20 @@ const navLinks = [
 
 export default function AppHeader() {
   const pathname = usePathname()
+  const [signedIn, setSignedIn] = useState(false)
+  useEffect(() => {
+    let cancelled = false
+    getMe(5000).then(
+      () => !cancelled && setSignedIn(true),
+      () => !cancelled && setSignedIn(false)
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [pathname])
+  const account = signedIn
+    ? { href: "/dashboard", label: "Dashboard" }
+    : { href: "/auth", label: "Sign in" }
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-sm">
@@ -60,7 +76,7 @@ export default function AppHeader() {
         <div className="hidden items-center gap-2 md:flex">
           <SoundToggle />
           <Button asChild variant="ghost">
-            <Link href="/dashboard">Dashboard</Link>
+            <Link href={account.href}>{account.label}</Link>
           </Button>
           <FocusPrompterButton size="default">Check a name</FocusPrompterButton>
         </div>
@@ -109,7 +125,7 @@ export default function AppHeader() {
               </SheetClose>
               <SheetClose asChild>
                 <Button variant="outline" asChild>
-                  <Link href="/dashboard">Dashboard</Link>
+                  <Link href={account.href}>{account.label}</Link>
                 </Button>
               </SheetClose>
               <div className="mt-auto flex items-center justify-between border-t pt-4">

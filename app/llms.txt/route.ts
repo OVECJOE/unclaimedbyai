@@ -57,21 +57,19 @@ export async function GET(): Promise<Response> {
     `- [How it works](${SITE_URL}/product): The check pipeline, explained.`,
     `- [Pricing](${SITE_URL}/pricing): Free and Pro tiers, and what a credit buys.`,
     "",
-    "## Guides",
-    "",
     // The worked example points at a real public report rather than a
     // /check/ permalink: that page is a JS kickoff whose canonical
-    // points at /searches/<name>, and the name this used to link to
-    // has no such sibling — an agent following the guide landed on a
-    // canonical target that did not exist.
+    // points at /searches/<name>. With no report yet, there is no guide.
     ...(reports.length > 0
       ? [
+          "## Guides",
+          "",
           `- [Check one exact name](${SITE_URL}/searches/${nameToSlug(
             reports[0]
           )}): A worked example of a free first check, every score with its evidence.`,
+          "",
         ]
       : []),
-    "",
   ]
 
   const exampleReports = reports.slice(1)

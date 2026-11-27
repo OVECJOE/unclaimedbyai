@@ -36,7 +36,7 @@ const faqJsonLdData = {
 export const metadata: Metadata = pageMetadata({
   title: "Name checker: is this name taken?",
   description:
-    "Check any name against live .com registration, real social handles, and what GPT, Claude, and Perplexity already associate with it, all before you register. No name yet? Three naming studios generate a scored shortlist, and every name in it gets checked the same way. The first check on every name is free.",
+    "Check any name against live .com registration, social handles, App Store apps, and what ChatGPT, Claude, and Perplexity already associate with it, all before you register. No name yet? Three naming studios suggest names with a free .com. The first check on every name is free.",
   path: "/",
 })
 
@@ -68,9 +68,9 @@ export default async function Page() {
       <section className="border-b px-4 py-20 md:py-28">
         <div className="mx-auto max-w-7xl space-y-12">
           <SectionHeader
-            eyebrow="One name, three answers"
-            title="Three answers for every name."
-            lede="Is the website address free? Are the social media usernames free? And what do AI chatbots already say the name means? Click through a few names, then try your own."
+            eyebrow="One name, four answers"
+            title="Four answers for every name."
+            lede="Is the website address free? Are the usernames free? What do AI chatbots already say the name means? Is there already an app called that? Click through a few names, then try your own."
           />
           <GsapReveal y={32}>
             <VerdictSpecimen specimens={specimens} />

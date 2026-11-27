@@ -7,6 +7,7 @@ import {
   GlobeIcon,
   InstagramIcon,
   NewTwitterIcon,
+  SmartPhone01Icon,
   TiktokIcon,
   YoutubeIcon,
 } from "@hugeicons/core-free-icons"
@@ -24,6 +25,7 @@ const ICONS: Record<RowKind, typeof GlobeIcon> = {
   chatgpt: ChatGptIcon,
   claude: ClaudeIcon,
   perplexity: AiChat02Icon,
+  app: SmartPhone01Icon,
 }
 
 /** One group of a report (domains, usernames or chatbots) as a list. */
@@ -47,7 +49,11 @@ export default function ReportRows({
             "flex items-center justify-between gap-3",
             animate && "row-in"
           )}
-          style={animate ? { animationDelay: `${(offset + index) * 70}ms` } : undefined}
+          style={
+            animate
+              ? { animationDelay: `${(offset + index) * 70}ms` }
+              : undefined
+          }
         >
           <span className="flex min-w-0 items-center gap-2">
             <HugeiconsIcon

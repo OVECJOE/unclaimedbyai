@@ -40,36 +40,9 @@ import { useTurnstile } from "@/components/public/turnstile"
 import { WatchButton } from "@/components/dashboard/watch-button"
 import CompareBar, { COMPARE_MAX } from "@/components/dashboard/compare-bar"
 import { nextStep } from "@/lib/name-results"
+import { liveStepLabel } from "@/lib/step-label"
 
 const INITIAL_ROWS = 5
-
-const STEP_LABELS: Record<string, string> = {
-  domains: "Checking domains",
-  socials: "Checking handles",
-  ai: "Consulting AI models",
-  app_stores: "Searching the App Store",
-  scoring: "Scoring",
-}
-
-function stepLabel(step: string | null): string {
-  if (!step) return "Working"
-  return STEP_LABELS[step] ?? "Working"
-}
-
-function liveStepLabel(job: PendingName["job"]): string {
-  if (!job) return "Working"
-  if (job.current_step) return stepLabel(job.current_step)
-  const snapshot = job.snapshot
-  if (!snapshot) return "Starting checks"
-  // Domains, handles and chatbots are all asked at once and answers
-  // arrive one by one, so the honest label is a running count.
-  const landed =
-    (snapshot.domains?.length ?? 0) +
-    (snapshot.socials?.length ?? 0) +
-    (snapshot.ai?.models.length ?? 0)
-  if (landed === 0) return "Starting checks"
-  return `${landed} ${landed === 1 ? "answer" : "answers"} in so far`
-}
 
 type ResultsTableProps = {
   searchId: string
@@ -366,6 +339,22 @@ function NameRow({
   )
 }
 
+/** A result that is not there: being fetched, or never asked for. */
+function Waiting({ active }: { active: boolean }) {
+  return (
+    <span className="text-sm text-muted-foreground">
+      {active ? (
+        "Checking…"
+      ) : (
+        <>
+          <span aria-hidden>–</span>
+          <span className="sr-only">Not checked</span>
+        </>
+      )}
+    </span>
+  )
+}
+
 function PendingRow({
   item,
   searchId,
@@ -430,14 +419,14 @@ function PendingRow({
         {snapshot?.domains?.length ? (
           <AvailabilityList name={item.name} items={snapshot.domains} />
         ) : (
-          <span className="text-sm text-muted-foreground">Pending</span>
+          <Waiting active={active} />
         )}
       </TableCell>
       <TableCell className="hidden md:table-cell">
         {snapshot?.socials?.length ? (
           <SocialAvailabilityList socials={snapshot.socials} />
         ) : (
-          <span className="text-sm text-muted-foreground">Pending</span>
+          <Waiting active={active} />
         )}
       </TableCell>
       <TableCell className="hidden md:table-cell">
@@ -452,7 +441,7 @@ function PendingRow({
         ) : snapshot?.ai?.models.length ? (
           <ModelDots models={snapshot.ai.models} />
         ) : (
-          <span className="text-sm text-muted-foreground">Pending</span>
+          <Waiting active={active} />
         )}
       </TableCell>
       <TableCell>
@@ -711,14 +700,14 @@ function MobilePendingCard({
           {snapshot?.domains?.length ? (
             <AvailabilityList name={item.name} items={snapshot.domains} />
           ) : (
-            <span className="text-sm text-muted-foreground">Pending</span>
+            <Waiting active={active} />
           )}
         </PillarRow>
         <PillarRow label="Handles">
           {snapshot?.socials?.length ? (
             <SocialAvailabilityList socials={snapshot.socials} />
           ) : (
-            <span className="text-sm text-muted-foreground">Pending</span>
+            <Waiting active={active} />
           )}
         </PillarRow>
         <PillarRow label="AI">
@@ -733,7 +722,7 @@ function MobilePendingCard({
           ) : snapshot?.ai?.models.length ? (
             <ModelDots models={snapshot.ai.models} />
           ) : (
-            <span className="text-sm text-muted-foreground">Pending</span>
+            <Waiting active={active} />
           )}
         </PillarRow>
       </div>

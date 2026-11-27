@@ -6,6 +6,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import Logo from "@/components/app/logo"
+import { listIdeas } from "@/lib/ideas"
 
 const COLUMNS = [
   {
@@ -54,7 +55,15 @@ const SOCIALS = [
   },
 ]
 
-export default function AppFooter() {
+export default async function AppFooter() {
+  // No link to the gallery while it has nothing in it.
+  const ideas = await listIdeas(1)
+  const columns = COLUMNS.map((column) => ({
+    ...column,
+    links: column.links.filter(
+      (link) => link.href !== "/ideas" || ideas.items.length > 0
+    ),
+  }))
   return (
     <footer className="overflow-hidden border-t bg-sidebar">
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-6">
@@ -85,7 +94,7 @@ export default function AppFooter() {
             aria-label="Footer"
             className="grid grid-cols-2 gap-8 sm:grid-cols-3"
           >
-            {COLUMNS.map((column) => (
+            {columns.map((column) => (
               <div key={column.title} className="space-y-4">
                 <h3 className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-primary uppercase">
                   {column.title}

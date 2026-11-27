@@ -43,8 +43,8 @@ export default function DeleteAccount() {
           Delete account
         </h5>
         <p className="text-sm text-muted-foreground">
-          Permanently deletes your account and search history. This can&apos;t
-          be undone.
+          Removes your personal details and hides your search history. This
+          can&apos;t be undone.
         </p>
       </div>
       <Button
@@ -61,8 +61,9 @@ export default function DeleteAccount() {
           <DialogHeader>
             <DialogTitle>Delete your account?</DialogTitle>
             <DialogDescription>
-              Your profile, searches, and keys go away immediately. Purchase
-              records are kept for accounting. There is no undo.
+              Your name, email and sign-in details are removed, your keys stop
+              working and your searches are hidden. Anonymised records are kept.
+              There is no undo.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

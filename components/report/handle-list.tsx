@@ -1,0 +1,88 @@
+import { SocialIcon } from "@/components/dashboard/social-icons"
+import type { CheckReport } from "@/lib/api"
+import { profileUrl, platformName } from "@/lib/platforms"
+import { isSelfCheck } from "@/lib/result-mappers"
+import { cn } from "@/lib/utils"
+
+const LINK = "font-medium text-primary underline underline-offset-4"
+
+export default function HandleList({
+  socials,
+}: {
+  socials: CheckReport["socials"]
+}) {
+  // Free ones first: they are what there is to act on.
+  const order = (status: string) =>
+    status === "available" ? 0 : status === "taken" ? 2 : 1
+  const sorted = [...socials].sort((a, b) => order(a.status) - order(b.status))
+
+  return (
+    <>
+      <ul className="grid gap-px border bg-border sm:grid-cols-2">
+        {sorted.map((social) => {
+          const free = social.status === "available"
+          const taken = social.status === "taken"
+          const url = profileUrl(social.platform, social.handle)
+          return (
+            <li
+              key={social.platform}
+              className="flex items-center gap-3 bg-card p-3 last:odd:sm:col-span-2"
+            >
+              <span
+                className={cn(
+                  "flex size-9 shrink-0 items-center justify-center border",
+                  free
+                    ? "border-green-600/40 bg-green-600/10 text-green-800 dark:border-green-400/40 dark:bg-green-400/10 dark:text-green-400"
+                    : "text-muted-foreground"
+                )}
+              >
+                <SocialIcon platform={social.platform} className="size-4" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium">
+                  {platformName(social.platform)}
+                </span>
+                <span className="block truncate font-mono text-xs text-muted-foreground">
+                  @{social.handle}
+                </span>
+              </span>
+              <span className="shrink-0 text-right text-sm">
+                {free ? (
+                  <span className="font-semibold text-green-700 dark:text-green-400">
+                    Free
+                  </span>
+                ) : (
+                  <>
+                    <span className="block text-xs text-muted-foreground">
+                      {taken ? "Taken" : "Not confirmed"}
+                    </span>
+                    {url ? (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn("inline-block py-1 text-xs", LINK)}
+                      >
+                        {taken ? "See who has it" : "Check it yourself"}
+                        <span className="sr-only">
+                          {" "}
+                          on {platformName(social.platform)}
+                        </span>
+                      </a>
+                    ) : null}
+                  </>
+                )}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+      {socials.some(isSelfCheck) ? (
+        <p className="pt-3 text-xs text-muted-foreground">
+          Instagram gives no reliable answer to an automated check, so open the
+          profile to see. It does not affect the score.
+        </p>
+      ) : null}
+    </>
+  )
+}

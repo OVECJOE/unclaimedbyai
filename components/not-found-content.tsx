@@ -30,8 +30,8 @@ export default function NotFoundContent() {
         </h2>
 
         <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
-          Looks like this page went unclaimed. Here is a fun fact and a joke
-          to help soften your poor landing.
+          This page went unclaimed. Here is a fun fact and a joke to help soften
+          your poor landing.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -49,11 +49,7 @@ export default function NotFoundContent() {
           <CardHeader className="border-b border-border">
             <div className="flex items-center gap-2">
               <span className="flex size-7 items-center justify-center border border-border bg-muted text-primary">
-                <HugeiconsIcon
-                  icon={Globe02Icon}
-                  size={15}
-                  strokeWidth={1.8}
-                />
+                <HugeiconsIcon icon={Globe02Icon} size={15} strokeWidth={1.8} />
               </span>
 
               <span className="text-xs font-medium tracking-[0.12em] text-muted-foreground uppercase">
@@ -105,11 +101,7 @@ export default function NotFoundContent() {
           <CardHeader className="border-b border-border">
             <div className="flex items-center gap-2">
               <span className="flex size-7 items-center justify-center border border-border bg-muted text-primary">
-                <HugeiconsIcon
-                  icon={SmileIcon}
-                  size={15}
-                  strokeWidth={1.8}
-                />
+                <HugeiconsIcon icon={SmileIcon} size={15} strokeWidth={1.8} />
               </span>
 
               <span className="text-xs font-medium tracking-[0.12em] text-muted-foreground uppercase">
@@ -122,8 +114,8 @@ export default function NotFoundContent() {
             </CardTitle>
 
             <CardDescription className="mt-3 text-base leading-6">
-              Why did the startup founder refuse to name their company until
-              2 a.m.?
+              Why did the startup founder refuse to name their company until 2
+              a.m.?
             </CardDescription>
           </CardHeader>
 
@@ -143,11 +135,7 @@ export default function NotFoundContent() {
 
               <Button asChild variant="outline" size="sm">
                 <Link href="/">
-                  <HugeiconsIcon
-                    icon={SmileIcon}
-                    size={16}
-                    strokeWidth={1.8}
-                  />
+                  <HugeiconsIcon icon={SmileIcon} size={16} strokeWidth={1.8} />
                   Yes
                 </Link>
               </Button>

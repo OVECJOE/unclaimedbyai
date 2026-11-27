@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { ArrowDown01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/table"
 import type { RunTrace, SearchRound, TraceIdea } from "@/lib/api"
 import { diceLogo } from "@/lib/result-mappers"
+import { cn } from "@/lib/utils"
 import { DROPPED, FIRST_STUDIOS, STUDIOS, plural } from "./copy"
 import { Typed, useWriter, words } from "./stream"
 import { Facts, factsCost, Reply, Said, type Fact } from "./turns"
@@ -450,6 +451,10 @@ export default function RoundTurns({
     editor: () => editorBody(trace, onName),
   }
   const latest = shown.at(-1)
+  const [showSteps, setShowSteps] = useState(false)
+  // Opened after it finished: the names come first and the telling folds.
+  // A run being watched keeps the order it was told in.
+  const folds = opened.settled && round.status === "ready"
 
   return (
     <>
@@ -460,12 +465,33 @@ export default function RoundTurns({
             ? bodies[latest]().title
             : ""}
       </p>
-      {shown.map((key, index) => (
+      {folds ? (
+        <>
+          {children(true)}
+          {shown.length ? (
+            <Reply mark={false}>
+              <Button
+                type="button"
+                variant="outline"
+                aria-expanded={showSteps}
+                onClick={() => setShowSteps((value) => !value)}
+              >
+                {showSteps ? "Hide the steps" : "How I got these names"}
+                <HugeiconsIcon
+                  icon={ArrowDown01Icon}
+                  className={cn("size-4", showSteps && "rotate-180")}
+                />
+              </Button>
+            </Reply>
+          ) : null}
+        </>
+      ) : null}
+      {(folds && !showSteps ? [] : shown).map((key, index) => (
         <Step
           key={key}
           body={bodies[key]()}
           instant={opened.steps.has(key)}
-          mark={index === 0}
+          mark={!folds && index === 0}
           working={key === "studios" && !studiosDone}
           onWritten={() => markWritten(key)}
         />
@@ -481,7 +507,7 @@ export default function RoundTurns({
         live ? (
           <Reply mark={false}>{live}</Reply>
         ) : null
-      ) : telling ? null : (
+      ) : telling || folds ? null : (
         children(opened.settled)
       )}
     </>

@@ -690,6 +690,9 @@ export type MeStats = {
   searches_limit: number
   checks: number
   credits: number
+  /** All-time, for the first-steps list; older API builds leave them out. */
+  ever_searched?: boolean
+  ever_checked?: boolean
   activity: ActivityDay[]
 }
 

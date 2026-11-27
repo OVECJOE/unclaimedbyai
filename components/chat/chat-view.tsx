@@ -439,7 +439,10 @@ export default function ChatView({
             {notice}
             {showComposer ? (
               <FollowUpComposer
-                changes={quickChanges(header.brief_attributes?.market?.crowded)}
+                changes={quickChanges(
+                  header.brief_attributes?.market?.crowded,
+                  header.query
+                )}
                 draft={draft}
                 onDraft={setDraft}
                 hint={hint()}

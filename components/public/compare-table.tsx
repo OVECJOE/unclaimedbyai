@@ -4,15 +4,36 @@ import { cn } from "@/lib/utils"
 
 type Cell = true | false | string
 
-const COLUMNS = ["Unclaimed by AI", "Name generator", "Domain search", "Trademark search"]
+const COLUMNS = [
+  "Unclaimed by AI",
+  "Name generator",
+  "Domain search",
+  "Trademark search",
+]
 
 const ROWS: { label: string; cells: [Cell, Cell, Cell, Cell] }[] = [
-  { label: "Website address check (.com, .ai, .io, .co)", cells: [true, "sometimes", ".com only", false] },
-  { label: "Social usernames on 5 platforms", cells: [true, false, false, false] },
-  { label: "What AI chatbots already say about it", cells: [true, false, false, false] },
+  {
+    label: "Website address check (.com, .ai, .io, .co)",
+    cells: [true, "sometimes", ".com only", false],
+  },
+  {
+    label: "Social usernames (Instagram as a link)",
+    cells: [true, false, false, false],
+  },
+  { label: "App Store look-alikes", cells: [true, false, false, false] },
+  {
+    label: "What AI chatbots already say about it",
+    cells: [true, false, false, false],
+  },
   { label: "Suggests names from your idea", cells: [true, true, false, false] },
-  { label: "Tells you if a name gets taken", cells: [true, false, false, false] },
-  { label: "Shows where every answer came from", cells: [true, false, "partly", true] },
+  {
+    label: "Tells you if a name gets taken",
+    cells: [true, false, false, false],
+  },
+  {
+    label: "Shows where every answer came from",
+    cells: [true, false, "partly", true],
+  },
   { label: "Price to start", cells: ["Free", "Free", "Free", "$400+"] },
 ]
 
@@ -22,7 +43,10 @@ function Mark({ cell, featured }: { cell: Cell; featured: boolean }) {
       <>
         <HugeiconsIcon
           icon={CheckmarkCircle02Icon}
-          className={cn("mx-auto size-5", featured ? "text-primary" : "text-green-700 dark:text-green-500")}
+          className={cn(
+            "mx-auto size-5",
+            featured ? "text-primary" : "text-green-700 dark:text-green-500"
+          )}
           aria-hidden
         />
         <span className="sr-only">Yes</span>
@@ -40,7 +64,12 @@ function Mark({ cell, featured }: { cell: Cell; featured: boolean }) {
       </>
     )
   return (
-    <span className={cn("font-mono text-xs", featured ? "font-semibold text-primary" : "text-muted-foreground")}>
+    <span
+      className={cn(
+        "font-mono text-xs",
+        featured ? "font-semibold text-primary" : "text-muted-foreground"
+      )}
+    >
       {cell}
     </span>
   )
@@ -53,7 +82,7 @@ function Mark({ cell, featured }: { cell: Cell; featured: boolean }) {
  */
 export default function CompareTable() {
   return (
-    <div className="scroll-fade relative overflow-x-auto border">
+    <div className="relative scroll-fade overflow-x-auto border">
       <table className="w-full min-w-[40rem] border-collapse text-sm">
         <thead>
           <tr className="border-b">

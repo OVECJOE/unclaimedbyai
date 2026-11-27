@@ -46,7 +46,7 @@ export type SearchResultCardProps = {
   id: string
   query: string
   nameCount: number
-  topPick: { name: string; logo: string }
+  topPick: { name: string; logo: string } | null
   namesPreview: { name: string; logo: string }[]
   createdAt: string
   tier?: GradeTier
@@ -80,9 +80,7 @@ export function SearchResultCard({
       router.refresh()
       toast.success("Renamed.")
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "The rename failed."
-      )
+      toast.error(error instanceof Error ? error.message : "The rename failed.")
     } finally {
       setBusy(false)
     }
@@ -114,9 +112,7 @@ export function SearchResultCard({
         },
       })
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "The delete failed."
-      )
+      toast.error(error instanceof Error ? error.message : "The delete failed.")
     } finally {
       setBusy(false)
     }
@@ -141,20 +137,27 @@ export function SearchResultCard({
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <Avatar size="sm">
-                  <AvatarImage src={topPick.logo} alt={topPick.name} />
-                  <AvatarFallback>
-                    <HugeiconsIcon icon={BrandfetchIcon} className="size-4" />
-                  </AvatarFallback>
-                </Avatar>
-                {topPick.name ? (
-                  <p className="text-sm font-medium italic">
-                    <span className="text-primary">{topPick.name}</span> is the
-                    top pick
-                  </p>
+                {topPick ? (
+                  <>
+                    <Avatar size="sm">
+                      <AvatarImage src={topPick.logo} alt={topPick.name} />
+                      <AvatarFallback>
+                        <HugeiconsIcon
+                          icon={BrandfetchIcon}
+                          className="size-4"
+                        />
+                      </AvatarFallback>
+                    </Avatar>
+                    <p className="text-sm font-medium italic">
+                      <span className="text-primary">{topPick.name}</span> is
+                      the top pick
+                    </p>
+                  </>
                 ) : (
                   <p className="text-sm text-muted-foreground italic">
-                    No names yet
+                    {nameCount
+                      ? `${nameCount} ${nameCount === 1 ? "name" : "names"}, none checked yet`
+                      : "No names yet"}
                   </p>
                 )}
                 {tier && <TierBadge tier={tier} />}
@@ -210,9 +213,9 @@ export function SearchResultCard({
             <AlertDialogHeader>
               <AlertDialogTitle>Delete this search?</AlertDialogTitle>
               <AlertDialogDescription>
-                The names it generated stop being reachable, and the month&apos;s
-                search slot it used comes back. Undo sits in the toast for a
-                few seconds after.
+                The names it generated stop being reachable, and the
+                month&apos;s search slot it used comes back. Undo sits in the
+                toast for a few seconds after.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

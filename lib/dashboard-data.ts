@@ -50,9 +50,10 @@ export function toCardProps(item: SearchItem): SearchResultCardProps {
     name,
     logo: diceLogo(name),
   }))
+  // Only a checked name can be the best one.
   const topPick = item.top
     ? { name: item.top.name, logo: diceLogo(item.top.name) }
-    : (preview[0] ?? { name: "", logo: "" })
+    : null
   return {
     id: String(item.id),
     query: item.query,

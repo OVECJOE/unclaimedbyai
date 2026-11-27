@@ -1,6 +1,7 @@
 import { imageSize } from "image-size"
 import { put } from "@vercel/blob"
 import { NextResponse } from "next/server"
+import { blobAuth } from "@/lib/blog/blob"
 import { getCurrentEditor } from "@/lib/blog/session"
 
 const ALLOWED_TYPES = new Set([
@@ -55,6 +56,7 @@ export async function POST(request: Request) {
     access: "private",
     addRandomSuffix: true,
     contentType: file.type,
+    ...blobAuth(),
   })
 
   return NextResponse.json({

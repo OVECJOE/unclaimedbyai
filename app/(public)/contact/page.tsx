@@ -84,7 +84,8 @@ const QUICK_ANSWERS = [
   {
     icon: Clock01Icon,
     question: "Where are my checks?",
-    answer: "Signed-in users find every check under history, newest first.",
+    answer:
+      "Your searches are under History. Names you checked one at a time are on your dashboard.",
     href: "/dashboard/history",
     cta: "Open history",
   },
@@ -227,7 +228,7 @@ export default function ContactPage() {
             eyebrow="Quick answers"
             title="You might not need"
             accent="to write at all."
-            lede="The four questions we get most, answered already."
+            lede="Common questions, answered already."
           />
           <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
             {QUICK_ANSWERS.map((item) => (
@@ -264,7 +265,7 @@ export default function ContactPage() {
           eyebrow="Elsewhere"
           title="Not the"
           accent="writing type?"
-          lede="We post check teardowns and naming wreckage in public."
+          lede="Find us on social media."
         />
         <div className="flex gap-3 sm:justify-center">
           {SOCIALS.map((social) => (

@@ -21,7 +21,7 @@ import {
 export const metadata: Metadata = pageMetadata({
   title: "What happens when you hit check?",
   description:
-    "No black box. Live RDAP domain checks, exact social handle checks, and independent AI association checks across GPT, Claude, and Perplexity, with the receipts for each one.",
+    "No black box. Live RDAP domain checks, social handle checks, App Store look-alikes, and independent AI association checks across ChatGPT, Claude, and Perplexity, with the receipts for each one.",
   path: "/product",
 })
 
@@ -34,15 +34,16 @@ const productJsonLd = {
       name: `${SITE_NAME} name checker`,
       url: `${SITE_URL}/product`,
       description:
-        "No black box, no made-up score. Three real checks for a name: live RDAP domain lookups, exact social handle checks, and independent AI association checks across GPT, Claude, and Perplexity.",
+        "No black box, no made-up score. Four checks for a name: live RDAP domain lookups, social handle checks, App Store look-alikes, and independent AI association checks across ChatGPT, Claude, and Perplexity.",
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Name checker",
       operatingSystem: "Web",
       inLanguage: "en",
       featureList: [
         "Live RDAP domain checks across .com, .ai, .io, and .co",
-        "Exact social handle checks through public APIs",
-        "Independent AI association checks across GPT, Claude, and Perplexity",
+        "Social handle checks, exact on GitHub",
+        "App Store search for the same or a look-alike name",
+        "Independent AI association checks across ChatGPT, Claude, and Perplexity",
       ],
       offers: offersJsonLd,
       provider: { "@id": `${SITE_URL}/#organization` },
@@ -168,12 +169,12 @@ export default async function ProductPage() {
               </>
             }
             accent="“check”?"
-            lede="No black box and no made-up score. Three real checks run while you watch, and each one comes with its receipts."
+            lede="No black box and no made-up score. Four checks run while you watch, and each one comes with its receipts."
           />
 
           <div
             data-field-avoid
-            className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-3"
+            className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
           >
             {PROOF_POINTS.map((point) => (
               <div
@@ -209,7 +210,7 @@ export default async function ProductPage() {
         </div>
       </section>
 
-      {/* The three checks, one chapter each */}
+      {/* The checks, one chapter each */}
       <section className="border-b px-4">
         <div className="mx-auto max-w-7xl divide-y">
           <Chapter
@@ -270,13 +271,21 @@ export default async function ProductPage() {
                         <span className="truncate">{row.handle}</span>
                       </span>
                       <span className="shrink-0 text-xs">
-                        <span className={row.open ? TONE.open : TONE.taken}>
-                          {row.open ? "open" : "taken"}
-                        </span>
-                        <span className="text-muted-foreground"> · </span>
-                        <span className={row.exact ? TONE.open : TONE.warn}>
-                          {row.exact ? "exact" : "best guess"}
-                        </span>
+                        {row.open === null ? (
+                          <span className="text-muted-foreground">
+                            you check
+                          </span>
+                        ) : (
+                          <>
+                            <span className={row.open ? TONE.open : TONE.taken}>
+                              {row.open ? "open" : "taken"}
+                            </span>
+                            <span className="text-muted-foreground"> · </span>
+                            <span className={row.exact ? TONE.open : TONE.warn}>
+                              {row.exact ? "exact" : "best guess"}
+                            </span>
+                          </>
+                        )}
                       </span>
                     </div>
                   ))}
@@ -301,7 +310,7 @@ export default async function ProductPage() {
             title="The check"
             accent="nobody else runs."
             receipt={
-              <Receipt path="ask · gpt · claude · perplexity">
+              <Receipt path="ask · chatgpt · claude · perplexity">
                 <p className="mb-4 text-xs text-muted-foreground">
                   &ldquo;What is Vantis?&rdquo; asked cold, with no hint about
                   your idea.
@@ -339,6 +348,41 @@ export default async function ProductPage() {
               of an average.
             </p>
           </Chapter>
+
+          <Chapter
+            kicker="App Store"
+            title="Already an app"
+            accent="called that?"
+            reverse
+            receipt={
+              <Receipt path="app store · vantis">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="truncate">Vantis</span>
+                    <span className={cn("shrink-0 text-xs", TONE.taken)}>
+                      same name
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="truncate">Vantiz: Budget Planner</span>
+                    <span className={cn("shrink-0 text-xs", TONE.warn)}>
+                      look-alike
+                    </span>
+                  </div>
+                </div>
+              </Receipt>
+            }
+          >
+            <p>
+              We search the US App Store for apps with your name, or one close
+              enough to be mistaken for it, and link each match so you can open
+              it.
+            </p>
+            <p>
+              An app that does a similar job counts against the name. Google
+              Play is not searched.
+            </p>
+          </Chapter>
         </div>
       </section>
 
@@ -349,7 +393,7 @@ export default async function ProductPage() {
             eyebrow="Put together"
             title="One report,"
             accent="scored out of 100."
-            lede="The three readings land on one page with a single score, so you can rank names against each other on the same terms. The evidence for every line stays one click away."
+            lede="The readings land on one page with a single score, so you can rank names against each other on the same terms. The evidence for every line stays one click away."
           />
           <VerdictSpecimen specimens={specimens} />
         </div>

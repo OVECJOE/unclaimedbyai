@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { VolumeMuteIcon } from "@hugeicons/core-free-icons"
+import { VolumeHighIcon, VolumeMuteIcon } from "@hugeicons/core-free-icons"
 import {
   isSoundEnabled,
   playSound,
@@ -43,7 +43,9 @@ export default function SoundToggle({ className }: { className?: string }) {
     <button
       type="button"
       aria-pressed={enabled}
-      aria-label={enabled ? "Mute interface sounds" : "Turn interface sounds on"}
+      aria-label={
+        enabled ? "Mute interface sounds" : "Turn interface sounds on"
+      }
       title={
         enabled
           ? "Sound on. Your interface plays in its own key, unique to you."
@@ -60,7 +62,7 @@ export default function SoundToggle({ className }: { className?: string }) {
         className
       )}
     >
-      {enabled ? (
+      {enabled && playing ? (
         <span
           aria-hidden
           data-playing={playing || undefined}
@@ -71,7 +73,10 @@ export default function SoundToggle({ className }: { className?: string }) {
           <span />
         </span>
       ) : (
-        <HugeiconsIcon icon={VolumeMuteIcon} className="size-4" />
+        <HugeiconsIcon
+          icon={enabled ? VolumeHighIcon : VolumeMuteIcon}
+          className="size-4"
+        />
       )}
     </button>
   )

@@ -101,8 +101,8 @@ export default function Suite({ latest }: { latest: Specimen | null }) {
 
         <GsapReveal stagger={0.08} className="divide-y border-y">
           <Feature
-            title="Get name ideas that are already checked"
-            body="Describe what you're building in a sentence. We suggest names from several angles, keep the strongest, and check every one of them before you see it."
+            title="Get name ideas with a free .com"
+            body="Describe what you're building in a sentence. Three naming studios suggest names, and we only list the ones whose .com we confirmed unregistered. Run the full check on any you like; the first on each is free."
             href="/auth"
             cta="Get name ideas"
           >
@@ -110,7 +110,7 @@ export default function Suite({ latest }: { latest: Specimen | null }) {
               label={
                 shortlist
                   ? `A real search: “${ideas.query}”`
-                  : `Example: “${ideas.query}”`
+                  : `Example, after the full check: “${ideas.query}”`
               }
             >
               <ul className="space-y-1.5">

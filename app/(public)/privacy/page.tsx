@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 })
 
-const UPDATED = "November 14, 2026"
+const UPDATED = "November 27, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
@@ -19,7 +19,7 @@ const summary = [
   "Searches you run without an account can show up on public report pages. Searches you run signed in stay private unless you publish one.",
   "Publishing an idea report is your choice. It shows your idea, your display name and the results, and you can take it down at any time.",
   "We don't sell your data, and there are no advertising trackers.",
-  "You can delete your account and data whenever you like. Email us and we'll do it within 30 days.",
+  "You can delete your account whenever you like, from the Account page. We remove your personal details and hide your history.",
 ]
 
 const sections: LegalSection[] = [
@@ -67,10 +67,6 @@ const sections: LegalSection[] = [
         <li>
           <strong>Technical logs.</strong> Your IP address, browser type, pages
           visited and times, kept for security and fixing bugs.
-        </li>
-        <li>
-          <strong>Waitlist.</strong> Your email, if you joined a waitlist, used
-          only to tell you about the launch.
         </li>
       </ul>
     ),
@@ -128,9 +124,10 @@ const sections: LegalSection[] = [
           is for brand names you&apos;re considering.
         </p>
         <p>
-          Domain checks use public registration records, and handle checks use
-          each platform&apos;s public pages. Those lookups are public by nature,
-          so a registry or platform can see that someone looked a name up.
+          Domain checks use public registration records, handle checks use each
+          platform&apos;s public pages, and app checks search Apple&apos;s App
+          Store for the name. Those lookups are public by nature, so a registry
+          or platform can see that someone looked a name up.
         </p>
       </>
     ),
@@ -291,7 +288,7 @@ const sections: LegalSection[] = [
     id: "retention",
     title: "Keeping and deleting your data",
     plain:
-      "We keep your data while your account is open. Ask us to delete it and we will, within 30 days.",
+      "Delete your account from the Account page at any time. We remove what identifies you, hide your history and keep anonymised records.",
     body: (
       <>
         <p>
@@ -300,10 +297,18 @@ const sections: LegalSection[] = [
           for a limited time for security, then deleted or anonymized.
         </p>
         <p>
-          To delete your account and data, email{" "}
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We&apos;ll do it within 30
-          days. We may need to keep some records, such as payments, where the
-          law requires it.
+          You can delete your account from the Account page. At once, we remove
+          your name, email address, picture and sign-in details, revoke your API
+          keys, stop watch alerts, take your published pages offline and hide
+          your searches and checks.
+        </p>
+        <p>
+          We do not erase the underlying records. Your searches, including the
+          idea descriptions you typed, stay in our database linked to an
+          anonymous account, and we keep purchase records where the law requires
+          it. To have what remains erased, email{" "}
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we&apos;ll do it within 30
+          days.
         </p>
       </>
     ),

@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/terms",
 })
 
-const UPDATED = "November 14, 2026"
+const UPDATED = "November 27, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
@@ -53,9 +53,9 @@ const sections: LegalSection[] = [
       <>
         <p>
           The service suggests names and checks them across domain registries,
-          social platforms and AI models, then scores what it finds. Scores,
-          verdicts and &ldquo;available&rdquo; labels are information to help
-          you decide.
+          social platforms, the App Store and AI models, then scores what it
+          finds. Scores, verdicts and &ldquo;available&rdquo; labels are
+          information to help you decide.
         </p>
         <p>
           They are <strong>not legal advice and not trademark clearance</strong>
@@ -232,10 +232,10 @@ const sections: LegalSection[] = [
     body: (
       <p>
         We depend on outside services to run checks: domain registries, social
-        platforms&apos; public pages, AI model providers, Google sign-in and
-        Stripe. We don&apos;t control their uptime, accuracy or terms. If a
-        registry is down or a platform limits us, the affected checks show as
-        inconclusive instead of being guessed.
+        platforms&apos; public pages, Apple&apos;s App Store, AI model
+        providers, Google sign-in and Stripe. We don&apos;t control their
+        uptime, accuracy or terms. If a registry is down or a platform limits
+        us, the affected checks show as inconclusive instead of being guessed.
       </p>
     ),
   },
@@ -285,10 +285,10 @@ const sections: LegalSection[] = [
       <>
         <p>
           You can stop using the service whenever you like. Deleting your
-          account (email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>) ends these
-          Terms for you, except for the parts that naturally continue, such as
-          money owed, ownership and the limit on liability. It also takes your
-          published idea reports offline.
+          account from the Account page ends these Terms for you, except for the
+          parts that naturally continue, such as money owed, ownership and the
+          limit on liability. It also takes your published idea reports offline.
+          The Privacy Policy says what we remove and what we keep.
         </p>
         <p>
           We may suspend or close accounts that break these Terms or abuse the

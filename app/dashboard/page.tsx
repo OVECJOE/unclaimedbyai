@@ -45,6 +45,9 @@ export default async function DashboardHomePage() {
   if (!user) redirect("/auth")
 
   const isPro = plan?.tier === "pro"
+  const hasActivity = Boolean(
+    stats?.activity.some((day) => day.searches || day.checks)
+  )
   return (
     <section className="px-4 py-10">
       <div className="mx-auto max-w-7xl space-y-8">
@@ -57,7 +60,7 @@ export default async function DashboardHomePage() {
               </span>
             </span>
           }
-          description="Check a name or describe an idea. Everything you've done so far is below."
+          description="Check a name or describe an idea."
           actions={
             !isPro ? (
               <>
@@ -71,68 +74,69 @@ export default async function DashboardHomePage() {
           }
         />
 
-        {stats ? <StatsRow stats={stats} /> : null}
-
-        <OnboardingChecklist
-          searchesUsed={stats?.searches_used ?? 0}
-          checksRun={stats?.checks ?? 0}
-        />
-
-        {/* Two stacked columns, so the short prompter is followed by the
-            activity chart instead of leaving a hole beside the longer
-            list. On phones the wrappers dissolve (contents) and the
-            order classes put the list right after the prompter.
+        {/* The box comes first: it is what people are here to do.
             min-w-0 lets the columns shrink below their content's
             first-paint width on narrow screens. */}
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[1.2fr_1fr] lg:items-start">
-          <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
-            {/* The prompter wears no card: its own bordered box and aura
-                are the surface. It fills the column so its edges line up
-                with the chart below. */}
-            <div className="order-1 min-w-0 [&_form]:max-w-none">
-              <DashboardPrompter />
+          {/* The prompter wears no card: its own bordered box is the
+              surface. */}
+          <div className="min-w-0 [&_form]:max-w-none">
+            <DashboardPrompter />
+          </div>
+          <div className="min-w-0 border bg-card">
+            <div className="flex items-baseline justify-between gap-3 border-b px-5 py-3">
+              <h2 className="font-heading text-xl font-semibold">
+                Names you checked
+              </h2>
+              <Link
+                href="/dashboard/watchlist?tab=browse"
+                className="text-sm text-primary underline"
+              >
+                See all
+              </Link>
             </div>
-            <div data-tour="activity" className="order-3 min-w-0 border p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-heading text-xl font-semibold">
-                  Last 30 days
-                </h2>
+            <RecentChecks items={checked?.items ?? []} />
+          </div>
+        </div>
+
+        <OnboardingChecklist
+          hasSearched={stats?.ever_searched ?? Boolean(stats?.searches_used)}
+          hasChecked={stats?.ever_checked ?? Boolean(stats?.checks)}
+        />
+
+        {stats ? <StatsRow stats={stats} /> : null}
+
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+          <div data-tour="activity" className="min-w-0 border p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-heading text-xl font-semibold">
+                Last 30 days
+              </h2>
+              {hasActivity ? (
                 <p className="text-xs text-muted-foreground">
                   <span className="inline-block size-2 bg-primary align-middle" />{" "}
                   Searches{"  "}
                   <span className="inline-block size-2 bg-[var(--chart-2)] align-middle" />{" "}
                   Checks
                 </p>
-              </div>
-              <div className="mt-4">
-                {stats ? (
-                  <ActivityChart days={stats.activity} />
-                ) : (
-                  <p className="text-sm text-muted-foreground">
-                    Activity could not be loaded.
-                  </p>
-                )}
-              </div>
+              ) : null}
+            </div>
+            <div className="mt-4">
+              {!stats ? (
+                <p className="text-sm text-muted-foreground">
+                  Activity could not be loaded.
+                </p>
+              ) : hasActivity ? (
+                <ActivityChart days={stats.activity} />
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Your searches and checks will be charted here.
+                </p>
+              )}
             </div>
           </div>
-          <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
-            <div className="order-2 min-w-0 border bg-card">
-              <div className="flex items-baseline justify-between gap-3 border-b px-5 py-3">
-                <h2 className="font-heading text-xl font-semibold">
-                  Names you checked
-                </h2>
-                <Link
-                  href="/dashboard/watchlist?tab=browse"
-                  className="text-sm text-primary underline"
-                >
-                  See all
-                </Link>
-              </div>
-              <RecentChecks items={checked?.items ?? []} />
-            </div>
-            <div className="order-4 min-w-0">
-              <DailyNameCard userKey={user.id ? String(user.id) : user.email} />
-            </div>
+          <div className="min-w-0">
+            <DailyNameCard userKey={user.id ? String(user.id) : user.email} />
           </div>
         </div>
       </div>

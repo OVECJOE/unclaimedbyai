@@ -28,7 +28,7 @@ export const SOCIAL_HANDLES = [
   {
     icon: InstagramIcon,
     handle: "instagram.com/vantis",
-    open: true,
+    open: null,
     exact: false,
   },
 ]
@@ -95,7 +95,7 @@ export const FAQS: {
     id: "what-is-unclaimedbyai",
     question: "What is UnclaimedbyAI, exactly?",
     answer:
-      "A naming studio for the age of AI. Describe what you are building and it suggests a shortlist of names, then checks them across domains, social handles, and what ChatGPT, Claude and Perplexity already associate with each name. You can also skip generation and check a name you already have. Generate, check, watch: one place, from blank page to claimed name.",
+      "A naming studio for the age of AI. Describe what you are building and it suggests a shortlist of names, listing only names whose .com is unregistered. Run the full check on any of them: domains, social handles, App Store apps, and what ChatGPT, Claude and Perplexity already associate with the name. You can also skip generation and check a name you already have. Generate, check, watch: one place, from blank page to claimed name.",
     body: (
       <FaqAnswer lead="A naming studio for the age of AI. One place, from a blank page to a claimed name.">
         <p className="text-base leading-7">
@@ -112,7 +112,7 @@ export const FAQS: {
             ],
             [
               "Check",
-              "check the shortlist live: domains by RDAP, handles on five platforms, and what three AI models already believe the name means",
+              "run the full check on any name: domains by RDAP, social handles, App Store apps, and what three AI models already believe the name means",
             ],
             [
               "Watch",
@@ -122,8 +122,8 @@ export const FAQS: {
         />
         <p className="text-base leading-7">
           Already have a name in mind? Skip the generator entirely. The{" "}
-          <strong>Name mode</strong> runs the same three checks on one exact
-          name and hands you a shareable results page.
+          <strong>Name mode</strong> runs the same checks on one exact name and
+          hands you a shareable results page.
         </p>
       </FaqAnswer>
     ),
@@ -132,9 +132,9 @@ export const FAQS: {
     id: "what-does-unclaimedbyai-check-when-i-enter-a-name",
     question: "What does UnclaimedbyAI check when I enter a name?",
     answer:
-      "It runs three checks together. It looks up whether the matching domain is registered on .com, .ai, .io and .co, it checks whether the same handle is free on GitHub, X, TikTok and YouTube with a link to check Instagram yourself, and it asks ChatGPT, Claude and Perplexity whether they already associate the name with an existing company or product. Each result comes with the evidence behind it, so you can judge the risk yourself.",
+      "It runs four checks together. It looks up whether the matching domain is registered on .com, .ai, .io and .co, it checks whether the same handle is free on GitHub, X, TikTok and YouTube with a link to check Instagram yourself, it searches the US App Store for the same or a look-alike name, and it asks ChatGPT, Claude and Perplexity whether they already associate the name with an existing company or product. Each result comes with the evidence behind it, so you can judge the risk yourself.",
     body: (
-      <FaqAnswer lead="Three checks, run together, in front of you. Not a score pulled out of a black box.">
+      <FaqAnswer lead="Four checks, run together, in front of you. Not a score pulled out of a black box.">
         <FaqPoints
           points={[
             [
@@ -148,6 +148,10 @@ export const FAQS: {
             [
               "AI associations",
               "what ChatGPT, Claude and Perplexity already believe the name means, asked independently, with no hint about your idea",
+            ],
+            [
+              "App Store",
+              "apps in the US store with the same or a look-alike name",
             ],
           ]}
         />
@@ -331,9 +335,9 @@ export const FAQS: {
       <FaqAnswer lead="We don't sell domains, so no. What we do is tell you it's open, then hand you a registrar that does.">
         <p className="text-base leading-7">
           A domain check and a domain purchase are two different businesses.
-          Ours is the check: live RDAP lookups, five platforms of handles, three
-          AI models, all in front of you with the receipts. The purchase is a
-          registrar&apos;s job, and it should stay that way.
+          Ours is the check: live RDAP lookups, social handles, App Store apps,
+          three AI models, all in front of you with the receipts. The purchase
+          is a registrar&apos;s job, and it should stay that way.
         </p>
         <p className="text-base leading-7">
           So when a name comes back open, we hand you a link to{" "}
@@ -366,7 +370,7 @@ export const FAQS: {
             ],
             [
               "Only one extension or one handle conflicts",
-              "a variation or another extension may be enough, and each variation goes through the same three checks in under a minute",
+              "a variation or another extension may be enough, and each variation goes through the same checks in under a minute",
             ],
             [
               "Sitting dormant with no use",
@@ -381,12 +385,12 @@ export const FAQS: {
     id: "can-i-check-name-i-already-have-in-mind",
     question: "Can I check a name I already have in mind?",
     answer:
-      "Yes. Switch the prompter from Idea to Name, type the exact name, and it goes through the same three checks without the generation step, landing on a shareable results page. This is useful when you are comparing a shortlist from a co-founder, deciding between a rebrand and your current name, or testing a name someone suggested before you spend money on it.",
+      "Yes. Switch the prompter from Idea to Name, type the exact name, and it goes through the same checks without the generation step, landing on a shareable results page. This is useful when you are comparing a shortlist from a co-founder, deciding between a rebrand and your current name, or testing a name someone suggested before you spend money on it.",
     body: (
       <FaqAnswer lead="Yes, and you never have to generate anything to do it.">
         <p className="text-base leading-7">
           Switch the prompter from <strong>Idea</strong> to{" "}
-          <strong>Name</strong>, type the exact name, and it runs the same three
+          <strong>Name</strong>, type the exact name, and it runs the same
           checks without the generation step, landing on a results page you can
           share with whoever is arguing with you about this.
         </p>
@@ -423,13 +427,13 @@ export const FAQS: {
     id: "what-kinds-of-names-can-i-check",
     question: "What kinds of names can I check?",
     answer:
-      "Anything you plan to put in front of customers, including a company name, a product, a feature, a service, a newsletter or content series, a marketing campaign or an internal process. The checks are the same for each, and the category you pick helps the AI association check judge whether a similar name is a real conflict in your space.",
+      "Anything you plan to put in front of customers, including a company name, a product, a feature, a service, a newsletter or content series, a marketing campaign or an internal process. The checks are the same for each.",
   },
   {
     id: "why-would-i-check-the-same-name-more-than-once",
     question: "Why would I check the same name more than once?",
     answer:
-      "Domains get registered and handles get claimed every day, so a result that was clear last week may have changed by the time you are ready to commit. Running a final check just before you register the domain or announce the name gives you fresh results from every source, and a re-check repeats all three checks from scratch.",
+      "Domains get registered and handles get claimed every day, so a result that was clear last week may have changed by the time you are ready to commit. Running a final check just before you register the domain or announce the name gives you fresh results from every source, and a re-check repeats every check from scratch.",
   },
   {
     id: "how-does-idea-generation-actually-work",
@@ -575,7 +579,7 @@ export const FAQS: {
     id: "how-many-names-can-a-search-check",
     question: "How many names can a search check?",
     answer:
-      "A search carries a shortlist of generated names, and the check all action runs the same three checks against every unchecked name in the shortlist. Names that already carry a verdict are skipped, and each pending job reports its own progress.",
+      "A search carries a shortlist of generated names, and the check all action runs the same checks against every unchecked name in the shortlist. Names that already carry a verdict are skipped, and each pending job reports its own progress.",
   },
   {
     id: "how-does-ai-name-check-score-a-name",
@@ -621,16 +625,23 @@ export const PROOF_POINTS = [
   },
   {
     label: "Handles",
-    value: "5",
-    caption: "platforms checked live, GitHub verified exactly",
-    chips: ["GitHub", "X", "Instagram", "TikTok", "YouTube"],
+    value: "4",
+    caption: "platforms checked, plus an Instagram link",
+    chips: ["GitHub", "X", "TikTok", "YouTube"],
     live: false,
   },
   {
     label: "AI models",
     value: "3",
     caption: "models asked, independently, no hints",
-    chips: ["GPT", "Claude", "Perplexity"],
+    chips: ["ChatGPT", "Claude", "Perplexity"],
+    live: false,
+  },
+  {
+    label: "Apps",
+    value: "1",
+    caption: "app store searched for the same or a look-alike name",
+    chips: ["US App Store"],
     live: false,
   },
 ]

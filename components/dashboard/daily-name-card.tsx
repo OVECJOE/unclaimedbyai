@@ -15,7 +15,10 @@ function hashSeed(seed: string): number {
   return h >>> 0
 }
 
-function pickDaily(items: PublicSearchStripItem[], seed: string): PublicSearchStripItem | null {
+function pickDaily(
+  items: PublicSearchStripItem[],
+  seed: string
+): PublicSearchStripItem | null {
   if (items.length === 0) return null
   const candidates = items.filter((item) => item.top_score >= 60)
   const pool = candidates.length > 0 ? candidates : items
@@ -55,25 +58,11 @@ export default function DailyNameCard({ userKey }: { userKey: string }) {
   }, [])
 
   if (items === null) {
-    return <div className="h-36 skeleton skeleton-faint border" />
+    return <div className="skeleton skeleton-faint h-36 border" />
   }
 
-  if (!picked) {
-    return (
-      <div className="border p-5">
-        <p className="text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
-          Daily name
-        </p>
-        <p className="mt-2 font-heading text-xl font-semibold">
-          No daily name yet
-        </p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Each day we feature one strong name from people&apos;s public
-          searches. Check back tomorrow.
-        </p>
-      </div>
-    )
-  }
+  // Nothing to feature yet: an empty card would only take up room.
+  if (!picked) return null
 
   return (
     <div className="border p-5">

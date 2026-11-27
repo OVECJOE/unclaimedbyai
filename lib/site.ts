@@ -34,6 +34,7 @@ export function creditPackBenefits(credits: number): string[] {
     `${credits} credits, yours until spent`,
     "Run a search for 2 credits",
     "Re-check a name for 1 credit",
+    "An extra round of names for 1 credit",
   ]
 }
 
@@ -43,6 +44,7 @@ export function proBenefits(limits: {
 }): string[] {
   return [
     `${limits.max_searches} searches a month`,
+    "2 free new rounds on each search, then 1 credit",
     `${limits.max_checks_per_name} checks per name, so availability stays fresh`,
     "Watchlist, so a name you love gets re-checked for you",
   ]
@@ -73,7 +75,7 @@ const planSummary = PLANS.map(
   (plan) => `${plan.credits} for ${formatPrice(plan.amount)}`
 )
 
-export const PRICING_DESCRIPTION = `Start free with ${FREE_SEARCHES} searches a month and a free first check on every name. Buy credits to run extra searches and re-check names: ${planSummary
+export const PRICING_DESCRIPTION = `Start free with ${FREE_SEARCHES} searches a month and a free first check on every name. Buy credits for extra searches, re-checks and new rounds: ${planSummary
   .slice(0, -1)
   .join(", ")}, or ${planSummary[planSummary.length - 1]}.`
 
@@ -156,7 +158,7 @@ export const homeJsonLd = {
   "@id": `${SITE_URL}/#webapp`,
   name: SITE_NAME,
   url: SITE_URL,
-  description: `A name checker for founders and creators. Every name gets screened against live .com registration, social handles, and AI associations across GPT, Claude, and Perplexity before you register, and every check comes back with its receipts. If you don't have a name yet, three naming studios generate names from your brief, an editor keeps the strongest ones, and every survivor gets the same screening. You get ${FREE_SEARCHES} free searches, and the first check on every name is free.`,
+  description: `A name checker for founders and creators. Check a name against live .com registration, social handles, App Store apps, and AI associations across ChatGPT, Claude, and Perplexity before you register, and every check comes back with its receipts. If you don't have a name yet, three naming studios generate names from your brief, an editor ranks them, and every name listed has a free .com. You get ${FREE_SEARCHES} free searches, and the first check on every name is free.`,
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Name checker",
   operatingSystem: "Web",

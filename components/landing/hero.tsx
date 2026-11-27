@@ -35,10 +35,11 @@ export default function Hero({
             data-field-avoid
             className="max-w-2xl text-lg text-pretty text-muted-foreground sm:mx-auto"
           >
-            Type a name and we check the website address, the social media
-            usernames, and what ChatGPT, Claude and Perplexity already think it
-            means. No name yet? Describe your idea and we&apos;ll suggest some,
-            then check each one the same way.
+            Type a name and we check the website address, social media
+            usernames, App Store apps, and what ChatGPT, Claude and Perplexity
+            already think it means. No name yet? Describe your idea and
+            we&apos;ll suggest names with a free .com, ready for the same
+            checks.
           </p>
         </div>
 

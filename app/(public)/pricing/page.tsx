@@ -168,6 +168,7 @@ export default async function PricingPage() {
       benefits: [
         "First check on every name stays free",
         `${FREE_SEARCHES} searches a month`,
+        "2 free new rounds of names on each search",
       ],
       cta: signedIn ? "Open your dashboard" : "Start free",
       href: signedIn ? "/dashboard" : "/auth",

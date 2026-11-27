@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { CheckmarkCircle01Icon, CircleIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
@@ -19,11 +18,11 @@ type SetupStep = {
  * everything is done, so existing power users never see a nag.
  */
 export default function OnboardingChecklist({
-  searchesUsed,
-  checksRun,
+  hasSearched,
+  hasChecked,
 }: {
-  searchesUsed: number
-  checksRun: number
+  hasSearched: boolean
+  hasChecked: boolean
 }) {
   const steps: SetupStep[] = [
     {
@@ -31,20 +30,20 @@ export default function OnboardingChecklist({
       title: "Create your account",
       done: true,
       href: "/dashboard",
-      cta: "Done",
+      cta: "",
     },
     {
       id: "search",
       title: "Run your first search",
-      done: searchesUsed > 0,
-      href: "/",
+      done: hasSearched,
+      href: "/dashboard?mode=idea",
       cta: "Start a search",
     },
     {
       id: "check",
       title: "Check one exact name",
-      done: checksRun > 0,
-      href: "/",
+      done: hasChecked,
+      href: "/dashboard?mode=name",
       cta: "Check a name",
     },
   ]
@@ -99,11 +98,11 @@ export default function OnboardingChecklist({
               </span>
             </div>
             {step.done ? (
-              <span className="text-xs text-muted-foreground">{step.cta}</span>
+              <span className="text-xs text-muted-foreground">Done</span>
             ) : (
-              <Link href={step.href} className="text-xs text-primary underline">
+              <a href={step.href} className="text-xs text-primary underline">
                 {step.cta}
-              </Link>
+              </a>
             )}
           </li>
         ))}

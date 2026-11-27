@@ -4,10 +4,18 @@ import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons"
 import GsapReveal from "@/components/about/gsap-reveal"
 import { SectionHeader } from "@/components/public/section-header"
 import { Button } from "@/components/ui/button"
-import { FREE_SEARCHES, PLANS, PRO_LIMITS, PRO_PRICE, formatPrice } from "@/lib/site"
+import {
+  FREE_SEARCHES,
+  PLANS,
+  PRO_LIMITS,
+  PRO_PRICE,
+  formatPrice,
+} from "@/lib/site"
 import { cn } from "@/lib/utils"
 
-const cheapestCredit = Math.min(...PLANS.map((plan) => plan.amount / plan.credits))
+const cheapestCredit = Math.min(
+  ...PLANS.map((plan) => plan.amount / plan.credits)
+)
 
 const TIERS = [
   {
@@ -17,6 +25,7 @@ const TIERS = [
     lines: [
       "First check on every name, free",
       `${FREE_SEARCHES} searches a month`,
+      "2 free new rounds per search",
     ],
     cta: "Start free",
     href: "/auth",
@@ -39,7 +48,11 @@ const TIERS = [
     name: "Credits",
     price: `from ${formatPrice(cheapestCredit)}`,
     cadence: "per credit, never expire",
-    lines: ["Re-check a name: 1 credit", "Extra search: 2 credits"],
+    lines: [
+      "Re-check a name: 1 credit",
+      "Extra round of names: 1 credit",
+      "Extra search: 2 credits",
+    ],
     cta: "See packs",
     href: "/pricing#credits",
     featured: false,
@@ -55,7 +68,7 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
           eyebrow="What it costs"
           title="Free where it matters."
           accent="Cheap where it goes deep."
-          lede="Checking a name the first time never costs anything. You only pay when you want more searches, re-checks, or someone keeping watch."
+          lede="Checking a name the first time never costs anything. You only pay when you want more searches, re-checks, new rounds, or someone keeping watch."
         />
 
         <GsapReveal
@@ -72,7 +85,10 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
               )}
             >
               {tier.featured ? (
-                <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-primary" />
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-1 bg-primary"
+                />
               ) : null}
               <div className="flex items-center justify-between">
                 <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
@@ -85,8 +101,12 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
                 ) : null}
               </div>
               <div>
-                <p className="font-heading text-5xl leading-none">{tier.price}</p>
-                <p className="mt-2 font-mono text-xs text-muted-foreground">{tier.cadence}</p>
+                <p className="font-heading text-5xl leading-none">
+                  {tier.price}
+                </p>
+                <p className="mt-2 font-mono text-xs text-muted-foreground">
+                  {tier.cadence}
+                </p>
               </div>
               <ul className="flex-1 space-y-2.5 text-sm">
                 {tier.lines.map((line) => (
@@ -105,8 +125,14 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
                 variant={tier.featured ? "default" : "outline"}
                 className="w-full"
               >
-                <Link href={tier.name === "Free" && signedIn ? "/dashboard" : tier.href}>
-                  {tier.name === "Free" && signedIn ? "Open dashboard" : tier.cta}
+                <Link
+                  href={
+                    tier.name === "Free" && signedIn ? "/dashboard" : tier.href
+                  }
+                >
+                  {tier.name === "Free" && signedIn
+                    ? "Open dashboard"
+                    : tier.cta}
                 </Link>
               </Button>
             </article>

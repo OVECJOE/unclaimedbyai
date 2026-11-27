@@ -113,7 +113,7 @@ const NUMBERS = [
     value: 401.6,
     decimals: 1,
     suffix: "M",
-    caption: "names already parked across every TLD",
+    caption: "names already registered across every TLD",
   },
   {
     label: "Name disputes, 2025",
@@ -183,8 +183,8 @@ export default function AboutPage() {
             <SectionHeader
               align="start"
               eyebrow="The story"
-              title="Arithmetic on"
-              accent="a moving train."
+              title="Three tabs,"
+              accent="no clear answer."
             />
           </div>
           <div className="space-y-6 text-lg leading-8 sm:text-xl sm:leading-9">
@@ -198,14 +198,15 @@ export default function AboutPage() {
               third check, the AI one, was the one that mattered most and
               existed nowhere. Domain tools told us about domains. Handle tools
               told us about handles. Nothing told us whether the name already{" "}
-              <em>meant</em> something to the models a billion people ask every
-              day.
+              <em>meant</em> something to the models 900 million people ask
+              every day.
             </p>
             <p className="text-muted-foreground">
-              So that&apos;s the whole company, really: three checks in one
-              pass, run live, labeled honestly, priced like a one-time problem.
-              Generate the names, see what&apos;s actually free, and claim yours
-              before someone&apos;s chatbot already has it.
+              So that&apos;s the whole company, really: the checks in one pass,
+              run live, labeled honestly, free for a first look, with credits or
+              a monthly plan when you need more. Generate the names, see
+              what&apos;s actually free, and claim yours before someone&apos;s
+              chatbot already has it.
             </p>
           </div>
         </GsapReveal>

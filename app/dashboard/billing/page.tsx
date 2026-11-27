@@ -128,29 +128,16 @@ export default async function BillingPage({
             </div>
           ) : null}
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="border p-5">
-              <p className="text-sm text-muted-foreground">Credits</p>
-              <p className="font-heading text-4xl font-semibold">
-                {user.credits}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {user.credits > 0
-                  ? `Enough for ${user.credits} re-checks or ${Math.floor(user.credits / 2)} extra searches.`
-                  : "A re-check or a new round costs 1 credit and an extra search 2."}
-              </p>
-            </div>
-            <div className="border p-5">
-              <p className="text-sm text-muted-foreground">
-                Searches left this month
-              </p>
-              <p className="font-heading text-4xl font-semibold">
-                {plan ? Math.max(0, plan.max_searches - plan.used_searches) : 0}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Refills on the first of the month.
-              </p>
-            </div>
+          <div className="border p-5">
+            <p className="text-sm text-muted-foreground">Credits</p>
+            <p className="font-heading text-4xl font-semibold">
+              {user.credits}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {user.credits > 0
+                ? `Enough for ${user.credits} re-checks or ${Math.floor(user.credits / 2)} extra searches.`
+                : "A re-check or a new round costs 1 credit and an extra search 2."}
+            </p>
           </div>
 
           {!isPro && plan ? (

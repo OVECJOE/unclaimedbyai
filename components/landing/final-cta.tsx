@@ -22,13 +22,15 @@ export default function FinalCta({
       <div className="mx-auto max-w-4xl space-y-8 sm:text-center">
         <h2
           data-field-avoid
-          className="font-heading text-5xl leading-[0.98] tracking-tight text-balance md:text-6xl">
-          Claim it before someone&apos;s{" "}
-          <span className="text-primary">chatbot already has.</span>
+          className="font-heading text-5xl leading-[0.98] tracking-tight text-balance md:text-6xl"
+        >
+          Got a name in mind?{" "}
+          <span className="text-primary">See who else does.</span>
         </h2>
         <p
           data-field-avoid
-          className="max-w-xl text-lg text-muted-foreground sm:mx-auto">
+          className="max-w-xl text-lg text-muted-foreground sm:mx-auto"
+        >
           The first check on every name is free. It takes less than a minute,
           and you don&apos;t need an account.
         </p>

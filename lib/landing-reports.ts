@@ -23,6 +23,7 @@ export type RowKind =
   | "chatgpt"
   | "claude"
   | "perplexity"
+  | "app"
 
 export type Row = { kind: RowKind; label: string; value: string; tone: Tone }
 
@@ -34,6 +35,7 @@ export type Specimen = {
   domains: Row[]
   handles: Row[]
   ai: Row[]
+  apps: Row[]
   /** Set on real checks only: the idea it came from, and its report. */
   query?: string
   href?: string
@@ -58,6 +60,8 @@ const PLATFORMS: { platform: string; kind: RowKind; label: string }[] = [
   { platform: "tiktok", kind: "tiktok", label: "TikTok" },
   { platform: "youtube", kind: "youtube", label: "YouTube" },
 ]
+
+const INSTAGRAM = { value: "you check", tone: "muted" as const }
 
 function status(value: string): { value: string; tone: Tone } {
   if (value === "available") return { value: "free", tone: "open" }
@@ -101,8 +105,23 @@ export function reportToSpecimen(
 
   const handles = PLATFORMS.flatMap(({ platform, kind, label }) => {
     const row = report.socials.find((social) => social.platform === platform)
-    return row ? [{ kind, label, ...status(row.status) }] : []
+    if (!row) return []
+    // Instagram answers no automated check, so the reader opens it.
+    if (platform === "instagram") return [{ kind, label, ...INSTAGRAM }]
+    return [{ kind, label, ...status(row.status) }]
   })
+
+  const found = report.apps?.status === "ok" ? report.apps.matches : null
+  const apps: Row[] = !found
+    ? [{ kind: "app", label: "Apps", value: "not checked", tone: "muted" }]
+    : found.length === 0
+      ? [{ kind: "app", label: "Apps", value: "none found", tone: "open" }]
+      : found.slice(0, 3).map((match) => ({
+          kind: "app" as const,
+          label: shorten(match.title, 20),
+          value: match.match === "exact" ? "same name" : "look-alike",
+          tone: match.related ? ("taken" as const) : ("warn" as const),
+        }))
 
   const ai = report.ai.map((answer) => {
     const bot = chatbot(answer.model)
@@ -131,6 +150,7 @@ export function reportToSpecimen(
     domains,
     handles,
     ai,
+    apps,
     query,
     href: `/searches/${nameToSlug(name)}`,
     checkedAt: report.created_at,
@@ -210,13 +230,22 @@ const handleRows = (free: boolean[]): Row[] =>
   PLATFORMS.map(({ kind, label }, index) => ({
     kind,
     label,
-    value: free[index] ? "free" : "taken",
-    tone: free[index] ? "open" : "taken",
+    ...(kind === "instagram"
+      ? INSTAGRAM
+      : status(free[index] ? "available" : "taken")),
   }))
+
+const appRows = (found: [string, string, Tone][]): Row[] =>
+  found.map(([label, value, tone]) => ({ kind: "app", label, value, tone }))
 
 const aiRows = (answers: [string, Tone][]): Row[] =>
   (["ChatGPT", "Claude", "Perplexity"] as const).map((label, index) => ({
-    kind: label === "ChatGPT" ? "chatgpt" : label === "Claude" ? "claude" : "perplexity",
+    kind:
+      label === "ChatGPT"
+        ? "chatgpt"
+        : label === "Claude"
+          ? "claude"
+          : "perplexity",
     label,
     value: answers[index][0],
     tone: answers[index][1],
@@ -239,6 +268,7 @@ export const EXAMPLE_SPECIMENS: Specimen[] = [
       ["nothing known", "open"],
       ["nothing known", "open"],
     ]),
+    apps: appRows([["Apps", "none found", "open"]]),
   },
   {
     name: "Nexuare",
@@ -252,6 +282,7 @@ export const EXAMPLE_SPECIMENS: Specimen[] = [
       ["a common word", "warn"],
       ["nothing known", "open"],
     ]),
+    apps: appRows([["Apps", "none found", "open"]]),
   },
   {
     name: "Lumivo",
@@ -265,6 +296,7 @@ export const EXAMPLE_SPECIMENS: Specimen[] = [
       ["a skincare line", "taken"],
       ["nothing known", "open"],
     ]),
+    apps: appRows([["Lumivo Home", "look-alike", "warn"]]),
   },
   {
     name: "Brightly",
@@ -278,5 +310,6 @@ export const EXAMPLE_SPECIMENS: Specimen[] = [
       ["a software company", "taken"],
       ["several companies", "taken"],
     ]),
+    apps: appRows([["Brightly", "same name", "taken"]]),
   },
 ]
