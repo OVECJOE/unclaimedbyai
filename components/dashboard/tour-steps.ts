@@ -33,7 +33,7 @@ function homeSteps(navigate: Navigate): DriveStep[] {
       popover: {
         title: "Start with a brief",
         description:
-          "Describe what you are building and press Generate. You watch three naming studios and an editor work, step by step, then ask for changes if you want. Name mode checks one exact name instead.",
+          "Describe what you are building and press Generate: three naming studios and an editor turn it into scored name candidates. Name mode checks one exact name instead.",
         side: "bottom",
         align: "center",
       },
