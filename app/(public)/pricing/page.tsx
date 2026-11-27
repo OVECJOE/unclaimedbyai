@@ -101,9 +101,26 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const COSTS = [
-  { action: "First check on any name", credits: "Free", note: "Every plan, within daily fair use" },
-  { action: "Re-check a name", credits: "1", note: "Availability is what changes" },
-  { action: "Search past your allowance", credits: "2", note: "A generated, checked shortlist" },
+  {
+    action: "First check on any name",
+    credits: "Free",
+    note: "Every plan, within daily fair use",
+  },
+  {
+    action: "Re-check a name",
+    credits: "1",
+    note: "Availability is what changes",
+  },
+  {
+    action: "New round of names",
+    credits: "1",
+    note: "After 2 free on each search",
+  },
+  {
+    action: "Search past your allowance",
+    credits: "2",
+    note: "A generated, checked shortlist",
+  },
 ]
 
 function Benefit({ children }: { children: React.ReactNode }) {
@@ -249,14 +266,17 @@ export default async function PricingPage() {
             className="text-center text-sm text-muted-foreground"
           >
             Pro bills monthly and cancels from Billing; the plan stays active
-            until the period ends. Credits never expire, on any plan. Free
-            first checks have a daily fair-use limit, higher on Pro.
+            until the period ends. Credits never expire, on any plan. Free first
+            checks have a daily fair-use limit, higher on Pro.
           </p>
         </div>
       </section>
 
       {/* Credit packs */}
-      <section id="credits" className="scroll-mt-20 border-b px-4 py-20 md:py-28">
+      <section
+        id="credits"
+        className="scroll-mt-20 border-b px-4 py-20 md:py-28"
+      >
         <div className="mx-auto max-w-7xl space-y-12">
           <SectionHeader
             eyebrow="Credits"
@@ -300,7 +320,9 @@ export default async function PricingPage() {
                       </p>
                     </div>
                     <ul className="flex-1 space-y-2 border-t pt-5 text-sm">
-                      <Benefit>{pack.credits} credits, yours until spent</Benefit>
+                      <Benefit>
+                        {pack.credits} credits, yours until spent
+                      </Benefit>
                       <Benefit>
                         Up to {pack.credits} re-checks, or{" "}
                         {Math.floor(pack.credits / 2)} extra searches
@@ -312,7 +334,12 @@ export default async function PricingPage() {
                         label={`Buy ${pack.title}`}
                       />
                     ) : (
-                      <Button asChild size="lg" variant="outline" className="w-full">
+                      <Button
+                        asChild
+                        size="lg"
+                        variant="outline"
+                        className="w-full"
+                      >
                         <Link href={`/auth?plan=${pack.slug}`}>
                           Get {pack.title}
                         </Link>
@@ -334,13 +361,22 @@ export default async function PricingPage() {
               <caption className="sr-only">What a credit buys</caption>
               <thead>
                 <tr className="border-b bg-sidebar">
-                  <th scope="col" className="p-4 text-start font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                  <th
+                    scope="col"
+                    className="p-4 text-start font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase"
+                  >
                     Action
                   </th>
-                  <th scope="col" className="p-4 text-start font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                  <th
+                    scope="col"
+                    className="p-4 text-start font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase"
+                  >
                     Credits
                   </th>
-                  <th scope="col" className="p-4 text-start font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                  <th
+                    scope="col"
+                    className="p-4 text-start font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase"
+                  >
                     Why
                   </th>
                 </tr>
