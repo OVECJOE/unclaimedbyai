@@ -12,7 +12,11 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { formatDateTime } from "@/lib/utils"
-import { DotIcon } from "@hugeicons/core-free-icons"
+import {
+  Alert02Icon,
+  DotIcon,
+  SquareLock02Icon,
+} from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Button } from "@/components/ui/button"
 import GradingDistribution from "@/components/dashboard/grading-distribution"
@@ -44,6 +48,8 @@ import { toNameResultFromPayload } from "@/lib/result-mappers"
 // 5 sharpening, 15-45 studios finishing one by one, 55 screening plus
 // judge scoring, 70+ top-up rounds, 95 wrapping up.
 const POLL_MS = 1500
+// How often a lost connection is tried again.
+const RETRY_MS = 8000
 
 // The stream sends exactly the snapshot the three poll endpoints
 // return — one frame per change instead of three requests per tick.
@@ -243,6 +249,8 @@ export default function LiveSearch({
     ])
     if (signal?.aborted || refreshSeqRef.current !== seq) return false
     failuresRef.current = 0
+    setPaused(false)
+    setExpired(false)
     setHeader(nextHeader)
     setSummary(nextSummary)
     setItems(nextResults.items)
@@ -258,6 +266,9 @@ export default function LiveSearch({
     if (!active || paused) return
     const controller = new AbortController()
     timerRef.current = setInterval(() => {
+      // A phone drops requests from a page that is out of sight; that is
+      // not a lost connection.
+      if (document.hidden) return
       // The stream is live and feeding us snapshots; polling is the
       // fallback, not the default.
       if (streamingRef.current) return
@@ -273,7 +284,6 @@ export default function LiveSearch({
         if (failuresRef.current >= 3) {
           if (timerRef.current) clearInterval(timerRef.current)
           setPaused(true)
-          toastApiError(error, "Live updates paused. Refresh the page.")
         }
       })
     }, POLL_MS)
@@ -283,6 +293,29 @@ export default function LiveSearch({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, paused, searchId, sid, filters])
+
+  // A lost connection mends itself: try again on a timer, and at once
+  // when the network returns or the page is looked at again.
+  useEffect(() => {
+    if (!paused || expired) return
+    const controller = new AbortController()
+    const retry = () => {
+      if (document.hidden) return
+      refresh(controller.signal).catch((error) => {
+        if (error instanceof ApiError && error.status === 401) setExpired(true)
+      })
+    }
+    const timer = setInterval(retry, RETRY_MS)
+    window.addEventListener("online", retry)
+    document.addEventListener("visibilitychange", retry)
+    return () => {
+      controller.abort()
+      clearInterval(timer)
+      window.removeEventListener("online", retry)
+      document.removeEventListener("visibilitychange", retry)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paused, expired, searchId, sid, filters])
 
   // Live results ride a single server-sent-events connection while the
   // run is active: one request narrates the whole settle instead of a
@@ -344,32 +377,43 @@ export default function LiveSearch({
         names={items.map((item) => ({ id: item.id, name: item.name }))}
       />
     ) : null
+  // It floats over the conversation, so it needs a solid background.
   const pausedNotice = paused ? (
-    <div
-      role="alert"
-      className="flex flex-wrap items-center justify-between gap-3 border border-destructive/40 bg-destructive/5 p-3 text-sm"
-    >
-      <span>
-        {expired
-          ? "Your session ended. Sign in again to keep this search live — nothing below has changed."
-          : "Live updates paused — we lost the connection. What you see is the last loaded snapshot."}
-      </span>
-      {expired ? (
-        <Button size="sm" asChild>
-          <Link href="/auth">Sign in</Link>
-        </Button>
-      ) : (
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            failuresRef.current = 0
-            setPaused(false)
-          }}
-        >
-          Resume updates
-        </Button>
-      )}
+    <div role="alert" className="bg-background shadow-lg">
+      <div className="flex items-center gap-3 border border-destructive bg-destructive/15 p-3 text-sm">
+        <HugeiconsIcon
+          icon={expired ? SquareLock02Icon : Alert02Icon}
+          className="size-5 shrink-0 text-destructive"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="font-medium">
+            {expired ? "You were signed out" : "Connection lost"}
+          </p>
+          <p className="text-muted-foreground">
+            {expired
+              ? "Sign in to keep this search up to date."
+              : "Trying again. This page may be out of date."}
+          </p>
+        </div>
+        {expired ? (
+          <Button size="sm" className="shrink-0" asChild>
+            <Link href="/auth">Sign in</Link>
+          </Button>
+        ) : (
+          <Button
+            size="sm"
+            variant="outline"
+            className="shrink-0 border-foreground/30"
+            onClick={() => {
+              refresh().catch((error) => {
+                toastApiError(error, "Still no connection.")
+              })
+            }}
+          >
+            Retry
+          </Button>
+        )}
+      </div>
     </div>
   ) : null
   const shortage = (
