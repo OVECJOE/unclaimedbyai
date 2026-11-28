@@ -3,7 +3,6 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import GsapReveal from "@/components/about/gsap-reveal"
 import { SectionHeader, TONE } from "@/components/public/section-header"
-import type { Specimen } from "@/lib/landing-reports"
 import { cn } from "@/lib/utils"
 
 function scoreTone(score: number): string {
@@ -78,16 +77,11 @@ const EXAMPLE_SHORTLIST = {
 /**
  * What else the product does once the first check is done. Two
  * plain rows, each a sentence and a picture, instead of a grid of
- * matching icon cards. The name ideas come from a real search when
- * there is one; the watchlist is private to each account, so its
- * picture is labelled as an example.
+ * matching icon cards. Searches and watchlists are private, so their
+ * pictures are labelled as examples.
  */
-export default function Suite({ latest }: { latest: Specimen | null }) {
-  const shortlist =
-    latest?.query && latest.shortlist && latest.shortlist.length > 1
-      ? { query: latest.query, names: latest.shortlist }
-      : null
-  const ideas = shortlist ?? EXAMPLE_SHORTLIST
+export default function Suite() {
+  const ideas = EXAMPLE_SHORTLIST
 
   return (
     <section id="suite" className="scroll-mt-20 border-b px-4 py-20 md:py-28">
@@ -106,13 +100,7 @@ export default function Suite({ latest }: { latest: Specimen | null }) {
             href="/auth"
             cta="Get name ideas"
           >
-            <Picture
-              label={
-                shortlist
-                  ? `A real search: “${ideas.query}”`
-                  : `Example, after the full check: “${ideas.query}”`
-              }
-            >
+            <Picture label={`Example, after the full check: “${ideas.query}”`}>
               <ul className="space-y-1.5">
                 {ideas.names.map((item) => (
                   <li key={item.name} className="flex justify-between gap-3">

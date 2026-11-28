@@ -31,6 +31,21 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/sandbox/:path*", destination: "/", permanent: true },
+      // A checked name now lives at one address.
+      {
+        source: "/searches/:name",
+        destination: "/check/:name",
+        permanent: true,
+      },
+      { source: "/ideas", destination: "/", permanent: true },
+      // Old result links, from emails and history.
+      {
+        source: "/results/:searchId(\\d+)",
+        has: [{ type: "cookie", key: "sid" }],
+        destination: "/dashboard/history/:searchId",
+        permanent: false,
+      },
+      { source: "/results/:path*", destination: "/", permanent: false },
     ]
   },
   experimental: {

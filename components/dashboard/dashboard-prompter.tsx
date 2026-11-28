@@ -88,7 +88,10 @@ export default function DashboardPrompter() {
         pending={pending}
       />
       {pending ? (
-        <p role="status" className="text-center text-sm text-muted-foreground">
+        <p
+          role="status"
+          className="text-sm text-muted-foreground sm:text-center"
+        >
           {lastMode === "name"
             ? "Starting the check. It opens on its own page in a moment."
             : "Running the naming studios. Your report opens as the names stream in."}

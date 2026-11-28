@@ -6,11 +6,11 @@ import { FREE_SEARCHES, pageMetadata } from "@/lib/site"
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
   description:
-    "The rules for using Unclaimed by AI: accounts, credits and payments, publishing idea reports, and what our checks do and don't promise.",
+    "The rules for using Unclaimed by AI: accounts, credits and payments, and what our checks do and don't promise.",
   path: "/terms",
 })
 
-const UPDATED = "November 27, 2026"
+const UPDATED = "November 28, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
@@ -18,7 +18,8 @@ const summary = [
   `You start with ${FREE_SEARCHES} free searches a month, and the first check on every name is free. After that you pay with credits or a Pro subscription.`,
   "Credits never expire. They are generally not refundable once used, but if something went wrong on our side we'll make it right.",
   "Use the service for lawful naming work. Don't scrape it, attack it, or put secrets in it.",
-  "Your names and checks are yours. If you publish an idea report, you're allowed to, and we can take a page down if it breaks these rules.",
+  "Without an account you can ask for one set of name ideas and one new round, once per email address.",
+  "Your names and checks are yours.",
   "You can leave any time by deleting your account.",
 ]
 
@@ -160,49 +161,6 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "publishing",
-    title: "Publishing idea reports",
-    plain:
-      "You can make a finished search public. You decide what it shows, you can take it down any time, and we can remove pages that break these terms.",
-    body: (
-      <>
-        <p>
-          A published idea report is a public web page built from one of your
-          searches. It is always optional and nothing goes live until you
-          confirm. By publishing, you tell us that:
-        </p>
-        <ul>
-          <li>
-            You wrote or have the right to share the idea description, title and
-            note you publish.
-          </li>
-          <li>
-            Nothing in it is unlawful, misleading, hateful, or about a private
-            person, and it doesn&apos;t contain anyone else&apos;s personal
-            information.
-          </li>
-          <li>
-            You&apos;re happy for the page to be read by anyone, indexed by
-            search engines and quoted by AI assistants.
-          </li>
-        </ul>
-        <p>
-          You give us permission to display the page, and to make it reachable
-          from our own pages, such as the idea gallery and the home page. That
-          permission ends when you take the page down, apart from copies other
-          sites have already made.
-        </p>
-        <p>
-          Anyone can report a page. Pages that several different people report
-          are hidden automatically while we look at them, and we may take down
-          or keep offline any page that breaks these Terms, with or without
-          notice. A published page is a snapshot of when it was checked, so
-          results on it can go out of date.
-        </p>
-      </>
-    ),
-  },
-  {
     id: "intellectual-property",
     title: "Who owns what",
     plain:
@@ -218,8 +176,7 @@ const sections: LegalSection[] = [
         <p>
           The names you submit and the checks we generate for you are yours. You
           let us store, process and show them to you as part of running the
-          service, and nothing more, except for pages you choose to publish (see
-          above). We claim no ownership of your brand ideas.
+          service, and nothing more. We claim no ownership of your brand ideas.
         </p>
       </>
     ),
@@ -287,8 +244,8 @@ const sections: LegalSection[] = [
           You can stop using the service whenever you like. Deleting your
           account from the Account page ends these Terms for you, except for the
           parts that naturally continue, such as money owed, ownership and the
-          limit on liability. It also takes your published idea reports offline.
-          The Privacy Policy says what we remove and what we keep.
+          limit on liability. The Privacy Policy says what we remove and what we
+          keep.
         </p>
         <p>
           We may suspend or close accounts that break these Terms or abuse the

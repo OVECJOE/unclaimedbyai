@@ -19,7 +19,7 @@ export default function FinalCta({
   return (
     <section className="relative isolate overflow-hidden px-4 py-24 md:py-32">
       <LetterField names={names} mode="claim" fade="both" />
-      <div className="mx-auto max-w-4xl space-y-8 sm:text-center">
+      <div className="mx-auto max-w-7xl space-y-8 sm:text-center">
         <h2
           data-field-avoid
           className="font-heading text-5xl leading-[0.98] tracking-tight text-balance md:text-6xl"

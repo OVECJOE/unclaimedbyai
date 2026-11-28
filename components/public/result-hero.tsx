@@ -24,6 +24,7 @@ export default function ResultHero({
   answer,
   score,
   tier,
+  partial = false,
   actions,
 }: {
   eyebrow: string
@@ -31,12 +32,14 @@ export default function ResultHero({
   answer: ReactNode
   score?: number | null
   tier?: Tier
+  /** The score leaves the chatbots out. */
+  partial?: boolean
   actions: ReactNode
 }) {
   return (
     <section className="relative isolate overflow-hidden border-b px-4 pt-14 pb-12 md:pt-20">
       <RegistryField quiet />
-      <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
         <div className="space-y-5">
           <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
             {eyebrow}
@@ -52,11 +55,13 @@ export default function ResultHero({
           </div>
         </div>
         {score !== null && score !== undefined && tier ? (
-          <div className="flex items-center gap-4 md:flex-col md:items-center">
+          <div className="flex items-center gap-4 md:flex-col">
             <ScoreGauge score={score} tier={tier} size={132} />
             <p className="text-sm text-muted-foreground md:text-center">
-              <span className="block text-foreground">{tier} overall</span>
-              score out of 100
+              <span className="block text-foreground">
+                {tier} {partial ? "so far" : "overall"}
+              </span>
+              {partial ? "partial score, no chatbots" : "score out of 100"}
             </p>
           </div>
         ) : null}

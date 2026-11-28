@@ -10,14 +10,14 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 })
 
-const UPDATED = "November 27, 2026"
+const UPDATED = "November 28, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
-  "We collect your email when you sign in, the names you check, and what you buy. Card numbers go to Stripe and never reach us.",
+  "We collect your email when you sign in or ask for name ideas, the names you check, and what you buy. Card numbers go to Stripe and never reach us.",
   "Every name you check is sent to AI companies, because that is how we find out what chatbots think it means. Don't type anything secret.",
-  "Searches you run without an account can show up on public report pages. Searches you run signed in stay private unless you publish one.",
-  "Publishing an idea report is your choice. It shows your idea, your display name and the results, and you can take it down at any time.",
+  "A name you check without an account can show up on a public report page. Idea searches and anything you check while signed in stay private.",
+  "Without an account, we confirm your email with a code, remember your browser for 30 days and send at most one reminder, which you can stop.",
   "We don't sell your data, and there are no advertising trackers.",
   "You can delete your account whenever you like, from the Account page. We remove your personal details and hide your history.",
 ]
@@ -47,13 +47,23 @@ const sections: LegalSection[] = [
     id: "data-we-collect",
     title: "What we collect",
     plain:
-      "Your email when you sign in, the names you check, what you buy, and basic technical logs. That's the whole list.",
+      "Your email, the names and ideas you give us, what you buy, and basic technical details. That's the whole list.",
     body: (
       <ul>
         <li>
           <strong>Account.</strong> Your email address. If you sign in with
           Google, also the basic profile details Google shares, such as your
-          name and picture.
+          name and picture. When you finish setting up, your display name, how
+          you heard about us and what you want to use us for.
+        </li>
+        <li>
+          <strong>Name ideas without an account.</strong> The idea you type and
+          the email address you confirm with a code. We also turn a few details
+          of your device (such as screen size, time zone, languages and graphics
+          hardware) into a scrambled code that can&apos;t be turned back. We
+          keep that code, not the details. It checks that it is still the same
+          device before we make an account in one tap, and limits abuse of the
+          free search.
         </li>
         <li>
           <strong>Your checks.</strong> Every name, idea description and search
@@ -86,8 +96,13 @@ const sections: LegalSection[] = [
           <li>Create your account and keep you signed in.</li>
           <li>Take payment and manage your credits.</li>
           <li>
-            Send the emails the service needs (sign-in links, receipts, watch
-            alerts) and, rarely, product news you can opt out of.
+            Send the emails the service needs (sign-in links and codes, a note
+            when your names are ready, receipts, watch alerts) and, rarely,
+            product news you can opt out of.
+          </li>
+          <li>
+            If you asked for name ideas and didn&apos;t sign up, send one
+            reminder a few days later. It has a link to stop reminders.
           </li>
           <li>Keep the service secure and see how it is used overall.</li>
         </ul>
@@ -136,56 +151,24 @@ const sections: LegalSection[] = [
     id: "public-pages",
     title: "What becomes public",
     plain:
-      "Searches run without an account can appear on public report pages. Searches run while signed in are private unless you publish one.",
+      "A name you check without an account can appear on a public report page. Idea searches and signed-in checks are private.",
     body: (
       <>
         <p>
-          <strong>Searches without an account.</strong> If you check a name
+          <strong>Name checks without an account.</strong> If you check a name
           without signing in, the result is treated as a public report. Anyone
           with the link can read it, and it can appear on the site, for example
           in the &ldquo;fresh from the wild&rdquo; list on the home page. These
           reports don&apos;t show your email or any account details.
         </p>
         <p>
-          <strong>Searches while signed in.</strong> Private. Only you can see
-          them.
+          <strong>Idea searches without an account.</strong> Private. The idea
+          and its names open only in a browser that confirmed your email. If you
+          sign up with that email, they move into your account.
         </p>
         <p>
-          <strong>Idea reports you publish.</strong> You can turn a finished
-          search into a public page at <Link href="/ideas">/ideas</Link>. This
-          is always your choice, and nothing is published until you confirm. The
-          page shows:
-        </p>
-        <ul>
-          <li>The idea you described and the title you chose.</li>
-          <li>
-            The names and their results, except any you hide. We never show
-            names you hide.
-          </li>
-          <li>
-            Your display name and, if you turn it on, your profile picture. With
-            no display name set, the page says &ldquo;A founder&rdquo;.
-          </li>
-          <li>A note, if you write one.</li>
-          <li>
-            Simple facts about your account, such as when you joined and how
-            many searches and names you have checked.
-          </li>
-        </ul>
-        <p>
-          Search engines and AI assistants may index a published page. You can
-          take it offline from the same screen at any time. A copy may stay
-          visible for a few minutes afterwards, and search engines can take
-          longer to drop it. Deleting your account takes all of your pages
-          offline.
-        </p>
-        <p>
-          If you think a published page shows something it shouldn&apos;t, use
-          the &ldquo;Report this page&rdquo; link at the bottom of it or email{" "}
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Pages that enough people
-          report are hidden automatically while we look at them. To tell reports
-          from repeats we keep a one-way scrambled code of the reporter, not
-          their address.
+          <strong>Anything while signed in.</strong> Private. Only you can see
+          it.
         </p>
       </>
     ),
@@ -200,6 +183,11 @@ const sections: LegalSection[] = [
         <ul>
           <li>
             <strong>sid</strong>: keeps you signed in. 30 days. Needed.
+          </li>
+          <li>
+            <strong>gid</strong>: remembers that you confirmed your email
+            without making an account, so your names open again. 30 days.
+            Needed.
           </li>
           <li>
             <strong>tb</strong>: remembers for an hour that you passed our bot
@@ -246,7 +234,9 @@ const sections: LegalSection[] = [
       <>
         <ul>
           <li>Hosting and database providers, which store the app and data.</li>
-          <li>Resend, which sends sign-in links, receipts and alerts.</li>
+          <li>
+            Resend, which sends sign-in links, codes, receipts and alerts.
+          </li>
           <li>Stripe, which handles payment.</li>
           <li>
             OpenRouter and the AI companies behind it, for the AI checks
@@ -299,8 +289,7 @@ const sections: LegalSection[] = [
         <p>
           You can delete your account from the Account page. At once, we remove
           your name, email address, picture and sign-in details, revoke your API
-          keys, stop watch alerts, take your published pages offline and hide
-          your searches and checks.
+          keys, stop watch alerts and hide your searches and checks.
         </p>
         <p>
           We do not erase the underlying records. Your searches, including the
@@ -308,7 +297,8 @@ const sections: LegalSection[] = [
           anonymous account, and we keep purchase records where the law requires
           it. To have what remains erased, email{" "}
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a> and we&apos;ll do it within 30
-          days.
+          days. If you never made an account, email us from the address you
+          confirmed and we&apos;ll erase it the same way.
         </p>
       </>
     ),

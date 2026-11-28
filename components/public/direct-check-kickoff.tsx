@@ -77,7 +77,7 @@ export default function DirectCheckKickoff({ name }: { name: string }) {
   }, [name, router, verify])
 
   return (
-    <div className="mx-auto max-w-prose space-y-4 border bg-card p-8 text-center sm:p-10">
+    <div className="mx-auto max-w-prose space-y-4 border bg-card p-8 sm:p-10 sm:text-center">
       <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
         {failed ? "Couldn't start" : "Checking now"}
       </p>

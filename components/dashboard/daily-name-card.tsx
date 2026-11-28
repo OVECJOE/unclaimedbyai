@@ -26,11 +26,8 @@ function pickDaily(
 }
 
 /**
- * A name that already cleared the same screening as any search on the
- * site — picked deterministically per visitor per calendar day from
- * the public strip. No generation cost, no AI call; it's a window into
- * what the product actually returns, and a gentle nudge to try one of
- * your own.
+ * A name someone checked, picked the same way for one person all day from
+ * the public strip. No model call: a nudge to check one of your own.
  */
 export default function DailyNameCard({ userKey }: { userKey: string }) {
   const [items, setItems] = useState<PublicSearchStripItem[] | null>(null)
@@ -77,11 +74,11 @@ export default function DailyNameCard({ userKey }: { userKey: string }) {
         </span>
       </div>
       <p className="mt-1 max-w-prose text-sm text-muted-foreground">
-        Someone was looking for: {picked.query}
+        Someone checked this name recently.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <Link
-          href={`/searches/${nameToSlug(picked.top_name)}`}
+          href={`/check/${nameToSlug(picked.top_name)}`}
           className="text-sm text-primary underline"
         >
           See the full report

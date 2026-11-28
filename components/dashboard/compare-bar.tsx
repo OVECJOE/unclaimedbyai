@@ -13,7 +13,12 @@ import {
 } from "@/components/ui/dialog"
 import { AvailabilityList } from "@/components/dashboard/availability-list"
 import { SocialAvailabilityList } from "@/components/dashboard/social-icons"
-import { aiAssociationColor, nextStep, tierColor } from "@/lib/name-results"
+import {
+  aiAssociationColor,
+  associationText,
+  nextStep,
+  tierColor,
+} from "@/lib/name-results"
 import type { NameResult } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
@@ -185,7 +190,7 @@ export default function CompareBar({
                       <Badge
                         className={aiAssociationColor(result.aiAssociation)}
                       >
-                        {result.aiAssociation} overlap
+                        {associationText(result.aiAssociation, "overlap")}
                       </Badge>
                     </td>
                   ))}

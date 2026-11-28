@@ -21,7 +21,7 @@ export default function PostCheckoutStrip() {
   if (!href) return null
 
   return (
-    <div className="space-y-1 border p-4 text-center sm:p-5">
+    <div className="space-y-1 border p-4 sm:p-5 sm:text-center">
       <p className="font-heading text-xl font-semibold">
         One thing founders do next
       </p>

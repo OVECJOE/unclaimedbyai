@@ -200,7 +200,7 @@ export default async function PricingPage() {
       {/* Hero + plans */}
       <section className="relative isolate overflow-hidden border-b px-4 pt-16 pb-20 md:pt-24">
         <RegistryField quiet />
-        <div className="mx-auto max-w-5xl space-y-14">
+        <div className="mx-auto max-w-7xl space-y-14">
           <SectionHeader
             as="h1"
             eyebrow="Pricing"
@@ -264,7 +264,7 @@ export default async function PricingPage() {
           </div>
           <p
             data-field-avoid
-            className="text-center text-sm text-muted-foreground"
+            className="text-sm text-muted-foreground sm:text-center"
           >
             Pro bills monthly and cancels from Billing; the plan stays active
             until the period ends. Credits never expire, on any plan. Free first
@@ -351,7 +351,7 @@ export default async function PricingPage() {
               })}
             </div>
           ) : (
-            <p className="border p-6 text-center text-sm text-muted-foreground">
+            <p className="border p-6 text-sm text-muted-foreground sm:text-center">
               Credit packs could not load right now. Refresh in a moment. The
               free plan works regardless.
             </p>

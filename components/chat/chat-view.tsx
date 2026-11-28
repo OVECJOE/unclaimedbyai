@@ -21,7 +21,6 @@ import {
   type SearchRound,
   type SearchSummaryPayload,
 } from "@/lib/api"
-import { armClaimOnSignIn } from "@/lib/anon"
 import { toastApiError } from "@/lib/api-errors"
 import type { NameResult } from "@/lib/constants"
 import { cn } from "@/lib/utils"
@@ -34,13 +33,17 @@ import { Reply, SaidThen, UserTurn } from "./turns"
 
 // The thread, its title bar and the composer share one column, so their
 // edges line up like a conversation.
-const COLUMN = "mx-auto w-full max-w-4xl px-4"
+const COLUMN = "mx-auto w-full max-w-7xl px-4"
 
 type Filters = { availableOnly: boolean; sort: string; q: string }
 
 type ChatViewProps = {
   searchId: number
-  sid?: string
+  /** A confirmed visitor without an account, known by their cookie. */
+  visitor?: boolean
+  onSignUp?: () => void
+  /** Run a failed first search again; otherwise it restarts at home. */
+  onRetry?: () => void
   homeHref: string
   header: SearchHeader
   rounds: SearchRound[]
@@ -106,7 +109,9 @@ function resultsCopy(round: SearchRound, count: number) {
 
 export default function ChatView({
   searchId,
-  sid,
+  visitor = false,
+  onSignUp,
+  onRetry,
   homeHref,
   header,
   rounds,
@@ -170,7 +175,7 @@ export default function ChatView({
         (token) =>
           requestRound(searchId, {
             request,
-            ...(sid ? { anon_session_id: sid, cf_turnstile_token: token } : {}),
+            cf_turnstile_token: token,
           }),
         { waitMs: 30000 }
       )
@@ -199,7 +204,7 @@ export default function ChatView({
   async function stop() {
     setBusy(true)
     try {
-      await stopRound(searchId, sid)
+      await stopRound(searchId)
       onChanged()
     } catch (error) {
       toastApiError(error, "Couldn't stop it. Try again.")
@@ -219,7 +224,7 @@ export default function ChatView({
           searchId={String(searchId)}
           results={roundResults}
           pending={roundPending}
-          anonSessionId={sid}
+          visitor={visitor}
           watched={watched}
           onMutation={onChanged}
           onShortage={onShortage}
@@ -257,13 +262,17 @@ export default function ChatView({
             </p>
             {first ? (
               <div className="flex flex-wrap gap-2">
-                <Button asChild>
-                  <Link
-                    href={`${homeHref}?mode=idea&brief=${encodeURIComponent(header.query)}`}
-                  >
-                    Try again
-                  </Link>
-                </Button>
+                {onRetry ? (
+                  <Button onClick={onRetry}>Try again</Button>
+                ) : (
+                  <Button asChild>
+                    <Link
+                      href={`${homeHref}?mode=idea&brief=${encodeURIComponent(header.query)}`}
+                    >
+                      Try again
+                    </Link>
+                  </Button>
+                )}
                 <Button asChild variant="outline">
                   <Link href={`${homeHref}?mode=name`}>Check a name</Link>
                 </Button>
@@ -321,16 +330,14 @@ export default function ChatView({
     )
   }
 
-  const signIn = (
-    <Link
-      onClick={() => {
-        if (sid) armClaimOnSignIn()
-      }}
-      href={`/auth?next=${encodeURIComponent(sid ? `/results/${searchId}` : `/dashboard/history/${searchId}`)}`}
+  const signUp = (
+    <button
+      type="button"
+      onClick={onSignUp}
       className="text-primary underline underline-offset-2"
     >
-      Sign in
-    </Link>
+      Sign up
+    </button>
   )
   function hint(): React.ReactNode {
     if (running) {
@@ -338,7 +345,7 @@ export default function ChatView({
     }
     if (!refine) return null
     if (refine.blocked === "sign_in") {
-      return <>You used your free new round. {signIn} to keep going.</>
+      return <>You used your free new round. {signUp} to keep going.</>
     }
     if (refine.blocked === "credits") {
       return (
@@ -360,7 +367,7 @@ export default function ChatView({
     return (
       <>
         {plural(refine.free_left, "free new round")} left on this search.{" "}
-        {sid ? "Accounts get 2 per search." : "After that, 1 credit each."}
+        {visitor ? "Accounts get 2 per search." : "After that, 1 credit each."}
       </>
     )
   }
@@ -425,7 +432,6 @@ export default function ChatView({
         {banner}
       </div>
 
-      {sid ? turnstile.widget : null}
       {showComposer || notice ? (
         <div
           className={cn(
@@ -457,7 +463,7 @@ export default function ChatView({
         </div>
       ) : null}
 
-      {sid ? null : (
+      {visitor ? null : (
         <CompareBar
           chosen={results.filter((result) => shortlisted.includes(result.name))}
           detailHref={(name) =>
@@ -470,13 +476,14 @@ export default function ChatView({
         />
       )}
       <NameSheet
+        visitor={visitor}
+        onSignUp={onSignUp}
         open={details}
         reportHref={
-          sid || !details
+          visitor || !details
             ? null
             : `/dashboard/history/${searchId}/results/${encodeURIComponent(details.name)}`
         }
-        anonSessionId={sid}
         onClose={() => setOpenName(null)}
         onMoreLike={
           canRefine

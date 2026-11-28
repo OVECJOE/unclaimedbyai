@@ -6,7 +6,6 @@ import Suite from "@/components/landing/suite"
 import LiveFeed from "@/components/landing/live-feed"
 import PricingTeaser from "@/components/landing/pricing-teaser"
 import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
-import IdeaReports from "@/components/landing/idea-reports"
 import FinalCta from "@/components/landing/final-cta"
 import BlogCarousel from "@/components/public/blog-carousel"
 import CompareTable from "@/components/public/compare-table"
@@ -48,10 +47,7 @@ export default async function Page() {
   const signedIn = Boolean(user)
 
   // Real names from recent checks, hidden in the letter fields.
-  const fieldNames = specimens.flatMap((specimen) => [
-    specimen.name,
-    ...(specimen.shortlist ?? []).map((item) => item.name),
-  ])
+  const fieldNames = specimens.map((specimen) => specimen.name)
 
   return (
     <>
@@ -78,7 +74,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <Suite latest={specimens[0] ?? null} />
+      <Suite />
       <LiveFeed />
 
       <section className="border-b px-4 py-20 md:py-28">
@@ -95,7 +91,6 @@ export default async function Page() {
         </div>
       </section>
 
-      <IdeaReports />
       <PricingTeaser signedIn={signedIn} />
       <BlogCarousel />
       <FaqTeaser />

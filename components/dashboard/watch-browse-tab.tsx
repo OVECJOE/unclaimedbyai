@@ -168,7 +168,7 @@ export default function BrowseTab({
       </form>
 
       {data.items.length === 0 && !loading ? (
-        <div className="border border-dashed p-10 text-center">
+        <div className="border border-dashed p-10 sm:text-center">
           <p className="font-heading text-2xl">
             {query || tierOnly ? "Nothing matches" : "No checked names yet"}
           </p>

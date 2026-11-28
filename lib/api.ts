@@ -132,6 +132,19 @@ export type ApiUser = {
   avatar_url: string | null
   searches_left: number
   credits: number
+  /** Whether the welcome screen is done. */
+  onboarded: boolean
+}
+
+export function saveOnboarding(input: {
+  display_name: string
+  heard_from: string
+  uses: string[]
+}): Promise<ApiUser> {
+  return apiRequest<ApiUser>("/api/v1/me/onboarding", {
+    method: "POST",
+    body: input,
+  })
 }
 
 export type NameCandidate = {
@@ -307,6 +320,8 @@ export type CheckReport = {
     status: string
     checked_at: string
   }[]
+  /** "locked": hidden from a caller without an account. */
+  chatbots?: "checked" | "not_asked" | "locked"
   ai: {
     model: string | null
     association_category: string | null
@@ -532,15 +547,6 @@ export function getSearchResults(
     `/api/v1/searches/${searchId}/results${query ? `?${query}` : ""}`,
     { signal: options?.signal }
   )
-}
-
-export function claimSearches(
-  anonSessionId: string
-): Promise<{ claimed: number }> {
-  return apiRequest("/api/v1/searches/claim", {
-    method: "POST",
-    body: { anon_session_id: anonSessionId },
-  })
 }
 
 export function createName(
@@ -999,51 +1005,5 @@ export function sweepWatch(
   return apiRequest(`/api/v1/watches/${watchId}/sweep`, {
     method: "POST",
     timeoutMs: 60000,
-  })
-}
-
-export type Publication = {
-  published: boolean
-  slug: string | null
-  path: string | null
-  title: string | null
-  default_title: string
-  author_name: string | null
-  default_author_name: string | null
-  show_avatar: boolean
-  has_avatar: boolean
-  note: string | null
-  hidden_name_ids: number[]
-  taken_down: boolean
-  eligible: boolean
-  reason: string | null
-  min_names: number
-}
-
-export type PublicationInput = {
-  title: string | null
-  author_name: string | null
-  show_avatar: boolean
-  note: string | null
-  hidden_name_ids: number[]
-}
-
-export function getPublication(searchId: number): Promise<Publication> {
-  return apiRequest<Publication>(`/api/v1/searches/${searchId}/publication`)
-}
-
-export function savePublication(
-  searchId: number,
-  input: PublicationInput
-): Promise<Publication> {
-  return apiRequest<Publication>(`/api/v1/searches/${searchId}/publication`, {
-    method: "PUT",
-    body: input,
-  })
-}
-
-export function unpublish(searchId: number): Promise<Publication> {
-  return apiRequest<Publication>(`/api/v1/searches/${searchId}/publication`, {
-    method: "DELETE",
   })
 }

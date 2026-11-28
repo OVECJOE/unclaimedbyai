@@ -8,7 +8,7 @@ export default function FreeStrip({ report }: { report: CheckReport }) {
   if (freeDomains.length === 0) return null
   return (
     <section className="px-4 pb-12">
-      <div className="mx-auto max-w-6xl space-y-3 border bg-card p-5 sm:p-6">
+      <div className="mx-auto max-w-7xl space-y-3 border bg-card p-5 sm:p-6">
         <p className="text-[0.6875rem] font-semibold tracking-widest text-muted-foreground uppercase">
           Free to register right now
         </p>

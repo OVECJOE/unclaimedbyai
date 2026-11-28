@@ -153,7 +153,7 @@ export default function Watchlist({ onChanged }: { onChanged?: () => void }) {
     return (
       <div className="space-y-4" aria-busy="true">
         {Array.from({ length: 2 }).map((_, index) => (
-          <div key={index} className="h-32 skeleton skeleton-faint border" />
+          <div key={index} className="skeleton skeleton-faint h-32 border" />
         ))}
       </div>
     )
@@ -171,7 +171,7 @@ export default function Watchlist({ onChanged }: { onChanged?: () => void }) {
             setPage(1)
           }}
         />
-        <div className="border border-dashed p-10 text-center" role="alert">
+        <div className="border border-dashed p-10 sm:text-center" role="alert">
           <p className="font-heading text-2xl">Your watchlist could not load</p>
           <p className="mx-auto mt-2 max-w-prose text-sm text-muted-foreground">
             That is on our end, not yours — nothing you are watching has
@@ -204,7 +204,7 @@ export default function Watchlist({ onChanged }: { onChanged?: () => void }) {
             setPage(1)
           }}
         />
-        <div className="border border-dashed p-10 text-center">
+        <div className="border border-dashed p-10 sm:text-center">
           <p className="font-heading text-2xl">
             {filtering ? "Nothing matches" : "Nothing on watch yet"}
           </p>

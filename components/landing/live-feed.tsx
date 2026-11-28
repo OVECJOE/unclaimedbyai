@@ -28,7 +28,7 @@ async function loadPublicSearches(): Promise<PublicSearch[]> {
 }
 
 /**
- * Real searches people ran, newest first: social proof that is also a
+ * Names people really checked, newest first: social proof that is also a
  * door into the public reports. Renders nothing when the API is quiet,
  * because an empty feed argues against the product.
  */
@@ -42,22 +42,19 @@ export default async function LiveFeed() {
         <SectionHeader
           align="start"
           eyebrow="Fresh from the wild"
-          title="Real briefs."
+          title="Real names."
           accent="Real verdicts."
-          lede="Searches people ran this week, with the strongest name each one found. Every row opens its public report."
+          lede="Names people checked recently. Every row opens its public report."
         />
 
         <ul className="divide-y border-y">
           {items.map((item) => (
-            <li key={`${item.query}-${item.top_name}`}>
+            <li key={item.top_name}>
               <Link
-                href={`/searches/${nameToSlug(item.top_name)}`}
-                aria-label={`See check results for ${item.top_name}, found for "${item.query}"`}
-                className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 transition-colors hover:bg-muted/40 sm:grid-cols-[1.4fr_1fr_auto_auto] sm:px-3"
+                href={`/check/${nameToSlug(item.top_name)}`}
+                aria-label={`See check results for ${item.top_name}`}
+                className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 transition-colors hover:bg-muted/40 sm:grid-cols-[1fr_auto_auto] sm:px-3"
               >
-                <p className="col-span-2 line-clamp-1 text-sm text-muted-foreground italic sm:col-span-1">
-                  &ldquo;{item.query}&rdquo;
-                </p>
                 <p className="font-heading text-2xl transition-colors group-hover:text-primary">
                   {item.top_name}
                 </p>

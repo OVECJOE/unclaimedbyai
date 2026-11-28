@@ -20,7 +20,7 @@ import { useTurnstile } from "@/components/public/turnstile"
 import { ApiError, runCheck, type PendingName, type TraceIdea } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import type { NameResult } from "@/lib/constants"
-import { aiAssociationColor } from "@/lib/name-results"
+import { aiAssociationColor, associationText } from "@/lib/name-results"
 import { CHECKS, STUDIOS } from "./copy"
 
 export type OpenName = {
@@ -39,11 +39,14 @@ function Outcome({
   check,
   open,
   linked,
+  onSignUp,
 }: {
   check: (typeof CHECKS)[number]["key"]
   open: OpenName
   /** Whether there is a full report to point to. */
   linked: boolean
+  /** Set for a visitor, whose checks leave chatbots out. */
+  onSignUp?: () => void
 }) {
   const { name, result, pending } = open
   const snapshot = pending?.job?.snapshot
@@ -66,11 +69,18 @@ function Outcome({
       <Waiting>Not checked yet</Waiting>
     )
   }
+  if (check === "ai" && onSignUp) {
+    return (
+      <Button variant="outline" size="sm" onClick={onSignUp}>
+        Locked: sign up free
+      </Button>
+    )
+  }
   if (!result) return <Waiting>Not checked yet</Waiting>
   if (check === "ai") {
     return (
       <Badge className={aiAssociationColor(result.aiAssociation)}>
-        {result.aiAssociation} association
+        {associationText(result.aiAssociation, "association")}
       </Badge>
     )
   }
@@ -96,7 +106,8 @@ function Outcome({
 export default function NameSheet({
   open,
   reportHref,
-  anonSessionId,
+  visitor = false,
+  onSignUp,
   onClose,
   onMoreLike,
   onChecked,
@@ -105,7 +116,8 @@ export default function NameSheet({
   open: OpenName | null
   /** The full report page, or null where there is none to link to. */
   reportHref: string | null
-  anonSessionId?: string
+  visitor?: boolean
+  onSignUp?: () => void
   onClose: () => void
   /** Left out when no further round can be asked for. */
   onMoreLike?: (name: string) => void
@@ -121,11 +133,7 @@ export default function NameSheet({
     setFiring(true)
     try {
       const sent = await turnstile.verify(
-        (token) =>
-          runCheck(nameId, {
-            ...(anonSessionId ? { anon_session_id: anonSessionId } : {}),
-            cf_turnstile_token: token,
-          }),
+        (token) => runCheck(nameId, { cf_turnstile_token: token }),
         { waitMs: 30000 }
       )
       if (!sent) {
@@ -197,19 +205,24 @@ export default function NameSheet({
                         check={item.key}
                         open={open}
                         linked={reportHref !== null}
+                        onSignUp={visitor ? onSignUp : undefined}
                       />
                     </li>
                   ))}
                 </ul>
               </div>
-              {anonSessionId ? turnstile.widget : null}
+              {visitor ? turnstile.widget : null}
               {open.pending && !open.result ? (
                 <Button
                   className="w-full"
                   disabled={firing || checking}
                   onClick={() => void check(open.pending!.id)}
                 >
-                  {checking ? "Checking…" : "Run full check, free"}
+                  {checking
+                    ? "Checking…"
+                    : visitor
+                      ? "Run check, free"
+                      : "Run full check, free"}
                 </Button>
               ) : open.result && reportHref ? (
                 <Button className="w-full" asChild>

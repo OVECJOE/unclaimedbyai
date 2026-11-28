@@ -49,6 +49,8 @@ type ResultsTableProps = {
   results: NameResult[]
   pending?: PendingName[]
   anonSessionId?: string
+  /** A confirmed visitor: no account, so no watching or comparing. */
+  visitor?: boolean
   detailBase?: string | null
   watched?: Record<string, number>
   onMutation?: () => void
@@ -743,6 +745,7 @@ export default function ResultsTable({
   results,
   pending = [],
   anonSessionId,
+  visitor = false,
   detailBase,
   watched = {},
   onMutation,
@@ -763,11 +766,12 @@ export default function ResultsTable({
 
   // The dashboard leaves detailBase undefined while the public page
   // passes an explicit null, so compare strictly against null here.
-  const showWatch = !anonSessionId && detailBase !== null
+  const signedOut = visitor || Boolean(anonSessionId)
+  const showWatch = !signedOut && detailBase !== null
 
   // Shortlisting is a dashboard feature: the public page has no history
   // to come back to, so it keeps its one-glance table.
-  const canShortlist = detailBase === undefined && !anonSessionId
+  const canShortlist = detailBase === undefined && !signedOut
   const shortlistFor = (name: string) =>
     canShortlist
       ? {

@@ -67,10 +67,10 @@ export default function LegalDoc({
       <ReadingProgress targetId="legal-body" />
       <section className="relative isolate overflow-hidden border-b px-4 pt-16 pb-12 md:pt-24">
         <RegistryField quiet />
-        <div className="mx-auto max-w-3xl space-y-8">
+        <div className="mx-auto max-w-7xl space-y-8">
           <nav
             aria-label="Legal documents"
-            className="mx-auto flex w-fit border text-xs font-semibold tracking-widest uppercase"
+            className="flex w-fit border text-xs font-semibold tracking-widest uppercase sm:mx-auto"
           >
             {DOCS.map((doc) => (
               <Link

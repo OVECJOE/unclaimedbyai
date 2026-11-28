@@ -18,7 +18,7 @@ export default function GlobalError({
     <html lang="en">
       <body className="bg-background text-foreground antialiased">
         <main className="flex min-h-screen items-center px-4 py-10">
-          <div className="mx-auto w-full max-w-xl space-y-6 text-center">
+          <div className="mx-auto w-full max-w-xl space-y-6 sm:text-center">
             <p className="font-mono text-sm text-muted-foreground">
               {error.digest ? `Error ${error.digest}` : "Something broke"}
             </p>
@@ -30,7 +30,7 @@ export default function GlobalError({
               Something went wrong at the very root of the site. Nothing you
               typed is lost — try again, or head back home.
             </p>
-            <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center">
               <button
                 type="button"
                 onClick={() => reset()}

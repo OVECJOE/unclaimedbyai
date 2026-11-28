@@ -12,6 +12,8 @@ const WORD: Record<Tone, string> = {
 }
 
 const CHAT_WORD: Record<ChatState, string> = {
+  locked: "Locked",
+  skipped: "Not asked",
   unsure: "Unsure",
   known: "Known",
   faint: "Vaguely",
@@ -65,9 +67,14 @@ function tiles(view: ReportView) {
       tab: "chatbots" as const,
       label: "Chatbots",
       value: CHAT_WORD[view.chat],
-      caption: view.answered
-        ? `${view.knowing} of ${view.answered} know it`
-        : "none answered",
+      caption:
+        view.chat === "locked"
+          ? "sign up to see"
+          : view.chat === "skipped"
+            ? "check again to ask"
+            : view.answered
+              ? `${view.knowing} of ${view.answered} know it`
+              : "none answered",
       tone: view.tones.ai,
     },
   ]

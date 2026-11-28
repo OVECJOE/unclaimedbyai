@@ -349,6 +349,7 @@ export default async function SearchResultNamePage({
                       <ReportSection id="chatbots" title="What chatbots think">
                         <ChatbotAnswers
                           rows={report.ai}
+                          chatbots={report.chatbots}
                           verdict={view.verdict}
                           answered={view.answered}
                         />

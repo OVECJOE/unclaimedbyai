@@ -17,7 +17,7 @@ export default function Hero({
     <section className="relative isolate overflow-hidden border-b">
       <LetterField names={names} />
 
-      <div className="mx-auto max-w-4xl px-4 pt-16 pb-20 sm:pt-24 md:pb-28">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-20 sm:pt-24 md:pb-28">
         <div className="space-y-6 sm:text-center">
           <h1
             data-field-avoid

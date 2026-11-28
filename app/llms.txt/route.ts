@@ -1,5 +1,4 @@
 import { listPublishedPostsPage } from "@/lib/blog/store"
-import { listIdeas } from "@/lib/ideas"
 import { SITE_URL } from "@/lib/site"
 import { nameToSlug } from "@/lib/utils"
 
@@ -34,10 +33,9 @@ async function reportExamples(): Promise<string[]> {
 }
 
 export async function GET(): Promise<Response> {
-  const [blog, reports, ideas] = await Promise.all([
+  const [blog, reports] = await Promise.all([
     listPublishedPostsPage(1, 10),
     reportExamples(),
-    listIdeas(20),
   ])
 
   // A title or a name can carry a newline, which would break the markdown
@@ -47,9 +45,9 @@ export async function GET(): Promise<Response> {
   const lines: string[] = [
     "# Unclaimed by AI",
     "",
-    "> A name-checking and naming platform for founders. Generate name ideas from a brief, check one exact name across domains, social handles, and AI associations, poll results while they stream in, and keep a watchlist that rechecks names and emails you the moment something is claimed. Free to start, priced in credits.",
+    "> A name-checking and naming platform for founders. Generate name ideas from a brief, check one exact name across domains, social handles, apps and AI associations, poll results while they stream in, and keep a watchlist that rechecks names and emails you the moment something is claimed. Free to start, priced in credits.",
     "",
-    "The product decides whether a name is safe to build on: it scores names out of 100 across domain availability, open social handles, and what major AI models already associate with the name. An API exposes the same pipeline for scripts, keyed per account.",
+    "The product decides whether a name is safe to build on: it scores names out of 100 across domain availability, open social handles, and, with a free account, what major AI models already associate with the name. An API exposes the same pipeline for scripts, keyed per account.",
     "",
     "## Product",
     "",
@@ -57,14 +55,13 @@ export async function GET(): Promise<Response> {
     `- [How it works](${SITE_URL}/product): The check pipeline, explained.`,
     `- [Pricing](${SITE_URL}/pricing): Free and Pro tiers, and what a credit buys.`,
     "",
-    // The worked example points at a real public report rather than a
-    // /check/ permalink: that page is a JS kickoff whose canonical
-    // points at /searches/<name>. With no report yet, there is no guide.
+    // The worked example is a name someone has really checked. With no
+    // report yet, there is no guide.
     ...(reports.length > 0
       ? [
           "## Guides",
           "",
-          `- [Check one exact name](${SITE_URL}/searches/${nameToSlug(
+          `- [Check one exact name](${SITE_URL}/check/${nameToSlug(
             reports[0]
           )}): A worked example of a free first check, every score with its evidence.`,
           "",
@@ -77,26 +74,9 @@ export async function GET(): Promise<Response> {
     lines.push("## Example reports", "")
     for (const name of exampleReports) {
       lines.push(
-        `- [Report for ${oneLine(name)}](${SITE_URL}/searches/${nameToSlug(
+        `- [Report for ${oneLine(name)}](${SITE_URL}/check/${nameToSlug(
           name
         )}): A complete scored report, public by design.`
-      )
-    }
-    lines.push("")
-  }
-
-  if (ideas.items.length > 0) {
-    lines.push("## Idea reports", "")
-    lines.push(
-      `- [All idea reports](${SITE_URL}/ideas): Founders publish how their name search went, with every domain, handle and chatbot check.`
-    )
-    for (const item of ideas.items) {
-      lines.push(
-        `- [${oneLine(item.title)}](${SITE_URL}/ideas/${item.slug}): ${item.name_count} names tested${
-          item.best
-            ? `; best was ${oneLine(item.best.name)} at ${item.best.score}/100`
-            : ""
-        }.`
       )
     }
     lines.push("")

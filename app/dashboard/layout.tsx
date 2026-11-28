@@ -1,6 +1,5 @@
 import AmbientContours from "@/components/dashboard/ambient-contours"
 import DashboardFooter from "@/components/dashboard/dashboard-footer"
-import ClaimSearches from "@/components/dashboard/claim-searches"
 import DashboardSidebar from "@/components/dashboard/sidebar"
 import MobileHeader from "@/components/dashboard/mobile-header"
 import MobileNav from "@/components/dashboard/mobile-nav"
@@ -20,6 +19,7 @@ export default async function DashboardLayout({
     throw error
   })
   if (!user) redirect("/auth")
+  if (!user.onboarded) redirect("/welcome")
   return (
     <div className="min-h-screen">
       <AmbientContours />
@@ -41,11 +41,10 @@ export default async function DashboardLayout({
         className="flex min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-60"
       >
         <MobileHeader user={user} />
-        <ClaimSearches />
         {/* Renders nothing; drives the spotlight tour while active. */}
         <DashboardTour />
         <CommandMenuHost />
-        <div className="flex-1 mb-5">{children}</div>
+        <div className="mb-5 flex-1">{children}</div>
         <DashboardFooter />
       </main>
       <MobileNav />

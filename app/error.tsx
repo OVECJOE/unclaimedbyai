@@ -28,7 +28,7 @@ export default function GlobalError({
 
   return (
     <main className="flex min-h-screen items-center px-4 py-10">
-      <div className="mx-auto w-full max-w-xl space-y-6 text-center">
+      <div className="mx-auto w-full max-w-xl space-y-6 sm:text-center">
         <Badge
           className="bg-primary/10 p-4 text-primary dark:bg-primary/20 dark:text-primary-foreground"
           asChild
@@ -48,7 +48,7 @@ export default function GlobalError({
             another shot or head back home.
           </p>
         </div>
-        <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center">
           <Button
             size="lg"
             disabled={retrying}

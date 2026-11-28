@@ -1,5 +1,4 @@
 import type { CheckReport } from "@/lib/api"
-import { COLLISION_AT, count } from "@/lib/ideas"
 import { aiVerdict } from "@/lib/result-mappers"
 
 /**
@@ -22,6 +21,28 @@ type Facts = {
   lookalike: string | null
 }
 
+/** At or above this a chatbot's answer counts as knowing the name. */
+const COLLISION_AT = 30
+
+const WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+]
+
+function count(n: number): string {
+  return n >= 0 && n < WORDS.length ? WORDS[n] : String(n)
+}
 export function factsOf(report: CheckReport): Facts {
   const com = report.domains.find((domain) => domain.tld === "com")
   const known = report.domains.filter(
@@ -94,6 +115,11 @@ export function answerLine(report: CheckReport): string {
   } else if (facts.lookalike) {
     problems.push("a very similar name already exists")
   }
+  if (problems.length === 0 && report.chatbots !== "checked") {
+    return `So far, yes. ${
+      facts.comStatus === "free" ? "The .com is free and e" : "E"
+    }very handle we checked is open. Chatbots are for free accounts.`
+  }
   if (problems.length === 0) {
     return `Yes. ${
       facts.comStatus === "free" ? "The .com is free, " : ""
@@ -135,6 +161,8 @@ export type NameStoryData = {
     sub: string
     models: string[]
     quote: { text: string; model: string | null } | null
+    /** Hidden from this reader because they have no account. */
+    locked: boolean
   }
 }
 
@@ -160,6 +188,8 @@ export function storyFrom(
     (a, b) => (b.collision_confidence ?? 0) - (a.collision_confidence ?? 0)
   )[0]
   const answered = report.ai.filter((row) => !row.error)
+  const locked = answered.length === 0 && report.chatbots === "locked"
+  const unasked = answered.length === 0 && report.chatbots === "not_asked"
 
   return {
     name,
@@ -204,22 +234,29 @@ export function storyFrom(
         })),
     },
     chatbots: {
-      headline:
-        answered.length === 0
-          ? "The chatbots didn't answer."
-          : facts.confused.length === 0
-            ? facts.lookalike
-              ? "A very similar name exists."
-              : "No chatbot confuses it."
-            : `${cap(count(facts.confused.length))} of ${count(answered.length)} chatbots link it to a brand.`,
-      sub:
-        answered.length === 0
-          ? "The chatbot check didn't finish for this name. Run a fresh check to try again."
-          : facts.confused.length === 0
-            ? facts.lookalike
-              ? "None tied the exact name to a brand, but a nearly identical one is already in use."
-              : "We asked what they already know about the name. None tied it to another brand."
-            : "Asked about this name, the strongest answer was:",
+      locked,
+      headline: locked
+        ? "Free accounts see what chatbots say."
+        : unasked
+          ? "Chatbots weren’t asked this time."
+          : answered.length === 0
+            ? "The chatbots didn't answer."
+            : facts.confused.length === 0
+              ? facts.lookalike
+                ? "A very similar name exists."
+                : "No chatbot confuses it."
+              : `${cap(count(facts.confused.length))} of ${count(answered.length)} chatbots link it to a brand.`,
+      sub: locked
+        ? "Sign up to ask ChatGPT, Claude and Perplexity about this name."
+        : unasked
+          ? "Run a fresh check to ask ChatGPT, Claude and Perplexity."
+          : answered.length === 0
+            ? "The chatbot check didn't finish for this name. Run a fresh check to try again."
+            : facts.confused.length === 0
+              ? facts.lookalike
+                ? "None tied the exact name to a brand, but a nearly identical one is already in use."
+                : "We asked what they already know about the name. None tied it to another brand."
+              : "Asked about this name, the strongest answer was:",
       models: answered
         .map((row) => row.model)
         .filter((model): model is string => Boolean(model)),

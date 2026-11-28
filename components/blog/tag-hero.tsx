@@ -29,7 +29,7 @@ export default function TagHero({
 }) {
   return (
     <section className="border-b px-4 py-12 md:py-16">
-      <div className="mx-auto max-w-3xl space-y-5 text-center">
+      <div className="mx-auto max-w-3xl space-y-5 sm:text-center">
         <div className="flex justify-center">
           <Badge
             className="bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-foreground"
@@ -62,7 +62,7 @@ export default function TagHero({
 
       {tags.length > 1 ? (
         <div className="mx-auto mt-10 max-w-7xl">
-          <p className="mb-3 text-center text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+          <p className="mb-3 text-xs font-semibold tracking-widest text-muted-foreground uppercase sm:text-center">
             All topics
           </p>
           <TagScroller tags={tags} currentSlug={currentSlug} />

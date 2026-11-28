@@ -95,7 +95,7 @@ export const FAQS: {
     id: "what-is-unclaimedbyai",
     question: "What is UnclaimedbyAI, exactly?",
     answer:
-      "A naming studio for the age of AI. Describe what you are building and it suggests a shortlist of names, listing only names whose .com is unregistered. Run the full check on any of them: domains, social handles, App Store apps, and what ChatGPT, Claude and Perplexity already associate with the name. You can also skip generation and check a name you already have. Generate, check, watch: one place, from blank page to claimed name.",
+      "A naming studio for the age of AI. Describe what you are building and it suggests a shortlist of names, listing only names whose .com is unregistered. Run the full check on any of them: domains, social handles, App Store apps, and, with a free account, what ChatGPT, Claude and Perplexity already associate with the name. You can also skip generation and check a name you already have. Generate, check, watch: one place, from blank page to claimed name.",
     body: (
       <FaqAnswer lead="A naming studio for the age of AI. One place, from a blank page to a claimed name.">
         <p className="text-base leading-7">
@@ -132,7 +132,7 @@ export const FAQS: {
     id: "what-does-unclaimedbyai-check-when-i-enter-a-name",
     question: "What does UnclaimedbyAI check when I enter a name?",
     answer:
-      "It runs four checks together. It looks up whether the matching domain is registered on .com, .ai, .io and .co, it checks whether the same handle is free on GitHub, X, TikTok and YouTube with a link to check Instagram yourself, it searches the US App Store for the same or a look-alike name, and it asks ChatGPT, Claude and Perplexity whether they already associate the name with an existing company or product. Each result comes with the evidence behind it, so you can judge the risk yourself.",
+      "It runs four checks together. It looks up whether the matching domain is registered on .com, .ai, .io and .co, it checks whether the same handle is free on GitHub, X, TikTok and YouTube with a link to check Instagram yourself, it searches the US App Store for the same or a look-alike name, and, with a free account, it asks ChatGPT, Claude and Perplexity whether they already associate the name with an existing company or product. In the score out of 100, domains count for 50, handles for 30 and chatbot answers for 20. Each result comes with the evidence behind it, so you can judge the risk yourself.",
     body: (
       <FaqAnswer lead="Four checks, run together, in front of you. Not a score pulled out of a black box.">
         <FaqPoints
@@ -156,9 +156,10 @@ export const FAQS: {
           ]}
         />
         <p className="text-base leading-7">
-          Every result ships with the evidence behind it, because the point is
-          not a score. The point is that you can{" "}
-          <strong>judge the risk yourself</strong>.
+          Chatbot answers need a free account. In the score out of 100, domains
+          count for 50, handles for 30 and chatbot answers for 20. Every result
+          ships with the evidence behind it, because the point is not a score.
+          The point is that you can <strong>judge the risk yourself</strong>.
         </p>
       </FaqAnswer>
     ),
@@ -492,9 +493,14 @@ export const FAQS: {
   {
     id: "is-unclaimedbyai-free-to-use",
     question: "Is UnclaimedbyAI free to use?",
-    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches, re-checks and new rounds without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, and the watchlist.`,
+    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches, re-checks and new rounds without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, and the watchlist. Without an account you can check a name, or confirm your email to get one set of name ideas with one new round. Chatbot answers need a free account.`,
     body: (
       <FaqAnswer lead="Yes, and the free tier is a real product, not a demo that ends at the good part.">
+        <p className="text-base leading-7">
+          Without an account you can check a name, or confirm your email to get
+          one set of name ideas with one new round. Chatbot answers need a free
+          account.
+        </p>
         <FaqExample
           label="Free, from day one"
           rows={[

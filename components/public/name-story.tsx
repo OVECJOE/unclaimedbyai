@@ -2,8 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import dynamic from "next/dynamic"
+import Link from "next/link"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { Button } from "@/components/ui/button"
 import type { NameStoryData, StoryTile } from "@/lib/name-facts"
 import { cn } from "@/lib/utils"
 
@@ -320,7 +322,7 @@ export default function NameStory({ story }: { story: NameStoryData }) {
             answer={answer}
           />
         ) : null}
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-7xl">
           <div data-rail aria-hidden="true" className="hidden gap-2 pt-6 pb-4">
             {["Website address", "Usernames", "Chatbots"].map((label) => (
               <div key={label} className="flex-1 space-y-1.5">
@@ -371,6 +373,11 @@ export default function NameStory({ story }: { story: NameStoryData }) {
               sub={story.chatbots.sub}
             >
               <div className="space-y-5">
+                {story.chatbots.locked ? (
+                  <Button size="lg" asChild>
+                    <Link href="/auth">Sign up free</Link>
+                  </Button>
+                ) : null}
                 {story.chatbots.quote ? (
                   <figure className="space-y-3 bg-primary/5 p-5">
                     <blockquote

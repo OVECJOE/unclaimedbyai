@@ -14,13 +14,14 @@ import {
   type ApiUser,
 } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
+import { createIdea } from "@/lib/guest"
 import { nameToSlug } from "@/lib/utils"
 
 /**
  * The prompter's public wiring. Signed in, an idea becomes a search and
  * lands on its report; a name goes straight to its check. Signed out,
- * the same two paths run behind Turnstile and the free limits, and land
- * on the public pages.
+ * an idea opens its own chat and a name its public check page, both
+ * behind Turnstile and the free limits.
  */
 export default function PrompterCta({
   defaultValue = "",
@@ -114,26 +115,17 @@ export default function PrompterCta({
         )
         return
       }
-      // One free generation per session, then a sign-in gate. The
-      // brief runs the naming pipeline and the results stream on the
-      // public report page.
-      const search = await turnstile.verify(
-        (token) =>
-          generateFilledSearch({
-            query: value,
-            count: 12,
-            anon_session_id: getAnonSessionId(),
-            cf_turnstile_token: token,
-          }),
+      // Nothing is spent yet: the chat asks for an email first, and the
+      // names start once a code confirms it.
+      const idea = await turnstile.verify(
+        (token) => createIdea({ brief: value, cf_turnstile_token: token }),
         { waitMs: 30000 }
       )
-      if (!search) {
+      if (!idea) {
         toast.error("The human check did not finish. Try again.")
         return
       }
-      router.push(
-        `/results/${search.id}?sid=${encodeURIComponent(getAnonSessionId())}`
-      )
+      router.push(`/ideas/${idea.id}`)
     } catch (error) {
       const humanCheckFailed =
         error instanceof ApiError &&
@@ -186,10 +178,13 @@ export default function PrompterCta({
         defaultMode={prefill?.mode ?? "name"}
       />
       {pending ? (
-        <p role="status" className="text-center text-sm text-muted-foreground">
+        <p
+          role="status"
+          className="text-sm text-muted-foreground sm:text-center"
+        >
           {lastMode === "name"
             ? "Checking that name. Domains and handles stream in as they come back."
-            : "Starting your search… if a human check appears below, solve it to continue."}
+            : "One moment… if a human check appears below, solve it to continue."}
         </p>
       ) : null}
       {turnstile.widget}

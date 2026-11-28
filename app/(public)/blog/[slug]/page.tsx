@@ -168,7 +168,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       {/* Every article ends in the product: reading about naming should
           end with a name being named, not with another article. */}
       <section className="mt-12 border-t px-4 py-12">
-        <div className="mx-auto max-w-prose space-y-4 text-center">
+        <div className="mx-auto max-w-prose space-y-4 sm:text-center">
           <p className="text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
             Your turn
           </p>

@@ -10,7 +10,14 @@ export interface NameResult {
     platform: "github" | "npm" | "x" | "instagram"
     available: boolean | null
   }[]
-  aiAssociation: "Low" | "Medium" | "High" | "Very High"
+  aiAssociation:
+    | "Low"
+    | "Medium"
+    | "High"
+    | "Very High"
+    // Chatbots are for accounts: hidden, or never asked.
+    | "Locked"
+    | "Not asked"
 }
 
 export const ITEMS_PER_PAGE = 10

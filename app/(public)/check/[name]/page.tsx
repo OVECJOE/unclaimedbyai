@@ -36,15 +36,19 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { name } = await params
   const decoded = slugToName(name)
+  // A name nobody has checked has nothing to index yet.
+  const checked = await searchByQuery(decoded).then(
+    () => true,
+    () => false
+  )
   return {
-    title: `Check the name "${decoded}"`,
-    description: `Live check of "${decoded}": domain availability, open social handles, and what AI models already associate with it.`,
-    // The /searches sibling owns the ranking for this content; the
-    // permalink exists for humans and links, so point crawlers home.
-    alternates: { canonical: `/searches/${name}` },
+    title: `Is "${decoded}" still free?`,
+    description: `Live check of "${decoded}": domain availability, open social handles and apps with the same name.`,
+    alternates: { canonical: `/check/${name}` },
+    robots: checked ? undefined : { index: false },
     openGraph: {
       title: `Check the name "${decoded}"`,
-      description: `Domains, handles, and AI associations for "${decoded}".`,
+      description: `Domains, social handles and apps for "${decoded}".`,
       url: `${SITE_URL}/check/${name}`,
       type: "website",
       images: [OG_PATH],
@@ -173,10 +177,11 @@ export default async function CheckNamePage({
           answer={
             report
               ? answerLine(report)
-              : `It scored ${star.check.overall_score} out of 100 across domains, social usernames and chatbots.`
+              : `It scored ${star.check.overall_score} out of 100 across domains and social usernames.`
           }
           score={star.check.overall_score}
           tier={toTier(star.check.overall_risk_level)}
+          partial={!!report && report.chatbots !== "checked"}
           actions={
             <>
               <Button size="lg" asChild>
@@ -203,7 +208,7 @@ export default async function CheckNamePage({
         ) : null}
 
         <section className="px-4 pb-12 md:pb-16">
-          <div className="mx-auto max-w-5xl space-y-10">
+          <div className="mx-auto max-w-7xl space-y-10">
             <div className="flex flex-wrap items-center justify-between gap-4 border bg-card p-5">
               <div className="max-w-xl space-y-1">
                 <p className="font-heading text-xl">
@@ -239,7 +244,7 @@ export default async function CheckNamePage({
           className="relative isolate scroll-mt-16 overflow-hidden border-t bg-primary/5 px-4 py-16 md:py-24"
         >
           <LetterField mode="claim" quiet fade="both" />
-          <div className="mx-auto max-w-3xl space-y-5 text-center">
+          <div className="mx-auto max-w-7xl space-y-5 sm:text-center">
             <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
               Your turn
             </p>
@@ -248,7 +253,8 @@ export default async function CheckNamePage({
             </h2>
             <p className="text-muted-foreground">
               Pick Name, type a candidate, and we&apos;ll run the same checks
-              right here. No account needed.
+              right here. No account needed. Chatbot answers open with a free
+              account.
             </p>
             <PrompterCta />
           </div>

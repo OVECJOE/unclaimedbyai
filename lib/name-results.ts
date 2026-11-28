@@ -53,10 +53,22 @@ export function tierColor(tier: GradeTier): string {
 }
 
 const AI_ASSOCIATION_COLORS: Record<NameResult["aiAssociation"], string> = {
+  Locked: "bg-muted text-muted-foreground px-1.5 py-0.5",
+  "Not asked": "bg-muted text-muted-foreground px-1.5 py-0.5",
   Low: "bg-green-600 text-white px-1.5 py-0.5",
   Medium: "bg-yellow-500 text-black px-1.5 py-0.5",
   High: "bg-orange-600 text-white px-1.5 py-0.5",
   "Very High": "bg-red-600 text-white px-1.5 py-0.5",
+}
+
+/** How the label reads where it stands without a "chatbots" heading. */
+export function associationText(
+  association: NameResult["aiAssociation"],
+  noun: string
+): string {
+  if (association === "Locked") return "Chatbots locked"
+  if (association === "Not asked") return "Chatbots not asked"
+  return `${association} ${noun}`
 }
 
 export function aiAssociationColor(

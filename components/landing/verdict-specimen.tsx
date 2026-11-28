@@ -95,14 +95,9 @@ export default function VerdictSpecimen({
       {/* Window bar */}
       <div className="flex items-center justify-between gap-3 border-b bg-sidebar px-4 py-2.5">
         <p className="truncate text-sm text-muted-foreground">
-          {specimen.query ? (
-            <>
-              Found for:{" "}
-              <span className="text-foreground">{specimen.query}</span>
-            </>
-          ) : (
-            "Made-up examples, to show what a check tells you"
-          )}
+          {specimen.href
+            ? "A name someone really checked"
+            : "Made-up examples, to show what a check tells you"}
         </p>
         <p className="hidden shrink-0 font-mono text-[0.625rem] tracking-widest text-muted-foreground uppercase sm:block">
           {real ? "Real checks" : "Example"}
@@ -200,7 +195,7 @@ export default function VerdictSpecimen({
                 {specimen.score}
               </p>
               <p className="font-mono text-xs text-muted-foreground">
-                out of 100
+                {specimen.partial ? "partial, no chatbots" : "out of 100"}
               </p>
             </div>
           </div>
@@ -223,7 +218,7 @@ export default function VerdictSpecimen({
             />
             <Column
               title="What chatbots say"
-              source="3 asked"
+              source={specimen.partial ? "Free account" : "3 asked"}
               rows={specimen.ai}
               offset={4}
             />

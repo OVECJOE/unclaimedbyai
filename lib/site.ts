@@ -158,7 +158,7 @@ export const homeJsonLd = {
   "@id": `${SITE_URL}/#webapp`,
   name: SITE_NAME,
   url: SITE_URL,
-  description: `A name checker for founders and creators. Check a name against live .com registration, social handles, App Store apps, and AI associations across ChatGPT, Claude, and Perplexity before you register, and every check comes back with its receipts. If you don't have a name yet, three naming studios generate names from your brief, an editor ranks them, and every name listed has a free .com. You get ${FREE_SEARCHES} free searches, and the first check on every name is free.`,
+  description: `A name checker for founders and creators. Check a name against live .com registration, social handles, App Store apps, and AI associations across ChatGPT, Claude, and Perplexity before you register, and every check comes back with its receipts. Chatbot answers need a free account. If you don't have a name yet, three naming studios generate names from your brief, an editor ranks them, and every name listed has a free .com. You get ${FREE_SEARCHES} free searches, and the first check on every name is free.`,
   applicationCategory: "BusinessApplication",
   applicationSubCategory: "Name checker",
   operatingSystem: "Web",

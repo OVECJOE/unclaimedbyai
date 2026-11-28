@@ -46,6 +46,23 @@ export function isSelfCheck(social: { platform: string; status: string }) {
   )
 }
 
+function associationOf(report: CheckReport): NameResult["aiAssociation"] {
+  if (report.chatbots === "locked") return "Locked"
+  const judged = report.pillars.some(
+    (item) => item.pillar_type === "ai_association"
+  )
+  return judged ? ASSOCIATION_LABELS[aiVerdict(report)] : "Not asked"
+}
+
+const LABELS: NameResult["aiAssociation"][] = [
+  "Low",
+  "Medium",
+  "High",
+  "Very High",
+  "Locked",
+  "Not asked",
+]
+
 export function toNameResult(
   name: NameItem,
   report: CheckReport | null
@@ -75,7 +92,7 @@ export function toNameResult(
             ? false
             : null,
     })),
-    aiAssociation: ASSOCIATION_LABELS[aiVerdict(report)],
+    aiAssociation: associationOf(report),
   }
 }
 
@@ -96,10 +113,7 @@ export function toNameResultFromPayload(
       platform: social.platform as NameResult["socials"][number]["platform"],
       available: social.available,
     })),
-    aiAssociation: (["Low", "Medium", "High", "Very High"] as const).includes(
-      item.aiAssociation as NameResult["aiAssociation"]
-    )
-      ? (item.aiAssociation as NameResult["aiAssociation"])
-      : "Low",
+    aiAssociation:
+      LABELS.find((label) => label === item.aiAssociation) ?? "Not asked",
   }
 }

@@ -444,7 +444,7 @@ export default async function ProductPage() {
       {/* Prompt the visitor to check */}
       <section className="relative isolate overflow-hidden px-4 py-20 md:py-28">
         <LetterField mode="claim" quiet fade="both" />
-        <div className="mx-auto max-w-4xl space-y-10">
+        <div className="mx-auto max-w-7xl space-y-10">
           <SectionHeader
             eyebrow="Your turn"
             title="Type the name you're"

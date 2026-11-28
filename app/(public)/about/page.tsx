@@ -295,7 +295,7 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="relative isolate overflow-hidden px-4 py-20 md:py-28">
         <LetterField mode="claim" quiet fade="both" />
-        <div className="mx-auto max-w-4xl space-y-10">
+        <div className="mx-auto max-w-7xl space-y-10">
           <SectionHeader
             eyebrow="Your turn"
             title="See it work"
@@ -307,7 +307,7 @@ export default function AboutPage() {
           </div>
           <p
             data-field-avoid
-            className="mx-auto w-fit text-center text-sm text-muted-foreground"
+            className="mx-auto w-fit text-sm text-muted-foreground sm:text-center"
           >
             Questions for us?{" "}
             <Link

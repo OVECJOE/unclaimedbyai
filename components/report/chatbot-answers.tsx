@@ -1,4 +1,6 @@
+import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import type { CheckReport } from "@/lib/api"
 import type { AiVerdict } from "@/lib/result-mappers"
 import { cn } from "@/lib/utils"
@@ -46,11 +48,33 @@ export default function ChatbotAnswers({
   rows,
   verdict,
   answered,
+  chatbots,
 }: {
   rows: CheckReport["ai"]
   verdict: AiVerdict
   answered: number
+  chatbots?: CheckReport["chatbots"]
 }) {
+  if (!rows.length && chatbots === "locked") {
+    return (
+      <div className="space-y-3">
+        <p className="max-w-prose text-sm text-muted-foreground">
+          A free account asks ChatGPT, Claude and Perplexity whether this name
+          already means something to them.
+        </p>
+        <Button asChild>
+          <Link href="/auth">Sign up free</Link>
+        </Button>
+      </div>
+    )
+  }
+  if (!rows.length && chatbots === "not_asked") {
+    return (
+      <p className="max-w-prose text-sm text-muted-foreground">
+        The chatbots were not asked on this check. Check again to ask them.
+      </p>
+    )
+  }
   const stated = answered > 0 || verdict === "hard"
   return (
     <div className="space-y-4">

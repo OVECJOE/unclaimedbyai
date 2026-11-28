@@ -18,7 +18,8 @@ function share(open: number, total: number): Tone {
 
 /** What the chatbots themselves showed. The stored verdict also counts app
  *  matches, so it cannot stand in for this. */
-export type ChatState = "unsure" | "known" | "faint" | "similar" | "new"
+export type ChatState =
+  "locked" | "skipped" | "unsure" | "known" | "faint" | "similar" | "new"
 
 /** Everything the report page says about one check, worked out once so
  *  the summary, the sections and the copied text can never disagree. */
@@ -50,7 +51,11 @@ export function readReport(report: CheckReport) {
   // A verdict against the name with no app and no chatbot knowing it comes
   // from a similar brand the chatbots named.
   const chat: ChatState = !answered.length
-    ? "unsure"
+    ? report.chatbots === "locked"
+      ? "locked"
+      : report.chatbots === "not_asked"
+        ? "skipped"
+        : "unsure"
     : strong || knowing >= 2
       ? "known"
       : knowing
@@ -59,6 +64,8 @@ export function readReport(report: CheckReport) {
           ? "similar"
           : "new"
   const chatTone: Record<ChatState, Tone> = {
+    locked: "none",
+    skipped: "none",
     unsure: "none",
     known: "bad",
     faint: "warn",
@@ -107,7 +114,7 @@ export function nextStep(
   view: ReportView,
   name: string
 ): { title: string; body: string; buy: boolean } {
-  const { com, free, verdict, rivals, takenHandles, knowing } = view
+  const { com, free, verdict, rivals, takenHandles, knowing, chat } = view
   const domain = `${name.toLowerCase()}.com`
   const handles = takenHandles
     ? ` ${plural(takenHandles, "username is", "usernames are")} taken.`
@@ -128,6 +135,13 @@ export function nextStep(
       return {
         title: "You can take it, with care",
         body: `${domain} was free. ${knowing ? "A chatbot partly knows the name." : "It sounds close to another brand."}${handles}`,
+        buy: true,
+      }
+    }
+    if (chat === "locked" || chat === "skipped") {
+      return {
+        title: "Looks free so far",
+        body: `${domain} was free. We haven’t asked the chatbots yet.${handles}`,
         buy: true,
       }
     }

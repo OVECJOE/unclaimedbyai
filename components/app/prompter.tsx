@@ -45,7 +45,7 @@ const MODES: { value: PrompterMode; label: string; hint: string }[] = [
   {
     value: "name",
     label: "Name",
-    hint: "Check one exact name across AI, domains and handles.",
+    hint: "Check one exact name across domains, handles and apps.",
   },
 ]
 

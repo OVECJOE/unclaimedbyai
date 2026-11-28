@@ -22,7 +22,6 @@ import { Button } from "@/components/ui/button"
 import GradingDistribution from "@/components/dashboard/grading-distribution"
 import ScoreSummary from "@/components/dashboard/score-summary"
 import ResultsTable from "@/components/dashboard/results-table"
-import PublishDialog from "@/components/dashboard/publish-dialog"
 import QueryUnfurl from "@/components/dashboard/query-unfurl"
 import ShortageDialog from "@/components/dashboard/shortage-dialog"
 import SearchResultsToolbar from "@/components/dashboard/search-results-toolbar"
@@ -80,6 +79,10 @@ function generationStage(progress: number): string {
 type LiveSearchProps = {
   searchId: number
   sid?: string
+  visitor?: boolean
+  onSignUp?: () => void
+  onRetry?: () => void
+  metaAction?: React.ReactNode
   availableOnly: boolean
   sort: string
   q?: string
@@ -98,6 +101,10 @@ type LiveSearchProps = {
 export default function LiveSearch({
   searchId,
   sid,
+  visitor,
+  onSignUp,
+  onRetry,
+  metaAction,
   availableOnly,
   sort,
   q,
@@ -138,7 +145,7 @@ export default function LiveSearch({
   // results component remounts on a filter change. Anonymous visitors
   // have no session to read, so the call is skipped entirely.
   useEffect(() => {
-    if (sid) return
+    if (sid || visitor) return
     let cancelled = false
     listWatches()
       .then((data) => {
@@ -153,7 +160,7 @@ export default function LiveSearch({
     return () => {
       cancelled = true
     }
-  }, [sid])
+  }, [sid, visitor])
 
   const generating = header.generation.status === "generating"
   const rounds = header.rounds ?? []
@@ -367,16 +374,6 @@ export default function LiveSearch({
 
   const results = items.map(toNameResultFromPayload)
   const noNamesYet = header.name_count === 0
-  const publish =
-    historyHref &&
-    header.generation.status === "ready" &&
-    header.checked_count >= 3 ? (
-      <PublishDialog
-        searchId={searchId}
-        query={header.query}
-        names={items.map((item) => ({ id: item.id, name: item.name }))}
-      />
-    ) : null
   // It floats over the conversation, so it needs a solid background.
   const pausedNotice = paused ? (
     <div role="alert" className="bg-background shadow-lg">
@@ -436,7 +433,9 @@ export default function LiveSearch({
       <>
         <ChatView
           searchId={searchId}
-          sid={sid}
+          visitor={visitor}
+          onSignUp={onSignUp}
+          onRetry={onRetry}
           homeHref={homeHref}
           header={header}
           rounds={rounds}
@@ -447,14 +446,16 @@ export default function LiveSearch({
           onFilters={applyFilters}
           watched={watched}
           onChanged={changed}
-          onShortage={sid ? undefined : () => setCreditShortage(true)}
+          onShortage={
+            sid || visitor ? undefined : () => setCreditShortage(true)
+          }
           meta={
             <>
               <span>
                 {header.name_count} {header.name_count === 1 ? "name" : "names"}
               </span>
               <span>{formatDateTime(header.created_at)}</span>
-              {publish}
+              {metaAction}
             </>
           }
           notice={pausedNotice}
@@ -509,7 +510,6 @@ export default function LiveSearch({
           <span className="text-xs text-muted-foreground">
             {formatDateTime(header.created_at)}
           </span>
-          {publish ? <span className="ml-2">{publish}</span> : null}
         </div>
         {header.brief_summary || header.brief_attributes ? (
           <div className="space-y-1.5">
@@ -559,7 +559,7 @@ export default function LiveSearch({
       {generating && noNamesYet ? (
         <div
           role="status"
-          className="space-y-4 border border-dashed p-8 text-center"
+          className="space-y-4 border border-dashed p-8 sm:text-center"
         >
           <p className="font-heading text-2xl">
             Generating names for &apos;{header.query}&apos;

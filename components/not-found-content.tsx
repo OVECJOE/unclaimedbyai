@@ -19,8 +19,8 @@ import { Globe02Icon, SmileIcon } from "@hugeicons/core-free-icons"
  */
 export default function NotFoundContent() {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col px-6 py-20 sm:px-8 md:py-24">
-      <section className="mx-auto w-full max-w-3xl text-center">
+    <div className="mx-auto flex w-full max-w-7xl flex-col px-4 py-20 md:py-24">
+      <section className="w-full sm:text-center">
         <h1 className="font-heading text-7xl leading-none font-medium tracking-tight text-primary sm:text-8xl md:text-9xl">
           404
         </h1>
@@ -34,7 +34,7 @@ export default function NotFoundContent() {
           your poor landing.
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3 sm:justify-center">
           <Button asChild>
             <Link href="/">Back to home</Link>
           </Button>
@@ -44,7 +44,7 @@ export default function NotFoundContent() {
         </div>
       </section>
 
-      <section className="mx-auto mt-14 grid w-full max-w-5xl gap-px overflow-hidden border border-border bg-border md:grid-cols-2">
+      <section className="mt-14 grid w-full gap-px overflow-hidden border border-border bg-border md:grid-cols-2">
         <Card className="border-0">
           <CardHeader className="border-b border-border">
             <div className="flex items-center gap-2">
@@ -144,7 +144,7 @@ export default function NotFoundContent() {
         </Card>
       </section>
 
-      <div className="mt-8 text-center">
+      <div className="mt-8 sm:text-center">
         <p className="text-xs tracking-[0.12em] text-muted-foreground uppercase">
           Nothing to claim here
         </p>

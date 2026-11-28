@@ -73,7 +73,7 @@ export default async function AuthPage({
 
   if (email) {
     return (
-      <section className="space-y-5 px-4 py-10 text-center md:mt-16">
+      <section className="space-y-5 px-4 py-10 sm:text-center md:mt-16">
         <PlaySound mood="reveal" seed={`magic-link:${email}`} />
         <TrackOnce name="magic_link_sent" />
         <div className="space-y-3">
@@ -102,7 +102,7 @@ export default async function AuthPage({
           see it.
         </p>
         <div className="space-y-2 text-sm text-muted-foreground">
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center gap-2 sm:justify-center">
             <span>Didn&apos;t get it?</span>
             <MagicLinkTimer
               sentAt={sentAt}
@@ -130,7 +130,7 @@ export default async function AuthPage({
   return (
     <section className="relative isolate overflow-hidden px-4 py-14 md:py-24">
       <LetterField quiet fade="both" />
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
         <div className="space-y-8">
           <div className="space-y-4">
             <p

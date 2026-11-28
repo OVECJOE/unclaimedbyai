@@ -36,12 +36,11 @@ export type Specimen = {
   handles: Row[]
   ai: Row[]
   apps: Row[]
-  /** Set on real checks only: the idea it came from, and its report. */
-  query?: string
+  /** The score leaves the chatbots out: they need an account. */
+  partial?: boolean
+  /** Set on real checks only: its report. */
   href?: string
   checkedAt?: string
-  /** The other checked names from the same search, best first. */
-  shortlist?: { name: string; score: number }[]
 }
 
 const TIER: Record<string, Specimen["tier"]> = {
@@ -85,11 +84,7 @@ function shorten(text: string, max = 26): string {
 }
 
 /** Turns an API report into the rows the landing cards show. */
-export function reportToSpecimen(
-  name: string,
-  report: CheckReport,
-  query?: string
-): Specimen {
+export function reportToSpecimen(name: string, report: CheckReport): Specimen {
   const domains = [...report.domains]
     .sort((a, b) => {
       const ai = DOMAIN_ORDER.indexOf(a.tld)
@@ -123,7 +118,8 @@ export function reportToSpecimen(
           tone: match.related ? ("taken" as const) : ("warn" as const),
         }))
 
-  const ai = report.ai.map((answer) => {
+  const partial = report.ai.length === 0 && report.chatbots !== "checked"
+  const asked = report.ai.map((answer) => {
     const bot = chatbot(answer.model)
     if (answer.error) {
       return { ...bot, value: "couldn't ask", tone: "muted" as const }
@@ -142,8 +138,17 @@ export function reportToSpecimen(
     }
   })
 
+  const ai: Row[] = partial
+    ? (["ChatGPT", "Claude", "Perplexity"] as const).map((label) => ({
+        ...chatbot(label),
+        value: "sign up to see",
+        tone: "muted",
+      }))
+    : asked
+
   return {
     name,
+    partial,
     score: report.overall_score,
     tier: TIER[report.overall_risk_level] ?? "Okay",
     verdict: report.judgment,
@@ -151,13 +156,12 @@ export function reportToSpecimen(
     handles,
     ai,
     apps,
-    query,
-    href: `/searches/${nameToSlug(name)}`,
+    href: `/check/${nameToSlug(name)}`,
     checkedAt: report.created_at,
   }
 }
 
-type PublicSearch = { query: string; top_name: string }
+type PublicSearch = { top_name: string }
 
 async function getJson<T>(path: string): Promise<T | null> {
   try {
@@ -173,9 +177,9 @@ async function getJson<T>(path: string): Promise<T | null> {
 }
 
 /**
- * The newest public searches, each reduced to its strongest checked
- * name and that name's full report. Any step that fails just drops
- * that search; an empty result means "show the examples".
+ * The names checked most recently, each with its full report. Any step
+ * that fails just drops that name; an empty result means "show the
+ * examples".
  */
 export async function loadRealSpecimens(limit = 4): Promise<Specimen[]> {
   const feed = await getJson<{ items: PublicSearch[] }>(
@@ -200,13 +204,7 @@ export async function loadRealSpecimens(limit = 4): Promise<Specimen[]> {
         `/api/v1/reports/${top.latest_check.public_id}`
       )
       if (!report) return null
-      return {
-        ...reportToSpecimen(top.name, report, item.query),
-        shortlist: ranked.slice(0, 4).map((name) => ({
-          name: name.name,
-          score: name.latest_check!.overall_score,
-        })),
-      }
+      return reportToSpecimen(top.name, report)
     })
   )
   // One card per name, even if two searches landed on the same one.

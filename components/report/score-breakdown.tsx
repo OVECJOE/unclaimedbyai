@@ -1,12 +1,12 @@
 import type { CheckReport } from "@/lib/api"
 
 const PILLARS = [
-  { type: "domain", label: "Web addresses", weight: 40 },
+  { type: "domain", label: "Web addresses", weight: 50 },
   { type: "social", label: "Usernames", weight: 30 },
   {
     type: "ai_association",
     label: "Chatbots and App Store",
-    weight: 30,
+    weight: 20,
   },
 ]
 
@@ -15,6 +15,7 @@ export default function ScoreBreakdown({
 }: {
   pillars: CheckReport["pillars"]
 }) {
+  const judged = pillars.some((p) => p.pillar_type === "ai_association")
   return (
     <ul className="space-y-3">
       {PILLARS.map((item) => {
@@ -27,7 +28,11 @@ export default function ScoreBreakdown({
                 <span>
                   {item.label}
                   <span className="block text-xs text-muted-foreground">
-                    counts for {item.weight}%
+                    counts for{" "}
+                    {Math.round(
+                      judged ? item.weight : (item.weight / 80) * 100
+                    )}
+                    %
                   </span>
                 </span>
                 <span className="font-semibold tabular-nums">
@@ -44,6 +49,11 @@ export default function ScoreBreakdown({
           </li>
         )
       })}
+      {judged ? null : (
+        <li className="text-sm text-muted-foreground">
+          Partial score: chatbots are not counted yet.
+        </li>
+      )}
     </ul>
   )
 }

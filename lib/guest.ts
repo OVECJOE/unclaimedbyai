@@ -1,0 +1,86 @@
+import { apiRequest } from "./api"
+
+/** Where an idea chat stands for this browser. */
+export type IdeaState = {
+  id: string
+  state:
+    | "email"
+    | "locked"
+    | "ready"
+    | "not_started"
+    | "used"
+    | "has_account"
+    /** The signed-in caller owns this search. */
+    | "mine"
+  brief: string | null
+  /** Sent only to the browser that confirmed it. */
+  email: string | null
+  code_sent: boolean
+  resend_in: number
+  search_id: number | null
+  failed: boolean
+  other_id: string | null
+  error: string | null
+}
+
+function graphics(): string {
+  const gl = document.createElement("canvas").getContext("webgl")
+  if (!gl) return ""
+  const info = gl.getExtension("WEBGL_debug_renderer_info")
+  const renderer = String(
+    gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
+  )
+  gl.getExtension("WEBGL_lose_context")?.loseContext()
+  return renderer
+}
+
+let cached: Record<string, string> | null = null
+
+/** Details of this device that stay put between visits. The server keeps
+ *  only a keyed hash of them, as a guard on the visitor cookie. */
+export function deviceSignals(): Record<string, string> {
+  if (cached) return cached
+  // Sorted, so turning a phone sideways changes nothing.
+  const sides = [window.screen.width, window.screen.height].sort(
+    (a, b) => a - b
+  )
+  cached = {
+    platform: navigator.platform,
+    screen: `${sides.join("x")}x${window.screen.colorDepth}`,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    languages: navigator.languages.join(","),
+    cores: String(navigator.hardwareConcurrency ?? ""),
+    graphics: graphics(),
+  }
+  return cached
+}
+
+export function createIdea(input: {
+  brief: string
+  cf_turnstile_token?: string
+}): Promise<{ id: string }> {
+  return apiRequest("/api/v1/guest-ideas", { method: "POST", body: input })
+}
+
+const visit = <T>(id: string, step: string, body: object = {}) =>
+  apiRequest<T>(`/api/v1/guest-ideas/${encodeURIComponent(id)}/${step}`, {
+    method: "POST",
+    body: { ...body, device: deviceSignals() },
+    timeoutMs: 20000,
+  })
+
+export const openIdea = (id: string) => visit<IdeaState>(id, "open")
+
+export const startIdea = (id: string) => visit<IdeaState>(id, "start")
+
+export const sendIdeaCode = (
+  id: string,
+  input: { email?: string; cf_turnstile_token?: string }
+) => visit<{ resend_in: number; debug_code: string | null }>(id, "code", input)
+
+export const verifyIdeaCode = (id: string, code: string) =>
+  visit<IdeaState>(id, "verify", { code })
+
+/** Make or open the account for the confirmed address, in one step. */
+export const signUpFromIdea = (id: string) =>
+  visit<{ next: string }>(id, "sign-up")

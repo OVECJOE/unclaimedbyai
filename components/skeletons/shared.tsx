@@ -140,7 +140,7 @@ export function ResultPageSkeleton() {
   return (
     <div aria-label="Loading the result">
       <section className="border-b px-4 pt-14 pb-12 md:pt-20">
-        <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-14">
           <div className="space-y-5">
             <div className="skeleton h-3 w-52" />
             <div className="skeleton h-12 w-4/5 md:h-16" />
@@ -154,7 +154,7 @@ export function ResultPageSkeleton() {
         </div>
       </section>
       <section className="px-4 py-12">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="space-y-4">
             <div className="skeleton h-3 w-44" />
             <div className="skeleton h-14 w-4/5" />
@@ -171,7 +171,7 @@ export function ResultPageSkeleton() {
         </div>
       </section>
       <section className="px-4 pb-12">
-        <div className="mx-auto max-w-5xl space-y-4">
+        <div className="mx-auto max-w-7xl space-y-4">
           <div className="skeleton h-9 w-56" />
           <RankedCardsSkeleton />
         </div>
@@ -184,7 +184,7 @@ export function ResultPageSkeleton() {
 export function IdeaGallerySkeleton() {
   return (
     <div
-      className="mx-auto grid max-w-5xl gap-x-8 gap-y-10 px-4 py-12 sm:grid-cols-2"
+      className="mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-4 py-12 sm:grid-cols-2"
       aria-label="Loading idea reports"
     >
       {Array.from({ length: 4 }).map((_, index) => (
@@ -207,7 +207,7 @@ export function IdeaPageSkeleton() {
   return (
     <div aria-label="Loading idea report">
       <section className="border-b px-4 pt-10 pb-12 md:pt-16">
-        <div className="mx-auto max-w-5xl space-y-8">
+        <div className="mx-auto max-w-7xl space-y-8">
           <div className="skeleton h-3 w-56" />
           <div className="skeleton h-14 w-3/4 md:h-20" />
           <div className="flex items-center gap-3">
