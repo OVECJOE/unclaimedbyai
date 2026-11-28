@@ -49,6 +49,9 @@ export default function CompareBar({
 }) {
   const [open, setOpen] = useState(false)
   const barRef = useRef<HTMLDivElement>(null)
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  /** On a phone, the one name in view. */
+  const [active, setActive] = useState(0)
   const shown = chosen.length > 0
   // The chat page's composer sits at the foot too, so say how much room
   // the bar takes.
@@ -68,6 +71,27 @@ export default function CompareBar({
   if (!shown) return null
 
   const best = [...chosen].sort((a, b) => b.score - a.score)[0]
+  const current = Math.min(active, chosen.length - 1)
+
+  /** How far apart two names sit: one name column. */
+  const step = () =>
+    scrollerRef.current?.querySelector("thead th")?.getBoundingClientRect()
+      .width ?? 0
+
+  function show(index: number) {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    scrollerRef.current?.scrollTo({
+      left: index * step(),
+      behavior: still ? "auto" : "smooth",
+    })
+  }
+
+  /** Names out of view are faded on a phone, and come up as they arrive. */
+  const column = (index: number) =>
+    cn(
+      "max-sm:transition-opacity max-sm:duration-300",
+      index !== current && "max-sm:opacity-25"
+    )
 
   return (
     <>
@@ -96,7 +120,10 @@ export default function CompareBar({
             <Button
               size="sm"
               disabled={chosen.length < 2}
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                setActive(0)
+                setOpen(true)
+              }}
             >
               Compare {chosen.length > 1 ? chosen.length : ""}
             </Button>
@@ -105,7 +132,15 @@ export default function CompareBar({
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[90dvh] grid-cols-[minmax(0,1fr)] gap-0 overflow-x-hidden overflow-y-auto p-0 sm:max-w-5xl">
+        <DialogContent
+          // Otherwise the first name's button takes focus, and its ring
+          // reads as the selected one.
+          onOpenAutoFocus={(event) => {
+            event.preventDefault()
+            ;(event.target as HTMLElement).focus()
+          }}
+          className="max-h-[90dvh] grid-cols-[minmax(0,1fr)] gap-0 overflow-x-hidden overflow-y-auto p-0 sm:max-w-5xl"
+        >
           <DialogHeader className="border-b p-5 pe-16">
             <DialogTitle className="font-heading text-2xl">
               Side by side
@@ -115,16 +150,51 @@ export default function CompareBar({
               the only thing that matters, so read the last row too.
             </DialogDescription>
           </DialogHeader>
-          <div className="relative overflow-x-auto overscroll-x-contain">
+          <div
+            className="grid auto-cols-fr grid-flow-col gap-1 border-b p-2 sm:hidden"
+            role="group"
+            aria-label="Name in view"
+          >
+            {chosen.map((result, index) => (
+              <Button
+                key={result.name}
+                size="sm"
+                variant={index === current ? "default" : "outline"}
+                aria-pressed={index === current}
+                className="min-w-0 px-2"
+                onClick={() => show(index)}
+              >
+                <span className="truncate">{result.name}</span>
+              </Button>
+            ))}
+          </div>
+          {/* A phone shows one name beside the labels and snaps to the
+              next on a swipe. */}
+          <div
+            ref={scrollerRef}
+            onScroll={(event) => {
+              const width = step()
+              if (width) {
+                setActive(Math.round(event.currentTarget.scrollLeft / width))
+              }
+            }}
+            className="@container relative overflow-x-auto overscroll-x-contain max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-pl-24"
+          >
             <table
-              className="w-full border-separate border-spacing-0 text-sm [&_tr>*]:border-b [&_tr>:first-child]:sticky [&_tr>:first-child]:left-0 [&_tr>:first-child]:z-10 [&_tr>:first-child]:w-28 [&_tr>:first-child]:max-w-28 [&_tr>:first-child]:border-r [&_tr>:first-child]:bg-popover sm:[&_tr>:first-child]:w-36 sm:[&_tr>:first-child]:max-w-36"
-              style={{ minWidth: `${7 + chosen.length * 11}rem` }}
+              className="w-full border-separate border-spacing-0 text-sm max-sm:w-[calc(6rem_+_var(--names)_*_(100cqw_-_6rem))] max-sm:table-fixed sm:min-w-[calc(7rem_+_var(--names)_*_11rem)] [&_tr>*]:border-b [&_tr>:first-child]:sticky [&_tr>:first-child]:left-0 [&_tr>:first-child]:z-10 [&_tr>:first-child]:w-24 [&_tr>:first-child]:max-w-24 [&_tr>:first-child]:border-r [&_tr>:first-child]:bg-popover sm:[&_tr>:first-child]:w-36 sm:[&_tr>:first-child]:max-w-36"
+              style={{ "--names": chosen.length } as React.CSSProperties}
             >
               <thead>
                 <tr>
                   <td />
-                  {chosen.map((result) => (
-                    <th key={result.name} className="p-4 text-left align-top">
+                  {chosen.map((result, index) => (
+                    <th
+                      key={result.name}
+                      className={cn(
+                        "p-4 text-left align-top max-sm:snap-start max-sm:snap-always",
+                        column(index)
+                      )}
+                    >
                       <span className="block font-heading text-xl font-normal">
                         {result.name}
                       </span>
@@ -145,8 +215,8 @@ export default function CompareBar({
               <tbody className="[&_td]:p-4 [&_td]:align-top [&_th]:p-3 [&_th]:text-left [&_th]:align-top [&_th]:text-xs [&_th]:font-semibold [&_th]:tracking-wider [&_th]:text-muted-foreground [&_th]:uppercase sm:[&_th]:p-4 sm:[&_th]:tracking-widest">
                 <tr>
                   <th scope="row">Overall</th>
-                  {chosen.map((result) => (
-                    <td key={result.name}>
+                  {chosen.map((result, index) => (
+                    <td key={result.name} className={column(index)}>
                       <span className="flex items-center gap-2">
                         <span
                           className={cn(
@@ -165,8 +235,8 @@ export default function CompareBar({
                 </tr>
                 <tr>
                   <th scope="row">Domains</th>
-                  {chosen.map((result) => (
-                    <td key={result.name}>
+                  {chosen.map((result, index) => (
+                    <td key={result.name} className={column(index)}>
                       <AvailabilityList
                         name={result.name}
                         items={result.domains}
@@ -177,16 +247,16 @@ export default function CompareBar({
                 </tr>
                 <tr>
                   <th scope="row">Handles</th>
-                  {chosen.map((result) => (
-                    <td key={result.name}>
+                  {chosen.map((result, index) => (
+                    <td key={result.name} className={column(index)}>
                       <SocialAvailabilityList socials={result.socials} />
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <th scope="row">What chatbots think</th>
-                  {chosen.map((result) => (
-                    <td key={result.name}>
+                  {chosen.map((result, index) => (
+                    <td key={result.name} className={column(index)}>
                       <Badge
                         className={aiAssociationColor(result.aiAssociation)}
                       >
@@ -197,19 +267,22 @@ export default function CompareBar({
                 </tr>
                 <tr>
                   <th scope="row">What to do</th>
-                  {chosen.map((result) => {
-                    const step = nextStep(result)
+                  {chosen.map((result, index) => {
+                    const advice = nextStep(result)
                     return (
-                      <td key={result.name} className={TONE[step.tone]}>
-                        {step.text}
+                      <td
+                        key={result.name}
+                        className={cn(TONE[advice.tone], column(index))}
+                      >
+                        {advice.text}
                       </td>
                     )
                   })}
                 </tr>
                 <tr>
                   <td />
-                  {chosen.map((result) => (
-                    <td key={result.name}>
+                  {chosen.map((result, index) => (
+                    <td key={result.name} className={column(index)}>
                       <Button asChild size="sm" variant="outline">
                         <Link href={detailHref(result.name)}>Full report</Link>
                       </Button>
