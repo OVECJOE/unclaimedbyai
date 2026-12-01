@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { ApiError } from "@/lib/api"
+import { nameToSlug } from "@/lib/utils"
 import { playSound } from "@/lib/sound/engine"
 import { TierBadge } from "@/components/tier-badge"
 import { Badge } from "@/components/ui/badge"
@@ -12,11 +13,12 @@ import Logo from "./Logo"
 import {
   SITE,
   classifyText,
+  forgetNotices,
   getSelectionHandoff,
   loadApiKey,
   saveApiKey,
   screenName,
-  syncNotifications,
+  takeNotices,
   type ScreenResult,
   type TextKind,
   type Verdict,
@@ -61,7 +63,10 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<ScreenResult | null>(null)
   const [notices, setNotices] = useState(0)
-  const [verdict, setVerdict] = useState<Verdict | null>(null)
+  const [screened, setScreened] = useState("")
+  const [reading, setReading] = useState<(Verdict & { for: string }) | null>(
+    null
+  )
   const [classifying, setClassifying] = useState(false)
   const [classifyFailed, setClassifyFailed] = useState(false)
   const classifySeqRef = useRef(0)
@@ -86,10 +91,9 @@ export default function App() {
         return
       }
       try {
-        const fresh = await syncNotifications(key)
+        const count = await takeNotices(key)
         if (!alive) return
-        setNotices(fresh.length)
-        if (fresh.length > 0) void chrome.action.setBadgeText({ text: "" })
+        setNotices(count)
       } catch {
         // The badge keeps whatever the alarm last wrote.
       }
@@ -119,6 +123,7 @@ export default function App() {
       setOverride(null)
       setError(null)
       setResult(null)
+      setPending(false)
       // Never yank a first-run user out of key setup.
       setPhase((current) => (current === "setup" ? "setup" : "intake"))
     }
@@ -136,7 +141,7 @@ export default function App() {
     const overridden = override !== null && override.for === text
     const timer = setTimeout(() => {
       if (!apiKey || trimmed.length < 3 || overridden) {
-        setVerdict(null)
+        setReading(null)
         setClassifying(false)
         setClassifyFailed(false)
         return
@@ -147,12 +152,12 @@ export default function App() {
       classifyText(trimmed, apiKey)
         .then((next) => {
           if (classifySeqRef.current !== seq) return
-          setVerdict(next)
+          setReading({ ...next, for: trimmed })
           setClassifying(false)
         })
         .catch(() => {
           if (classifySeqRef.current !== seq) return
-          setVerdict(null)
+          setReading(null)
           setClassifying(false)
           setClassifyFailed(true)
         })
@@ -161,6 +166,8 @@ export default function App() {
   }, [text, override, apiKey])
 
   const overridden = override !== null && override.for === text
+  // A reading of earlier text says nothing about what is in the box now.
+  const verdict = reading?.for === text.trim() ? reading : null
   const kind: TextKind = overridden ? override.kind : (verdict?.kind ?? "name")
   const reason =
     text.trim().length === 0
@@ -185,7 +192,9 @@ export default function App() {
     setPending(true)
     setError(null)
     try {
-      await syncNotifications(key) // 200 proves the key, whatever the count
+      await forgetNotices()
+      // A 200 proves the key, whatever the count.
+      setNotices(await takeNotices(key))
       await saveApiKey(key)
       setApiKey(key)
       setKeyDraft("")
@@ -214,6 +223,7 @@ export default function App() {
       const outcome = await screenName(name, apiKey)
       if (intakeSeqRef.current !== seq) return // a newer right-click won
       setResult(outcome)
+      setScreened(name)
       setPhase("result")
       if (outcome.item) {
         playSound("reveal", `extension-result:${outcome.item.name}`)
@@ -232,9 +242,9 @@ export default function App() {
         setPhase("setup")
       }
     } finally {
-      // Cleared even when superseded: the new intake must not inherit
-      // a pending state it never started.
-      setPending(false)
+      // A superseded run has had its pending state cleared already, and
+      // must not clear the one belonging to the run that replaced it.
+      if (intakeSeqRef.current === seq) setPending(false)
     }
   }
 
@@ -309,6 +319,8 @@ export default function App() {
 
   if (phase === "result" && result) {
     const item = result.item
+    const slug = nameToSlug(item?.name ?? screened)
+    const report = `${SITE}/check/${slug}?s=${result.searchId}`
     return (
       <main className="flex min-h-screen flex-col gap-6 p-6">
         <Header notices={notices} />
@@ -365,11 +377,7 @@ export default function App() {
             ) : null}
 
             <div className="flex flex-col gap-2">
-              <Button
-                onClick={() => openTab(`${SITE}/results/${result.searchId}`)}
-              >
-                Open full report
-              </Button>
+              <Button onClick={() => openTab(report)}>Open full report</Button>
               <Button variant="outline" onClick={reset}>
                 Check another
               </Button>
@@ -385,11 +393,7 @@ export default function App() {
               has them.
             </p>
             <div className="flex flex-col gap-2">
-              <Button
-                onClick={() => openTab(`${SITE}/results/${result.searchId}`)}
-              >
-                Open full report
-              </Button>
+              <Button onClick={() => openTab(report)}>Open full report</Button>
               <Button variant="outline" onClick={reset}>
                 Check another
               </Button>
@@ -466,7 +470,7 @@ export default function App() {
             <button
               type="button"
               className="block w-full"
-              onClick={() => openTab(`${SITE}/dashboard/playground/watchlist`)}
+              onClick={() => openTab(`${SITE}/dashboard/watchlist`)}
             >
               <Badge className="w-full justify-center">
                 {notices} new watch {notices === 1 ? "event" : "events"}

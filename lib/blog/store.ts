@@ -844,7 +844,7 @@ export async function commentRateCount(
   const sql = getSql()
   const rows = (await sql`
     select count(*)::int as total from blog_comments
-    where author_fingerprint = ${fingerprint}
+    where fingerprint = ${fingerprint}
       and created_at > now() - make_interval(secs => ${windowMs / 1000})
   `) as { total: number }[]
   return rows[0]?.total ?? 0

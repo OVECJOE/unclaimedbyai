@@ -140,6 +140,43 @@ async function fetchRenderedMeta(target: string): Promise<RenderedMeta | null> {
   }
 }
 
+const MAX_REDIRECTS = 4
+
+/** Follows redirects by hand, so each hop passes the same address check as
+ *  the domain asked for. A redirect to a private address ends here. */
+async function fetchPublicPage(
+  target: string,
+  signal: AbortSignal
+): Promise<{ res: Response; url: string } | null> {
+  let url = new URL(target)
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const host = url.hostname
+    if (
+      (url.protocol !== "https:" && url.protocol !== "http:") ||
+      !HOSTNAME_RE.test(host) ||
+      isIpLiteral(host) ||
+      !(await assertResolvedAddressesAllowed(host))
+    ) {
+      return null
+    }
+    const res = await fetch(url, {
+      signal,
+      redirect: "manual",
+      headers: {
+        "User-Agent": "UnclaimedByAI-blogbot/1.0",
+        Accept: "text/html",
+      },
+      next: { revalidate: 86400 },
+    })
+    const location = res.headers.get("location")
+    if (res.status < 300 || res.status >= 400 || !location) {
+      return { res, url: url.toString() }
+    }
+    url = new URL(location, url)
+  }
+  return null
+}
+
 async function readCappedHtml(res: Response): Promise<string | null> {
   const type = res.headers.get("content-type") ?? ""
   if (type && !/(text\/html|text\/plain|xhtml)/i.test(type)) return null
@@ -203,18 +240,11 @@ export async function GET(request: Request) {
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 6000)
     try {
-      const res = await fetch(target, {
-        signal: controller.signal,
-        headers: {
-          "User-Agent": "UnclaimedByAI-blogbot/1.0",
-          Accept: "text/html",
-        },
-        next: { revalidate: 86400 },
-      })
-      if (res.ok) {
-        html = await readCappedHtml(res)
+      const page = await fetchPublicPage(target, controller.signal)
+      if (page?.res.ok) {
+        html = await readCappedHtml(page.res)
         if (html !== null) {
-          servedFrom = target
+          servedFrom = page.url
           break
         }
       }

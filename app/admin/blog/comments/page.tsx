@@ -9,6 +9,7 @@ import {
   listPendingComments,
   listRecentApprovedComments,
 } from "@/lib/blog/store"
+import { requireEditor } from "@/lib/blog/session"
 import type { AdminCommentRow } from "@/lib/blog/types"
 import { formatDateTime } from "@/lib/utils"
 
@@ -48,6 +49,7 @@ function CommentCard({
 }
 
 export default async function AdminCommentsPage() {
+  await requireEditor()
   const [pending, approved, pendingCount] = await Promise.all([
     listPendingComments(),
     listRecentApprovedComments(20),

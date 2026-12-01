@@ -1,7 +1,7 @@
 import type { NotificationItem } from "@/lib/api"
 
 // Built by Vite's define — same source of truth as the panel.
-const SITE = process.env.NEXT_PUBLIC_API_URL
+const API = process.env.NEXT_PUBLIC_API_URL
 
 const MENU_ID = "uba-screen-selection"
 const ALARM_ID = "uba-watch-poll"
@@ -70,18 +70,20 @@ async function pollWatches(): Promise<void> {
   try {
     const stored = await chrome.storage.local.get("afterId")
     const afterId = typeof stored.afterId === "number" ? stored.afterId : 0
-    const res = await fetch(
-      `${SITE}/api/v1/notifications?after_id=${afterId}`,
-      { headers: { Authorization: `Bearer ${apiKey}` } }
-    )
+    const res = await fetch(`${API}/api/v1/notifications?after_id=${afterId}`, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    })
     if (!res.ok) return
     const items = (await res.json()) as NotificationItem[]
     if (items.length === 0) return
+    const { unseen = 0 } = await chrome.storage.local.get("unseen")
+    const total = (typeof unseen === "number" ? unseen : 0) + items.length
     await chrome.storage.local.set({
       afterId: Math.max(afterId, ...items.map((item) => item.id)),
+      unseen: total,
     })
     chrome.action.setBadgeBackgroundColor({ color: "#6d28d9" })
-    chrome.action.setBadgeText({ text: String(Math.min(99, items.length)) })
+    chrome.action.setBadgeText({ text: String(Math.min(99, total)) })
   } catch {
     // Offline or mid-sleep: the next alarm tries again.
   }

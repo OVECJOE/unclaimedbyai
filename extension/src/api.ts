@@ -5,7 +5,8 @@ import {
   type SearchResultsPayload,
 } from "@/lib/api"
 
-export const SITE = process.env.NEXT_PUBLIC_API_URL
+export const SITE = process.env.EXT_SITE_ORIGIN
+const API = process.env.NEXT_PUBLIC_API_URL
 
 export type TextKind = "name" | "idea" | "rough"
 
@@ -37,6 +38,11 @@ export async function loadApiKey(): Promise<string | null> {
     : null
 }
 
+/** Read state belongs to an account, so a different key starts afresh. */
+export async function forgetNotices(): Promise<void> {
+  await chrome.storage.local.remove(["afterId", "unseen"])
+}
+
 export async function saveApiKey(apiKey: string | null): Promise<void> {
   await chrome.storage.local.set({ apiKey })
 }
@@ -63,7 +69,7 @@ export async function syncNotifications(
   const afterId = typeof stored.afterId === "number" ? stored.afterId : 0
   const items = await apiRequest<NotificationItem[]>(
     `/api/v1/notifications?after_id=${afterId}`,
-    { base: SITE, headers: auth(apiKey) }
+    { base: API, headers: auth(apiKey) }
   )
   if (items.length > 0) {
     await chrome.storage.local.set({
@@ -71,6 +77,17 @@ export async function syncNotifications(
     })
   }
   return items
+}
+
+/** What the panel has not shown yet: events the background poll already
+ *  counted onto the badge, plus anything newer. Clears the badge. */
+export async function takeNotices(apiKey: string): Promise<number> {
+  const fresh = await syncNotifications(apiKey)
+  const { unseen = 0 } = await chrome.storage.local.get("unseen")
+  const total = fresh.length + (typeof unseen === "number" ? unseen : 0)
+  await chrome.storage.local.remove("unseen")
+  await chrome.action.setBadgeText({ text: "" })
+  return total
 }
 
 /* -------------------------------------------------------------- triage */
@@ -94,7 +111,7 @@ export async function classifyText(
   }>("/api/v1/classify", {
     method: "POST",
     body: { text },
-    base: SITE,
+    base: API,
     headers: auth(apiKey),
     signal,
   })
@@ -122,7 +139,7 @@ export async function screenName(
   const headers = auth(apiKey)
   const created = await apiRequest<{ search_id: number; name_id: number }>(
     "/api/v1/checks/direct",
-    { method: "POST", body: { name }, base: SITE, headers, signal }
+    { method: "POST", body: { name }, base: API, headers, signal }
   )
 
   const deadline = Date.now() + 45_000
@@ -130,7 +147,7 @@ export async function screenName(
   while (Date.now() < deadline) {
     last = await apiRequest<SearchResultsPayload>(
       `/api/v1/searches/${created.search_id}/results`,
-      { base: SITE, headers, signal }
+      { base: API, headers, signal }
     )
     // A pending entry with no job yet is still spawning; only terminal
     // statuses mean the checks have stopped moving.

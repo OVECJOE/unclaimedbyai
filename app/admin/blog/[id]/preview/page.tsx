@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import PostArticle from "@/components/blog/post-article"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { requireEditor } from "@/lib/blog/session"
 import { getPostById } from "@/lib/blog/store"
 
 export default async function PreviewPostPage({
@@ -8,6 +9,7 @@ export default async function PreviewPostPage({
 }: {
   params: Promise<{ id: string }>
 }) {
+  await requireEditor()
   const { id } = await params
   const postId = Number(id)
   if (!Number.isInteger(postId)) notFound()

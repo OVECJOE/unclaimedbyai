@@ -40,7 +40,10 @@ export default function BoostButton({
   const contextBoosted =
     commentId !== null ? commentBoosted.has(commentId) : postBoosted
   const sent = state.boosted || boosted || contextBoosted
-  const displayCount = count + (state.inserted ? 1 : 0)
+  // The page may or may not have been re-rendered with this boost in its
+  // count, so the +1 goes on what was showing when it was sent.
+  const [countBefore, setCountBefore] = useState(count)
+  const displayCount = state.inserted ? Math.max(count, countBefore + 1) : count
   const toasted = useRef("")
 
   useEffect(() => {
@@ -65,7 +68,10 @@ export default function BoostButton({
           variant={sent ? "default" : "outline"}
           size="sm"
           disabled={sent || isPending}
-          onClick={() => setConfirmOpen(true)}
+          onClick={() => {
+            setCountBefore(count)
+            setConfirmOpen(true)
+          }}
           aria-label={
             sent
               ? `Boosted, ${displayCount} boosts`

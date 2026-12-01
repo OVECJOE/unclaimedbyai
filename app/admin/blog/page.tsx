@@ -9,6 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { requireEditor } from "@/lib/blog/session"
 import { listAllPosts, countPendingComments } from "@/lib/blog/store"
 import { ADMIN_POSTS_PER_PAGE } from "@/lib/blog/config"
 import { clampPage } from "@/lib/pagination"
@@ -20,6 +21,9 @@ export default async function AdminBlogPage({
 }: {
   searchParams?: Promise<{ page?: string }>
 }) {
+  // Each admin page checks for itself: the layout's redirect does not stop
+  // the page beneath it from rendering into the response.
+  await requireEditor()
   const { page } = (await searchParams) ?? {}
   const requested = Number.parseInt(page ?? "", 10)
   const parsed = Number.isNaN(requested) ? 1 : requested

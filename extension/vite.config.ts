@@ -7,7 +7,7 @@ const here = import.meta.dirname
 
 /**
  * The store's copy lives here, not in public/: host permissions are
- * derived from the build's site origin so a production package never
+ * derived from the build's API origin so a production package never
  * ships localhost, and the Chrome limits (name 45, description 132)
  * are enforced at build time — a too-long description should fail the
  * build, not the store upload.
@@ -15,7 +15,7 @@ const here = import.meta.dirname
 const MANIFEST = {
   manifest_version: 3,
   name: "Unclaimed by AI",
-  version: "0.1.0",
+  version: "0.1.1",
   description:
     "Right-click any text: screen a name against live .com, real handles and AI associations — or send an idea to the studios.",
   minimum_chrome_version: "116",
@@ -37,28 +37,21 @@ function validateManifest(): void {
   }
 }
 
-/** host_permissions for the site origin, plus its www twin for real
- *  domains (the canonical host and its apex both serve the rewrite);
- *  localhost and raw IPs get no twin. */
-function hostPermissions(site: string): string[] {
-  const target = new URL(site)
-  const hosts = new Set([`${target.protocol}//${target.host}`])
-  const host = target.hostname
+/** Where the API answers for a given site: its `api.` subdomain, or the
+ *  local server for a local site. */
+function apiOriginFor(site: string, localApi: string | undefined): string {
+  const { protocol, hostname } = new URL(site)
   const isLocal =
-    host === "localhost" || /^\d{1,3}(\.\d{1,3}){3}$/.test(host)
-  if (!isLocal) {
-    const twin = host.startsWith("www.") ? host.slice(4) : `www.${host}`
-    hosts.add(`${target.protocol}//${twin}`)
-  }
-  return [...hosts].map((origin) => `${origin}/*`)
+    hostname === "localhost" || /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname)
+  if (isLocal) return localApi || "http://localhost:8007"
+  return `${protocol}//api.${hostname.replace(/^www\./, "")}`
 }
 
 export default defineConfig(({ mode }) => {
-  // The site origin the panel talks to. All API traffic goes through the
-  // site's own /api/v1 rewrite, so the production API URL stays deploy
-  // config and the extension never bakes it into a store listing. The
-  // bearer API key rides along instead of cookies (cross-site SameSite
-  // rules make extension cookie auth unreliable anyway).
+  // The site is where the panel's links open; the API is where its
+  // requests go, since the site does not forward them. The bearer API key
+  // rides along instead of cookies (cross-site SameSite rules make
+  // extension cookie auth unreliable anyway).
   //
   //   EXT_SITE_ORIGIN=https://www.unclaimedbyai.com npm run extension:build
   const site = process.env.EXT_SITE_ORIGIN ?? "http://localhost:3000"
@@ -70,13 +63,17 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, resolve(here, ".."), "")
   const inline = (key: string): string => JSON.stringify(env[key] ?? "")
 
+  const api =
+    process.env.EXT_API_ORIGIN ?? apiOriginFor(site, env.NEXT_PUBLIC_API_URL)
+
   return {
     root: here,
     // Relative asset URLs, because extension pages live at
     // chrome-extension://<id>/ — absolute paths would escape the package.
     base: "./",
     define: {
-      "process.env.NEXT_PUBLIC_API_URL": JSON.stringify(site),
+      "process.env.NEXT_PUBLIC_API_URL": JSON.stringify(api),
+      "process.env.EXT_SITE_ORIGIN": JSON.stringify(site),
       "process.env.NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL":
         inline("NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL"),
       "process.env.NEXT_PUBLIC_GODADDY_AFFILIATE_URL": inline(
@@ -95,7 +92,10 @@ export default defineConfig(({ mode }) => {
           writeFileSync(
             resolve(here, "dist/manifest.json"),
             JSON.stringify(
-              { ...MANIFEST, host_permissions: hostPermissions(site) },
+              {
+                ...MANIFEST,
+                host_permissions: [`${new URL(api).origin}/*`],
+              },
               null,
               2
             ) + "\n"

@@ -24,14 +24,19 @@ import { savePost } from "@/lib/blog/actions"
 import type { ContentIssue, Post, PostStatus } from "@/lib/blog/types"
 import { PostEditor } from "./post-editor-loader"
 
-function slugify(value: string): string {
+/** What the slug box holds while being typed: a trailing hyphen stays,
+ *  or the next word could never be started. */
+function slugDraft(value: string): string {
   return value
     .toLowerCase()
-    .trim()
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/^-+/, "")
     .slice(0, 80)
+}
+
+function slugify(value: string): string {
+  return slugDraft(value).replace(/-+$/, "")
 }
 
 function parseTags(value: string): string[] {
@@ -178,7 +183,7 @@ export default function PostForm({ post }: { post: Post | null }) {
     startTransition(async () => {
       const result = await savePost({
         id,
-        slug,
+        slug: slugify(slug),
         title,
         excerpt,
         coverImageUrl: coverImageUrl.trim() || null,
@@ -213,6 +218,8 @@ export default function PostForm({ post }: { post: Post | null }) {
       setStatus(result.post.status)
       setLiveSlug(result.post.slug)
       setSlug(result.post.slug)
+      // A saved address stays put; a later title change must not move it.
+      setSlugTouched(true)
       setSavedAt(new Date())
       setDirty(false)
 
@@ -443,8 +450,9 @@ export default function PostForm({ post }: { post: Post | null }) {
                 value={slug}
                 onChange={(event) => {
                   setSlugTouched(true)
-                  edit(setSlug)(slugify(event.target.value))
+                  edit(setSlug)(slugDraft(event.target.value))
                 }}
+                onBlur={() => setSlug(slugify)}
                 placeholder="my-post"
                 autoComplete="off"
                 spellCheck={false}
