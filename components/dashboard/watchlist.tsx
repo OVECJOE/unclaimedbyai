@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import DomainChip from "@/components/domain-chip"
-import { formatDateTime } from "@/lib/utils"
+import { cn, formatDateTime } from "@/lib/utils"
 import {
   WatchConfigButton,
   WatchRemoveButton,
@@ -229,7 +229,18 @@ export default function Watchlist({ onChanged }: { onChanged?: () => void }) {
           setPage(1)
         }}
       />
-      <p className="text-sm text-muted-foreground">
+      {slots.total === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          These watches are paused. We check them again, and email you what
+          changed, once you are on Pro.
+        </p>
+      ) : null}
+      <p
+        className={cn(
+          "text-sm text-muted-foreground",
+          slots.total === 0 && "hidden"
+        )}
+      >
         Watching {slots.used} of {slots.total}{" "}
         {slots.total === 1 ? "name" : "names"}.
         {items.some((item) => item.status === "threatened") ? (

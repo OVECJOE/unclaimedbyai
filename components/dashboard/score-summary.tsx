@@ -7,6 +7,7 @@ import type { SearchSummaryPayload } from "@/lib/api"
 import { summarizeResults, tierForScore } from "@/lib/name-results"
 import { TierBadge } from "@/components/tier-badge"
 import { diceLogo } from "@/lib/result-mappers"
+import { cn } from "@/lib/utils"
 
 type ScoreSummaryProps = {
   results?: NameResult[]
@@ -31,12 +32,13 @@ export default function ScoreSummary({
       }
     : undefined
   const effectiveTopPick = summaryTopPick ?? topPick
-  const scoreColor =
-    overall >= 80
-      ? "text-green-600"
-      : overall >= 60
-        ? "text-yellow-600"
-        : "text-red-600"
+  // Matches the tier badge beside it.
+  const scoreColor = {
+    Excellent: "text-green-600",
+    Good: "text-lime-700",
+    Okay: "text-yellow-600",
+    Poor: "text-red-600",
+  }[tierForScore(overall)]
   const topPickResult = effectiveTopPick
     ? results.find(
         (result) =>
@@ -50,7 +52,17 @@ export default function ScoreSummary({
         <CardTitle>Score summary</CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
-        <div className="flex items-end justify-between gap-4">
+        {total === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            No name has a score yet. It appears when the first check finishes.
+          </p>
+        ) : null}
+        <div
+          className={cn(
+            "flex items-end justify-between gap-4",
+            total === 0 && "hidden"
+          )}
+        >
           <div className="flex items-end gap-3">
             <div>
               <p className="text-xs tracking-wider text-muted-foreground uppercase">
@@ -74,7 +86,7 @@ export default function ScoreSummary({
           </p>
         </div>
 
-        <div className="space-y-2">
+        <div className={cn("space-y-2", total === 0 && "hidden")}>
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">Good or better</span>
             <span className="font-medium tabular-nums">{passRate}%</span>

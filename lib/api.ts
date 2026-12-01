@@ -649,6 +649,8 @@ export type PlanInfo = {
   watchlist_enabled: boolean
   used_searches: number
   credits: number
+  /** A subscription exists but its payment did not go through. */
+  payment_due?: boolean
 }
 
 export function getPlan(): Promise<PlanInfo> {

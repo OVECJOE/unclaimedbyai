@@ -51,6 +51,8 @@ export async function sendMagicLink(
     const jar = await cookies()
     jar.set(PENDING_PLAN_COOKIE, planSlug, {
       path: "/",
+      // The API reads it after the emailed link, on its own subdomain.
+      domain: process.env.NEXT_PUBLIC_COOKIE_DOMAIN || undefined,
       maxAge: 3600,
       sameSite: "lax",
     })

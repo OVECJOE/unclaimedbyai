@@ -1,7 +1,8 @@
 import { getAnonSessionId } from "@/lib/anon"
+import { API_ORIGIN } from "@/lib/api"
 
 /**
- * First-party funnel events. One POST to our own `/api/v1/events`,
+ * First-party funnel events. One POST to our own API's `/api/v1/events`,
  * which writes a structured line to the server's log stream — no
  * third-party script, no cookies beyond the session we already keep,
  * no PII (the brief text never travels, only its mode).
@@ -20,7 +21,7 @@ export function track(name: string, detail?: string): void {
   if (typeof window === "undefined") return
   if (!NAME_RE.test(name)) return
   try {
-    void fetch("/api/v1/events", {
+    void fetch(`${API_ORIGIN}/api/v1/events`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",

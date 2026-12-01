@@ -216,8 +216,8 @@ export default async function CheckNamePage({
                 </p>
                 <p className="text-sm text-muted-foreground">
                   {user
-                    ? `Add it to your watchlist. We recheck its domains and handles every few hours and email you the moment something changes. Watching is free.`
-                    : `Sign in to watch it. We recheck its domains and handles every few hours and email you the moment something changes. Watching is free.`}
+                    ? `Add it to your watchlist. We recheck its domains and handles every few hours and email you the moment something changes. The watchlist comes with Pro.`
+                    : `Sign in to watch it. We recheck its domains and handles every few hours and email you the moment something changes. The watchlist comes with Pro.`}
                 </p>
               </div>
               <Button variant="outline" asChild>

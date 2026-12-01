@@ -155,6 +155,13 @@ function VisitorSearch({
   )
 }
 
+/** The dashboard with this idea already typed in its box. */
+function ideaInDashboard(brief: string | null | undefined): string {
+  return brief
+    ? `/dashboard?mode=idea&brief=${encodeURIComponent(brief)}`
+    : "/dashboard"
+}
+
 export default function IdeaChat({
   id,
   filters,
@@ -263,7 +270,8 @@ export default function IdeaChat({
     } catch (error) {
       // The confirmation lapsed: the ordinary sign-in still works.
       if (error instanceof ApiError && error.status === 401) {
-        router.push("/auth?next=/dashboard")
+        // Back here once signed in, which carries the idea to the dashboard.
+        router.push(`/auth?next=${encodeURIComponent(`/ideas/${id}`)}`)
         return
       }
       setBusy(false)
@@ -271,9 +279,15 @@ export default function IdeaChat({
     }
   }
 
-  const owned = idea?.state === "mine" ? idea.search_id : null
+  // Signed in already: their own search, or the idea waiting to be run.
+  const owned =
+    idea?.state === "mine"
+      ? idea.search_id
+        ? `/dashboard/history/${idea.search_id}`
+        : ideaInDashboard(idea.brief)
+      : null
   useEffect(() => {
-    if (owned) router.replace(`/dashboard/history/${owned}`)
+    if (owned) router.replace(owned)
   }, [owned, router])
 
   if (problem) {

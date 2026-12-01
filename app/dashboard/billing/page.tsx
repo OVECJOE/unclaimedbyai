@@ -85,6 +85,7 @@ export default async function BillingPage({
   }
   const highlightSlug = params.plan ?? pendingPlan
   const isPro = plan?.tier === "pro"
+  const extraSearches = Math.floor(user.credits / 2)
   const singleRate = packs.length
     ? Math.max(...packs.map((p) => p.price_minor / 100 / p.credits))
     : 0.5
@@ -111,9 +112,13 @@ export default async function BillingPage({
                 <p className="mt-1 text-xs text-muted-foreground">
                   {isPro
                     ? "Renews monthly. Cancel any time."
-                    : "Free forever. Upgrade when you outgrow it."}
+                    : plan.payment_due
+                      ? "Your Pro payment did not go through. Update your card to get Pro back."
+                      : "Free forever. Upgrade when you outgrow it."}
                 </p>
-                {isPro ? <PortalButton className="mt-3" /> : null}
+                {isPro || plan.payment_due ? (
+                  <PortalButton className="mt-3" />
+                ) : null}
               </div>
               <div className="border p-5 md:col-span-2">
                 <p className="mb-3 text-sm text-muted-foreground">This month</p>
@@ -134,13 +139,15 @@ export default async function BillingPage({
               {user.credits}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              {user.credits > 0
-                ? `Enough for ${user.credits} re-checks or ${Math.floor(user.credits / 2)} extra searches.`
-                : "A re-check or a new round costs 1 credit and an extra search 2."}
+              {user.credits > 1
+                ? `Enough for ${user.credits} re-checks or ${extraSearches} extra ${extraSearches === 1 ? "search" : "searches"}.`
+                : user.credits === 1
+                  ? "Enough for 1 re-check or 1 new round of names."
+                  : "A re-check or a new round costs 1 credit and an extra search 2."}
             </p>
           </div>
 
-          {!isPro && plan ? (
+          {!isPro && plan && !plan.payment_due ? (
             /* The one place billing gets the boiling aura: the upsell
                borrows the hero prompter's sanctioned flourish, at low
                opacity behind glass so the offer stays readable. The
