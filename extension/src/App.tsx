@@ -248,7 +248,7 @@ export default function App() {
     }
   }
 
-  function routeToStudio(): void {
+  function openIdeaOnSite(): void {
     const brief = encodeURIComponent(text.trim().slice(0, 400))
     const mode = "idea"
     playSound("launch", `extension-route:${mode}:${brief}`)
@@ -457,8 +457,8 @@ export default function App() {
             </Button>
           ) : (
             <>
-              <Button className="w-full" onClick={routeToStudio}>
-                Name it with the studios
+              <Button className="w-full" onClick={openIdeaOnSite}>
+                Get name ideas
               </Button>
               <p className="text-center text-xs text-muted-foreground">
                 Opens unclaimedbyai.com with your text prefilled.

@@ -94,7 +94,7 @@ export default function DashboardPrompter() {
         >
           {lastMode === "name"
             ? "Starting the check. It opens on its own page in a moment."
-            : "Running the naming studios. Your report opens as the names stream in."}
+            : "Suggesting names. Your report opens as the names stream in."}
         </p>
       ) : null}
     </div>

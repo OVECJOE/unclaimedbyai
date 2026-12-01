@@ -26,7 +26,7 @@ const WORKING: Record<StepKey, string> = {
   brief: "Reading your idea…",
   market: "Looking at your market…",
   reuse: "Going back over your brief…",
-  studios: "The studios are writing…",
+  studios: "Writing names…",
   dropped: "Removing what would not work…",
   editor: "The editor is ordering the rest…",
 }
@@ -74,7 +74,7 @@ function briefBody(trace: RunTrace): Body {
     title: "I read your idea",
     text: rows.length
       ? "This decides who the name has to work for. If I got it wrong, say so below once I finish."
-      : "I could not summarise it, so the studios work from your words as written.",
+      : "I could not summarise it, so the names come from your words as written.",
     ...facts(rows),
   }
 }
@@ -89,7 +89,7 @@ function marketBody(trace: RunTrace): Body {
   if (!rows.length) {
     return {
       title: "I could not search your market this time",
-      text: "The studios work from your idea alone.",
+      text: "The names come from your idea alone.",
       cost: 0,
     }
   }
@@ -212,9 +212,9 @@ function studiosBody(
     : ""
   return {
     title: complete
-      ? `The studios wrote ${plural(trace.ideas.length, "idea")}`
-      : "The studios are writing",
-    text: `Each studio names in a different way.${again} Tap a listed name to see why it exists.`,
+      ? `${plural(trace.ideas.length, "name")} written`
+      : "Writing names",
+    text: `Each group of names is made in a different way.${again} Tap a listed name to see why it exists.`,
     cost: studioGroups(trace.ideas).reduce(
       (sum, [, mine]) => sum + mine.filter(isLive).length + 1,
       0

@@ -44,7 +44,7 @@ import { playSound } from "@/lib/sound/engine"
 import { toNameResultFromPayload } from "@/lib/result-mappers"
 
 // Stage labels track the progress values the generation job writes:
-// 5 sharpening, 15-45 studios finishing one by one, 55 screening plus
+// 5 sharpening, 15-45 name batches finishing one by one, 55 screening plus
 // judge scoring, 70+ top-up rounds, 95 wrapping up.
 const POLL_MS = 1500
 // How often a lost connection is tried again.
@@ -62,7 +62,7 @@ type StreamSnapshot = {
 const GENERATION_STAGES: { at: number; label: string }[] = [
   { at: 0, label: "Reading your brief" },
   { at: 5, label: "Sharpening your brief" },
-  { at: 15, label: "Naming studios at work" },
+  { at: 15, label: "Suggesting names" },
   { at: 55, label: "Screening live .com and handle lookups" },
   { at: 70, label: "Filling the shortlist" },
   { at: 95, label: "Wrapping up" },

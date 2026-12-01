@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A page with text highlighted</title>
+    <link rel="stylesheet" href="./panel.css" />
+    <style>
+      /* The page the user is reading, for the left side of a store shot. */
+      body {
+        margin: 0;
+        padding: 96px 88px;
+        background: #f6f5f9;
+        color: #1c1b22;
+        font-family: var(--font-sans), sans-serif;
+        font-size: 20px;
+        line-height: 1.7;
+      }
+      article {
+        border: 1px solid #e4e2ec;
+        background: #fff;
+        padding: 56px 64px 64px;
+      }
+      h1 {
+        margin: 0 0 20px;
+        font-family: var(--font-heading), serif;
+        font-size: 40px;
+        line-height: 1.15;
+      }
+      ul {
+        margin: 20px 0 0;
+        padding-left: 22px;
+      }
+      mark {
+        background: #cdbcff;
+        color: inherit;
+        padding: 3px 0;
+      }
+      body.dark {
+        background: #111014;
+        color: #ececf1;
+      }
+      body.dark article {
+        border-color: #2b2934;
+        background: #19181f;
+      }
+      body.dark mark {
+        background: #5b34c9;
+      }
+    </style>
+  </head>
+  <body>
+    <article></article>
+    <script>
+      const pages = {
+        name: `<h1>Studio launch notes</h1>
+          <p>We need a name before the website goes up. The favourite so far
+          is <mark>Lumenfen</mark>. It is short, easy to say and nobody on
+          the team knows another company using it.</p>
+          <p>Next step: check that we can actually have it.</p>`,
+        list: `<h1>Shortlist for Friday</h1>
+          <p>Names that survived the first round:</p>
+          <ul><li><mark>Lumenfen</mark></li><li><mark>Harbourly</mark></li>
+          <li><mark>Quietfold</mark></li></ul>`,
+        idea: `<h1>Weekend ideas</h1>
+          <p>Something I keep coming back to:
+          <mark>a calm journaling app for night owls who think better at
+          2am</mark>. No streaks, no reminders in the morning.</p>
+          <p>It still needs a name.</p>`,
+      }
+      const params = new URLSearchParams(location.search)
+      document.querySelector("article").innerHTML =
+        pages[params.get("page")] || pages.name
+      if (params.has("dark")) document.body.classList.add("dark")
+    </script>
+  </body>
+</html>

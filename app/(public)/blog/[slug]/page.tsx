@@ -178,9 +178,9 @@ export default async function BlogPostPage({ params }: PageProps) {
               : "From reading to naming."}
           </h2>
           <p className="text-sm text-muted-foreground">
-            One brief runs three naming studios, and every survivor is screened
-            live against .com registration, real handles, and AI associations
-            before it reaches you.
+            From one brief we suggest names, and every one is screened live
+            against .com registration, real handles, and AI associations before
+            it reaches you.
           </p>
           <PrompterCta />
         </div>

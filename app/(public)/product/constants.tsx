@@ -95,9 +95,9 @@ export const FAQS: {
     id: "what-is-unclaimedbyai",
     question: "What is UnclaimedbyAI, exactly?",
     answer:
-      "A naming studio for the age of AI. Describe what you are building and it suggests a shortlist of names, listing only names whose .com is unregistered. Run the full check on any of them: domains, social handles, App Store apps, and, with a free account, what ChatGPT, Claude and Perplexity already associate with the name. You can also skip generation and check a name you already have. Generate, check, watch: one place, from blank page to claimed name.",
+      "A name checker for the age of AI. Describe what you are building and it suggests a shortlist of names, listing only names whose .com is unregistered. Run the full check on any of them: domains, social handles, App Store apps, and, with a free account, what ChatGPT, Claude and Perplexity already associate with the name. You can also skip generation and check a name you already have. Generate, check, watch: one place, from blank page to claimed name.",
     body: (
-      <FaqAnswer lead="A naming studio for the age of AI. One place, from a blank page to a claimed name.">
+      <FaqAnswer lead="A name checker for the age of AI. One place, from a blank page to a claimed name.">
         <p className="text-base leading-7">
           The old version of this problem had two tools: a generator that spit
           out names nobody would use, and a WHOIS lookup that told you half of
@@ -108,7 +108,7 @@ export const FAQS: {
           points={[
             [
               "Generate",
-              "describe what you are building and three naming studios suggest names from different angles, with an editor ranking them",
+              "describe what you are building and we suggest names from different angles, with an editor ranking them",
             ],
             [
               "Check",
@@ -440,13 +440,13 @@ export const FAQS: {
     id: "how-does-idea-generation-actually-work",
     question: "How does the name generation actually work?",
     answer:
-      "Your brief is sharpened into a short positioning, three naming studios suggest names from different angles at once, and an editor scores them. Each candidate's .com and some of its handles are looked up while that happens, and a name that fails is dropped, with the reason shown. You watch each step as it happens, then ask for changes in another round if you want. A search gives you a shortlist of up to twelve names, and free accounts get three searches a month.",
+      "Your brief is sharpened into a short positioning, names are suggested in three different ways at once, and an editor scores them. Each candidate's .com and some of its handles are looked up while that happens, and a name that fails is dropped, with the reason shown. You watch each step as it happens, then ask for changes in another round if you want. A search gives you a shortlist of up to twelve names, and free accounts get three searches a month.",
     body: (
-      <FaqAnswer lead="Three studios work from different angles, an editor ranks the results, and availability is looked up before you see them.">
+      <FaqAnswer lead="Names come from three different angles, an editor ranks the results, and availability is looked up before you see them.">
         <FaqExample
           label="One search"
           rows={[
-            ["studios", "3, each with a different naming strategy"],
+            ["ways of naming", "3: invented, blended and borrowed words"],
             ["shortlist", "up to 12 names"],
             ["editor", "scores every candidate and drops duplicates"],
             ["new rounds", "2 free per search with an account"],
@@ -456,7 +456,7 @@ export const FAQS: {
         <p className="text-base leading-7">
           Why not one model and forty names? Because{" "}
           <strong>one model in one mood produces one flavor of name</strong>.
-          Three perspectives produce a range you can actually choose within.
+          Three angles produce a range you can actually choose within.
         </p>
       </FaqAnswer>
     ),

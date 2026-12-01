@@ -157,7 +157,7 @@ export default function NameSheet({
   const idea = open?.idea
   const why = idea?.why ?? open?.result?.rationale
   const origin = idea
-    ? `From the ${STUDIOS[idea.studio].name.toLowerCase()} studio${open?.round && open.round > 1 ? `, in round ${open.round}` : ""}.`
+    ? `Made as ${STUDIOS[idea.studio].name.toLowerCase()}${open?.round && open.round > 1 ? `, in round ${open.round}` : ""}.`
     : "One of the names on this search."
 
   return (

@@ -40,7 +40,7 @@ const PERKS = [
   {
     index: "02",
     title: "Names from your brief",
-    body: "Three naming studios suggest names, and every one listed has a free .com.",
+    body: "We suggest names, and every one listed has a free .com.",
   },
   {
     index: "03",

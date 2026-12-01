@@ -17,7 +17,7 @@ const MANIFEST = {
   name: "Unclaimed by AI",
   version: "0.1.1",
   description:
-    "Right-click any text: screen a name against live .com, real handles and AI associations — or send an idea to the studios.",
+    "Right-click any text: screen a name against live .com, real handles and AI associations — or turn an idea into names.",
   minimum_chrome_version: "116",
   side_panel: { default_path: "index.html" },
   background: { service_worker: "background.js", type: "module" },
@@ -74,8 +74,9 @@ export default defineConfig(({ mode }) => {
     define: {
       "process.env.NEXT_PUBLIC_API_URL": JSON.stringify(api),
       "process.env.EXT_SITE_ORIGIN": JSON.stringify(site),
-      "process.env.NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL":
-        inline("NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL"),
+      "process.env.NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL": inline(
+        "NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL"
+      ),
       "process.env.NEXT_PUBLIC_GODADDY_AFFILIATE_URL": inline(
         "NEXT_PUBLIC_GODADDY_AFFILIATE_URL"
       ),

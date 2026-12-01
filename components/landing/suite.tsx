@@ -96,7 +96,7 @@ export default function Suite() {
         <GsapReveal stagger={0.08} className="divide-y border-y">
           <Feature
             title="Get name ideas with a free .com"
-            body="Describe what you're building in a sentence. Three naming studios suggest names, and we only list the ones whose .com we confirmed unregistered. Run the full check on any you like; the first on each is free."
+            body="Describe what you're building in a sentence. We suggest names, and we only list the ones whose .com we confirmed unregistered. Run the full check on any you like; the first on each is free."
             href="/auth"
             cta="Get name ideas"
           >

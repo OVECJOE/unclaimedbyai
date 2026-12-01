@@ -1,6 +1,6 @@
 /**
  * Screenshot harness: a faithful `chrome.*` + API surface so the REAL
- * panel bundle (public/_shots/panel.js) mounts and behaves without an
+ * panel bundle (panel.js) mounts and behaves without an
  * extension, a backend, or OpenRouter. Everything is canned and
  * overridable from the test driver via `window.__shot`.
  */
@@ -38,6 +38,9 @@
         }
       }
     },
+    async remove(keys) {
+      for (const key of [].concat(keys)) delete data[key]
+    },
   })
 
   const query = new URLSearchParams(location.search)
@@ -56,22 +59,22 @@
   const verdicts = {
     name: {
       kind: "name",
-      reason: "Title Case noun phrase, nothing to argue with — reads like a name.",
+      reason: "One made-up word, so it reads like a name.",
       screen_as: null,
     },
     list: {
       kind: "name",
-      reason: "Three short list items — screening the first. Your call if not.",
+      reason: "A list of names, so the first one gets checked.",
       screen_as: "Lumenfen",
     },
     idea: {
       kind: "idea",
-      reason: "Purpose clause (“for…”) — describes a thing to build, not a name.",
+      reason: "It describes something to build, not a name.",
       screen_as: null,
     },
     rough: {
       kind: "rough",
-      reason: "Exploratory and unfinished — the studio can shape it first.",
+      reason: "Still an early thought, so shape it first.",
       screen_as: null,
     },
   }
