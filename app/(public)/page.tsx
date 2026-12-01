@@ -3,7 +3,7 @@ import Hero from "@/components/landing/hero"
 import VerdictSpecimen from "@/components/landing/verdict-specimen"
 import LandGrabs from "@/components/landing/land-grabs"
 import Suite from "@/components/landing/suite"
-import NewProduct from "@/components/landing/new-product"
+import ReditabBanner from "@/components/landing/reditab-banner"
 import LiveFeed from "@/components/landing/live-feed"
 import PricingTeaser from "@/components/landing/pricing-teaser"
 import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
@@ -59,6 +59,7 @@ export default async function Page() {
           is this (hero, with a real result), why does it matter, what
           exactly do I get, what else is there, is it real, how does it
           compare, what does it cost. */}
+      <ReditabBanner />
       <Hero names={fieldNames} />
       <LandGrabs />
 
@@ -76,7 +77,6 @@ export default async function Page() {
       </section>
 
       <Suite />
-      <NewProduct />
       <LiveFeed />
 
       <section className="border-b px-4 py-20 md:py-28">

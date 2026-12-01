@@ -1,5 +1,6 @@
 import AppHeader from "@/components/app-header"
 import AppFooter from "@/components/app-footer"
+import ReditabModal from "@/components/app/reditab-modal"
 
 export default function PublicLayout({
   children,
@@ -19,6 +20,7 @@ export default function PublicLayout({
         {children}
       </main>
       <AppFooter />
+      <ReditabModal />
     </div>
   )
 }
