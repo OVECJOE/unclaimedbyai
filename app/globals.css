@@ -270,6 +270,8 @@
   }
   .blog-prose :where(th, td) {
     border: 1px solid var(--border);
+    /* Columns keep whole words; a table too wide for the text scrolls. */
+    overflow-wrap: break-word;
     padding: 0.5rem 0.75rem;
     text-align: start;
   }
@@ -278,15 +280,13 @@
   }
   /* Pictures, code and tables step out past the text on wide screens,
      where the margins have room for them; the words keep their
-     comfortable width. */
+     comfortable width. Only where nothing sits beside the text: with a
+     contents list there, they would cover it. */
   @media (min-width: 80rem) {
-    .blog-prose
+    .blog-breakout
       > :where(figure, pre, table, p:has(> img:only-child), p:has(> a:only-child > img:only-child)) {
       margin-inline: -6rem;
       max-width: none;
-      width: calc(100% + 12rem);
-    }
-    .blog-prose > :where(table) {
       width: calc(100% + 12rem);
     }
   }

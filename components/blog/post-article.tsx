@@ -38,7 +38,7 @@ export default function PostArticle({ post }: { post: Post }) {
 
       <header className="px-4 pt-10 pb-10 md:pt-16 md:pb-12">
         <div className="mx-auto max-w-3xl space-y-6 sm:text-center">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] sm:justify-center font-semibold tracking-widest uppercase">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] font-semibold tracking-widest uppercase sm:justify-center">
             <Link
               href="/blog"
               className="inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
@@ -127,7 +127,7 @@ export default function PostArticle({ post }: { post: Post }) {
           </div>
         ) : null}
         <div className="min-w-0 space-y-14">
-          <div className="blog-prose">
+          <div className={cn("blog-prose", !showToc && "blog-breakout")}>
             <MdxContent source={post.bodyMdx} />
           </div>
 
