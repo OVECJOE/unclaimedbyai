@@ -73,12 +73,12 @@ export default function ReditabCard() {
         width={1920}
         height={1080}
         alt="Reditab says “I don’t know.” The words I don’t know are marked in yellow highlighter and red pen, above the Reditab logo."
-        className="hidden h-auto w-full border-b sm:block"
+        className="h-auto w-full border-b"
       />
       <Button
         variant="ghost"
         size="icon-sm"
-        className="absolute end-2 top-2 bg-secondary max-sm:top-1"
+        className="absolute end-2 top-2 bg-secondary"
         onClick={close}
       >
         <HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
