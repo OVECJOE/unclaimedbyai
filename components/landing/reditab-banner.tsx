@@ -28,7 +28,7 @@ const FLAKES = [
 // in red pen, with a little bow tied at the bottom of the loop.
 function Circled({ children }: { children: string }) {
   return (
-    <span className="relative mx-1.5 inline-block px-1 font-heading text-base sm:text-lg">
+    <span className="relative mx-1 inline-block px-1 font-heading text-base sm:text-lg">
       {children}
       <svg
         aria-hidden="true"
@@ -89,12 +89,11 @@ export default function ReditabBanner() {
       </div>
       <div className="relative mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2.5 text-xs whitespace-nowrap sm:gap-3 sm:text-sm">
         <span className="min-w-0">
-          We just launched
-          <Circled>Reditab</Circled>
-          <span className="hidden sm:inline">
-            , an editor for pages AI reads.
+          We just launched <Circled>Reditab</Circled>.
+          <span className="hidden md:inline">
+            {" "}
+            See your page the way AI crawlers see it.
           </span>
-          <span className="sm:hidden">.</span>
         </span>
         <a
           href={REDITAB_URL}
