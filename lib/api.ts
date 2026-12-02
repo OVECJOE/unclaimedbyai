@@ -210,6 +210,7 @@ export type IdeaOutcome =
   | "com_taken"
   | "handles_taken"
   | "hard"
+  | "length"
   | "close"
   | "no_answer"
 
