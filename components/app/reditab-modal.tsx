@@ -49,7 +49,7 @@ export default function ReditabModal() {
             {REDITAB_LINE}
           </DialogDescription>
           <Button asChild size="lg" className="h-12 w-full">
-            <a href={REDITAB_URL}>
+            <a href={REDITAB_URL} target="_blank" rel="noopener">
               Visit Reditab
               <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4" />
             </a>
