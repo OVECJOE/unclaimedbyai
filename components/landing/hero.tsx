@@ -26,7 +26,7 @@ export default function Hero({
             {/* The slogan alone names no entity; the screen-reader
                 prefix gives the heading the brand and category that
                 crawlers and assistive tech both key on. */}
-            <span className="sr-only">Unclaimed by AI, the name checker: </span>
+            <span className="sr-only">UnclaimedbyAI, the name checker: </span>
             Before you fall for a name,{" "}
             <span className="text-primary">find out who already has it.</span>
           </h1>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-export const SITE_NAME = "Unclaimed by AI"
+export const SITE_NAME = "UnclaimedbyAI"
 export const SITE_URL = "https://www.unclaimedbyai.com"
 export const SITE_DESCRIPTION =
   "A name checker for founders and creators. Check any name against live .com registration, real social handles, and what GPT, Claude, and Perplexity already associate with it, all before you register. No name yet? We can suggest options worth checking."

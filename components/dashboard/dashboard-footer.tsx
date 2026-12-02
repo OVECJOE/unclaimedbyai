@@ -15,7 +15,7 @@ export default function DashboardFooter() {
   return (
     <footer className="border-t px-4 py-4">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <span>&copy; {new Date().getFullYear()} Unclaimed by AI</span>
+        <span>&copy; {new Date().getFullYear()} UnclaimedbyAI</span>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
           {LINKS.map((link) => (
             <Link

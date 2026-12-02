@@ -20,9 +20,7 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const slug = (await params).tag
-  const info = (await listPublishedTags()).find(
-    (entry) => entry.slug === slug
-  )
+  const info = (await listPublishedTags()).find((entry) => entry.slug === slug)
   if (!info) return {}
 
   const display = tagToDisplay(info.tag)
@@ -30,7 +28,7 @@ export async function generateMetadata({
     title: `${display} — ${BLOG_TITLE}`,
     description: `${info.count} post${
       info.count === 1 ? "" : "s"
-    } on ${display.toLowerCase()} from the Unclaimed by AI blog: field notes on domains, social handles, and what AI models already believe about your name.`,
+    } on ${display.toLowerCase()} from the UnclaimedbyAI blog: field notes on domains, social handles, and what AI models already believe about your name.`,
     path: `/blog/tag/${info.slug}`,
   })
 }

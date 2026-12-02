@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 type Cell = true | false | string
 
 const COLUMNS = [
-  "Unclaimed by AI",
+  "UnclaimedbyAI",
   "Name generator",
   "Domain search",
   "Trademark search",

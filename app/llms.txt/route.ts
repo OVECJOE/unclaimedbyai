@@ -43,7 +43,7 @@ export async function GET(): Promise<Response> {
   const oneLine = (value: string) => value.replace(/\s+/g, " ").trim()
 
   const lines: string[] = [
-    "# Unclaimed by AI",
+    "# UnclaimedbyAI",
     "",
     "> A name-checking and naming platform for founders. Generate name ideas from a brief, check one exact name across domains, social handles, apps and AI associations, poll results while they stream in, and keep a watchlist that rechecks names and emails you the moment something is claimed. Free to start, priced in credits.",
     "",

@@ -38,12 +38,12 @@ const COLUMNS = [
 const SOCIALS = [
   {
     href: "https://x.com/UnclaimedByAI",
-    label: "Unclaimed by AI on X",
+    label: "UnclaimedbyAI on X",
     icon: NewTwitterIcon,
   },
   {
     href: "https://instagram.com/unclaimedbyai",
-    label: "Unclaimed by AI on Instagram",
+    label: "UnclaimedbyAI on Instagram",
     icon: InstagramIcon,
   },
   {
@@ -116,7 +116,7 @@ export default function AppFooter() {
 
         <div className="mt-6 flex flex-col gap-2 border-t pt-6 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>
-            &copy; {new Date().getFullYear()} Unclaimed by AI. All rights
+            &copy; {new Date().getFullYear()} UnclaimedbyAI. All rights
             reserved.
           </span>
           <span>Live checks. Honest labels. Your name, your registrar.</span>

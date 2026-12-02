@@ -29,7 +29,7 @@ const aboutJsonLd = {
   url: `${SITE_URL}/about`,
   name: `About ${SITE_NAME}`,
   description:
-    "Unclaimed by AI checks whether the name you want is free as a domain, as a social handle, and as an idea in the heads of the AI models people ask first.",
+    "UnclaimedbyAI checks whether the name you want is free as a domain, as a social handle, and as an idea in the heads of the AI models people ask first.",
   mainEntity: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,

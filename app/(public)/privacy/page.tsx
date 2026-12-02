@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site"
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "What Unclaimed by AI collects, what happens to the names you check, what becomes public, and how to delete your data.",
+    "What UnclaimedbyAI collects, what happens to the names you check, what becomes public, and how to delete your data.",
   path: "/privacy",
 })
 
@@ -27,12 +27,12 @@ const sections: LegalSection[] = [
     id: "who-we-are",
     title: "Who we are",
     plain:
-      "We're Unclaimed by AI, the name-checking service at unclaimedbyai.com. We're responsible for your data here.",
+      "We're UnclaimedbyAI, the name-checking service at unclaimedbyai.com. We're responsible for your data here.",
     body: (
       <>
         <p>
-          Unclaimed by AI (&ldquo;we&rdquo;, &ldquo;us&rdquo;) runs the service
-          at unclaimedbyai.com. It helps founders and creators check domains,
+          UnclaimedbyAI (&ldquo;we&rdquo;, &ldquo;us&rdquo;) runs the service at
+          unclaimedbyai.com. It helps founders and creators check domains,
           social handles and AI associations before they build around a name.
         </p>
         <p>
@@ -400,7 +400,7 @@ export default function PrivacyPage() {
       sections={sections}
       footerNote={
         <p className="text-sm text-muted-foreground">
-          By using Unclaimed by AI you also agree to our{" "}
+          By using UnclaimedbyAI you also agree to our{" "}
           <Link href="/terms" className="text-primary hover:underline">
             Terms of Service
           </Link>

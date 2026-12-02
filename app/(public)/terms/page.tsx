@@ -6,7 +6,7 @@ import { FREE_SEARCHES, pageMetadata } from "@/lib/site"
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
   description:
-    "The rules for using Unclaimed by AI: accounts, credits and payments, and what our checks do and don't promise.",
+    "The rules for using UnclaimedbyAI: accounts, credits and payments, and what our checks do and don't promise.",
   path: "/terms",
 })
 
@@ -33,8 +33,8 @@ const sections: LegalSection[] = [
       <>
         <p>
           These Terms of Service (&ldquo;Terms&rdquo;) are an agreement between
-          you and Unclaimed by AI (&ldquo;we&rdquo;, &ldquo;us&rdquo;) about
-          your use of unclaimedbyai.com and related services (the
+          you and UnclaimedbyAI (&ldquo;we&rdquo;, &ldquo;us&rdquo;) about your
+          use of unclaimedbyai.com and related services (the
           &ldquo;service&rdquo;).
         </p>
         <p>
@@ -283,7 +283,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           These Terms are governed by the laws of the jurisdiction where
-          Unclaimed by AI is established, ignoring its conflict-of-law rules.
+          UnclaimedbyAI is established, ignoring its conflict-of-law rules.
           Formal proceedings go to the courts there, and you agree to them.
         </p>
       </>
@@ -297,7 +297,7 @@ export default function TermsPage() {
       current="terms"
       eyebrow="Legal"
       title="Terms of Service"
-      lede="The rules for using Unclaimed by AI: what we promise, what you promise, and what our checks do and don't mean."
+      lede="The rules for using UnclaimedbyAI: what we promise, what you promise, and what our checks do and don't mean."
       updated={UPDATED}
       readTime="6 min"
       summary={summary}

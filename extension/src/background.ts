@@ -19,7 +19,7 @@ chrome.runtime.onInstalled.addListener(() => {
     try {
       chrome.contextMenus.create({
         id: MENU_ID,
-        title: 'Screen "%s" with Unclaimed AI',
+        title: 'Screen "%s" with UnclaimedbyAI',
         contexts: ["selection"],
       })
     } catch (error) {

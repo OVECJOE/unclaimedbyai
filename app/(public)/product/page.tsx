@@ -163,7 +163,7 @@ export default async function ProductPage() {
                     prefix gives the heading the brand and category that
                     crawlers and assistive tech both key on. */}
                 <span className="sr-only">
-                  Unclaimed by AI, the name checker:{" "}
+                  UnclaimedbyAI, the name checker:{" "}
                 </span>
                 What actually happens when you hit
               </>

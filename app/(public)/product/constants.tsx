@@ -278,7 +278,7 @@ export const FAQS: {
     id: "does-this-replace-trademark-search",
     question: "Does this replace a trademark search?",
     answer:
-      "No. Unclaimed by AI tells you whether a name is practical to use online, across domains, social handles and AI assistants, while a trademark search tells you whether someone holds legal rights to it. Running a name here first is a quick way to rule out obvious conflicts, and the names you are serious about should then go through a trademark search or an attorney.",
+      "No. UnclaimedbyAI tells you whether a name is practical to use online, across domains, social handles and AI assistants, while a trademark search tells you whether someone holds legal rights to it. Running a name here first is a quick way to rule out obvious conflicts, and the names you are serious about should then go through a trademark search or an attorney.",
     body: (
       <FaqAnswer lead="No, and anyone who tells you otherwise is selling something.">
         <FaqPoints

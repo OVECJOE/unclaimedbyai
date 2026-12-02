@@ -34,7 +34,7 @@ const contactJsonLd = {
   url: `${SITE_URL}/contact`,
   name: `Contact ${SITE_NAME}`,
   description:
-    "Contact Unclaimed by AI for support, billing, press, or privacy requests.",
+    "Contact UnclaimedbyAI for support, billing, press, or privacy requests.",
   mainEntity: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,

@@ -1,6 +1,6 @@
-# UnclaimedByAI (frontend)
+# UnclaimedbyAI (frontend)
 
-Next.js frontend for UnclaimedByAI: landing, product, pricing, blog, auth, user dashboard (search history, billing, account), and the blog admin. shadcn/ui + Tailwind v4.
+Next.js frontend for UnclaimedbyAI: landing, product, pricing, blog, auth, user dashboard (search history, billing, account), and the blog admin. shadcn/ui + Tailwind v4.
 
 ## Run locally
 

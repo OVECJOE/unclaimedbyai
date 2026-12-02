@@ -40,7 +40,7 @@ export default function ReditabModal() {
         />
         <div className="space-y-4 p-6">
           <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-primary uppercase">
-            New from the makers of Unclaimed by AI
+            New from the makers of UnclaimedbyAI
           </p>
           <DialogTitle className="text-3xl tracking-normal normal-case">
             Reditab

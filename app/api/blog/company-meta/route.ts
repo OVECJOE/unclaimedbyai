@@ -163,7 +163,7 @@ async function fetchPublicPage(
       signal,
       redirect: "manual",
       headers: {
-        "User-Agent": "UnclaimedByAI-blogbot/1.0",
+        "User-Agent": "UnclaimedbyAI-blogbot/1.0",
         Accept: "text/html",
       },
       next: { revalidate: 86400 },

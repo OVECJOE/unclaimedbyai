@@ -14,7 +14,7 @@ const here = import.meta.dirname
  */
 const MANIFEST = {
   manifest_version: 3,
-  name: "Unclaimed by AI",
+  name: "UnclaimedbyAI",
   version: "0.1.1",
   description:
     "Right-click any text: screen a name against live .com, real handles and AI associations — or turn an idea into names.",
@@ -22,7 +22,7 @@ const MANIFEST = {
   side_panel: { default_path: "index.html" },
   background: { service_worker: "background.js", type: "module" },
   permissions: ["sidePanel", "contextMenus", "storage", "alarms"],
-  action: { default_title: "Unclaimed by AI — screen a name" },
+  action: { default_title: "UnclaimedbyAI — screen a name" },
   icons: { "48": "icon-48.png", "128": "icon-128.png" },
 } as const
 
