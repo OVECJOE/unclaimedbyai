@@ -856,12 +856,19 @@ div[data-sonner-toast] [data-button][data-cancel] {
   .skeleton::after { display: none; }
 }
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
+@keyframes letterfall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(-8deg);
   }
-  50% {
-    opacity: 0.6;
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(3.25rem) rotate(10deg);
   }
 }
