@@ -12,17 +12,19 @@ help you find one that isn't already somebody else's.
 - **I ask AI chatbots** what the name means to them, in case it already means
   something you don't want.
 - **I search the App Store** for the same name or a look-alike.
+- **I look on Instagram and TikTok** when you open a name.
+- **I pick which checks matter** for your idea, and you can change them.
 - **I put it into one score**, so you can compare.
 
 ## What I can't do yet
 
 I'd rather say "I don't know" than tell you a name is free when it isn't.
 
-- **Instagram:** I give you the link and you look.
-- **Some other social sites, TikTok among them:** they don't give me a clear
-  answer, so I mark them unknown.
+- **Google Play:** I search it when you open a name, but I can miss even big
+  apps, so look yourself before you decide.
+- **Instagram and TikTok:** "no account found" is not a promise that you can
+  register the handle.
 - **Telegram:** I can tell you a name is taken. I can't promise one is free.
-- **Google Play:** I don't search it.
 - **Trademarks:** I don't check them. "Unregistered domain" doesn't mean
   "legally yours", so check before you spend money on a name.
 

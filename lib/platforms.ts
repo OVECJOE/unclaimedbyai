@@ -11,6 +11,7 @@ const PROFILES: Record<string, [label: string, url: string]> = {
   snapchat: ["Snapchat", "https://www.snapchat.com/add/{handle}"],
   threads: ["Threads", "https://www.threads.com/@{handle}"],
   telegram: ["Telegram", "https://t.me/{handle}"],
+  telegrambot: ["Telegram bot", "https://t.me/{handle}bot"],
   twitch: ["Twitch", "https://www.twitch.tv/{handle}"],
   medium: ["Medium", "https://medium.com/@{handle}"],
   behance: ["Behance", "https://www.behance.net/{handle}"],

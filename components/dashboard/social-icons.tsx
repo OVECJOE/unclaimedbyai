@@ -36,6 +36,7 @@ const SOCIAL_ICONS = {
   snapchat: SnapchatIcon,
   threads: ThreadsIcon,
   telegram: TelegramIcon,
+  telegrambot: TelegramIcon,
   twitch: TwitchIcon,
   medium: MediumIcon,
   behance: Behance01Icon,

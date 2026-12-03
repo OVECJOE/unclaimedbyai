@@ -8,6 +8,7 @@ import {
   ArrowUpRight01Icon,
 } from "@hugeicons/core-free-icons"
 import { ScoreGauge } from "@/components/app/score-gauge"
+import CheckPlanEditor from "@/components/report/check-plan"
 import AppStoreMatches from "@/components/dashboard/app-store-matches"
 import CopySummaryButton from "@/components/dashboard/copy-summary-button"
 import PaymentFlag from "@/components/dashboard/payment-flag"
@@ -15,6 +16,7 @@ import { WatchButton } from "@/components/dashboard/watch-button"
 import ChatbotAnswers from "@/components/report/chatbot-answers"
 import DomainBoard, { Domains } from "@/components/report/domain-board"
 import HandleList from "@/components/report/handle-list"
+import LiveLookups from "@/components/report/live-lookups"
 import NameList, { type ListedName } from "@/components/report/name-list"
 import RunCheck from "@/components/report/run-check"
 import ScoreBreakdown from "@/components/report/score-breakdown"
@@ -152,8 +154,8 @@ export default async function SearchResultNamePage({
           `Domains free: ${view.free.length ? view.free.map((d) => d.domain).join(", ") : "none"}`,
           `Handles free: ${view.openHandles} of ${view.countedHandles}`,
           view.apps
-            ? `App Store apps with this or a close name: ${view.apps.length}`
-            : "App Store: not checked",
+            ? `Apps with this or a close name: ${view.apps.length}`
+            : "App stores: not checked",
           view.answered
             ? `Chatbots that already know the name: ${view.knowing} of ${view.answered}`
             : "Chatbots: no answer",
@@ -313,6 +315,12 @@ export default async function SearchResultNamePage({
             <div className="min-w-0 space-y-4 md:space-y-6">
               {report && view ? (
                 <>
+                  {older ? null : (
+                    <LiveLookups
+                      key={`lookups-${report.id}`}
+                      nameId={nameItem.id}
+                    />
+                  )}
                   <Tabs
                     key={report.id}
                     defaultValue={firstTab(view)}
@@ -338,7 +346,7 @@ export default async function SearchResultNamePage({
                       </ReportSection>
                     </TabsContent>
                     <TabsContent value="apps">
-                      <ReportSection id="apps" title="App Store">
+                      <ReportSection id="apps" title="App stores">
                         <AppStoreMatches
                           name={nameItem.name}
                           apps={report.apps}
@@ -373,6 +381,7 @@ export default async function SearchResultNamePage({
                     initialJob={job}
                     className="sm:max-w-sm"
                   />
+                  <CheckPlanEditor searchId={id} />
                   <div className="space-y-2">
                     <h2 className={EYEBROW}>What the check looks at</h2>
                     <dl className="grid gap-px border bg-border sm:grid-cols-2">
@@ -420,6 +429,7 @@ export default async function SearchResultNamePage({
                       latestAttempt={latest.attempt_no}
                       reportHref={selfHref}
                     />
+                    <CheckPlanEditor searchId={id} />
                     {attempts.length > 1 ? (
                       <ul className="divide-y border-y text-sm">
                         {attempts.map((item) => (

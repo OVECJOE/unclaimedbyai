@@ -6,6 +6,9 @@ import { cn } from "@/lib/utils"
 
 const LINK = "font-medium text-primary underline underline-offset-4"
 
+// A lookup that saw no account cannot promise the handle can be taken.
+const SEEN_ONLY = new Set(["instagram", "tiktok"])
+
 export default function HandleList({
   socials,
 }: {
@@ -44,12 +47,15 @@ export default function HandleList({
                 </span>
                 <span className="block truncate font-mono text-xs text-muted-foreground">
                   @{social.handle}
+                  {social.platform === "telegrambot" ? "bot" : ""}
                 </span>
               </span>
               <span className="shrink-0 text-right text-sm">
                 {free ? (
                   <span className="font-semibold text-green-700 dark:text-green-400">
-                    Free
+                    {SEEN_ONLY.has(social.platform)
+                      ? "No account found"
+                      : "Free"}
                   </span>
                 ) : (
                   <>
@@ -79,8 +85,8 @@ export default function HandleList({
       </ul>
       {socials.some(isSelfCheck) ? (
         <p className="pt-3 text-xs text-muted-foreground">
-          Instagram gives no reliable answer to an automated check, so open the
-          profile to see. It does not affect the score.
+          Instagram has not been confirmed for this name, so it does not affect
+          the score.
         </p>
       ) : null}
     </>

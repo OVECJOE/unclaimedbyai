@@ -379,8 +379,9 @@ export default async function ProductPage() {
               it.
             </p>
             <p>
-              An app that does a similar job counts against the name. Google
-              Play is not searched.
+              An app that does a similar job counts against the name. When you
+              open a name signed in, we also search Google Play, though that
+              search can miss even big apps.
             </p>
           </Chapter>
         </div>

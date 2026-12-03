@@ -1,33 +1,36 @@
 import { Badge } from "@/components/ui/badge"
-import type { CheckReport } from "@/lib/api"
+import type { CheckReport, StoreApp } from "@/lib/api"
 
 const LINK = "font-medium text-primary underline underline-offset-4"
 
-/** What the App Store holds under this name, and the door to look on
- *  Google Play, which we do not search for the visitor. */
-export default function AppStoreMatches({
-  name,
-  apps,
+function Store({
+  store,
+  matches,
+  silent,
+  none = "We found no app going by this name.",
+  children,
 }: {
-  name: string
-  apps: CheckReport["apps"]
+  store: string
+  matches: StoreApp[] | null
+  /** Why there is no answer, when there is none. */
+  silent: string
+  /** What an empty answer is worth. */
+  none?: string
+  children?: React.ReactNode
 }) {
-  const playHref = `https://play.google.com/store/search?q=${encodeURIComponent(name)}&c=apps`
-  const matches = apps?.matches ?? []
-
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
+      <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        {store}
+      </h3>
       <p className="text-sm text-muted-foreground">
-        {!apps
-          ? "This check ran before we looked at app stores. Run a fresh check to include them."
-          : apps.status !== "ok"
-            ? "We couldn't reach the App Store, so this says nothing about the name."
-            : matches.length === 0
-              ? "We found no app in the US App Store going by this name or one letter off it."
-              : "Apps in the US App Store going by this name or close to it. One doing a similar job counts as a collision."}
+        {!matches
+          ? silent
+          : matches.length === 0
+            ? none
+            : "Apps going by this name or close to it. One doing a similar job counts as a collision."}
       </p>
-
-      {matches.length > 0 ? (
+      {matches?.length ? (
         <ul className="divide-y divide-border border-y">
           {matches.map((app) => (
             <li
@@ -66,18 +69,47 @@ export default function AppStoreMatches({
           ))}
         </ul>
       ) : null}
+      {children}
+    </div>
+  )
+}
 
-      <p className="text-sm text-muted-foreground">
-        Google Play is not part of this check.{" "}
+/** What the two app stores hold under this name, in the US. */
+export default function AppStoreMatches({
+  name,
+  apps,
+}: {
+  name: string
+  apps: CheckReport["apps"]
+}) {
+  return (
+    <div className="space-y-6">
+      <Store
+        store="App Store"
+        matches={apps?.status === "ok" ? apps.matches : null}
+        silent={
+          apps?.status === "skipped"
+            ? "Skipped: app stores don’t matter much for this idea. Turn them on under What gets checked."
+            : apps
+              ? "We couldn’t reach the App Store, so this says nothing about the name."
+              : "This check ran before we looked at app stores. Run a fresh check to include them."
+        }
+      />
+      <Store
+        store="Google Play"
+        matches={apps?.play?.matches ?? null}
+        silent={apps?.status === "skipped" ? "Skipped." : "Not checked yet."}
+        none="Our search found no app by this name, but it can miss the biggest ones."
+      >
         <a
-          href={playHref}
+          href={`https://play.google.com/store/search?q=${encodeURIComponent(name)}&c=apps`}
           target="_blank"
           rel="noopener noreferrer"
-          className={LINK}
+          className={`inline-block text-sm ${LINK}`}
         >
-          Search Google Play yourself
+          Search Google Play to be sure
         </a>
-      </p>
+      </Store>
     </div>
   )
 }

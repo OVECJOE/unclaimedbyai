@@ -46,7 +46,7 @@ function tiles(view: ReportView) {
     },
     {
       tab: "apps" as const,
-      label: "App Store",
+      label: "App stores",
       value: !apps
         ? "Unsure"
         : view.rivals

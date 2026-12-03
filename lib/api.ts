@@ -333,19 +333,60 @@ export type CheckReport = {
     error: string | null
     checked_at: string
   }[]
-  /** App Store matches; null on checks made before apps were looked at. */
+  /** App Store matches; null on checks made before apps were looked at.
+   *  Google Play is added once someone has opened the name. */
   apps?: {
-    status: "ok" | "unavailable"
-    matches: {
-      title: string
-      seller: string
-      genre: string
-      url: string
-      match: "exact" | "near"
-      /** Does a similar job, so it counts as a collision. */
-      related: boolean
-    }[]
+    status: "ok" | "unavailable" | "skipped"
+    matches: StoreApp[]
+    play?: { status: "ok"; matches: StoreApp[] }
   } | null
+}
+
+export type StoreApp = {
+  title: string
+  seller: string
+  genre: string
+  url: string
+  match: "exact" | "near"
+  /** Does a similar job, so it counts as a collision. */
+  related: boolean
+}
+
+export type NameLookup = {
+  kind: "play" | "instagram" | "tiktok"
+  status: "pending" | "done" | "failed"
+}
+
+export type CheckPlan = {
+  tlds: string[]
+  platforms: string[]
+  apps: boolean
+  chatbots: boolean
+}
+
+export function getCheckPlan(searchId: number): Promise<CheckPlan> {
+  return apiRequest(`/api/v1/searches/${searchId}/check-plan`, {
+    timeoutMs: 20000,
+  })
+}
+
+export function setCheckPlan(
+  searchId: number,
+  plan: CheckPlan
+): Promise<CheckPlan> {
+  return apiRequest(`/api/v1/searches/${searchId}/check-plan`, {
+    method: "PUT",
+    body: plan,
+  })
+}
+
+/** Starts the lookups with small allowances, or reuses fresh answers. */
+export function startLookups(nameId: number): Promise<{ items: NameLookup[] }> {
+  return apiRequest(`/api/v1/names/${nameId}/lookups`, { method: "POST" })
+}
+
+export function getLookups(nameId: number): Promise<{ items: NameLookup[] }> {
+  return apiRequest(`/api/v1/names/${nameId}/lookups`)
 }
 
 export function getMe(timeoutMs?: number): Promise<ApiUser> {

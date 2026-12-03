@@ -44,7 +44,11 @@ export function readReport(report: CheckReport) {
   ).length
   const verdict = aiVerdict(report)
 
-  const apps = report.apps?.status === "ok" ? report.apps.matches : null
+  // Either store answering is enough to say something.
+  const appStore =
+    report.apps?.status === "ok" ? report.apps.matches : undefined
+  const play = report.apps?.play?.matches
+  const apps = appStore || play ? [...(appStore ?? []), ...(play ?? [])] : null
   const rivals = apps?.filter((app) => app.related).length ?? 0
 
   const strong = answered.some((row) => (row.collision_confidence ?? 0) >= 85)
