@@ -88,6 +88,7 @@ export default function Prompter({
   defaultValue = "",
   defaultMode = "idea",
   autoFocus = false,
+  onModeChange,
 }: {
   onSubmit?: (value: string, mode: PrompterMode) => void
   pending?: boolean
@@ -95,6 +96,8 @@ export default function Prompter({
   /** Which tab opens first, set by the extension through the URL. */
   defaultMode?: PrompterMode
   autoFocus?: boolean
+  /** Lets the surrounding copy follow the selected mode. */
+  onModeChange?: (mode: PrompterMode) => void
 }) {
   const [value, setValue] = useState(defaultValue)
   const [mode, setMode] = useState<PrompterMode>(defaultMode)
@@ -102,6 +105,12 @@ export default function Prompter({
     EXAMPLES,
     mode !== "name" && value.length === 0
   )
+
+  // An effect, so every route to a mode is reported: the pills, an
+  // example chip, a header button or a deep link.
+  useEffect(() => {
+    onModeChange?.(mode)
+  }, [mode, onModeChange])
 
   useEffect(() => {
     function onNameMode() {

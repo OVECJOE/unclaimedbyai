@@ -25,8 +25,12 @@ import { nameToSlug } from "@/lib/utils"
  */
 export default function PrompterCta({
   defaultValue = "",
+  defaultMode = "name",
+  onModeChange,
 }: {
   defaultValue?: string
+  defaultMode?: PrompterMode
+  onModeChange?: (mode: PrompterMode) => void
 }) {
   const [pending, setPending] = useState(false)
   const [lastMode, setLastMode] = useState<PrompterMode>("name")
@@ -172,10 +176,10 @@ export default function PrompterCta({
         onSubmit={(value, mode) => void onSubmit(value, mode)}
         pending={pending}
         defaultValue={prefill ? prefill.brief : defaultValue}
-        // The landing leads with the check, so the prompter opens ready
-        // for one: a visitor from "is this name taken" can type and go.
-        // A deep link's explicit mode still wins.
-        defaultMode={prefill?.mode ?? "name"}
+        // Pages open ready for a check unless they say otherwise. A deep
+        // link's explicit mode still wins.
+        defaultMode={prefill?.mode ?? defaultMode}
+        onModeChange={onModeChange}
       />
       {pending ? (
         <p

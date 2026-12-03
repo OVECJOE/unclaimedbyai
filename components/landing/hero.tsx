@@ -1,6 +1,26 @@
+"use client"
+
+import { useState } from "react"
+import type { PrompterMode } from "@/components/app/prompter"
 import PrompterCta from "@/components/public/prompter-cta"
 import ExampleChips from "@/components/landing/example-chips"
 import LetterField from "@/components/fields/letter-field"
+
+const COPY: Record<
+  PrompterMode,
+  { question: string; answer: string; body: string }
+> = {
+  idea: {
+    question: "Got an idea?",
+    answer: "Let\u2019s name it.",
+    body: "Tell us what you\u2019re making, in your own words. We dream up names for it, then show you which web addresses and usernames are still free.",
+  },
+  name: {
+    question: "Got a name?",
+    answer: "See who has it.",
+    body: "Type it in. We look for its web address, usernames and apps, and ask chatbots what they think it means.",
+  },
+}
 
 /**
  * The landing hero: the promise and the box, over a field of letters
@@ -13,11 +33,16 @@ export default function Hero({
   /** Names to hide in the field, from recent real checks. */
   names: string[]
 }) {
+  const [mode, setMode] = useState<PrompterMode>("idea")
+  const copy = COPY[mode]
+
   return (
     <section className="relative isolate overflow-hidden border-b">
       <LetterField names={names} />
 
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-20 sm:pt-24 md:pb-28">
+        {/* Both wordings are two short lines, and the floor on each
+            height keeps the box still when the mode changes. */}
         <div className="space-y-6 sm:text-center">
           <h1
             data-field-avoid
@@ -27,25 +52,21 @@ export default function Hero({
                 prefix gives the heading the brand and category that
                 crawlers and assistive tech both key on. */}
             <span className="sr-only">UnclaimedbyAI, the name checker: </span>
-            Before you fall for a name,{" "}
-            <span className="text-primary">find out who already has it.</span>
+            {copy.question}{" "}
+            <span className="block text-primary">{copy.answer}</span>
           </h1>
 
           <p
             data-field-avoid
-            className="max-w-2xl text-lg text-pretty text-muted-foreground sm:mx-auto"
+            className="min-h-28 max-w-2xl text-lg text-pretty text-muted-foreground sm:mx-auto sm:min-h-14"
           >
-            Type a name and we check the website address, social media
-            usernames, App Store apps, and what ChatGPT, Claude and Perplexity
-            already think it means. No name yet? Describe your idea and
-            we&apos;ll suggest names with a free .com, ready for the same
-            checks.
+            {copy.body}
           </p>
         </div>
 
         <div className="mt-10 space-y-5">
           <div data-field-avoid className="mx-auto max-w-prose">
-            <PrompterCta />
+            <PrompterCta defaultMode="idea" onModeChange={setMode} />
           </div>
           <div data-field-avoid className="mx-auto w-fit max-w-2xl">
             <ExampleChips />
