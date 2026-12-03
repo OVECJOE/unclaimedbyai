@@ -45,7 +45,7 @@ export const CHECKS = [
   {
     key: "social",
     label: "Social handles",
-    what: "Looks for the handle on social sites. You open Instagram and check it yourself.",
+    what: "Looks for the handle on social sites. Instagram and TikTok are checked when you open a name.",
   },
   {
     key: "ai",

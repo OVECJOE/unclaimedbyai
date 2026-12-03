@@ -17,7 +17,7 @@ const ROWS: { label: string; cells: [Cell, Cell, Cell, Cell] }[] = [
     cells: [true, "sometimes", ".com only", false],
   },
   {
-    label: "Social usernames (Instagram as a link)",
+    label: "Social usernames",
     cells: [true, false, false, false],
   },
   { label: "App Store look-alikes", cells: [true, false, false, false] },

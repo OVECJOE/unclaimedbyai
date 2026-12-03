@@ -10,12 +10,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 })
 
-const UPDATED = "November 28, 2026"
+const UPDATED = "December 3, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
   "We collect your email when you sign in or ask for name ideas, the names you check, and what you buy. Card numbers go to Stripe and never reach us.",
-  "Every name you check is sent to AI companies, because that is how we find out what chatbots think it means. Don't type anything secret.",
+  "Every name you check is sent to AI companies, because that is how we find out what chatbots think it means. Some are also sent to lookup companies for Instagram, TikTok and Google Play. Don't type anything secret.",
   "A name you check without an account can show up on a public report page. Idea searches and anything you check while signed in stay private.",
   "Without an account, we confirm your email with a code, remember your browser for 30 days and send at most one reminder, which you can stop.",
   "We don't sell your data, and there are no advertising trackers.",
@@ -139,10 +139,26 @@ const sections: LegalSection[] = [
           is for brand names you&apos;re considering.
         </p>
         <p>
-          Domain checks use public registration records, handle checks use each
-          platform&apos;s public pages, and app checks search Apple&apos;s App
-          Store for the name. Those lookups are public by nature, so a registry
-          or platform can see that someone looked a name up.
+          Domain checks use public registration records, most handle checks use
+          each platform&apos;s public pages, and app checks search Apple&apos;s
+          App Store for the name. Those lookups are public by nature, so a
+          registry or platform can see that someone looked a name up.
+        </p>
+        <p>
+          When you open a name while signed in, or after confirming your email,
+          we also look it up on Instagram, TikTok and Google Play through three
+          other companies: Apify (Instagram), Bright Data (TikTok) and Scrappa
+          (Google Play). We send them the name, not your email or account. They
+          may keep what they receive and collect under their own policies. From
+          Instagram and TikTok we keep only whether an account was found. From
+          Google Play we keep the matching apps&apos; titles, developers,
+          categories and links. We reuse a recent answer when the same name is
+          looked up again, and record which account or confirmed visitor asked,
+          to apply daily limits.
+        </p>
+        <p>
+          For idea searches, an AI model also reads your description to choose
+          which checks are worth running. You can change its choice.
         </p>
       </>
     ),
@@ -190,7 +206,7 @@ const sections: LegalSection[] = [
             Needed.
           </li>
           <li>
-            <strong>tb</strong>: remembers for an hour that you passed our bot
+            <strong>tb</strong>: remembers for a day that you passed our bot
             check, so it doesn&apos;t keep asking. Needed.
           </li>
           <li>
@@ -229,7 +245,7 @@ const sections: LegalSection[] = [
     id: "sharing",
     title: "Who we share data with",
     plain:
-      "Only the companies that help run the service: hosting, email, payments and AI. Nobody else, and never for sale.",
+      "Only the companies that help run the service: hosting, email, payments, AI and lookups. Nobody else, and never for sale.",
     body: (
       <>
         <ul>
@@ -241,6 +257,10 @@ const sections: LegalSection[] = [
           <li>
             OpenRouter and the AI companies behind it, for the AI checks
             described above.
+          </li>
+          <li>
+            Apify, Bright Data and Scrappa, which receive the name for the
+            Instagram, TikTok and Google Play lookups.
           </li>
           <li>Google, only if you choose Google sign-in.</li>
         </ul>

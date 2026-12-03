@@ -273,7 +273,7 @@ export default async function ProductPage() {
                       <span className="shrink-0 text-xs">
                         {row.open === null ? (
                           <span className="text-muted-foreground">
-                            you check
+                            when opened
                           </span>
                         ) : (
                           <>
@@ -295,9 +295,9 @@ export default async function ProductPage() {
           >
             <p>
               GitHub has a public API that gives a straight yes or no, so those
-              results are exact. X, TikTok and YouTube don&apos;t offer one, so
-              we load the live profile page and label the answer a best guess.
-              Instagram we link for you to check yourself.
+              results are exact. X and YouTube don&apos;t offer one, so we load
+              the live profile page and label the answer a best guess. Instagram
+              and TikTok we look up when you open a name signed in.
             </p>
             <p>
               We&apos;d rather tell you where the limit is than show you a green

@@ -132,7 +132,7 @@ export const FAQS: {
     id: "what-does-unclaimedbyai-check-when-i-enter-a-name",
     question: "What does UnclaimedbyAI check when I enter a name?",
     answer:
-      "It runs four checks together. It looks up whether the matching domain is registered on .com, .ai, .io and .co, it checks whether the same handle is free on GitHub, X, TikTok and YouTube with a link to check Instagram yourself, it searches the US App Store for the same or a look-alike name, and, with a free account, it asks ChatGPT, Claude and Perplexity whether they already associate the name with an existing company or product. In the score out of 100, domains count for 50, handles for 30 and chatbot answers for 20. Each result comes with the evidence behind it, so you can judge the risk yourself.",
+      "It runs four checks together. It looks up whether the matching domain is registered on .com, .ai, .io and .co, it checks the same handle on GitHub, X and YouTube, plus Instagram and TikTok when you open a name signed in, it searches the US App Store for the same or a look-alike name (and Google Play when you open the name, though that search can miss apps), and, with a free account, it asks ChatGPT, Claude and Perplexity whether they already associate the name with an existing company or product. In the score out of 100, domains count for 50, handles for 30 and chatbot answers for 20. Each result comes with the evidence behind it, so you can judge the risk yourself.",
     body: (
       <FaqAnswer lead="Four checks, run together, in front of you. Not a score pulled out of a black box.">
         <FaqPoints
@@ -143,7 +143,7 @@ export const FAQS: {
             ],
             [
               "Social handles",
-              "free or taken on GitHub, X, TikTok and YouTube, plus an Instagram link",
+              "free or taken on GitHub, X and YouTube, and Instagram and TikTok when you open a name signed in",
             ],
             [
               "AI associations",
@@ -151,7 +151,7 @@ export const FAQS: {
             ],
             [
               "App Store",
-              "apps in the US store with the same or a look-alike name",
+              "apps in the US store with the same or a look-alike name, and Google Play when you open a name",
             ],
           ]}
         />
@@ -196,15 +196,15 @@ export const FAQS: {
     id: "are-the-social-handle-results-accurate",
     question: "Are the social handle results accurate?",
     answer:
-      "GitHub publishes a public API that gives a definite yes or no, so those results are exact. X, TikTok and YouTube offer nothing comparable, so we load the public profile page and label the result a best guess. Instagram gives no reliable answer, so we link you to the profile to check it yourself. A best guess is usually right, but confirm it on the platform itself before you commit to a handle in your branding.",
+      "GitHub publishes a public API that gives a definite yes or no, so those results are exact. X and YouTube offer nothing comparable, so we load the public profile page and label the result a best guess. Instagram and TikTok are looked up when you open a name signed in, and finding no account does not promise you can register it. A best guess is usually right, but confirm it on the platform itself before you commit to a handle in your branding.",
     body: (
       <FaqAnswer lead="It depends on the platform, and we label which is which rather than pretending every answer is equal.">
         <FaqExample
           label="Three kinds of answer"
           rows={[
             ["GitHub", "public API, exact yes or no"],
-            ["X · TikTok · YouTube", "live page check, best guess"],
-            ["Instagram", "a link, you check it"],
+            ["X · YouTube", "live page check, best guess"],
+            ["Instagram · TikTok", "looked up when you open a name"],
           ]}
         />
         <p className="text-base leading-7">
@@ -632,8 +632,8 @@ export const PROOF_POINTS = [
   {
     label: "Handles",
     value: "4",
-    caption: "platforms checked, plus an Instagram link",
-    chips: ["GitHub", "X", "TikTok", "YouTube"],
+    caption: "platforms, two of them when you open a name",
+    chips: ["GitHub", "X", "YouTube", "TikTok"],
     live: false,
   },
   {

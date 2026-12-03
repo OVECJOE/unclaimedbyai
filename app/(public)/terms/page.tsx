@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/terms",
 })
 
-const UPDATED = "November 28, 2026"
+const UPDATED = "December 3, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
@@ -54,9 +54,9 @@ const sections: LegalSection[] = [
       <>
         <p>
           The service suggests names and checks them across domain registries,
-          social platforms, the App Store and AI models, then scores what it
-          finds. Scores, verdicts and &ldquo;available&rdquo; labels are
-          information to help you decide.
+          social platforms, the App Store, Google Play and AI models, then
+          scores what it finds. Scores, verdicts and &ldquo;available&rdquo;
+          labels are information to help you decide.
         </p>
         <p>
           They are <strong>not legal advice and not trademark clearance</strong>
@@ -65,6 +65,12 @@ const sections: LegalSection[] = [
           and AI models can be incomplete, out of date or wrong. Before you put
           money into a brand, do your own checks, including a proper trademark
           search with a qualified lawyer where it matters.
+        </p>
+        <p>
+          &ldquo;No account found&rdquo; on Instagram or TikTok does not mean
+          you can register the handle: it may be reserved, banned or
+          deactivated. The Google Play search can miss apps, including popular
+          ones, so finding nothing there does not mean no app uses the name.
         </p>
       </>
     ),
@@ -189,10 +195,11 @@ const sections: LegalSection[] = [
     body: (
       <p>
         We depend on outside services to run checks: domain registries, social
-        platforms&apos; public pages, Apple&apos;s App Store, AI model
-        providers, Google sign-in and Stripe. We don&apos;t control their
-        uptime, accuracy or terms. If a registry is down or a platform limits
-        us, the affected checks show as inconclusive instead of being guessed.
+        platforms&apos; public pages, Apple&apos;s App Store, Apify, Bright Data
+        and Scrappa for Instagram, TikTok and Google Play, AI model providers,
+        Google sign-in and Stripe. We don&apos;t control their uptime, accuracy
+        or terms. If a registry is down or a platform limits us, the affected
+        checks show as inconclusive instead of being guessed.
       </p>
     ),
   },

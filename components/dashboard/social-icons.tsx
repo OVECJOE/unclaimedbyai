@@ -93,7 +93,7 @@ function AvailabilityMark({
     : "text-muted-foreground opacity-60"
   const title =
     platform === "instagram" && available === null
-      ? "instagram: check it yourself"
+      ? "instagram: not checked yet"
       : platform
   if (icon) {
     return (
