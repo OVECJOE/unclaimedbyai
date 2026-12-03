@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/terms",
 })
 
-const UPDATED = "December 3, 2026"
+const UPDATED = "December 4, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
@@ -193,14 +193,21 @@ const sections: LegalSection[] = [
     plain:
       "Checks run through registries, platforms, AI providers and Stripe. Their availability and terms apply too.",
     body: (
-      <p>
-        We depend on outside services to run checks: domain registries, social
-        platforms&apos; public pages, Apple&apos;s App Store, Apify, Bright Data
-        and Scrappa for Instagram, TikTok and Google Play, AI model providers,
-        Google sign-in and Stripe. We don&apos;t control their uptime, accuracy
-        or terms. If a registry is down or a platform limits us, the affected
-        checks show as inconclusive instead of being guessed.
-      </p>
+      <>
+        <p>
+          We depend on outside services to run checks: domain registries, social
+          platforms&apos; public pages, Apple&apos;s App Store, Apify, Bright
+          Data and Scrappa for Instagram, TikTok and Google Play, AI model
+          providers, Google sign-in and Stripe. We don&apos;t control their
+          uptime, accuracy or terms. If a registry is down or a platform limits
+          us, the affected checks show as inconclusive instead of being guessed.
+        </p>
+        <p>
+          &ldquo;Create this bot&rdquo; sends you to Telegram. The bot you
+          create there is yours, under Telegram&apos;s terms, and we don&apos;t
+          run it. We don&apos;t promise its username will be free.
+        </p>
+      </>
     ),
   },
   {

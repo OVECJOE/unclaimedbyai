@@ -8,6 +8,7 @@ import CopyPermalink from "@/components/public/copy-permalink"
 import PrompterCta from "@/components/public/prompter-cta"
 import NameStory from "@/components/public/name-story"
 import FreeStrip from "@/components/public/free-strip"
+import TelegramStrip from "@/components/public/telegram-strip"
 import { answerLine, storyFrom } from "@/lib/name-facts"
 import ResultHero, { toTier } from "@/components/public/result-hero"
 import LetterField from "@/components/fields/letter-field"
@@ -204,6 +205,7 @@ export default async function CheckNamePage({
               story={storyFrom(star.name, star.check.overall_score, report)}
             />
             <FreeStrip report={report} />
+            <TelegramStrip name={star.name} report={report} />
           </>
         ) : null}
 

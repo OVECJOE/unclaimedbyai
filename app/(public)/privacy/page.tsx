@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 })
 
-const UPDATED = "December 3, 2026"
+const UPDATED = "December 4, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
@@ -155,6 +155,13 @@ const sections: LegalSection[] = [
           categories and links. We reuse a recent answer when the same name is
           looked up again, and record which account or confirmed visitor asked,
           to apply daily limits.
+        </p>
+        <p>
+          &ldquo;Create this bot&rdquo; opens Telegram with the username and
+          name filled in, and Telegram handles them under its own policy. The
+          bot is created through our manager bot, which gives it technical
+          permission to manage bots made this way. We don&apos;t request or
+          store their access tokens or messages.
         </p>
         <p>
           For idea searches, an AI model also reads your description to choose

@@ -2,6 +2,7 @@ import { SocialIcon } from "@/components/dashboard/social-icons"
 import type { CheckReport } from "@/lib/api"
 import { profileUrl, platformName } from "@/lib/platforms"
 import { isSelfCheck } from "@/lib/result-mappers"
+import { createBotUrl } from "@/lib/telegram"
 import { cn } from "@/lib/utils"
 
 const LINK = "font-medium text-primary underline underline-offset-4"
@@ -10,8 +11,10 @@ const LINK = "font-medium text-primary underline underline-offset-4"
 const SEEN_ONLY = new Set(["instagram", "tiktok"])
 
 export default function HandleList({
+  name,
   socials,
 }: {
+  name: string
   socials: CheckReport["socials"]
 }) {
   // Free ones first: they are what there is to act on.
@@ -19,13 +22,19 @@ export default function HandleList({
     status === "available" ? 0 : status === "taken" ? 2 : 1
   const sorted = [...socials].sort((a, b) => order(a.status) - order(b.status))
 
+  const botUrl = (social: CheckReport["socials"][number]) =>
+    social.platform === "telegrambot" && social.status !== "taken"
+      ? createBotUrl(`${social.handle}bot`, name)
+      : null
+
   return (
     <>
       <ul className="grid gap-px border bg-border sm:grid-cols-2">
         {sorted.map((social) => {
           const free = social.status === "available"
           const taken = social.status === "taken"
-          const url = profileUrl(social.platform, social.handle)
+          const create = botUrl(social)
+          const url = create ?? profileUrl(social.platform, social.handle)
           return (
             <li
               key={social.platform}
@@ -69,7 +78,11 @@ export default function HandleList({
                         rel="noopener noreferrer"
                         className={cn("inline-block py-1 text-xs", LINK)}
                       >
-                        {taken ? "See who has it" : "Check it yourself"}
+                        {create
+                          ? "Create this bot"
+                          : taken
+                            ? "See who has it"
+                            : "Check it yourself"}
                         <span className="sr-only">
                           {" "}
                           on {platformName(social.platform)}
@@ -83,6 +96,12 @@ export default function HandleList({
           )
         })}
       </ul>
+      {socials.some(botUrl) ? (
+        <p className="pt-3 text-xs text-muted-foreground">
+          Telegram tells you whether the bot username is free when you create
+          it.
+        </p>
+      ) : null}
       {socials.some(isSelfCheck) ? (
         <p className="pt-3 text-xs text-muted-foreground">
           Instagram has not been confirmed for this name, so it does not affect

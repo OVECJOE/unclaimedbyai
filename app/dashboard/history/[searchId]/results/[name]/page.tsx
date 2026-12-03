@@ -342,7 +342,10 @@ export default async function SearchResultNamePage({
                         title="Social usernames"
                         note={`${view.openHandles} free, ${view.takenHandles} taken`}
                       >
-                        <HandleList socials={report.socials} />
+                        <HandleList
+                          name={nameItem.name}
+                          socials={report.socials}
+                        />
                       </ReportSection>
                     </TabsContent>
                     <TabsContent value="apps">
