@@ -1,4 +1,36 @@
-# UnclaimedbyAI (frontend)
+# Hi, I'm UnclaimedbyAI
+
+You have something to build and no name for it. Tell me what it is, and I'll
+help you find one that isn't already somebody else's.
+
+## What I do
+
+- **I come up with names** from your idea, and drop the ones that won't work,
+  telling you why.
+- **I ask about web addresses**, so you know which are already registered.
+- **I look for the handle** on social sites.
+- **I ask AI chatbots** what the name means to them, in case it already means
+  something you don't want.
+- **I search the App Store** for the same name or a look-alike.
+- **I put it into one score**, so you can compare.
+
+## What I can't do yet
+
+I'd rather say "I don't know" than tell you a name is free when it isn't.
+
+- **Instagram:** I give you the link and you look.
+- **Some other social sites, TikTok among them:** they don't give me a clear
+  answer, so I mark them unknown.
+- **Telegram:** I can tell you a name is taken. I can't promise one is free.
+- **Google Play:** I don't search it.
+- **Trademarks:** I don't check them. "Unregistered domain" doesn't mean
+  "legally yours", so check before you spend money on a name.
+
+Find me at [unclaimedbyai.com](https://unclaimedbyai.com).
+
+---
+
+## For developers
 
 Next.js frontend for UnclaimedbyAI: landing, product, pricing, blog, auth, user dashboard (search history, billing, account), and the blog admin. shadcn/ui + Tailwind v4.
 
