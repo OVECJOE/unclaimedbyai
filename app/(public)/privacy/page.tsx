@@ -164,6 +164,17 @@ const sections: LegalSection[] = [
           store their access tokens or messages.
         </p>
         <p>
+          <strong>Our Telegram bot.</strong> Telegram passes us the messages you
+          send it, with your Telegram ID so we can reply. We don&apos;t store
+          the ID itself, only a scrambled code made from it, which keeps your
+          checks together and applies daily limits. Names and ideas you send are
+          kept like any other check. A name checked there can appear on a public
+          report page, as a check without an account does. Ideas stay off public
+          pages. What you type after the bot&apos;s name in any chat reaches us
+          too, to look for a recent result. Telegram handles your messages under
+          its own policy.
+        </p>
+        <p>
           For idea searches, an AI model also reads your description to choose
           which checks are worth running. You can change its choice.
         </p>
@@ -268,6 +279,10 @@ const sections: LegalSection[] = [
           <li>
             Apify, Bright Data and Scrappa, which receive the name for the
             Instagram, TikTok and Google Play lookups.
+          </li>
+          <li>
+            Telegram, if you use our bot or the &ldquo;Create this bot&rdquo;
+            link.
           </li>
           <li>Google, only if you choose Google sign-in.</li>
         </ul>

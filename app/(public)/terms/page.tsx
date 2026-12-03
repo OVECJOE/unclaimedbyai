@@ -207,6 +207,10 @@ const sections: LegalSection[] = [
           create there is yours, under Telegram&apos;s terms, and we don&apos;t
           run it. We don&apos;t promise its username will be free.
         </p>
+        <p>
+          These Terms also cover our Telegram bot. It has its own daily limits
+          on free checks and ideas, which we may change.
+        </p>
       </>
     ),
   },
