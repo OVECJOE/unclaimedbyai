@@ -15,13 +15,13 @@ const here = import.meta.dirname
 const MANIFEST = {
   manifest_version: 3,
   name: "UnclaimedbyAI",
-  version: "0.1.2",
+  version: "0.2.0",
   description:
-    "Right-click any text: screen a name against live .com, real handles and AI associations — or turn an idea into names.",
+    "Name your idea or check a name without leaving the page: free web addresses, usernames, apps and what AI thinks.",
   minimum_chrome_version: "116",
   side_panel: { default_path: "index.html" },
   background: { service_worker: "background.js", type: "module" },
-  permissions: ["sidePanel", "contextMenus", "storage", "alarms"],
+  permissions: ["sidePanel", "contextMenus", "storage", "alarms", "identity"],
   action: { default_title: "UnclaimedbyAI — screen a name" },
   icons: { "48": "icon-48.png", "128": "icon-128.png" },
 } as const
@@ -72,6 +72,8 @@ export default defineConfig(({ mode }) => {
     // chrome-extension://<id>/ — absolute paths would escape the package.
     base: "./",
     define: {
+      // Anything else the shared code reads is simply unset here.
+      "process.env": JSON.stringify({ NODE_ENV: "production" }),
       "process.env.NEXT_PUBLIC_API_URL": JSON.stringify(api),
       "process.env.EXT_SITE_ORIGIN": JSON.stringify(site),
       "process.env.NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL": inline(
@@ -104,6 +106,7 @@ export default defineConfig(({ mode }) => {
       // shimmed to a plain anchor — the panel has no router.
       alias: {
         "next/link": resolve(here, "src/shims/next-link.tsx"),
+        "next/navigation": resolve(here, "src/shims/next-navigation.ts"),
         "@": resolve(here, ".."),
       },
     },

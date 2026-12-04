@@ -7,16 +7,19 @@
 @source "../../components";
 @source "../../lib";
 
-/* The site's font variables are injected at runtime by next/font; the
-   extension has no Next pipeline, so we name fallbacks under the same
-   variables and everything downstream (including .font-heading) just
-   resolves. The real faces are used when installed locally. */
+/* The site's faces, which next/font serves there, shipped with the panel. */
+@font-face {
+  font-family: "Panel Sans";
+  src: url("/fonts/IBMPlexSans.ttf");
+  font-weight: 100 700;
+}
+@font-face {
+  font-family: "Panel Serif";
+  src: url("/fonts/InstrumentSerif-Regular.ttf");
+}
 :root {
-  --font-sans:
-    "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    sans-serif;
-  --font-heading:
-    "Instrument Serif", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Panel Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Panel Serif", ui-serif, Georgia, serif;
   --font-mono:
     "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 }
