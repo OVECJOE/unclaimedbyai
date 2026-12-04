@@ -29,7 +29,6 @@ type Phase = "loading" | "setup" | "intake" | "result"
 const KINDS: { kind: TextKind; label: string }[] = [
   { kind: "name", label: "Name" },
   { kind: "idea", label: "Idea" },
-  { kind: "rough", label: "Rough" },
 ]
 
 function openTab(url: string): void {
@@ -419,9 +418,9 @@ export default function App() {
               setText(event.target.value)
               setError(null)
             }}
-            placeholder="Paste or highlight anything — a name, an idea, a half-thought."
+            placeholder="Paste or highlight anything — a name or an idea."
             rows={4}
-            aria-label="Text to screen or develop"
+            aria-label="A name to screen or an idea to name"
           />
 
           <div className="space-y-2">

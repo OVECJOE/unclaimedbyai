@@ -8,7 +8,7 @@ import {
 export const SITE = process.env.EXT_SITE_ORIGIN
 const API = process.env.NEXT_PUBLIC_API_URL
 
-export type TextKind = "name" | "idea" | "rough"
+export type TextKind = "name" | "idea"
 
 /** The classifier model's reading of a selection (POST /classify). */
 export type Verdict = {
@@ -94,7 +94,7 @@ export async function takeNotices(apiKey: string): Promise<number> {
 
 /**
  * Ask the house classifier model what the highlighted text is —
- * name, idea, or rough. Signed-in only (the panel gates on its key
+ * name or idea. Signed-in only (the panel gates on its key
  * first), debounced by the caller so a sentence costs one call, not
  * one per keystroke. On upstream failure the endpoint answers a calm
  * 502 and the caller falls back to its manual mode chips.

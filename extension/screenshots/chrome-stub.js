@@ -72,11 +72,6 @@
       reason: "It describes something to build, not a name.",
       screen_as: null,
     },
-    rough: {
-      kind: "rough",
-      reason: "Still an early thought, so shape it first.",
-      screen_as: null,
-    },
   }
 
   const tld = (t, available) => ({ tld: t, available })
