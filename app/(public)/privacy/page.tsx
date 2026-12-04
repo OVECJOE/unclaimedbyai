@@ -311,7 +311,7 @@ const sections: LegalSection[] = [
           show as free are the ones the check found free, whether or not that
           registrar pays us. And a link that earns us money says so. We may use
           this with Namecheap, GoDaddy and Dynadot, including the register links
-          in watch-alert emails.
+          in watch-alert emails and our Telegram bot.
         </p>
       </>
     ),
