@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { Logout01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { toast } from "sonner"
@@ -10,6 +10,7 @@ import { takeNotices, loadApiKey } from "./api"
 import { restore, signIn, signOut, watchSignOut } from "./auth"
 import Logo from "./Logo"
 import { navigate, usePlace } from "./router"
+import Compare from "./screens/Compare"
 import History from "./screens/History"
 import Home from "./screens/Home"
 import Report from "./screens/Report"
@@ -23,10 +24,12 @@ function Screen({
   signedIn: boolean
   onSignIn: () => void
 }) {
-  const { path } = usePlace()
+  const { path, query } = usePlace()
+  const compared = useMemo(() => query.getAll("name"), [query])
   const report = path.match(/^\/dashboard\/history\/(\d+)\/results\/([^/]+)$/)
   const search = path.match(/^\/dashboard\/history\/(\d+)$/)
   if (!signedIn) return <Home signedIn={false} onSignIn={onSignIn} />
+  if (path === "/compare") return <Compare names={compared} />
   if (report) {
     return (
       <Report
@@ -63,6 +66,20 @@ export default function App() {
       if (key) await takeNotices(key).catch(() => {})
     })
   }, [signedIn, path, version])
+
+  // Something sent from a page lands on the home screen.
+  useEffect(() => {
+    const changed = (
+      changes: Record<string, chrome.storage.StorageChange>,
+      area: string
+    ) => {
+      if (area === "session" && changes.selection?.newValue) {
+        navigate("/dashboard")
+      }
+    }
+    chrome.storage.onChanged.addListener(changed)
+    return () => chrome.storage.onChanged.removeListener(changed)
+  }, [])
 
   const start = useCallback(() => {
     signIn().then(

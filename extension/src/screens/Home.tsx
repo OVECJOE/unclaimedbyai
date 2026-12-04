@@ -9,7 +9,9 @@ import { Button } from "@/components/ui/button"
 import { createSearch, directCheck } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import { classifyText, getSelectionHandoff, loadApiKey } from "../api"
+import { compareHref, LIMIT, saveNames, splitNames } from "../lists"
 import { navigate } from "../router"
+import Shortlist from "./Shortlist"
 
 // The site hero's own words.
 const COPY: Record<PrompterMode, [string, string, string]> = {
@@ -40,6 +42,11 @@ async function takeSelection(selection: string): Promise<void> {
   })
 }
 
+/** Handoffs already taken, so a remount does not act twice. */
+async function clearHandoff(): Promise<void> {
+  await chrome.storage.session.remove(["selection", "intent"])
+}
+
 export default function Home({
   signedIn,
   onSignIn,
@@ -50,22 +57,29 @@ export default function Home({
   const [mode, setMode] = useState<PrompterMode>("idea")
   const [pending, setPending] = useState(false)
   const [question, answer, body] = COPY[mode]
-  const taken = useRef("")
+  const [list, setList] = useState<string[]>([])
+  const check = useRef<(value: string, chosen: PrompterMode) => void>(() => {})
+  const busy = useRef(false)
 
   useEffect(() => {
-    const take = () =>
-      void getSelectionHandoff().then(({ selection }) => {
-        if (!selection || selection === taken.current) return
-        taken.current = selection
-        return takeSelection(selection).then(() =>
-          chrome.storage.session.remove("selection")
-        )
-      })
-    take()
+    const take = async () => {
+      if (busy.current) return
+      busy.current = true
+      const { selection, intent } = await getSelectionHandoff()
+      if (selection) {
+        await clearHandoff()
+        const names = intent === "text" || !intent ? splitNames(selection) : []
+        setList(names)
+        if (intent === "check") check.current(selection, "name")
+        else if (intent === "page") {
+          fillPrompter({ mode: "idea", value: selection })
+        } else if (!names.length) await takeSelection(selection)
+      }
+      busy.current = false
+    }
+    void take()
     const changed = (_: unknown, area: string) => {
-      if (area !== "session") return
-      taken.current = ""
-      take()
+      if (area === "session") void take()
     }
     chrome.storage.onChanged.addListener(changed)
     return () => chrome.storage.onChanged.removeListener(changed)
@@ -90,6 +104,10 @@ export default function Home({
     }
   }
 
+  useEffect(() => {
+    check.current = (value, chosen) => void submit(value, chosen)
+  })
+
   return (
     <section className="relative isolate min-h-[calc(100svh-7.5rem)] overflow-hidden">
       <LetterField quiet fade="both" />
@@ -100,6 +118,34 @@ export default function Home({
         <p data-field-avoid className="min-h-24 text-muted-foreground">
           {body}
         </p>
+        {list.length ? (
+          <div data-field-avoid className="space-y-2 border bg-background p-3">
+            <p className="text-sm">
+              {list.length > LIMIT
+                ? `${list.length} names highlighted. The first ${LIMIT} will be compared.`
+                : `${list.length} names highlighted.`}
+            </p>
+            <p className="text-sm text-muted-foreground">{list.join(", ")}</p>
+            <div className="flex gap-2">
+              <Button
+                className="flex-1"
+                onClick={() =>
+                  signedIn ? navigate(compareHref(list)) : onSignIn()
+                }
+              >
+                Compare them
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  void saveNames(list).then(() => setList([]))
+                }}
+              >
+                Save
+              </Button>
+            </div>
+          </div>
+        ) : null}
         <div data-field-avoid>
           <Prompter
             pending={pending}
@@ -107,6 +153,11 @@ export default function Home({
             onSubmit={(value, chosen) => void submit(value, chosen)}
           />
         </div>
+        {signedIn ? (
+          <div data-field-avoid>
+            <Shortlist />
+          </div>
+        ) : null}
         {signedIn ? null : (
           <div data-field-avoid className="space-y-2">
             <Button

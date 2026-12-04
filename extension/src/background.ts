@@ -1,9 +1,12 @@
 import type { NotificationItem } from "@/lib/api"
+import { saveNames, splitNames } from "./lists"
 
 // Built by Vite's define — same source of truth as the panel.
 const API = process.env.NEXT_PUBLIC_API_URL
 
 const MENU_ID = "uba-screen-selection"
+const SAVE_ID = "uba-save-selection"
+const PAGE_ID = "uba-name-page"
 const ALARM_ID = "uba-watch-poll"
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -19,8 +22,18 @@ chrome.runtime.onInstalled.addListener(() => {
     try {
       chrome.contextMenus.create({
         id: MENU_ID,
-        title: 'Screen "%s" with UnclaimedbyAI',
+        title: 'Check "%s" with UnclaimedbyAI',
         contexts: ["selection"],
+      })
+      chrome.contextMenus.create({
+        id: SAVE_ID,
+        title: 'Save "%s" to my shortlist',
+        contexts: ["selection"],
+      })
+      chrome.contextMenus.create({
+        id: PAGE_ID,
+        title: "Get name ideas from this page",
+        contexts: ["page"],
       })
     } catch (error) {
       console.error("context menu create failed:", error)
@@ -31,33 +44,100 @@ chrome.runtime.onInstalled.addListener(() => {
   })
 })
 
-chrome.contextMenus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId !== MENU_ID || !info.selectionText) return
-  // Write the handoff first — the write is issued synchronously and
-  // the panel cannot read before its bundle has loaded — but OPEN the
-  // panel before any await: sidePanel.open() only honors a live user
-  // gesture, and doing it inside storage.set().then() (what this
-  // replaces) makes the API reject and the click vanish silently.
-  void chrome.storage.session.set({
-    selection: info.selectionText.slice(0, 400),
-    sourceUrl: info.pageUrl ?? "",
-    // Stamps the write: re-picking the same text must still fire the
-    // storage change listener in an already-open panel (identical
-    // values fire no change event).
+/** Leave something for the panel. The stamp makes the same pick twice still
+ *  count as a change. */
+function hand(selection: string, intent: "text" | "page" | "check") {
+  return chrome.storage.session.set({
+    selection: selection.slice(0, 400),
+    intent,
     pickedAt: Date.now(),
   })
-  if (tab?.id === undefined) {
-    // No tab to anchor to (rare): the panel is just a page, so a tab
-    // renders the exact same component.
-    void chrome.tabs.create({ url: "index.html" })
-    return
-  }
-  chrome.sidePanel.open({ tabId: tab.id }).catch((error) => {
-    // Belt and braces: if the gesture check ever fails anyway, the
-    // click still lands somewhere visible instead of nowhere.
+}
+
+/** Must run before any await: Chrome only opens the panel on a live click. */
+function openPanel(target: { tabId: number } | { windowId: number }) {
+  return chrome.sidePanel.open(target).catch(async (error: unknown) => {
     console.error("sidePanel.open failed, opening as a tab:", error)
-    void chrome.tabs.create({ url: "index.html" })
+    await chrome.tabs.create({ url: "index.html" })
   })
+}
+
+/** What the page says it is about. Runs inside the page. */
+function describePage(): string {
+  const meta = document.querySelector<HTMLMetaElement>(
+    'meta[name="description"], meta[property="og:description"]'
+  )?.content
+  const text = [
+    document.title,
+    meta,
+    document.querySelector("h1")?.textContent,
+    ...[...document.querySelectorAll("p")]
+      .slice(0, 6)
+      .map((p) => p.textContent),
+  ]
+  const clean = text
+    .map((part) => part?.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+  return [...new Set(clean)].join(". ").slice(0, 380)
+}
+
+async function namePage(tabId: number): Promise<void> {
+  const [found] = await chrome.scripting
+    .executeScript({ target: { tabId }, func: describePage })
+    .catch(() => [])
+  // Browser pages and the web store cannot be read; the box says so.
+  const about = found?.result || "I could not read that page. It is about "
+  await hand(`Something like this: ${about}`, "page")
+}
+
+/** The menu's own copy of a selection arrives on one line, which would run a
+ *  list of names together, so it is read from the page where it can be. */
+async function selected(tabId: number, fallback: string): Promise<string> {
+  const [found] = await chrome.scripting
+    .executeScript({
+      target: { tabId },
+      func: () => window.getSelection()?.toString() ?? "",
+    })
+    .catch(() => [])
+  return found?.result?.trim() || fallback.trim()
+}
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  const { menuItemId, selectionText = "" } = info
+  if (tab?.id === undefined) return
+  const tabId = tab.id
+  if (menuItemId === PAGE_ID) {
+    void openPanel({ tabId })
+    void namePage(tabId)
+  } else if (menuItemId === MENU_ID) {
+    void openPanel({ tabId })
+    void selected(tabId, selectionText).then((text) => hand(text, "text"))
+  } else if (menuItemId === SAVE_ID) {
+    void selected(tabId, selectionText).then((text) => {
+      const names = splitNames(text)
+      return saveNames(names.length ? names : [text.slice(0, 60)])
+    })
+  }
+})
+
+// Kept ahead of time, since asking when Enter is pressed would lose the
+// gesture that opening the panel needs.
+let windowId: number | undefined
+void chrome.windows.getLastFocused().then((found) => (windowId = found.id))
+chrome.windows.onFocusChanged.addListener((id) => {
+  if (id !== chrome.windows.WINDOW_ID_NONE) windowId = id
+})
+
+chrome.omnibox.setDefaultSuggestion({
+  description: "Check the name %s with UnclaimedbyAI",
+})
+
+chrome.omnibox.onInputEntered.addListener((text) => {
+  const name = text.trim()
+  if (!name) return
+  if (windowId !== undefined) void openPanel({ windowId })
+  else void chrome.tabs.create({ url: "index.html" })
+  void hand(name, "check")
 })
 
 chrome.alarms.onAlarm.addListener((alarm) => {

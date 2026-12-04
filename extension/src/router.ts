@@ -23,7 +23,7 @@ function set(next: Place) {
 }
 
 export const INSIDE =
-  /^\/(dashboard(\/history(\/\d+(\/results\/[^/]+)?)?|\/watchlist)?)?$/
+  /^\/(compare|dashboard(\/history(\/\d+(\/results\/[^/]+)?)?|\/watchlist)?)?$/
 
 export function openOnSite(href: string): void {
   void chrome.tabs.create({ url: new URL(href, SITE).toString() })

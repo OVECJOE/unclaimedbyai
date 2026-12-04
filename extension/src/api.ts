@@ -38,8 +38,10 @@ export async function saveApiKey(apiKey: string | null): Promise<void> {
 export async function getSelectionHandoff(): Promise<{
   selection?: string
   sourceUrl?: string
+  /** "page": a brief read off a page. "check": check it straight away. */
+  intent?: "text" | "page" | "check"
 }> {
-  return chrome.storage.session.get(["selection", "sourceUrl"])
+  return chrome.storage.session.get(["selection", "sourceUrl", "intent"])
 }
 
 /* ----------------------------------------------------------- watch notices */

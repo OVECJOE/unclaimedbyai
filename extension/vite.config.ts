@@ -21,7 +21,17 @@ const MANIFEST = {
   minimum_chrome_version: "116",
   side_panel: { default_path: "index.html" },
   background: { service_worker: "background.js", type: "module" },
-  permissions: ["sidePanel", "contextMenus", "storage", "alarms", "identity"],
+  // activeTab with scripting reads a page only when its menu is used.
+  permissions: [
+    "sidePanel",
+    "contextMenus",
+    "storage",
+    "alarms",
+    "identity",
+    "activeTab",
+    "scripting",
+  ],
+  omnibox: { keyword: "un" },
   action: { default_title: "UnclaimedbyAI — screen a name" },
   icons: { "48": "icon-48.png", "128": "icon-128.png" },
 } as const

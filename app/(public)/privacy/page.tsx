@@ -183,6 +183,15 @@ const sections: LegalSection[] = [
           and which you can also revoke on your Account page.
         </p>
         <p>
+          <strong>What the extension reads.</strong> Only what you point it at.
+          When you use its menu on highlighted text or on a page, it reads that
+          text, or the page&apos;s title, description and first paragraphs.
+          Highlighted text goes to an AI model to tell a name from an idea; page
+          text only fills the box, and is sent when you press the button. Your
+          shortlist stays on your device. It does not read your other pages or
+          your history.
+        </p>
+        <p>
           For idea searches, an AI model also reads your description to choose
           which checks are worth running. You can change its choice.
         </p>
