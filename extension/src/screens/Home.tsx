@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from "react"
-import { toast } from "sonner"
 import Prompter, {
   fillPrompter,
   type PrompterMode,
 } from "@/components/app/prompter"
 import LetterField from "@/components/fields/letter-field"
 import { Button } from "@/components/ui/button"
+import { lastIdea, rememberIdea } from "../visitor"
+import { getAnonSessionId } from "@/lib/anon"
 import { createSearch, directCheck } from "@/lib/api"
+import { createIdea } from "@/lib/guest"
 import { toastApiError } from "@/lib/api-errors"
 import { classifyText, getSelectionHandoff, loadApiKey } from "../api"
 import { compareHref, LIMIT, saveNames, splitNames } from "../lists"
-import { navigate } from "../router"
+import { navigate, usePlace } from "../router"
 import Shortlist from "./Shortlist"
 
 // The site hero's own words.
@@ -47,13 +49,9 @@ async function clearHandoff(): Promise<void> {
   await chrome.storage.session.remove(["selection", "intent"])
 }
 
-export default function Home({
-  signedIn,
-  onSignIn,
-}: {
-  signedIn: boolean
-  onSignIn: () => void
-}) {
+export default function Home({ signedIn }: { signedIn: boolean }) {
+  const { query } = usePlace()
+  const [earlier, setEarlier] = useState<string | null>(null)
   const [mode, setMode] = useState<PrompterMode>("idea")
   const [pending, setPending] = useState(false)
   const [question, answer, body] = COPY[mode]
@@ -85,11 +83,34 @@ export default function Home({
     return () => chrome.storage.onChanged.removeListener(changed)
   }, [])
 
+  useEffect(() => {
+    if (!signedIn) void lastIdea().then(setEarlier)
+  }, [signedIn])
+
+  // "Try again" and "Check a name" come back with these.
+  useEffect(() => {
+    const mode = query.get("mode")
+    if (mode === "idea" || mode === "name") {
+      fillPrompter({ mode, value: query.get("brief") ?? "" })
+    }
+  }, [query])
+
   async function submit(value: string, chosen: PrompterMode) {
-    if (!signedIn) return onSignIn()
     setPending(true)
     try {
-      if (chosen === "idea") {
+      if (!signedIn && chosen === "idea") {
+        // The chat asks for an email first; nothing is spent until a code
+        // confirms it.
+        const { id } = await createIdea({ brief: value })
+        await rememberIdea(id)
+        navigate(`/ideas/${id}`)
+      } else if (!signedIn) {
+        const made = await directCheck({
+          name: value,
+          anon_session_id: getAnonSessionId(),
+        })
+        navigate(`/check/${made.search_id}`)
+      } else if (chosen === "idea") {
         const search = await createSearch({ query: value })
         navigate(`/dashboard/history/${search.id}`)
       } else {
@@ -129,9 +150,7 @@ export default function Home({
             <div className="flex gap-2">
               <Button
                 className="flex-1"
-                onClick={() =>
-                  signedIn ? navigate(compareHref(list)) : onSignIn()
-                }
+                onClick={() => navigate(compareHref(list))}
               >
                 Compare them
               </Button>
@@ -153,25 +172,18 @@ export default function Home({
             onSubmit={(value, chosen) => void submit(value, chosen)}
           />
         </div>
-        {signedIn ? (
-          <div data-field-avoid>
-            <Shortlist />
-          </div>
+        <div data-field-avoid>
+          <Shortlist />
+        </div>
+        {!signedIn && earlier ? (
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => navigate(`/ideas/${earlier}`)}
+          >
+            Back to your names
+          </Button>
         ) : null}
-        {signedIn ? null : (
-          <div data-field-avoid className="space-y-2">
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={() => {
-                onSignIn()
-                toast("Sign in in the window that opened.")
-              }}
-            >
-              Sign in to start
-            </Button>
-          </div>
-        )}
       </div>
     </section>
   )

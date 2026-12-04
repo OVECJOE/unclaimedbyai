@@ -12,3 +12,10 @@ export function approveTelegram() {
     method: "POST",
   })
 }
+
+export function passHumanCheck(token?: string) {
+  return apiRequest<void>("/api/v1/connect/human", {
+    method: "POST",
+    body: { cf_turnstile_token: token },
+  })
+}

@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react"
 import { TierBadge } from "@/components/tier-badge"
 import { Button } from "@/components/ui/button"
-import { directCheck, getReport, getSearch, type CheckReport } from "@/lib/api"
+import { getAnonSessionId } from "@/lib/anon"
+import {
+  apiRequest,
+  directCheck,
+  getReport,
+  type CheckReport,
+  type SearchDetail,
+} from "@/lib/api"
 import { readReport } from "@/lib/report-view"
 import { toTier } from "@/lib/result-mappers"
 import { navigate } from "../router"
@@ -17,11 +24,13 @@ type Row = {
 // a report does not spend another.
 const started = new Map<string, Promise<number>>()
 
-function start(name: string): Promise<number> {
-  const key = name.toLowerCase()
+function start(name: string, sid?: string): Promise<number> {
+  const key = `${sid ?? ""}:${name.toLowerCase()}`
   let search = started.get(key)
   if (!search) {
-    search = directCheck({ name }).then((made) => made.search_id)
+    search = directCheck({ name, anon_session_id: sid }).then(
+      (made) => made.search_id
+    )
     search.catch(() => started.delete(key))
     started.set(key, search)
   }
@@ -30,14 +39,19 @@ function start(name: string): Promise<number> {
 
 async function follow(
   name: string,
+  sid: string | undefined,
   alive: () => boolean,
   show: (row: Row) => void
 ) {
   try {
-    const searchId = await start(name)
+    const searchId = await start(name, sid)
+    const owner = sid ? `?anon_session_id=${sid}` : ""
     show({ name, searchId })
     for (let tries = 0; tries < 90 && alive(); tries += 1) {
-      const latest = (await getSearch(searchId)).names[0]?.latest_check
+      const search = await apiRequest<SearchDetail>(
+        `/api/v1/searches/${searchId}${owner}`
+      )
+      const latest = search.names[0]?.latest_check
       if (latest) {
         show({ name, searchId, report: await getReport(latest.public_id) })
         return
@@ -77,14 +91,22 @@ function facts(report: CheckReport): [string, string][] {
 }
 
 /** Several names checked at once, best first. */
-export default function Compare({ names }: { names: string[] }) {
+export default function Compare({
+  names,
+  signedIn,
+}: {
+  names: string[]
+  signedIn: boolean
+}) {
   const [rows, setRows] = useState<Record<string, Row>>({})
 
   useEffect(() => {
     let alive = true
+    const sid = signedIn ? undefined : getAnonSessionId()
     for (const name of names) {
       void follow(
         name,
+        sid,
         () => alive,
         (row) => alive && setRows((current) => ({ ...current, [name]: row }))
       )
@@ -92,7 +114,7 @@ export default function Compare({ names }: { names: string[] }) {
     return () => {
       alive = false
     }
-  }, [names])
+  }, [names, signedIn])
 
   const ranked = names
     .map((name) => rows[name] ?? { name })
@@ -140,7 +162,9 @@ export default function Compare({ names }: { names: string[] }) {
                 size="sm"
                 onClick={() =>
                   navigate(
-                    `/dashboard/history/${row.searchId}/results/${encodeURIComponent(row.name)}`
+                    signedIn
+                      ? `/dashboard/history/${row.searchId}/results/${encodeURIComponent(row.name)}`
+                      : `/check/${row.searchId}`
                   )
                 }
               >

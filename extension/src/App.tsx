@@ -15,6 +15,7 @@ import History from "./screens/History"
 import Home from "./screens/Home"
 import Report from "./screens/Report"
 import Search from "./screens/Search"
+import { Check, Idea, Ready } from "./screens/Visitor"
 import Watching from "./screens/Watching"
 
 function Screen({
@@ -28,8 +29,25 @@ function Screen({
   const compared = useMemo(() => query.getAll("name"), [query])
   const report = path.match(/^\/dashboard\/history\/(\d+)\/results\/([^/]+)$/)
   const search = path.match(/^\/dashboard\/history\/(\d+)$/)
-  if (!signedIn) return <Home signedIn={false} onSignIn={onSignIn} />
-  if (path === "/compare") return <Compare names={compared} />
+  if (path === "/compare") {
+    return <Compare names={compared} signedIn={signedIn} />
+  }
+  const idea = path.match(/^\/ideas\/([\w-]+)$/)
+  const check = path.match(/^\/check\/(\d+)$/)
+  if (idea) return <Idea id={idea[1]} />
+  if (check) return <Check id={Number(check[1])} />
+  if (!signedIn) {
+    // The chat's sign-up sends to one of these.
+    const joined =
+      path === "/welcome" ||
+      path.startsWith("/dashboard/history/") ||
+      query.has("brief")
+    return joined && path !== "/" ? (
+      <Ready onSignIn={onSignIn} />
+    ) : (
+      <Home signedIn={false} />
+    )
+  }
   if (report) {
     return (
       <Report
@@ -41,7 +59,7 @@ function Screen({
   if (search) return <Search id={Number(search[1])} />
   if (path === "/dashboard/history") return <History />
   if (path === "/dashboard/watchlist") return <Watching />
-  return <Home signedIn onSignIn={onSignIn} />
+  return <Home signedIn />
 }
 
 export default function App() {

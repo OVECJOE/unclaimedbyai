@@ -189,7 +189,8 @@ const sections: LegalSection[] = [
           Highlighted text goes to an AI model to tell a name from an idea; page
           text only fills the box, and is sent when you press the button. Your
           shortlist stays on your device. It does not read your other pages or
-          your history.
+          your history. Used without an account, the extension follows the same
+          rules, cookies and emailed code as the website.
         </p>
         <p>
           For idea searches, an AI model also reads your description to choose

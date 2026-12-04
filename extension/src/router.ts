@@ -23,7 +23,7 @@ function set(next: Place) {
 }
 
 export const INSIDE =
-  /^\/(compare|dashboard(\/history(\/\d+(\/results\/[^/]+)?)?|\/watchlist)?)?$/
+  /^\/(compare|welcome|check\/\d+|ideas\/[\w-]+|dashboard(\/history(\/\d+(\/results\/[^/]+)?)?|\/watchlist)?)?$/
 
 export function openOnSite(href: string): void {
   void chrome.tabs.create({ url: new URL(href, SITE).toString() })
@@ -32,7 +32,10 @@ export function openOnSite(href: string): void {
 export function navigate(href: string): void {
   const next = parse(href, place.version)
   if (!INSIDE.test(next.path)) return openOnSite(href)
-  set({ ...next, path: next.path === "/" ? "/dashboard" : next.path })
+  // The site's front page with a question stays "/", so it is not mistaken
+  // for the dashboard a new account is sent to.
+  const home = next.path === "/" && !next.query.size
+  set({ ...next, path: home ? "/dashboard" : next.path })
   window.scrollTo({ top: 0 })
 }
 

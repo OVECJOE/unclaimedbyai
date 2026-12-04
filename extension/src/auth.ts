@@ -20,7 +20,8 @@ export function watchSignOut(listener: () => void): void {
 const plainFetch = window.fetch.bind(window)
 window.fetch = async (input, init) => {
   const url = input instanceof Request ? input.url : String(input)
-  if (!key || !url.startsWith(`${API}/api/`)) return plainFetch(input, init)
+  if (!url.startsWith(`${API}/api/`)) return plainFetch(input, init)
+  if (!key) return asVisitor(input, init)
   const headers = new Headers(init?.headers)
   headers.set("Authorization", `Bearer ${key}`)
   const response = await plainFetch(input, { ...init, headers })
@@ -31,6 +32,40 @@ window.fetch = async (input, init) => {
     onLost()
   }
   return response
+}
+
+/** Without an account the browser's cookies speak for it, as on the site.
+ *  When the API asks for the human check, it is solved on a site page and
+ *  the request sent again. */
+async function asVisitor(input: RequestInfo | URL, init?: RequestInit) {
+  const response = await plainFetch(input, init)
+  if (response.status !== 403) return response
+  const body = await response
+    .clone()
+    .json()
+    .catch(() => null)
+  if (!String(body?.detail).includes("Human verification")) return response
+  const passed = await passHuman().then(
+    () => true,
+    () => false
+  )
+  return passed ? plainFetch(input, init) : response
+}
+
+let passing: Promise<unknown> | null = null
+
+/** One window, however many requests are waiting on it. */
+function passHuman(): Promise<unknown> {
+  const query = new URLSearchParams({
+    redirect_uri: chrome.identity.getRedirectURL("human"),
+  })
+  passing ??= chrome.identity
+    .launchWebAuthFlow({
+      url: `${SITE}/connect/human?${query}`,
+      interactive: true,
+    })
+    .finally(() => (passing = null))
+  return passing
 }
 
 export async function restore(): Promise<boolean> {
