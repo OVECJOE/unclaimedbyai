@@ -6,12 +6,15 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import Logo from "@/components/app/logo"
+import { EXTENSION_URL, TELEGRAM_BOT_URL } from "@/lib/apps"
 
 const COLUMNS = [
   {
     title: "Product",
     links: [
       { href: "/", label: "Name checker" },
+      { href: EXTENSION_URL, label: "Browser extension" },
+      { href: TELEGRAM_BOT_URL, label: "Telegram bot" },
       { href: "/product", label: "How checks work" },
       { href: "/pricing", label: "Pricing" },
       { href: "/product#faq", label: "FAQ" },

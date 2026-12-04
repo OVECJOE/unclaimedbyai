@@ -3,6 +3,11 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import GsapReveal from "@/components/about/gsap-reveal"
 import { SectionHeader, TONE } from "@/components/public/section-header"
+import {
+  ChatPicture,
+  RightClickPicture,
+} from "@/components/landing/elsewhere-pictures"
+import { EXTENSION_URL, TELEGRAM_BOT_URL } from "@/lib/apps"
 import { cn } from "@/lib/utils"
 
 function scoreTone(score: number): string {
@@ -31,12 +36,14 @@ function Picture({
 }
 
 function Feature({
+  id,
   title,
   body,
   href,
   cta,
   children,
 }: {
+  id?: string
   title: string
   body: string
   href: string
@@ -45,14 +52,18 @@ function Feature({
 }) {
   return (
     <div
+      id={id}
       data-reveal
-      className="grid items-center gap-8 py-10 md:grid-cols-2 md:gap-16"
+      className="grid scroll-mt-24 items-center gap-8 py-10 md:grid-cols-2 md:gap-16"
     >
       <div className="space-y-3">
         <h3 className="font-heading text-3xl leading-tight">{title}</h3>
         <p className="max-w-md text-muted-foreground">{body}</p>
         <Link
           href={href}
+          {...(href.startsWith("http")
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
         >
           {cta}
@@ -128,6 +139,30 @@ export default function Suite() {
               <p className="mt-1.5 text-muted-foreground">
                 4 of your 6 saved names are still free.
               </p>
+            </Picture>
+          </Feature>
+
+          <Feature
+            id="extension"
+            title="Spot a name while you browse"
+            body="With the free browser extension, highlight a name on any page and right-click to check or save it. Right-click a page to get name ideas from what it is about."
+            href={EXTENSION_URL}
+            cta="Add to Chrome"
+          >
+            <Picture label="Example: on any web page">
+              <RightClickPicture />
+            </Picture>
+          </Feature>
+
+          <Feature
+            id="telegram"
+            title="Think of it on the go"
+            body="Send our Telegram bot your idea and get names back in the chat, or send a name to see what is still free. No account needed to start."
+            href={TELEGRAM_BOT_URL}
+            cta="Open in Telegram"
+          >
+            <Picture label="Example chat">
+              <ChatPicture />
             </Picture>
           </Feature>
         </GsapReveal>

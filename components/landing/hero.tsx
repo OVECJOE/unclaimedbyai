@@ -71,6 +71,23 @@ export default function Hero({
           <div data-field-avoid className="mx-auto w-fit max-w-2xl">
             <ExampleChips />
           </div>
+          <p
+            data-field-avoid
+            className="mx-auto flex w-fit flex-wrap items-center justify-center gap-x-5 text-sm text-muted-foreground"
+          >
+            <a
+              href="#extension"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-primary"
+            >
+              Also in your browser
+            </a>
+            <a
+              href="#telegram"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-primary"
+            >
+              Also on Telegram
+            </a>
+          </p>
         </div>
       </div>
     </section>
