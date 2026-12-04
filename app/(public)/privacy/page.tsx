@@ -267,7 +267,9 @@ const sections: LegalSection[] = [
         <p>
           The app also sends a few usage events to our own servers, such as
           which page you were on and that a search finished, never the text you
-          typed. They set no cookies and involve no third parties.
+          typed. If you answer the quick question after a check or a set of
+          names, we keep the answer you tapped with that search. They set no
+          cookies and involve no third parties.
         </p>
         <p>
           We don&apos;t use advertising cookies or cross-site trackers. If that

@@ -1,6 +1,7 @@
 "use client"
 
 import ChatView from "@/components/chat/chat-view"
+import QuickFeedback from "@/components/feedback/quick-feedback"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import {
@@ -459,7 +460,20 @@ export default function LiveSearch({
             </>
           }
           notice={pausedNotice}
-          banner={banner}
+          banner={
+            <>
+              {!active && rounds.at(-1)?.status === "ready" ? (
+                <QuickFeedback
+                  key={rounds.length}
+                  kind="ideas"
+                  searchId={searchId}
+                  round={rounds.length}
+                  since={header.created_at}
+                />
+              ) : null}
+              {banner}
+            </>
+          }
         />
         {shortage}
       </>
@@ -621,6 +635,17 @@ export default function LiveSearch({
               <GradingDistribution summary={summary} />
             </div>
           </div>
+          {!active && header.generation.status === "ready" && !noNamesYet ? (
+            <QuickFeedback
+              kind={
+                header.name_count === 1 && !header.brief_summary
+                  ? "name"
+                  : "ideas"
+              }
+              searchId={searchId}
+              since={header.created_at}
+            />
+          ) : null}
           <div className="space-y-5">
             {pausedNotice}
             <SearchResultsToolbar
