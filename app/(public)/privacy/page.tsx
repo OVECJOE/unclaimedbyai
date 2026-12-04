@@ -175,6 +175,14 @@ const sections: LegalSection[] = [
           its own policy.
         </p>
         <p>
+          <strong>Signing in to the bot and the extension.</strong> You connect
+          either one from our website. For Telegram we link the scrambled code
+          to your account until you send /signout or delete the account, and
+          what you do in the bot is then kept as your account&apos;s. The
+          browser extension stores a key on your device, which signing out ends
+          and which you can also revoke on your Account page.
+        </p>
+        <p>
           For idea searches, an AI model also reads your description to choose
           which checks are worth running. You can change its choice.
         </p>
@@ -310,8 +318,8 @@ const sections: LegalSection[] = [
           Two promises. A commission never changes a result: the extensions we
           show as free are the ones the check found free, whether or not that
           registrar pays us. And a link that earns us money says so. We may use
-          this with Namecheap, including the register links
-          in watch-alert emails and our Telegram bot.
+          this with Namecheap, including the register links in watch-alert
+          emails and our Telegram bot.
         </p>
       </>
     ),
