@@ -43,7 +43,7 @@ const STATES: Record<
     chip: string
     linkChip: string
     tld: string
-    /** Verb for the link tooltip, e.g. "Register makiro.com at GoDaddy". */
+    /** Verb for the link tooltip, e.g. "Register makiro.com at Namecheap". */
     verb: string
     inertTitle: (domain: string) => string
   }
@@ -76,12 +76,6 @@ const STATES: Record<
     verb: "Check",
     inertTitle: (d) => `${d} availability is not confirmed yet`,
   },
-}
-
-function registrarName(registrar: string) {
-  if (registrar === "namecheap") return "Namecheap"
-  if (registrar === "godaddy") return "GoDaddy"
-  return registrar
 }
 
 /**
@@ -155,7 +149,7 @@ export default function DomainChip({
       href={link.href}
       target="_blank"
       rel="sponsored noopener noreferrer"
-      title={`${config.verb} ${domain} at ${registrarName(link.registrar)}`}
+      title={`${config.verb} ${domain} at Namecheap`}
       className={cn(
         base,
         "cursor-pointer outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50",

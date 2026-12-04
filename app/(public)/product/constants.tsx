@@ -331,7 +331,7 @@ export const FAQS: {
     id: "can-i-buy-the-domain-through-you",
     question: "Can I buy the domain through you?",
     answer:
-      "We don't sell domains, so no. What we do is tell you it's open, then hand you a link to a registrar that does: Namecheap, GoDaddy, or Dynadot. Some of those links earn us a commission at no extra cost to you, and we label them when they appear. The check is the product; the registration is yours to finish, at the registrar, in your own name.",
+      "We don't sell domains, so no. What we do is tell you it's open, then hand you a link to a registrar that does: Namecheap. Some of those links earn us a commission at no extra cost to you, and we label them when they appear. The check is the product; the registration is yours to finish, at the registrar, in your own name.",
     body: (
       <FaqAnswer lead="We don't sell domains, so no. What we do is tell you it's open, then hand you a registrar that does.">
         <p className="text-base leading-7">
@@ -342,7 +342,7 @@ export const FAQS: {
         </p>
         <p className="text-base leading-7">
           So when a name comes back open, we hand you a link to{" "}
-          <strong>Namecheap, GoDaddy, or Dynadot</strong>, and you finish there,
+          <strong>Namecheap</strong>, and you finish there,
           in your own name, at their price. Some of those links earn us a
           commission at no extra cost to you, and we label them when they
           appear.

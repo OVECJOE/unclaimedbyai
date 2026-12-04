@@ -77,12 +77,6 @@ export default defineConfig(({ mode }) => {
       "process.env.NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL": inline(
         "NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL"
       ),
-      "process.env.NEXT_PUBLIC_GODADDY_AFFILIATE_URL": inline(
-        "NEXT_PUBLIC_GODADDY_AFFILIATE_URL"
-      ),
-      "process.env.NEXT_PUBLIC_DYNADOT_AFFILIATE_URL": inline(
-        "NEXT_PUBLIC_DYNADOT_AFFILIATE_URL"
-      ),
     },
     plugins: [
       react(),
