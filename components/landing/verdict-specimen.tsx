@@ -84,6 +84,9 @@ export default function VerdictSpecimen({
     return () => window.clearInterval(id)
   }, [auto, visible, items.length])
 
+  // Nothing real to show: the pages hide the section, and this is the backstop.
+  if (!specimen) return null
+
   return (
     <div ref={ref} className="overflow-hidden border border-border bg-border">
       {/* Window bar */}

@@ -68,7 +68,12 @@ const productJsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: { "@type": "WebPage", name: "Home", url: SITE_URL },
+          item: {
+            "@type": "WebPage",
+            "@id": SITE_URL,
+            name: "Home",
+            url: SITE_URL,
+          },
         },
         {
           "@type": "ListItem",
@@ -76,6 +81,7 @@ const productJsonLd = {
           name: "Product",
           item: {
             "@type": "WebPage",
+            "@id": `${SITE_URL}/product`,
             name: "Product",
             url: `${SITE_URL}/product`,
           },
@@ -387,18 +393,20 @@ export default async function ProductPage() {
         </div>
       </section>
 
-      {/* The whole report */}
-      <section className="border-b bg-sidebar px-4 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl space-y-12">
-          <SectionHeader
-            eyebrow="Put together"
-            title="One report,"
-            accent="scored out of 100."
-            lede="The readings land on one page with a single score, so you can rank names against each other on the same terms. The evidence for every line stays one click away."
-          />
-          <VerdictSpecimen specimens={specimens} />
-        </div>
-      </section>
+      {/* The whole report, only when there are real checks to show */}
+      {specimens.length > 0 ? (
+        <section className="border-b bg-sidebar px-4 py-20 md:py-28">
+          <div className="mx-auto max-w-7xl space-y-12">
+            <SectionHeader
+              eyebrow="Put together"
+              title="One report,"
+              accent="scored out of 100."
+              lede="The readings land on one page with a single score, so you can rank names against each other on the same terms. The evidence for every line stays one click away."
+            />
+            <VerdictSpecimen specimens={specimens} />
+          </div>
+        </section>
+      ) : null}
 
       {/* Comparison */}
       <section className="border-b px-4 py-20 md:py-28">
