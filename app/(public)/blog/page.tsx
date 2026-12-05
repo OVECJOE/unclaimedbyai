@@ -24,7 +24,12 @@ export default function BlogIndexPage() {
               "@type": "ListItem",
               position: 1,
               name: "Home",
-              item: { "@type": "WebPage", name: "Home", url: SITE_URL },
+              item: {
+                "@type": "WebPage",
+                "@id": SITE_URL,
+                name: "Home",
+                url: SITE_URL,
+              },
             },
             {
               "@type": "ListItem",
@@ -32,6 +37,7 @@ export default function BlogIndexPage() {
               name: BLOG_TITLE,
               item: {
                 "@type": "WebPage",
+                "@id": `${SITE_URL}/blog`,
                 name: BLOG_TITLE,
                 url: `${SITE_URL}/blog`,
               },

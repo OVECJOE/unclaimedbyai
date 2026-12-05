@@ -83,13 +83,23 @@ const pricingBreadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: { "@type": "WebPage", name: "Home", url: SITE_URL },
+      item: {
+        "@type": "WebPage",
+        "@id": SITE_URL,
+        name: "Home",
+        url: SITE_URL,
+      },
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Pricing",
-      item: { "@type": "WebPage", name: "Pricing", url: `${SITE_URL}/pricing` },
+      item: {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/pricing`,
+        name: "Pricing",
+        url: `${SITE_URL}/pricing`,
+      },
     },
   ],
 }

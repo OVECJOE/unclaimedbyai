@@ -122,7 +122,12 @@ export default async function BlogPostPage({ params }: PageProps) {
               "@type": "ListItem",
               position: 1,
               name: "Home",
-              item: { "@type": "WebPage", name: "Home", url: SITE_URL },
+              item: {
+                "@type": "WebPage",
+                "@id": SITE_URL,
+                name: "Home",
+                url: SITE_URL,
+              },
             },
             {
               "@type": "ListItem",
@@ -130,6 +135,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               name: "Blog",
               item: {
                 "@type": "WebPage",
+                "@id": `${SITE_URL}/blog`,
                 name: "Blog",
                 url: `${SITE_URL}/blog`,
               },
@@ -138,7 +144,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               "@type": "ListItem",
               position: 3,
               name: post.title,
-              item: { "@type": "WebPage", name: post.title, url },
+              item: { "@type": "WebPage", "@id": url, name: post.title, url },
             },
           ],
         }}
