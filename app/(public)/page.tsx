@@ -9,7 +9,6 @@ import PricingTeaser from "@/components/landing/pricing-teaser"
 import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
 import FinalCta from "@/components/landing/final-cta"
 import BlogCarousel from "@/components/public/blog-carousel"
-import CompareTable from "@/components/public/compare-table"
 import { SectionHeader } from "@/components/public/section-header"
 import GsapReveal from "@/components/about/gsap-reveal"
 import { JsonLd } from "@/components/app/json-ld"
@@ -57,41 +56,29 @@ export default async function Page() {
 
       {/* Order follows the visitor's questions, not a template: what
           is this (hero, with a real result), why does it matter, what
-          exactly do I get, what else is there, is it real, how does it
-          compare, what does it cost. */}
+          exactly do I get, what else is there, is it real, what does it
+          cost. The comparison with other tools lives in the questions. */}
       <ReditabBanner />
       <Hero names={fieldNames} />
       <LandGrabs />
 
-      <section className="border-b px-4 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl space-y-12">
-          <SectionHeader
-            eyebrow="One name, four answers"
-            title="Four answers for every name."
-            lede="Is the website address free? Are the usernames free? What do AI chatbots already say the name means? Is there already an app called that? Click through a few names, then try your own."
-          />
-          <GsapReveal y={32}>
-            <VerdictSpecimen specimens={specimens} />
-          </GsapReveal>
-        </div>
-      </section>
+      {specimens.length > 0 ? (
+        <section className="border-b px-4 py-20 md:py-28">
+          <div className="mx-auto max-w-7xl space-y-12">
+            <SectionHeader
+              eyebrow="One name, four answers"
+              title="Four answers for every name."
+              lede="Is the website address free? Are the usernames free? What do AI chatbots already say the name means? Is there already an app called that? These are names people checked here recently."
+            />
+            <GsapReveal y={32}>
+              <VerdictSpecimen specimens={specimens} />
+            </GsapReveal>
+          </div>
+        </section>
+      ) : null}
 
       <Suite />
       <LiveFeed />
-
-      <section className="border-b px-4 py-20 md:py-28">
-        <div className="mx-auto max-w-7xl space-y-12">
-          <SectionHeader
-            eyebrow="The honest comparison"
-            title="Close"
-            accent="the other tabs."
-            lede="A name generator, a domain search and a lawyer's trademark search each cover a piece. Here's what they leave out, next to a single check."
-          />
-          <GsapReveal y={24}>
-            <CompareTable />
-          </GsapReveal>
-        </div>
-      </section>
 
       <PricingTeaser signedIn={signedIn} />
       <BlogCarousel />

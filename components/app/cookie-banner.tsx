@@ -51,32 +51,18 @@ export default function CookieBanner() {
       ref={bannerRef}
       role="region"
       aria-label="Cookie notice"
-      className="fixed inset-x-4 bottom-4 z-60 mx-auto max-w-lg border bg-background p-4 shadow-lg md:inset-x-auto md:right-4"
+      className="fixed inset-x-4 bottom-4 z-60 mx-auto flex max-w-xl items-center gap-4 border bg-background px-4 py-3 shadow-lg md:inset-x-auto md:right-4"
     >
-      <div className="space-y-3">
-        <p className="text-sm text-muted-foreground">
-          We use a few strictly necessary cookies (to keep you signed in and
-          remember this choice), Cloudflare&apos;s bot check, and
-          privacy-friendly analytics only if you allow it. No ads, no cross-site
-          tracking. Details live in the{" "}
-          <Link href="/privacy#cookies" className="text-primary underline">
-            privacy policy
-          </Link>
-          .
-        </p>
-        <div className="flex gap-2">
-          <Button size="sm" onClick={() => decide("accepted")}>
-            Allow analytics
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => decide("declined")}
-          >
-            Decline
-          </Button>
-        </div>
-      </div>
+      <p className="flex-1 text-xs leading-5 text-muted-foreground">
+        We use cookies to keep you signed in and to count visits, with no ads
+        and no cross-site tracking.{" "}
+        <Link href="/privacy#cookies" className="text-primary underline">
+          Details
+        </Link>
+      </p>
+      <Button size="sm" onClick={() => decide("accepted")}>
+        OK
+      </Button>
     </div>
   )
 }

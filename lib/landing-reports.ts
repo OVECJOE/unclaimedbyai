@@ -2,10 +2,10 @@ import { API_ORIGIN, type CheckReport, type SearchDetail } from "@/lib/api"
 import { nameToSlug } from "@/lib/utils"
 
 /**
- * Real checks for the landing page. The hero card and the "three
- * answers" section both show reports people actually ran, pulled from
- * the public searches feed. When the API has none (a fresh install, or
- * the API is down) they fall back to clearly labelled examples.
+ * Real checks for the landing page: reports people actually ran,
+ * pulled from the public searches feed. When the API has none (a fresh
+ * install, or the API is down) the sections that show them stay out of
+ * the page rather than filling it with stand-ins.
  *
  * Plain module, no "use client": the hero renders on the server and
  * the flip-through renders on the client, and both import from here.
@@ -182,8 +182,7 @@ async function getJson<T>(path: string): Promise<T | null> {
 
 /**
  * The names checked most recently, each with its full report. Any step
- * that fails just drops that name; an empty result means "show the
- * examples".
+ * that fails just drops that name; an empty result means "show nothing".
  */
 export async function loadRealSpecimens(limit = 4): Promise<Specimen[]> {
   const feed = await getJson<{ items: PublicSearch[] }>(
@@ -219,97 +218,3 @@ export async function loadRealSpecimens(limit = 4): Promise<Specimen[]> {
     return true
   })
 }
-
-const domainRows = (name: string, free: boolean[]): Row[] =>
-  DOMAIN_ORDER.map((tld, index) => ({
-    kind: "domain",
-    label: `${name.toLowerCase()}.${tld}`,
-    value: free[index] ? "free" : "taken",
-    tone: free[index] ? "open" : "taken",
-  }))
-
-const handleRows = (free: boolean[]): Row[] =>
-  PLATFORMS.map(({ kind, label }, index) => ({
-    kind,
-    label,
-    ...status(free[index] ? "available" : "taken"),
-  }))
-
-const appRows = (found: [string, string, Tone][]): Row[] =>
-  found.map(([label, value, tone]) => ({ kind: "app", label, value, tone }))
-
-const aiRows = (answers: [string, Tone][]): Row[] =>
-  (["ChatGPT", "Claude", "Perplexity"] as const).map((label, index) => ({
-    kind:
-      label === "ChatGPT"
-        ? "chatgpt"
-        : label === "Claude"
-          ? "claude"
-          : "perplexity",
-    label,
-    value: answers[index][0],
-    tone: answers[index][1],
-  }))
-
-/**
- * Made-up names with made-up results, shown only when there are no
- * real public checks to show. Every place that renders them says so.
- */
-export const EXAMPLE_SPECIMENS: Specimen[] = [
-  {
-    name: "Quillfern",
-    score: 94,
-    tier: "Excellent",
-    verdict: "Wide open. Nobody has a story for this name yet.",
-    domains: domainRows("Quillfern", [true, true, true, true]),
-    handles: handleRows([true, true, true, true, false]),
-    ai: aiRows([
-      ["nothing known", "open"],
-      ["nothing known", "open"],
-      ["nothing known", "open"],
-    ]),
-    apps: appRows([["Apps", "none found", "open"]]),
-  },
-  {
-    name: "Nexuare",
-    score: 76,
-    tier: "Good",
-    verdict: "Usable. The .com is gone, but everything else is free.",
-    domains: domainRows("Nexuare", [false, true, true, true]),
-    handles: handleRows([false, true, true, true, true]),
-    ai: aiRows([
-      ["nothing known", "open"],
-      ["a common word", "warn"],
-      ["nothing known", "open"],
-    ]),
-    apps: appRows([["Apps", "none found", "open"]]),
-  },
-  {
-    name: "Lumivo",
-    score: 48,
-    tier: "Okay",
-    verdict: "Crowded. Two chatbots already link it to other brands.",
-    domains: domainRows("Lumivo", [false, false, true, false]),
-    handles: handleRows([false, false, false, true, true]),
-    ai: aiRows([
-      ["a lighting brand", "taken"],
-      ["a skincare line", "taken"],
-      ["nothing known", "open"],
-    ]),
-    apps: appRows([["Lumivo Home", "look-alike", "warn"]]),
-  },
-  {
-    name: "Brightly",
-    score: 17,
-    tier: "Poor",
-    verdict: "Taken almost everywhere, and the chatbots know who has it.",
-    domains: domainRows("Brightly", [false, false, false, false]),
-    handles: handleRows([false, false, false, false, false]),
-    ai: aiRows([
-      ["a software company", "taken"],
-      ["a software company", "taken"],
-      ["several companies", "taken"],
-    ]),
-    apps: appRows([["Brightly", "same name", "taken"]]),
-  },
-]

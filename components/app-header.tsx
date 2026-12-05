@@ -22,8 +22,9 @@ import { cn } from "@/lib/utils"
 const navLinks = [
   { href: "/product", label: "How it works" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/#extension", label: "Extension" },
+  { href: "/#telegram", label: "Telegram" },
   { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
 ]
 
 export default function AppHeader() {
@@ -78,7 +79,9 @@ export default function AppHeader() {
           <Button asChild variant="ghost">
             <Link href={account.href}>{account.label}</Link>
           </Button>
-          <FocusPrompterButton size="default">Check a name</FocusPrompterButton>
+          <FocusPrompterButton size="default">
+            Name it, free
+          </FocusPrompterButton>
         </div>
 
         <Sheet>
@@ -120,7 +123,7 @@ export default function AppHeader() {
               })}
               <SheetClose asChild>
                 <FocusPrompterButton size="default" className="mt-4">
-                  Check a name, free
+                  Name it, free
                 </FocusPrompterButton>
               </SheetClose>
               <SheetClose asChild>

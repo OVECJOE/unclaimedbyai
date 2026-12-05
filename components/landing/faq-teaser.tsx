@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { FaqItem, FaqList } from "@/components/ui/faq-list"
 import { SectionHeader } from "@/components/public/section-header"
+import CompareTable from "@/components/public/compare-table"
 import { FAQS } from "@/app/(public)/product/constants"
 
 export const LANDING_FAQ_IDS = [
@@ -41,6 +42,15 @@ export default function FaqTeaser() {
               {faq.body ?? faq.answer}
             </FaqItem>
           ))}
+          <FaqItem question="How is this different from a name generator or a domain search?">
+            <div className="space-y-4">
+              <p>
+                Each of them covers a piece. Here is what they leave out, next
+                to a single check.
+              </p>
+              <CompareTable />
+            </div>
+          </FaqItem>
         </FaqList>
       </div>
     </section>

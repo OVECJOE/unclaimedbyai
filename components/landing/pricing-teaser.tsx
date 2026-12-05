@@ -81,15 +81,11 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
               data-reveal
               className={cn(
                 "relative flex flex-col gap-6 p-6 sm:p-8",
-                tier.featured ? "bg-primary/5" : "bg-background"
+                tier.featured
+                  ? "dark bg-[#1c0840] text-foreground"
+                  : "bg-background"
               )}
             >
-              {tier.featured ? (
-                <span
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-1 bg-primary"
-                />
-              ) : null}
               <div className="flex items-center justify-between">
                 <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
                   {tier.name}

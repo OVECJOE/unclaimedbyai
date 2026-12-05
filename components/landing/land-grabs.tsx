@@ -42,10 +42,10 @@ const GRABS = [
  */
 export default function LandGrabs() {
   return (
-    <section className="relative isolate overflow-hidden border-b px-4 py-20 md:py-28">
+    <section className="dark relative isolate overflow-hidden border-b bg-[#1c0840] px-4 py-20 text-foreground md:py-28">
       <RegistryField />
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-        <GsapReveal className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+        <GsapReveal className="space-y-6 lg:self-center">
           <SectionHeader
             align="start"
             eyebrow="Why this exists"

@@ -53,7 +53,7 @@ function PostCard({ post }: { post: CarouselPost }) {
         <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">
           {post.excerpt}
         </p>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-sm">
+        <div className="mt-auto pt-5 text-sm">
           <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
             Read the post
             <HugeiconsIcon
@@ -61,11 +61,6 @@ function PostCard({ post }: { post: CarouselPost }) {
               className="size-4 transition-transform group-hover:translate-x-0.5"
             />
           </span>
-          {post.boosts > 0 ? (
-            <span className="text-xs text-muted-foreground">
-              {post.boosts} {post.boosts === 1 ? "boost" : "boosts"}
-            </span>
-          ) : null}
         </div>
       </div>
     </Link>

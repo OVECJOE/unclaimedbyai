@@ -24,51 +24,18 @@ const FLAKES = [
   ["d", 93, 2.2],
 ] as const
 
-// Reditab is an editor, so the name is marked the way an editor would: circled
-// in red pen, with a little bow tied at the bottom of the loop.
-function Circled({ children }: { children: string }) {
+// Reditab is an editor, so the name is marked the way an editor would: with
+// a highlighter, in the same yellow as the marker on our own posts.
+function Marked({ children }: { children: string }) {
   return (
-    <span className="relative mx-1 inline-block px-1 font-heading text-base sm:text-lg">
+    <span
+      className="mx-0.5 px-1.5 font-heading text-base text-[#1c0840] sm:text-lg"
+      style={{
+        background:
+          "linear-gradient(transparent 12%, #ffe66b 12%, #ffe66b 92%, transparent 92%)",
+      }}
+    >
       {children}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 100 40"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute -inset-x-2 -inset-y-1.5 h-[calc(100%+0.75rem)] w-[calc(100%+1rem)] overflow-visible"
-      >
-        <path
-          d="M16 6 C40 -1 82 0 95 14 C103 26 80 38 48 38 C16 38 -3 30 3 17 C8 7 30 2 60 3"
-          fill="none"
-          stroke="#c8322d"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        />
-        <g
-          fill="none"
-          stroke="#2f9e60"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        >
-          <path d="M22 35 C14 30 9 33 6 28" />
-          <path d="M80 36 C88 33 93 33 97 27" />
-        </g>
-      </svg>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 14"
-        className="absolute -top-2 left-1/2 h-3 w-5 -translate-x-1/2 rotate-180 overflow-visible"
-      >
-        <path
-          d="M12 7 C8 0 1 0 2 5 C3 10 9 8 12 7 C15 8 21 10 22 5 C23 0 16 0 12 7 Z M12 7 L8 14 M12 7 L16 14"
-          fill="none"
-          stroke="#c8322d"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
     </span>
   )
 }
@@ -87,9 +54,9 @@ export default function ReditabBanner() {
           </span>
         ))}
       </div>
-      <div className="relative mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2.5 text-xs whitespace-nowrap sm:gap-3 sm:text-sm">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2.5 text-sm whitespace-nowrap sm:gap-3">
         <span className="min-w-0">
-          We just launched <Circled>Reditab</Circled>.
+          We just launched <Marked>Reditab</Marked>.
           <span className="hidden md:inline">
             {" "}
             See your page the way AI crawlers see it.

@@ -17,7 +17,7 @@ export default function FinalCta({
   names?: string[]
 }) {
   return (
-    <section className="relative isolate overflow-hidden px-4 py-24 md:py-32">
+    <section className="dark relative isolate overflow-hidden bg-[#1c0840] px-4 py-24 text-foreground md:py-32">
       <LetterField names={names} mode="claim" fade="both" />
       <div className="mx-auto max-w-7xl space-y-8 sm:text-center">
         <h2

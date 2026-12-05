@@ -229,7 +229,7 @@ const sections: LegalSection[] = [
     id: "cookies",
     title: "Cookies",
     plain:
-      "A few cookies the site needs to work, plus analytics that only run if you allow them. No advertising trackers.",
+      "A few cookies the site needs to work, plus simple analytics that start once you press OK on the cookie notice. No advertising trackers.",
     body: (
       <>
         <ul>
@@ -246,8 +246,8 @@ const sections: LegalSection[] = [
             check, so it doesn&apos;t keep asking. Needed.
           </li>
           <li>
-            <strong>uba-consent</strong>: remembers your answer to the cookie
-            banner for a year. Needed.
+            <strong>uba-consent</strong>: remembers that you pressed OK on the
+            cookie notice for a year. Needed.
           </li>
           <li>
             <strong>uba-pending-plan</strong>: carries the credit pack you
@@ -261,8 +261,7 @@ const sections: LegalSection[] = [
         <p>
           Some pages use Cloudflare Turnstile to check that a request comes from
           a person. We also use simple first-party analytics with no cross-site
-          identifiers, and it only loads if you allow it in the cookie banner.
-          Saying no changes nothing about how the service works.
+          identifiers, and it only loads once you press OK on the cookie notice.
         </p>
         <p>
           The app also sends a few usage events to our own servers, such as

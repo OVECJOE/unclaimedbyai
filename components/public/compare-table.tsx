@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils"
 type Cell = true | false | string
 
 const COLUMNS = [
-  "UnclaimedbyAI",
-  "Name generator",
-  "Domain search",
-  "Trademark search",
+  { full: "UnclaimedbyAI", short: "Us" },
+  { full: "Name generator", short: "Names" },
+  { full: "Domain search", short: "Domains" },
+  { full: "Trademark search", short: "Lawyer" },
 ]
 
 const ROWS: { label: string; cells: [Cell, Cell, Cell, Cell] }[] = [
@@ -77,30 +77,34 @@ function Mark({ cell, featured }: { cell: Cell; featured: boolean }) {
 
 /**
  * The honest comparison: what a check here covers next to the tools
- * people already tab between. Scrolls sideways on a phone rather than
- * squeezing four columns into nothing.
+ * people already tab between. Short column names and tighter padding keep
+ * all four columns on a phone screen, so nothing hides off to the side.
  */
 export default function CompareTable() {
   return (
-    <div className="relative scroll-fade overflow-x-auto border">
-      <table className="w-full min-w-[40rem] border-collapse text-sm">
+    <div className="border">
+      <table className="w-full border-collapse text-xs sm:text-sm">
         <thead>
           <tr className="border-b">
-            <th scope="col" className="w-[34%] p-4 text-start font-normal">
+            <th
+              scope="col"
+              className="w-[34%] p-2 text-start font-normal sm:p-4"
+            >
               <span className="sr-only">Capability</span>
             </th>
             {COLUMNS.map((column, index) => (
               <th
-                key={column}
+                key={column.full}
                 scope="col"
                 className={cn(
-                  "p-4 text-center font-mono text-[0.6875rem] font-semibold tracking-[0.12em] uppercase",
+                  "p-2 text-center font-mono text-[0.625rem] font-semibold tracking-[0.08em] uppercase sm:p-4 sm:text-[0.6875rem] sm:tracking-[0.12em]",
                   index === 0
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground"
                 )}
               >
-                {column}
+                <span className="sm:hidden">{column.short}</span>
+                <span className="hidden sm:inline">{column.full}</span>
               </th>
             ))}
           </tr>
@@ -108,14 +112,14 @@ export default function CompareTable() {
         <tbody>
           {ROWS.map((row) => (
             <tr key={row.label} className="border-b last:border-b-0">
-              <th scope="row" className="p-4 text-start font-medium">
+              <th scope="row" className="p-2 text-start font-medium sm:p-4">
                 {row.label}
               </th>
               {row.cells.map((cell, index) => (
                 <td
                   key={index}
                   className={cn(
-                    "p-4 text-center",
+                    "p-2 text-center sm:p-4",
                     index === 0 && "bg-primary/5"
                   )}
                 >

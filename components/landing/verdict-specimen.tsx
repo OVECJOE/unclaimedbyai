@@ -4,16 +4,11 @@ import { useEffect, useRef, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import Link from "next/link"
-import { fillPrompter } from "@/components/app/prompter"
 import { TierBadge } from "@/components/tier-badge"
 import { TONE } from "@/components/public/section-header"
 import ReportRows from "@/components/landing/report-rows"
 import { Button } from "@/components/ui/button"
-import {
-  EXAMPLE_SPECIMENS,
-  type Row,
-  type Specimen,
-} from "@/lib/landing-reports"
+import { type Row, type Specimen } from "@/lib/landing-reports"
 import { cn } from "@/lib/utils"
 
 const CYCLE_MS = 6500
@@ -50,19 +45,18 @@ function Column({
 }
 
 /**
- * The landing's centrepiece: reports you can flip through. Real public
- * checks when there are any, labelled examples when there are none. It
+ * The landing's centrepiece: real reports you can flip through. The
+ * page only mounts it when there are real public checks to show. It
  * cycles by itself while on screen and stops the moment someone picks
  * a name.
  */
 export default function VerdictSpecimen({
   specimens,
 }: {
-  /** Real checks from the API; empty means show the examples. */
+  /** Real checks from the API. Never empty. */
   specimens: Specimen[]
 }) {
-  const real = specimens.length > 0
-  const items = real ? specimens : EXAMPLE_SPECIMENS
+  const items = specimens
   const [active, setActive] = useState(0)
   const [auto, setAuto] = useState(true)
   const [visible, setVisible] = useState(false)
@@ -95,20 +89,24 @@ export default function VerdictSpecimen({
       {/* Window bar */}
       <div className="flex items-center justify-between gap-3 border-b bg-sidebar px-4 py-2.5">
         <p className="truncate text-sm text-muted-foreground">
-          {specimen.href
-            ? "A name someone really checked"
-            : "Made-up examples, to show what a check tells you"}
+          Checked by people like you
         </p>
-        <p className="hidden shrink-0 font-mono text-[0.625rem] tracking-widest text-muted-foreground uppercase sm:block">
-          {real ? "Real checks" : "Example"}
-        </p>
+        {specimen.checkedAt ? (
+          <p className="hidden shrink-0 font-mono text-[0.625rem] tracking-widest text-muted-foreground uppercase sm:block">
+            {new Date(specimen.checkedAt).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            })}
+          </p>
+        ) : null}
       </div>
 
       <div className="grid gap-px md:grid-cols-[14rem_1fr]">
         {/* Picker */}
         <div
           role="tablist"
-          aria-label={real ? "Recently checked names" : "Example names"}
+          aria-label="Recently checked names"
           className="flex gap-px overflow-x-auto bg-border md:flex-col"
         >
           {items.map((item, index) => {
@@ -230,32 +228,16 @@ export default function VerdictSpecimen({
             />
           </div>
 
-          <div className="flex flex-col gap-3 bg-sidebar p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <p className="text-sm text-muted-foreground">
-              {real
-                ? "A real check someone ran. Yours shows the same kinds of answers."
-                : "Made-up example. Your own check shows real results."}
-            </p>
-            {specimen.href ? (
+          {specimen.href ? (
+            <div className="flex justify-end bg-sidebar p-4 sm:px-6">
               <Button variant="outline" size="sm" asChild>
                 <Link href={specimen.href}>
                   See the full report
                   <HugeiconsIcon icon={ArrowUpRight01Icon} />
                 </Link>
               </Button>
-            ) : (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  fillPrompter({ value: specimen.name, mode: "name" })
-                }
-              >
-                Check this name yourself
-                <HugeiconsIcon icon={ArrowUpRight01Icon} />
-              </Button>
-            )}
-          </div>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
