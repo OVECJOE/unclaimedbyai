@@ -40,7 +40,7 @@ export const SOCIAL_HANDLES = [
  * lead paragraph, optional bordered examples in mono, optional points
  * with bold lead-ins, and an optional closing line.
  */
-function FaqExample({
+function FaqFacts({
   label,
   rows,
 }: {
@@ -48,15 +48,16 @@ function FaqExample({
   rows: [string, string][]
 }) {
   return (
-    <div className="mt-3 border border-dashed border-primary/30 bg-primary/5 p-3">
-      <p className="mb-2 font-mono text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
-        {label}
-      </p>
-      <div className="space-y-1 font-mono text-sm">
+    <div className="mt-4 border bg-card p-4">
+      <p className="mb-1 text-sm font-semibold">{label}</p>
+      <div className="divide-y">
         {rows.map(([left, right]) => (
-          <div key={left} className="flex items-center justify-between gap-4">
+          <div
+            key={left}
+            className="flex items-baseline justify-between gap-4 py-2 text-base"
+          >
             <span>{left}</span>
-            <span className="text-muted-foreground">{right}</span>
+            <span className="text-right text-muted-foreground">{right}</span>
           </div>
         ))}
       </div>
@@ -171,7 +172,7 @@ export const FAQS: {
       "We query the registry directly through RDAP, the protocol that replaced WHOIS for registration data, at the moment you run the check. Because the answer comes from the registry and not from a stored copy, a domain marked open was unregistered a few seconds earlier. Availability can still change before you buy, so register the domain soon after you settle on a name.",
     body: (
       <FaqAnswer lead="We ask the registry itself, at the moment you click. No cached copy, no WHOIS mirror that might be three months stale.">
-        <FaqExample
+        <FaqFacts
           label="Live lookup, vantis.ai"
           rows={[
             ["query", "rdap.verisign.com/com/v1/domain/vantis.ai"],
@@ -199,7 +200,7 @@ export const FAQS: {
       "GitHub publishes a public API that gives a definite yes or no, so those results are exact. X and YouTube offer nothing comparable, so we load the public profile page and label the result a best guess. Instagram and TikTok are looked up when you open a name signed in, and finding no account does not promise you can register it. A best guess is usually right, but confirm it on the platform itself before you commit to a handle in your branding.",
     body: (
       <FaqAnswer lead="It depends on the platform, and we label which is which rather than pretending every answer is equal.">
-        <FaqExample
+        <FaqFacts
           label="Three kinds of answer"
           rows={[
             ["GitHub", "public API, exact yes or no"],
@@ -309,7 +310,7 @@ export const FAQS: {
       "Each domain extension is run by its own registry, so availability is independent for every one of them. A name can be registered on .com for years and still be free on .ai, .io or .co, which are popular with startups. We show all four side by side so you can decide whether another extension suits your brand or whether a taken .com is a reason to pick a different name.",
     body: (
       <FaqAnswer lead="Each extension is its own registry, so availability is independent per extension. There is no single global yes or no.">
-        <FaqExample
+        <FaqFacts
           label="One name, three answers"
           rows={[
             ["vantis.com", "taken, registered years ago"],
@@ -342,10 +343,9 @@ export const FAQS: {
         </p>
         <p className="text-base leading-7">
           So when a name comes back open, we hand you a link to{" "}
-          <strong>Namecheap</strong>, and you finish there,
-          in your own name, at their price. Some of those links earn us a
-          commission at no extra cost to you, and we label them when they
-          appear.
+          <strong>Namecheap</strong>, and you finish there, in your own name, at
+          their price. Some of those links earn us a commission at no extra cost
+          to you, and we label them when they appear.
         </p>
         <p className="text-base leading-7">
           We say this plainly because the alternative is a middleman who marks
@@ -443,7 +443,7 @@ export const FAQS: {
       "Your brief is sharpened into a short positioning, names are suggested in three different ways at once, and an editor scores them. Each candidate's .com and some of its handles are looked up while that happens, and a name that fails is dropped, with the reason shown. You watch each step as it happens, then ask for changes in another round if you want. A search gives you a shortlist of up to twelve names, and free accounts get three searches a month.",
     body: (
       <FaqAnswer lead="Names come from three different angles, an editor ranks the results, and availability is looked up before you see them.">
-        <FaqExample
+        <FaqFacts
           label="One search"
           rows={[
             ["ways of naming", "3: invented, blended and borrowed words"],
@@ -467,7 +467,7 @@ export const FAQS: {
     answer: `Credits are the pay-as-you-go layer on top of the free plan. A search past your monthly allowance costs 2, re-checking a name costs 1, and so does a new round of names after the 2 free ones on each search. The first check on every name is free, within a daily fair-use limit. Credits never expire, cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs, and they only buy those three things: searches, re-checks and new rounds.`,
     body: (
       <FaqAnswer lead="Credits are the pay-as-you-go layer on top of the free plan. Three things cost them, and nothing else does.">
-        <FaqExample
+        <FaqFacts
           label="What things cost"
           rows={[
             ["search (past allowance)", "2 credits"],
@@ -501,7 +501,7 @@ export const FAQS: {
           one set of name ideas with one new round. Chatbot answers need a free
           account.
         </p>
-        <FaqExample
+        <FaqFacts
           label="Free, from day one"
           rows={[
             ["searches", "3 a month"],

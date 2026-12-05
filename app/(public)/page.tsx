@@ -4,11 +4,9 @@ import VerdictSpecimen from "@/components/landing/verdict-specimen"
 import LandGrabs from "@/components/landing/land-grabs"
 import Suite from "@/components/landing/suite"
 import ReditabBanner from "@/components/landing/reditab-banner"
-import LiveFeed from "@/components/landing/live-feed"
 import PricingTeaser from "@/components/landing/pricing-teaser"
 import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
 import FinalCta from "@/components/landing/final-cta"
-import BlogCarousel from "@/components/public/blog-carousel"
 import { SectionHeader } from "@/components/public/section-header"
 import GsapReveal from "@/components/about/gsap-reveal"
 import { JsonLd } from "@/components/app/json-ld"
@@ -78,10 +76,8 @@ export default async function Page() {
       ) : null}
 
       <Suite />
-      <LiveFeed />
 
       <PricingTeaser signedIn={signedIn} />
-      <BlogCarousel />
       <FaqTeaser />
       <FinalCta signedIn={signedIn} names={fieldNames} />
     </>

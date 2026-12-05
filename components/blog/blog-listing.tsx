@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation"
 import { PaginationWindow } from "@/components/ui/pagination-window"
-import { BLOG_SUBHEADING, BLOG_TITLE, POSTS_PER_PAGE } from "@/lib/blog/config"
+import {
+  BLOG_HEADLINE,
+  BLOG_SUBHEADING,
+  POSTS_PER_PAGE,
+} from "@/lib/blog/config"
 import { listPublishedPostsPage, listPublishedTags } from "@/lib/blog/store"
 import BlogCard from "./blog-card"
 import EmptyBlogIllustration from "./empty-blog-illustration"
@@ -33,8 +37,8 @@ export default async function BlogListing({ page }: { page: number }) {
           <LetterField quiet />
           <SectionHeader
             as="h1"
-            eyebrow="The field guide"
-            title={BLOG_TITLE}
+            eyebrow="The blog"
+            title={BLOG_HEADLINE}
             lede={BLOG_SUBHEADING}
           >
             {tags.length ? (
