@@ -28,11 +28,14 @@ export default function PrompterCta({
   defaultMode = "name",
   onModeChange,
   onCourtChange,
+  bare,
 }: {
   defaultValue?: string
   defaultMode?: PrompterMode
   onModeChange?: (mode: PrompterMode) => void
   onCourtChange?: (court: boolean) => void
+  /** The page chooses the track with its own tabs. */
+  bare?: boolean
 }) {
   const [pending, setPending] = useState(false)
   const [lastMode, setLastMode] = useState<PrompterMode>("name")
@@ -192,6 +195,7 @@ export default function PrompterCta({
         defaultMode={prefill?.mode ?? defaultMode}
         onCourtChange={onCourtChange}
         onModeChange={onModeChange}
+        bare={bare}
       />
       {pending ? (
         <p

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Textarea } from "@/components/ui/textarea"
 import { Switch } from "@/components/ui/switch"
 import { Button } from "@/components/ui/button"
@@ -35,6 +35,15 @@ export type PrompterFillDetail = { value: string; mode: PrompterMode }
 
 export function fillPrompter(detail: PrompterFillDetail) {
   window.dispatchEvent(new CustomEvent(PROMPTER_FILL_EVENT, { detail }))
+}
+
+export type PrompterTrack = "name" | "idea" | "court"
+
+/** The landing's three tabs choose the prompter's track from outside. */
+export const PROMPTER_TRACK_EVENT = "prompter:track"
+
+export function choosePrompterTrack(track: PrompterTrack) {
+  window.dispatchEvent(new CustomEvent(PROMPTER_TRACK_EVENT, { detail: track }))
 }
 
 const COURT_HINT = "This paragraph becomes the brief the court hears."
@@ -93,6 +102,7 @@ export default function Prompter({
   autoFocus = false,
   onModeChange,
   onCourtChange,
+  bare = false,
 }: {
   onSubmit?: (value: string, mode: PrompterMode, court: boolean) => void
   pending?: boolean
@@ -104,12 +114,20 @@ export default function Prompter({
   onModeChange?: (mode: PrompterMode) => void
   /** Lets the surrounding copy follow the court switch. */
   onCourtChange?: (court: boolean) => void
+  /** The page chooses the track elsewhere: hide the pills and the switch. */
+  bare?: boolean
 }) {
   const [value, setValue] = useState(defaultValue)
   const [mode, setMode] = useState<PrompterMode>(defaultMode)
   // The court switch belongs to the idea mode alone: turning it on asks
   // the court about the brief instead of the naming studios.
   const [court, setCourt] = useState(false)
+  const modeRef = useRef(mode)
+  const courtRef = useRef(onCourtChange)
+  useEffect(() => {
+    modeRef.current = mode
+    courtRef.current = onCourtChange
+  })
   const ghostText = useTypewriter(
     EXAMPLES,
     mode !== "name" && value.length === 0
@@ -140,9 +158,23 @@ export default function Prompter({
         field.scrollIntoView({ block: "center", behavior: "smooth" })
       }
     }
+    function onTrack(event: Event) {
+      const track = (event as CustomEvent<PrompterTrack>).detail
+      const next: PrompterMode = track === "name" ? "name" : "idea"
+      if (next !== modeRef.current) setValue("")
+      setMode(next)
+      setCourt(track === "court")
+      courtRef.current?.(track === "court")
+      const field = document.getElementById("prompt")
+      if (field instanceof HTMLTextAreaElement) {
+        field.focus({ preventScroll: true })
+      }
+    }
+    window.addEventListener(PROMPTER_TRACK_EVENT, onTrack)
     window.addEventListener(PROMPTER_NAME_MODE_EVENT, onNameMode)
     window.addEventListener(PROMPTER_FILL_EVENT, onFill)
     return () => {
+      window.removeEventListener(PROMPTER_TRACK_EVENT, onTrack)
       window.removeEventListener(PROMPTER_NAME_MODE_EVENT, onNameMode)
       window.removeEventListener(PROMPTER_FILL_EVENT, onFill)
     }
@@ -190,7 +222,10 @@ export default function Prompter({
         <div
           role="group"
           aria-label="What do you want to do"
-          className="mb-2 flex flex-wrap items-center gap-1.5"
+          className={cn(
+            "mb-2 flex flex-wrap items-center gap-1.5",
+            bare && "hidden"
+          )}
         >
           {MODES.map((option) => (
             <ModePill
