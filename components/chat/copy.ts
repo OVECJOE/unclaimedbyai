@@ -30,7 +30,7 @@ export const DROPPED: Record<
 > = {
   com_taken: { label: ".com taken", short: ".com taken" },
   handles_taken: { label: "Handles taken", short: "handles taken" },
-  hard: { label: "Hard to say", short: "hard to say" },
+  hard: { label: "Not plain letters", short: "not plain letters" },
   length: { label: "Wrong length", short: "too short or too long" },
   close: { label: "Too close", short: "too close to another product" },
   no_answer: { label: "Not confirmed", short: "registry did not answer" },
