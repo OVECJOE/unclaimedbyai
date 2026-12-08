@@ -60,10 +60,6 @@ const PLATFORMS: { platform: string; kind: RowKind; label: string }[] = [
   { platform: "youtube", kind: "youtube", label: "YouTube" },
 ]
 
-// Looked up only when a signed-in person opens the name.
-const ON_OPEN = new Set(["instagram", "tiktok"])
-const WHEN_OPENED = { value: "when opened", tone: "muted" as const }
-
 function status(value: string): { value: string; tone: Tone } {
   if (value === "available") return { value: "free", tone: "open" }
   if (value === "taken") return { value: "taken", tone: "taken" }
@@ -103,10 +99,6 @@ export function reportToSpecimen(name: string, report: CheckReport): Specimen {
   const handles = PLATFORMS.flatMap(({ platform, kind, label }) => {
     const row = report.socials.find((social) => social.platform === platform)
     if (!row) return []
-    const answered = row.status === "available" || row.status === "taken"
-    if (ON_OPEN.has(platform) && !answered) {
-      return [{ kind, label, ...WHEN_OPENED }]
-    }
     return [{ kind, label, ...status(row.status) }]
   })
 

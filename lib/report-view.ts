@@ -1,5 +1,5 @@
 import type { CheckReport } from "./api"
-import { aiVerdict, isSelfCheck } from "./result-mappers"
+import { aiVerdict } from "./result-mappers"
 
 export type Tone = "good" | "warn" | "bad" | "none"
 
@@ -34,7 +34,7 @@ export function readReport(report: CheckReport) {
   )
   const com = domains.find((d) => d.tld === "com") ?? null
 
-  const counted = report.socials.filter((s) => !isSelfCheck(s))
+  const counted = report.socials
   const openHandles = counted.filter((s) => s.status === "available").length
   const takenHandles = counted.filter((s) => s.status === "taken").length
 

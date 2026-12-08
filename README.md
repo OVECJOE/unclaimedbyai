@@ -22,8 +22,8 @@ I'd rather say "I don't know" than tell you a name is free when it isn't.
 
 - **Google Play:** I search it when you open a name, but I can miss even big
   apps, so look yourself before you decide.
-- **Instagram and TikTok:** "no account found" is not a promise that you can
-  register the handle.
+- **Instagram, TikTok, Threads and Reddit:** "no account found" is not a
+  promise that you can register the handle.
 - **Telegram:** I can tell you a name is taken. I can't promise one is free.
 - **Trademarks:** I don't check them. "Unregistered domain" doesn't mean
   "legally yours", so check before you spend money on a name.

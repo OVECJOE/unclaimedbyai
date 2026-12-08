@@ -37,15 +37,6 @@ const ASSOCIATION_LABELS = {
   hard: "High",
 } as const
 
-/** A handle nobody could confirm and that we leave to the person. */
-export function isSelfCheck(social: { platform: string; status: string }) {
-  return (
-    social.platform === "instagram" &&
-    social.status !== "available" &&
-    social.status !== "taken"
-  )
-}
-
 function associationOf(report: CheckReport): NameResult["aiAssociation"] {
   if (report.chatbots === "locked") return "Locked"
   const judged = report.pillars.some(

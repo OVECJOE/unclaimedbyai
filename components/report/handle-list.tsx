@@ -1,14 +1,13 @@
 import { SocialIcon } from "@/components/dashboard/social-icons"
 import type { CheckReport } from "@/lib/api"
 import { profileUrl, platformName } from "@/lib/platforms"
-import { isSelfCheck } from "@/lib/result-mappers"
 import { createBotUrl } from "@/lib/telegram"
 import { cn } from "@/lib/utils"
 
 const LINK = "font-medium text-primary underline underline-offset-4"
 
 // A lookup that saw no account cannot promise the handle can be taken.
-const SEEN_ONLY = new Set(["instagram", "tiktok"])
+const SEEN_ONLY = new Set(["instagram", "tiktok", "threads", "reddit"])
 
 export default function HandleList({
   name,
@@ -102,10 +101,12 @@ export default function HandleList({
           it.
         </p>
       ) : null}
-      {socials.some(isSelfCheck) ? (
+      {socials.some(
+        (s) => SEEN_ONLY.has(s.platform) && s.status === "available"
+      ) ? (
         <p className="pt-3 text-xs text-muted-foreground">
-          Instagram has not been confirmed for this name, so it does not affect
-          the score.
+          &ldquo;No account found&rdquo; is not a promise that the handle can
+          be registered.
         </p>
       ) : null}
     </>
