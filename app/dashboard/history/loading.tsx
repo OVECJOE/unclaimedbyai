@@ -5,10 +5,10 @@ export default function HistoryLoading() {
     <section className="px-4 py-10">
       <div className="mx-auto max-w-7xl space-y-5">
         <div className="space-y-2">
-          <div className="h-10 w-40 skeleton md:h-12" />
-          <div className="h-4 w-64 skeleton" />
+          <div className="skeleton h-10 w-40 md:h-12" />
+          <div className="skeleton h-4 w-64" />
         </div>
-        <div className="h-9 w-full max-w-md skeleton skeleton-soft" />
+        <div className="skeleton skeleton-soft h-9 w-full max-w-md" />
         <ListSkeleton rows={6} />
       </div>
     </section>

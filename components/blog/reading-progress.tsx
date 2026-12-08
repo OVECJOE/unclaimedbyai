@@ -44,10 +44,7 @@ export default function ReadingProgress({ targetId }: { targetId: string }) {
       aria-hidden="true"
       className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5"
     >
-      <div
-        ref={barRef}
-        className="h-full origin-left scale-x-0 bg-primary"
-      />
+      <div ref={barRef} className="h-full origin-left scale-x-0 bg-primary" />
     </div>
   )
 }
