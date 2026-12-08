@@ -576,7 +576,7 @@ export default async function SearchResultNamePage({
               <Link
                 key={item.id}
                 href={item.href}
-                className={`flex min-h-12 min-w-0 items-center gap-2 bg-background px-4 ${index ? "justify-end text-right" : ""}`}
+                className={`flex min-h-9 min-w-0 items-center gap-2 bg-background px-3 ${index ? "justify-end text-right" : ""}`}
               >
                 {index ? null : (
                   <HugeiconsIcon
@@ -584,11 +584,11 @@ export default async function SearchResultNamePage({
                     className="size-4 shrink-0"
                   />
                 )}
-                <span className="min-w-0">
-                  <span className="block text-[0.625rem] tracking-widest text-muted-foreground uppercase">
+                <span className="flex min-w-0 items-baseline gap-1.5">
+                  <span className="shrink-0 text-[0.625rem] tracking-widest text-muted-foreground uppercase">
                     {index ? "Next" : "Previous"}
                   </span>
-                  <span className="block truncate font-heading text-lg leading-tight font-semibold">
+                  <span className="truncate font-heading text-base leading-tight font-semibold">
                     {item.name}
                   </span>
                 </span>
