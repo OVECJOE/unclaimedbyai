@@ -34,7 +34,9 @@ export default async function NewCasePage({
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/dashboard/court">Idea Court</BreadcrumbLink>
+              <BreadcrumbLink href="/dashboard/court">
+                Idea Court
+              </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>

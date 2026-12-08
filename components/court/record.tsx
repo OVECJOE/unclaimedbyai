@@ -1,0 +1,218 @@
+"use client"
+
+// What was said in court, and what the clerk found: both open on a tap, so
+// the page leads with the answer and keeps the detail one tap away.
+import { useState } from "react"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
+import type { CourtCase, CourtExhibit } from "@/lib/court"
+import { EXHIBITS, ROLES } from "./labels"
+
+const EYEBROW =
+  "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
+
+function Section({
+  title,
+  count,
+  open,
+  onToggle,
+  children,
+}: {
+  title: string
+  count: number
+  open: boolean
+  onToggle: () => void
+  children: React.ReactNode
+}) {
+  return (
+    <section className="border bg-card">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-3 p-4 text-left sm:p-5"
+      >
+        <span className="font-heading text-xl">
+          {title} <span className="text-muted-foreground">({count})</span>
+        </span>
+        <HugeiconsIcon
+          icon={open ? ArrowUp01Icon : ArrowDown01Icon}
+          className="size-5"
+        />
+      </button>
+      {open ? <div className="border-t p-4 sm:p-5">{children}</div> : null}
+    </section>
+  )
+}
+
+function names(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((one): one is string => typeof one === "string")
+    : []
+}
+
+function Exhibit({
+  exhibit,
+  letter,
+}: {
+  exhibit: CourtExhibit
+  letter: string
+}) {
+  const payload = exhibit.payload
+  const models = Array.isArray(payload.models)
+    ? (payload.models as { model: string; tools: string[] }[])
+    : []
+  return (
+    <div className="space-y-2 border p-4">
+      <p className={EYEBROW}>Exhibit {letter}</p>
+      <p className="font-heading text-lg">
+        {EXHIBITS[exhibit.kind] ?? exhibit.kind}
+      </p>
+      {exhibit.kind === "competitors" ? (
+        <>
+          <ul className="flex flex-wrap gap-2">
+            {names(payload.names).map((name) => (
+              <li key={name} className="border px-2.5 py-1 text-sm">
+                {name}
+              </li>
+            ))}
+            {names(payload.names).length === 0 ? (
+              <li className="text-sm text-muted-foreground">
+                Nothing. The search found no product in this market.
+              </li>
+            ) : null}
+          </ul>
+          {names(payload.customer_words).length > 0 ? (
+            <p className="text-sm text-muted-foreground">
+              Words these customers use:{" "}
+              {names(payload.customer_words).join(", ")}
+            </p>
+          ) : null}
+        </>
+      ) : null}
+      {exhibit.kind === "ai_knowledge"
+        ? models.map((one) => (
+            <p key={one.model} className="text-sm">
+              <span className="font-semibold">
+                {one.model.split("/").pop()}
+              </span>{" "}
+              <span className="text-muted-foreground">
+                {one.tools.length > 0
+                  ? `already knows: ${one.tools.join(", ")}`
+                  : "knows nothing of this market"}
+              </span>
+            </p>
+          ))
+        : null}
+    </div>
+  )
+}
+
+export function Exhibits({ courtCase }: { courtCase: CourtCase }) {
+  const [open, setOpen] = useState(false)
+  if (courtCase.exhibits.length === 0) return null
+  return (
+    <Section
+      title="What the clerk found"
+      count={courtCase.exhibits.length}
+      open={open}
+      onToggle={() => setOpen(!open)}
+    >
+      <div className="space-y-3">
+        {courtCase.exhibits.map((exhibit, index) => (
+          <Exhibit
+            key={`${exhibit.kind}-${index}`}
+            exhibit={exhibit}
+            letter={String.fromCharCode(65 + index)}
+          />
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+/** The record, newest at the bottom. While the trial runs the last few lines
+ *  show; the rest open on a tap. A finished case starts closed. */
+export function Record({
+  courtCase,
+  finished,
+}: {
+  courtCase: CourtCase
+  finished: boolean
+}) {
+  const [open, setOpen] = useState(false)
+  const [all, setAll] = useState(false)
+  // The question being asked sits in "your move", so the record stops short of it.
+  const events =
+    !finished &&
+    courtCase.question &&
+    courtCase.events.at(-1)?.text === courtCase.question
+      ? courtCase.events.slice(0, -1)
+      : courtCase.events
+  if (events.length === 0) return null
+  const live = !finished
+  const shown = live && !all ? events.slice(-4) : events
+  const hidden = events.length - shown.length
+  const list = (
+    <ul className="space-y-4">
+      {hidden > 0 ? (
+        <li>
+          <button
+            type="button"
+            onClick={() => setAll(true)}
+            className="text-sm underline underline-offset-4"
+          >
+            Show the {hidden} earlier {hidden === 1 ? "entry" : "entries"}
+          </button>
+        </li>
+      ) : null}
+      {shown.map((event, index) => (
+        <li
+          key={events.length - shown.length + index}
+          className={`grid gap-1 p-3 sm:grid-cols-[7rem_1fr] sm:gap-4 ${
+            event.role === "defendant" ? "bg-primary/5" : ""
+          }`}
+        >
+          <p
+            className={`text-[0.6875rem] font-semibold tracking-widest uppercase ${
+              event.role === "defendant"
+                ? "text-primary"
+                : "text-muted-foreground"
+            }`}
+          >
+            {ROLES[event.role] ?? event.role}
+          </p>
+          <p
+            className={
+              event.role === "judge"
+                ? "font-heading text-lg leading-snug"
+                : event.role === "stenographer" || event.role === "bailiff"
+                  ? "text-sm text-muted-foreground"
+                  : ""
+            }
+          >
+            {event.text}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+  if (live) {
+    return (
+      <section className="space-y-3 border bg-card p-4 sm:p-5">
+        <h2 className="font-heading text-xl">What has been said</h2>
+        {list}
+      </section>
+    )
+  }
+  return (
+    <Section
+      title="The full record"
+      count={events.length}
+      open={open}
+      onToggle={() => setOpen(!open)}
+    >
+      {list}
+    </Section>
+  )
+}

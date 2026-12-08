@@ -1,6 +1,14 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Courtroom from "@/components/court/courtroom"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { ApiError } from "@/lib/api"
 import { apiServer } from "@/lib/api-server"
 import type { CourtCase } from "@/lib/court"
@@ -15,16 +23,15 @@ export const metadata: Metadata = {
 
 export default async function PublicCasePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ slug: string }>
-  searchParams: Promise<{ view?: string }>
 }) {
   const { slug } = await params
-  const { view } = await searchParams
   let courtCase: CourtCase
   try {
-    courtCase = await apiServer<CourtCase>(`/courts/docket/${encodeURIComponent(slug)}`)
+    courtCase = await apiServer<CourtCase>(
+      `/api/v1/courts/docket/${encodeURIComponent(slug)}`
+    )
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) notFound()
     throw error
@@ -32,8 +39,26 @@ export default async function PublicCasePage({
   return (
     <Courtroom
       initial={courtCase}
-      basePath={`/court/docket/${slug}`}
-      view={view}
+      readOnly
+      crumbs={
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/" className="text-primary">
+                Home
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/court/docket">The docket</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>A dismissed case</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      }
     />
   )
 }

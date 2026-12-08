@@ -1,0 +1,380 @@
+"use client"
+
+// "Your move": the one thing the court needs from the defendant right now.
+// Each card says what is happening in a sentence and gives one main button.
+import { useEffect, useRef, useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import type { CourtCase } from "@/lib/court"
+import { COUNT_TITLES, VERDICT_WORDS } from "./labels"
+
+const EYEBROW =
+  "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
+
+/** A bar that moves while the court works, so a wait never looks frozen. */
+function Working() {
+  return (
+    <span aria-hidden className="block h-1 w-full overflow-hidden bg-border">
+      <span className="block h-full w-1/3 animate-pulse bg-primary" />
+    </span>
+  )
+}
+
+/** The reply box for a question or an order. The words stay in the box
+ *  until the court has taken them, so a failed send loses nothing. */
+export function ReplyCard({
+  eyebrow,
+  question,
+  placeholder,
+  submit,
+  busyText,
+  busy,
+  onSend,
+  onAdjourn,
+}: {
+  eyebrow: string
+  question: string
+  placeholder: string
+  submit: string
+  busyText: string
+  busy: string | null
+  onSend: (text: string) => Promise<boolean>
+  onAdjourn?: () => void
+}) {
+  const [text, setText] = useState("")
+  const box = useRef<HTMLTextAreaElement>(null)
+  const card = useRef<HTMLFormElement>(null)
+
+  // A new question is the new thing to do: bring it into view and focus it.
+  useEffect(() => {
+    card.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
+    box.current?.focus({ preventScroll: true })
+  }, [question])
+
+  async function send() {
+    if (busy !== null || text.trim().length === 0) return
+    if (await onSend(text)) setText("")
+  }
+
+  return (
+    <form
+      ref={card}
+      onSubmit={(e) => {
+        e.preventDefault()
+        void send()
+      }}
+      className="space-y-4 border-2 border-primary bg-card p-5 sm:p-6"
+    >
+      <p className={EYEBROW}>{eyebrow}</p>
+      <p className="font-heading text-2xl leading-snug text-balance sm:text-3xl">
+        {question}
+      </p>
+      <div className="space-y-1">
+        <Textarea
+          ref={box}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+              e.preventDefault()
+              void send()
+            }
+          }}
+          rows={3}
+          maxLength={2000}
+          disabled={busy !== null}
+          aria-label={eyebrow}
+          placeholder={placeholder}
+        />
+        <p className="text-right text-xs text-muted-foreground">
+          {text.length} of 2000 · Ctrl or Cmd + Enter sends
+        </p>
+      </div>
+      {busy ? (
+        <div className="space-y-2" role="status">
+          <Working />
+          <p className="text-sm text-muted-foreground">{busyText}</p>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="submit" size="lg" disabled={text.trim().length === 0}>
+            {submit}
+          </Button>
+          {onAdjourn ? (
+            <Button type="button" variant="ghost" size="lg" onClick={onAdjourn}>
+              Pause the trial
+            </Button>
+          ) : null}
+        </div>
+      )}
+    </form>
+  )
+}
+
+/** The court is busy and nothing is needed from the person. */
+export function WorkingCard({
+  title,
+  detail,
+  stalled,
+  retryLabel,
+  busy,
+  onRetry,
+}: {
+  title: string
+  detail: string
+  stalled: boolean
+  retryLabel: string
+  busy: string | null
+  onRetry: () => void
+}) {
+  if (stalled) {
+    return (
+      <div
+        className="space-y-3 border-2 border-primary bg-card p-5 sm:p-6"
+        role="alert"
+      >
+        <p className={EYEBROW}>This is taking too long</p>
+        <p className="font-heading text-2xl leading-snug">
+          The court lost its place.
+        </p>
+        <p className="text-muted-foreground">
+          Nothing you did caused this, and nothing is lost. Start this step
+          again.
+        </p>
+        <Button size="lg" disabled={busy !== null} onClick={onRetry}>
+          {busy ?? retryLabel}
+        </Button>
+      </div>
+    )
+  }
+  return (
+    <div className="space-y-3 border bg-card p-5 sm:p-6" role="status">
+      <p className={EYEBROW}>The court is working</p>
+      <p className="font-heading text-2xl leading-snug">{title}</p>
+      <Working />
+      <p className="text-sm text-muted-foreground">{detail}</p>
+    </div>
+  )
+}
+
+/** The grand jury found a case: read the charges, then start the trial. */
+export function StartTrialCard({
+  courtCase,
+  busy,
+  onStart,
+}: {
+  courtCase: CourtCase
+  busy: string | null
+  onStart: () => void
+}) {
+  const ruling = courtCase.ruling
+  if (!ruling) return null
+  return (
+    <div className="space-y-5 border-2 border-primary bg-card p-5 sm:p-6">
+      <p className={EYEBROW}>The hearing is over</p>
+      <h2 className="font-heading text-3xl text-balance sm:text-4xl">
+        There is a case to answer.
+      </h2>
+      {ruling.note ? (
+        <p className="text-muted-foreground">{ruling.note}</p>
+      ) : null}
+      <ol className="divide-y border">
+        {ruling.counts.map((count) => (
+          <li key={count.count} className="space-y-1 p-4">
+            <p className={EYEBROW}>
+              Count {count.count}: {COUNT_TITLES[count.count] ?? "The charge"}
+            </p>
+            <p className="font-heading text-lg leading-snug">{count.charge}</p>
+            {count.evidence.length > 0 ? (
+              <p className="text-sm text-muted-foreground">
+                Evidence: {count.evidence.join("; ")}
+              </p>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+      <div className="space-y-2">
+        <p className="text-sm text-muted-foreground">
+          The trial is a short question-and-answer. The prosecutor asks about
+          each count, and you answer in your own words. It uses one trial from
+          your plan, or credits. You can pause it and come back.
+        </p>
+        <Button size="lg" disabled={busy !== null} onClick={onStart}>
+          {busy ?? "Start the trial"}
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+export function ResumeCard({
+  heading,
+  detail,
+  busy,
+  onResume,
+}: {
+  heading: string
+  detail: string
+  busy: string | null
+  onResume: () => void
+}) {
+  return (
+    <div className="space-y-3 border-2 border-primary bg-card p-5 sm:p-6">
+      <p className={EYEBROW}>Paused</p>
+      <p className="font-heading text-2xl leading-snug">{heading}</p>
+      <p className="text-muted-foreground">{detail}</p>
+      <Button size="lg" disabled={busy !== null} onClick={onResume}>
+        {busy ?? "Pick up where you left off"}
+      </Button>
+    </div>
+  )
+}
+
+const CHOICES = ["guilty", "not_proven", "dismissed"] as const
+
+/** The jury is ready: send it out, and optionally add your own vote. */
+export function JuryCard({
+  busy,
+  onSend,
+  onSit,
+}: {
+  busy: string | null
+  onSend: () => void
+  onSit: (juror: {
+    name: string
+    statement: string
+    votes: Record<string, string>
+  }) => Promise<boolean>
+}) {
+  const [open, setOpen] = useState(false)
+  const [name, setName] = useState("")
+  const [statement, setStatement] = useState("")
+  const [votes, setVotes] = useState<Record<string, string>>({
+    "1": "not_proven",
+    "2": "not_proven",
+    "3": "not_proven",
+  })
+  const [seated, setSeated] = useState(false)
+  return (
+    <div className="space-y-5 border-2 border-primary bg-card p-5 sm:p-6">
+      <p className={EYEBROW}>The record is complete</p>
+      <h2 className="font-heading text-3xl text-balance sm:text-4xl">
+        The jury is ready to decide.
+      </h2>
+      <p className="text-muted-foreground">
+        Five jurors read everything said so far and vote on each count. Then the
+        judge reads their votes and gives the verdict.
+      </p>
+      {seated ? (
+        <p className="border bg-secondary/40 p-3 text-sm">
+          Your vote is in. It counts beside the jury&apos;s.
+        </p>
+      ) : open ? (
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault()
+            if (
+              await onSit({
+                name: name.trim(),
+                statement: statement.trim(),
+                votes,
+              })
+            ) {
+              setSeated(true)
+              setOpen(false)
+              setStatement("")
+            }
+          }}
+          className="space-y-4 border p-4"
+        >
+          <p className="font-heading text-xl">Add your own vote</p>
+          {([1, 2, 3] as const).map((count) => (
+            <fieldset key={count} className="space-y-2">
+              <legend className="text-sm font-medium">
+                Count {count}: {COUNT_TITLES[count]}
+              </legend>
+              <div className="grid grid-cols-3 gap-2">
+                {CHOICES.map((choice) => (
+                  <label
+                    key={choice}
+                    className={`cursor-pointer border px-2 py-2 text-center text-sm ${
+                      votes[String(count)] === choice
+                        ? "border-primary bg-primary/5 font-semibold"
+                        : ""
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name={`vote-${count}`}
+                      value={choice}
+                      checked={votes[String(count)] === choice}
+                      onChange={() =>
+                        setVotes({ ...votes, [String(count)]: choice })
+                      }
+                      className="sr-only"
+                    />
+                    {VERDICT_WORDS[choice]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <div className="space-y-1">
+            <label
+              htmlFor="juror-statement"
+              className="block text-sm font-medium"
+            >
+              What you say to the court
+            </label>
+            <Textarea
+              id="juror-statement"
+              value={statement}
+              onChange={(e) => setStatement(e.target.value)}
+              rows={2}
+              maxLength={600}
+              required
+              placeholder="What the record shows you, from where you sit."
+            />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="juror-name" className="block text-sm font-medium">
+              Your name, if you want it on the record
+            </label>
+            <Input
+              id="juror-name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={60}
+            />
+          </div>
+          <div className="flex gap-3">
+            <Button
+              type="submit"
+              disabled={busy !== null || statement.trim().length === 0}
+            >
+              {busy ? "Adding your vote" : "Add my vote"}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => setOpen(false)}
+            >
+              Cancel
+            </Button>
+          </div>
+        </form>
+      ) : null}
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="lg" disabled={busy !== null} onClick={onSend}>
+          {busy ?? "Send the jury out"}
+        </Button>
+        {!seated && !open ? (
+          <Button variant="outline" size="lg" onClick={() => setOpen(true)}>
+            Add my own vote first
+          </Button>
+        ) : null}
+      </div>
+    </div>
+  )
+}

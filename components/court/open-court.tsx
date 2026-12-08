@@ -8,8 +8,9 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { ApiError } from "@/lib/api"
-import { toastApiError } from "@/lib/api-errors"
 import { openCourt, theBench, type Judge } from "@/lib/court"
+
+const MIN_BRIEF = 20
 
 export default function OpenCourt({
   initialBrief = "",
@@ -26,7 +27,9 @@ export default function OpenCourt({
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    theBench().then(setBench).catch(() => setBench([]))
+    theBench()
+      .then(setBench)
+      .catch(() => setBench([]))
   }, [])
 
   async function open(e: React.FormEvent) {
@@ -43,81 +46,127 @@ export default function OpenCourt({
           ? err.message
           : "The court could not open. Try again."
       )
-      toastApiError(err, "The court could not open. Try again.")
     }
   }
 
+  const ready = brief.trim().length >= MIN_BRIEF
   return (
-    <form onSubmit={open} className="space-y-4 border bg-card p-6 sm:p-8">
-      <div className="space-y-2">
-        <label htmlFor="court-brief" className="block font-heading text-xl">
-          The idea, in one paragraph
-        </label>
-        <p className="text-sm text-muted-foreground">
-          Say what it is and who it is for. The clerk reads only this.
-        </p>
-        <Textarea
-          id="court-brief"
-          value={brief}
-          onChange={(e) => setBrief(e.target.value)}
-          rows={5}
-          maxLength={2000}
-          required
-          placeholder="A marketplace where farms sell the next harvest to restaurants before it is picked."
-        />
-      </div>
-      <fieldset className="space-y-2">
-        <legend className="mb-1 font-heading text-xl">Who judges it</legend>
-        <p className="text-sm text-muted-foreground">
-          The hearing is judged by the house. The trial is judged by whoever
-          sits here, and a visiting judge costs 4 extra credits.
-        </p>
-        <div className="grid gap-2">
-          {bench.map((one) => (
-            <label
-              key={one.key}
-              className={`flex cursor-pointer items-start gap-3 border p-3 ${
-                judge === one.key ? "border-primary bg-primary/5" : ""
-              }`}
-            >
-              <input
-                type="radio"
-                name="judge"
-                value={one.key}
-                checked={judge === one.key}
-                onChange={() => setJudge(one.key)}
-                className="mt-1"
-              />
-              <span>
-                <span className="block font-heading text-lg leading-snug">
-                  {one.name}
+    <div className="space-y-6">
+      <ol className="grid gap-px border bg-border sm:grid-cols-3">
+        {[
+          [
+            "1. The hearing",
+            "Free. The clerk looks up who already builds your idea. About a minute.",
+          ],
+          [
+            "2. The trial",
+            "The prosecutor asks about three charges. You answer in your own words.",
+          ],
+          [
+            "3. The verdict",
+            "A jury votes and the judge gives a verdict, with what to do next.",
+          ],
+        ].map(([title, text]) => (
+          <li key={title} className="space-y-1 bg-card p-4">
+            <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+              {title}
+            </p>
+            <p className="text-sm text-muted-foreground">{text}</p>
+          </li>
+        ))}
+      </ol>
+      <form onSubmit={open} className="space-y-6 border bg-card p-5 sm:p-8">
+        <div className="space-y-2">
+          <label htmlFor="court-brief" className="block font-heading text-2xl">
+            Your idea, in a few sentences
+          </label>
+          <p className="text-sm text-muted-foreground">
+            Say what it is and who it is for. The clerk reads only this.
+          </p>
+          <Textarea
+            id="court-brief"
+            value={brief}
+            onChange={(e) => setBrief(e.target.value)}
+            onKeyDown={(e) => {
+              if (
+                e.key === "Enter" &&
+                (e.metaKey || e.ctrlKey) &&
+                ready &&
+                !busy
+              ) {
+                e.preventDefault()
+                e.currentTarget.form?.requestSubmit()
+              }
+            }}
+            rows={5}
+            maxLength={2000}
+            required
+            placeholder="A marketplace where farms sell the next harvest to restaurants before it is picked."
+          />
+          <p className="flex justify-between text-xs text-muted-foreground">
+            <span>
+              {ready
+                ? "Ready."
+                : `A little more, at least ${MIN_BRIEF} letters.`}
+            </span>
+            <span>{brief.length} of 2000</span>
+          </p>
+        </div>
+        <fieldset className="space-y-3">
+          <legend className="font-heading text-2xl">
+            Who judges the trial
+          </legend>
+          <p className="text-sm text-muted-foreground">
+            The house judge runs the hearing. For the trial you can pick another
+            judge. A visiting judge costs 4 extra credits.
+          </p>
+          {bench.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Loading the bench.</p>
+          ) : null}
+          <div className="grid gap-2 sm:grid-cols-2">
+            {bench.map((one) => (
+              <label
+                key={one.key}
+                className={`flex cursor-pointer items-start gap-3 border p-4 ${
+                  judge === one.key
+                    ? "border-primary bg-primary/5"
+                    : "hover:bg-secondary/40"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="judge"
+                  value={one.key}
+                  checked={judge === one.key}
+                  onChange={() => setJudge(one.key)}
+                  className="mt-1.5 accent-[var(--primary)]"
+                />
+                <span className="space-y-1">
+                  <span className="block font-heading text-lg leading-snug">
+                    {one.name}
+                  </span>
                   {one.visiting ? (
-                    <span className="ml-2 text-sm font-normal text-muted-foreground">
-                      visiting judge
+                    <span className="block text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+                      Visiting judge, +4 credits
                     </span>
                   ) : null}
+                  <span className="block text-sm text-muted-foreground">
+                    {one.temperament}
+                  </span>
                 </span>
-                <span className="mt-1 block text-sm text-muted-foreground">
-                  {one.temperament}
-                </span>
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      {error ? (
-        <p role="alert" className="text-sm font-semibold text-primary">
-          {error}
-        </p>
-      ) : null}
-      <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" size="lg" disabled={busy || brief.trim().length === 0}>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        {error ? (
+          <p role="alert" className="text-sm font-semibold text-destructive">
+            {error}
+          </p>
+        ) : null}
+        <Button type="submit" size="lg" disabled={busy || !ready}>
           {busy ? "Opening the court" : "Open the court"}
         </Button>
-        <p className="text-sm text-muted-foreground">
-          The hearing is free. It names what the market already holds.
-        </p>
-      </div>
-    </form>
+      </form>
+    </div>
   )
 }

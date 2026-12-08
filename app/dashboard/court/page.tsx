@@ -94,7 +94,9 @@ export default async function DashboardCourtPage({
     throw error
   }
 
-  const standing = Object.entries(stats.standing).filter(([, count]) => count > 0)
+  const standing = Object.entries(stats.standing).filter(
+    ([, count]) => count > 0
+  )
   const pages = Math.max(Math.ceil(list.total / 20), 1)
 
   return (
@@ -123,98 +125,9 @@ export default async function DashboardCourtPage({
           }
         />
 
-        <div className={cn(GLASS, "flex items-center justify-between gap-2 px-3 py-4 sm:px-5")}>
-          <Button variant="ghost" size="icon" asChild>
-            <Link
-              href={query({ month: monthShift(stats.month, -1) })}
-              aria-label={`The month before: ${monthName(monthShift(stats.month, -1))} ${monthYear(monthShift(stats.month, -1))}`}
-            >
-              <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
-            </Link>
-          </Button>
-          <p className="text-center font-heading text-3xl leading-none tracking-tight sm:text-4xl">
-            {monthName(stats.month)}{" "}
-            <span className="text-muted-foreground">{monthYear(stats.month)}</span>
-          </p>
-          <Button variant="ghost" size="icon" asChild>
-            <Link
-              href={query({ month: monthShift(stats.month, 1) })}
-              aria-label={`The month after: ${monthName(monthShift(stats.month, 1))} ${monthYear(monthShift(stats.month, 1))}`}
-            >
-              <HugeiconsIcon icon={ArrowRight01Icon} className="size-5" />
-            </Link>
-          </Button>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="border bg-card p-5">
-            <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-              Cases
-            </p>
-            <p className="mt-2 font-heading text-3xl">{stats.opened}</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {stats.dismissed} dismissed, {stats.indicted} indicted
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Verdicts: {stats.verdicts.guilty} guilty, {stats.verdicts.not_proven} not proven,{" "}
-              {stats.verdicts.dismissed} dismissed
-            </p>
-          </div>
-          <div className="border bg-card p-5">
-            <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-              Trials
-            </p>
-            <p className="mt-2 font-heading text-3xl">
-              {stats.max_trials > 0 ? `${stats.trials_used} of ${stats.max_trials}` : stats.trials}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {stats.max_trials > 0
-                ? `${stats.trials_left} left in the plan this month`
-                : "bought with credits this month"}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {stats.visiting_trials} with a visiting judge
-            </p>
-          </div>
-          <div className="border bg-card p-5">
-            <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-              What the court has cost
-            </p>
-            <p className="mt-2 font-heading text-3xl">{stats.spent_credits} credits</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {stats.visiting_cost} of them on visiting judges. The hearing is
-              always free.
-            </p>
-          </div>
-          <div className="border bg-card p-5">
-            <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-              Where cases stand
-            </p>
-            {standing.length === 0 ? (
-              <p className="mt-2 text-sm text-muted-foreground">Nothing is open.</p>
-            ) : (
-              <ul className="mt-2 space-y-1">
-                {standing.map(([key, count]) => (
-                  <li key={key} className="flex items-baseline justify-between gap-3 text-sm">
-                    <span className="text-muted-foreground">{STANDING[key] ?? key}</span>
-                    <span className="font-semibold">{count}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="mt-2 text-sm text-muted-foreground">
-              {stats.published} on{" "}
-              <Link href="/court/docket" className="underline underline-offset-4">
-                the public docket
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
-
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-heading text-2xl">The record of proceedings</h2>
+            <h2 className="font-heading text-2xl">Your cases</h2>
             <nav aria-label="Filter cases" className="flex flex-wrap gap-2">
               {FILTERS.map((one) => (
                 <Link
@@ -222,7 +135,9 @@ export default async function DashboardCourtPage({
                   href={query({ state: one.value, page: 1 })}
                   aria-current={state === one.value ? "page" : undefined}
                   className={`border px-3 py-1.5 text-sm ${
-                    state === one.value ? "border-primary bg-primary/5 font-semibold" : ""
+                    state === one.value
+                      ? "border-primary bg-primary/5 font-semibold"
+                      : ""
                   }`}
                 >
                   {one.label}
@@ -232,22 +147,32 @@ export default async function DashboardCourtPage({
           </div>
           {list.cases.length === 0 ? (
             <div className="border bg-card p-5">
-              <p className="font-heading text-xl">The court has heard nothing yet.</p>
+              <p className="font-heading text-xl">
+                {state ? "No case here." : "The court has heard nothing yet."}
+              </p>
               <p className="mt-2 text-muted-foreground">
-                Bring an idea and the clerk will open the hearing.
+                {state
+                  ? "Nothing matches this filter. Try All."
+                  : "Bring an idea and the clerk will look up who already builds it. The hearing is free."}
               </p>
             </div>
           ) : (
             <>
               <CaseList cases={list.cases} base="/dashboard/court" />
               {pages > 1 ? (
-                <nav aria-label="Pages" className="flex items-center justify-between gap-3">
+                <nav
+                  aria-label="Pages"
+                  className="flex items-center justify-between gap-3"
+                >
                   {page > 1 ? (
                     <Link
                       href={query({ page: page - 1 })}
                       className="inline-flex items-center gap-1.5 underline underline-offset-4"
                     >
-                      <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+                      <HugeiconsIcon
+                        icon={ArrowLeft01Icon}
+                        className="size-4"
+                      />
                       Newer cases
                     </Link>
                   ) : (
@@ -262,7 +187,10 @@ export default async function DashboardCourtPage({
                       className="inline-flex items-center gap-1.5 underline underline-offset-4"
                     >
                       Older cases
-                      <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+                      <HugeiconsIcon
+                        icon={ArrowRight01Icon}
+                        className="size-4"
+                      />
                     </Link>
                   ) : (
                     <span />
@@ -271,6 +199,119 @@ export default async function DashboardCourtPage({
               ) : null}
             </>
           )}
+
+          <h2 className="font-heading text-2xl">How the month went</h2>
+
+          <div
+            className={cn(
+              GLASS,
+              "flex items-center justify-between gap-2 px-3 py-4 sm:px-5"
+            )}
+          >
+            <Button variant="ghost" size="icon" asChild>
+              <Link
+                href={query({ month: monthShift(stats.month, -1) })}
+                aria-label={`The month before: ${monthName(monthShift(stats.month, -1))} ${monthYear(monthShift(stats.month, -1))}`}
+              >
+                <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
+              </Link>
+            </Button>
+            <p className="text-center font-heading text-3xl leading-none tracking-tight sm:text-4xl">
+              {monthName(stats.month)}{" "}
+              <span className="text-muted-foreground">
+                {monthYear(stats.month)}
+              </span>
+            </p>
+            <Button variant="ghost" size="icon" asChild>
+              <Link
+                href={query({ month: monthShift(stats.month, 1) })}
+                aria-label={`The month after: ${monthName(monthShift(stats.month, 1))} ${monthYear(monthShift(stats.month, 1))}`}
+              >
+                <HugeiconsIcon icon={ArrowRight01Icon} className="size-5" />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="border bg-card p-5">
+              <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+                Cases
+              </p>
+              <p className="mt-2 font-heading text-3xl">{stats.opened}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {stats.dismissed} dismissed, {stats.indicted} indicted
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Verdicts: {stats.verdicts.guilty} guilty,{" "}
+                {stats.verdicts.not_proven} not proven,{" "}
+                {stats.verdicts.dismissed} dismissed
+              </p>
+            </div>
+            <div className="border bg-card p-5">
+              <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+                Trials
+              </p>
+              <p className="mt-2 font-heading text-3xl">
+                {stats.max_trials > 0
+                  ? `${stats.trials_used} of ${stats.max_trials}`
+                  : stats.trials}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {stats.max_trials > 0
+                  ? `${stats.trials_left} left in the plan this month`
+                  : "bought with credits this month"}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {stats.visiting_trials} with a visiting judge
+              </p>
+            </div>
+            <div className="border bg-card p-5">
+              <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+                What the court has cost
+              </p>
+              <p className="mt-2 font-heading text-3xl">
+                {stats.spent_credits} credits
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {stats.visiting_cost} of them on visiting judges. The hearing is
+                always free.
+              </p>
+            </div>
+            <div className="border bg-card p-5">
+              <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+                Where cases stand
+              </p>
+              {standing.length === 0 ? (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Nothing is open.
+                </p>
+              ) : (
+                <ul className="mt-2 space-y-1">
+                  {standing.map(([key, count]) => (
+                    <li
+                      key={key}
+                      className="flex items-baseline justify-between gap-3 text-sm"
+                    >
+                      <span className="text-muted-foreground">
+                        {STANDING[key] ?? key}
+                      </span>
+                      <span className="font-semibold">{count}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="mt-2 text-sm text-muted-foreground">
+                {stats.published} on{" "}
+                <Link
+                  href="/court/docket"
+                  className="underline underline-offset-4"
+                >
+                  the public docket
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

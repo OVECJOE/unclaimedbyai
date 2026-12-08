@@ -1,0 +1,252 @@
+"use client"
+
+// The answer the whole case was for: the verdict first, each count in one
+// line, and what to do next.
+import { useState } from "react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import type { CourtCase, CourtVerdict } from "@/lib/court"
+import {
+  COUNT_TITLES,
+  OVERALL_WORDS,
+  VERDICT_MEANING,
+  VERDICT_WORDS,
+  handoff,
+  splitParts,
+} from "./labels"
+
+const EYEBROW =
+  "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
+
+const TONE: Record<string, string> = {
+  guilty: "border-destructive text-destructive",
+  not_proven: "border-foreground/30 text-muted-foreground",
+  dismissed: "border-primary text-primary",
+}
+
+const SEGMENT: Record<string, string> = {
+  guilty: "bg-destructive",
+  not_proven: "bg-foreground/30",
+  dismissed: "bg-primary",
+}
+
+function Actions({ brief, nextCase }: { brief: string; nextCase: string }) {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button size="lg" asChild>
+        <Link href={handoff(brief)}>Now give it a name</Link>
+      </Button>
+      <Button variant="outline" size="lg" asChild>
+        <Link href={nextCase}>Put another idea on trial</Link>
+      </Button>
+    </div>
+  )
+}
+
+function Split({ verdict, count }: { verdict: CourtVerdict; count: number }) {
+  const parts = splitParts(verdict.split, count)
+  if (!parts || parts.length === 0) return null
+  const total = parts.reduce((sum, one) => sum + one.votes, 0)
+  return (
+    <div className="space-y-1">
+      <div
+        className="flex h-1.5 gap-px"
+        role="img"
+        aria-label={parts
+          .map((one) => `${one.votes} ${VERDICT_WORDS[one.kind]}`)
+          .join(", ")}
+      >
+        {parts.map((one) => (
+          <span
+            key={one.kind}
+            className={SEGMENT[one.kind]}
+            style={{ width: `${(one.votes / total) * 100}%` }}
+          />
+        ))}
+      </div>
+      <p className="text-xs text-muted-foreground">
+        Jury of {total}:{" "}
+        {parts
+          .map((one) => `${one.votes} ${VERDICT_WORDS[one.kind].toLowerCase()}`)
+          .join(", ")}
+      </p>
+    </div>
+  )
+}
+
+export function VerdictCard({
+  verdict,
+  brief,
+  nextCase,
+  readOnly,
+}: {
+  verdict: CourtVerdict
+  brief: string
+  nextCase: string
+  readOnly: boolean
+}) {
+  return (
+    <div className="space-y-6 border-2 border-primary bg-card p-5 sm:p-8">
+      <div className="space-y-3">
+        <p className={EYEBROW}>The verdict</p>
+        <h2 className="font-heading text-4xl text-balance sm:text-6xl">
+          {OVERALL_WORDS[verdict.overall] ?? verdict.overall}
+        </h2>
+        {verdict.note ? (
+          <p className="font-heading text-xl leading-snug text-muted-foreground">
+            {verdict.note}
+          </p>
+        ) : null}
+      </div>
+
+      <ol className="divide-y border">
+        {verdict.counts.map((count) => (
+          <li key={count.count} className="space-y-2 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <p className="font-heading text-lg leading-snug">
+                Count {count.count}: {COUNT_TITLES[count.count] ?? "The charge"}
+              </p>
+              <span
+                className={`border px-2 py-0.5 text-[0.6875rem] font-semibold tracking-widest uppercase ${
+                  TONE[count.verdict] ?? ""
+                }`}
+              >
+                {VERDICT_WORDS[count.verdict] ?? count.verdict}
+              </span>
+            </div>
+            <p className="text-sm">
+              {count.why || VERDICT_MEANING[count.verdict]}
+            </p>
+            <Split verdict={verdict} count={count.count} />
+          </li>
+        ))}
+      </ol>
+
+      {verdict.sentence.length > 0 ? (
+        <div className="space-y-2">
+          <p className={EYEBROW}>What to do next</p>
+          <ol className="divide-y border">
+            {verdict.sentence.map((line, index) => (
+              <li key={line} className="flex gap-3 p-4">
+                <span className="font-heading text-xl leading-none text-primary">
+                  {index + 1}
+                </span>
+                <span>{line}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
+
+      {readOnly ? (
+        <Button size="lg" asChild>
+          <Link href="/dashboard/court/new">Put your own idea on trial</Link>
+        </Button>
+      ) : (
+        <Actions brief={brief} nextCase={nextCase} />
+      )}
+    </div>
+  )
+}
+
+/** The grand jury found nothing to answer: the idea walks free. */
+export function DismissedCard({
+  courtCase,
+  nextCase,
+  readOnly,
+}: {
+  courtCase: CourtCase
+  nextCase: string
+  readOnly: boolean
+}) {
+  return (
+    <div className="space-y-5 border-2 border-primary bg-card p-5 sm:p-8">
+      <p className={EYEBROW}>The hearing is over</p>
+      <h2 className="font-heading text-4xl text-balance sm:text-6xl">
+        Case dismissed.
+      </h2>
+      {courtCase.ruling?.note ? (
+        <p className="font-heading text-xl leading-snug text-muted-foreground">
+          {courtCase.ruling.note}
+        </p>
+      ) : null}
+      <p>
+        The market has no name for this idea and nothing built to copy. The idea
+        walks free, and no trial is needed.
+      </p>
+      {readOnly ? (
+        <Button size="lg" asChild>
+          <Link href="/dashboard/court/new">Put your own idea on trial</Link>
+        </Button>
+      ) : (
+        <Actions brief={courtCase.brief} nextCase={nextCase} />
+      )}
+    </div>
+  )
+}
+
+/** Show a dismissed case on the public docket, or take it back down. */
+export function PublishPanel({
+  courtCase,
+  busy,
+  onPublish,
+  onUnpublish,
+}: {
+  courtCase: CourtCase
+  busy: string | null
+  onPublish: () => void
+  onUnpublish: () => void
+}) {
+  const [copied, setCopied] = useState(false)
+  if (courtCase.published) {
+    const path = `/court/docket/${courtCase.published}`
+    return (
+      <div className="space-y-3 border bg-card p-5">
+        <p className="font-heading text-xl">
+          This case is on the public docket.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Anyone with the link can read the record and the verdict. Your name is
+          not on it.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="outline" asChild>
+            <Link href={path}>Read it there</Link>
+          </Button>
+          <Button
+            variant="outline"
+            onClick={async () => {
+              await navigator.clipboard.writeText(
+                `${window.location.origin}${path}`
+              )
+              setCopied(true)
+              setTimeout(() => setCopied(false), 2000)
+            }}
+          >
+            {copied ? "Link copied" : "Copy the link"}
+          </Button>
+          <Button
+            variant="ghost"
+            disabled={busy !== null}
+            onClick={onUnpublish}
+          >
+            {busy ?? "Take it down"}
+          </Button>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="space-y-3 border bg-card p-5">
+      <p className="font-heading text-xl">Show this case as proof.</p>
+      <p className="text-sm text-muted-foreground">
+        Put the record and the verdict on the public docket, so the next person
+        with an idea can read how it went. It stays private until you do, and
+        you can take it down at any time.
+      </p>
+      <Button variant="outline" disabled={busy !== null} onClick={onPublish}>
+        {busy ?? "Publish to the docket"}
+      </Button>
+    </div>
+  )
+}

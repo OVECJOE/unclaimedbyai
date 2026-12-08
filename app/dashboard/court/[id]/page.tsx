@@ -22,16 +22,13 @@ export const metadata: Metadata = {
 
 export default async function DashboardCasePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ id: string }>
-  searchParams: Promise<{ view?: string }>
 }) {
   const { id } = await params
-  const { view } = await searchParams
   let courtCase: CourtCase
   try {
-    courtCase = await apiServer<CourtCase>(`/courts/${encodeURIComponent(id)}`)
+    courtCase = await apiServer<CourtCase>(`/api/v1/courts/${encodeURIComponent(id)}`)
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) notFound()
     if (error instanceof ApiError && error.status === 401) redirect("/auth")
@@ -41,8 +38,6 @@ export default async function DashboardCasePage({
     <Courtroom
       initial={courtCase}
       nextCase="/dashboard/court"
-      basePath={`/dashboard/court/${id}`}
-      view={view}
       crumbs={
         <Breadcrumb>
           <BreadcrumbList>
@@ -53,7 +48,9 @@ export default async function DashboardCasePage({
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/dashboard/court">Idea Court</BreadcrumbLink>
+              <BreadcrumbLink href="/dashboard/court">
+                Idea Court
+              </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>

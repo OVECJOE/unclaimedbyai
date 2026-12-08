@@ -58,6 +58,7 @@ export type CaseBrief = {
   state: string
   phase: string
   verdict: string | null
+  needs_you: boolean
   created_at: string
 }
 
@@ -108,6 +109,10 @@ export type CourtCase = {
   published: string | null
   question: string | null
   deliberating: boolean
+  /** The hearing or the jury has run far past its time and may be asked again. */
+  stalled: boolean
+  /** The count under examination, 1 to 3, and 4 for the defense. */
+  count: number | null
   ruling: CourtRuling | null
   orders: CourtOrder[]
   events: CourtEvent[]
@@ -126,9 +131,21 @@ export function theBench() {
 }
 
 export function publishCase(id: string) {
-  return apiRequest<CourtCase>(`/api/v1/courts/${encodeURIComponent(id)}/publish`, {
-    method: "POST",
-  })
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/publish`,
+    {
+      method: "POST",
+    }
+  )
+}
+
+export function unpublishCase(id: string) {
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/publish`,
+    {
+      method: "DELETE",
+    }
+  )
 }
 
 export function theDocket() {
@@ -136,7 +153,9 @@ export function theDocket() {
 }
 
 export function aPublicCase(slug: string) {
-  return apiRequest<CourtCase>(`/api/v1/courts/docket/${encodeURIComponent(slug)}`)
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/docket/${encodeURIComponent(slug)}`
+  )
 }
 
 export function getCourt(id: string) {
@@ -144,44 +163,62 @@ export function getCourt(id: string) {
 }
 
 export function bringToOrder(id: string) {
-  return apiRequest<CourtCase>(`/api/v1/courts/${encodeURIComponent(id)}/trial`, {
-    method: "POST",
-  })
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/trial`,
+    {
+      method: "POST",
+    }
+  )
 }
 
 export function answerCase(id: string, text: string) {
-  return apiRequest<CourtCase>(`/api/v1/courts/${encodeURIComponent(id)}/answers`, {
-    method: "POST",
-    body: { text },
-  })
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/answers`,
+    {
+      method: "POST",
+      body: { text },
+    }
+  )
 }
 
 export function sitAsJuror(
   id: string,
   juror: { name: string; statement: string; votes: Record<string, string> }
 ) {
-  return apiRequest<CourtCase>(`/api/v1/courts/${encodeURIComponent(id)}/jurors`, {
-    method: "POST",
-    body: juror,
-  })
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/jurors`,
+    {
+      method: "POST",
+      body: juror,
+    }
+  )
 }
 
 export function askForVerdict(id: string) {
-  return apiRequest<CourtCase>(`/api/v1/courts/${encodeURIComponent(id)}/verdict`, {
-    method: "POST",
-  })
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/verdict`,
+    {
+      method: "POST",
+    }
+  )
 }
 
 export function adjournCourt(id: string) {
-  return apiRequest<CourtCase>(`/api/v1/courts/${encodeURIComponent(id)}/adjourn`, {
-    method: "POST",
-  })
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/adjourn`,
+    {
+      method: "POST",
+    }
+  )
 }
 
 export function resumeCourt(id: string) {
-  return apiRequest<CourtCase>(`/api/v1/courts/${encodeURIComponent(id)}/resume`, {
-    method: "POST",
-  })
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/resume`,
+    {
+      method: "POST",
+    }
+  )
 }
 
 export function serveEvidence(id: string, orderId: number, text: string) {
