@@ -33,12 +33,17 @@ const TONE: Record<string, string> = {
 export default function CourtSection({
   cases,
   className,
+  id,
 }: {
   cases: DocketEntry[]
   className?: string
+  id?: string
 }) {
   return (
-    <section className={cn("border-b px-4 py-20 md:py-28", className)}>
+    <section
+      id={id}
+      className={cn("scroll-mt-32 border-b px-4 py-20 md:py-28", className)}
+    >
       <div className="mx-auto max-w-7xl space-y-14">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div className="space-y-8">

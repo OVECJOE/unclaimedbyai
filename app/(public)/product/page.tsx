@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/app/json-ld"
 import { SITE_NAME, SITE_URL, offersJsonLd, pageMetadata } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { loadRealSpecimens } from "@/lib/landing-reports"
+import ChapterBar from "@/components/public/chapter-bar"
 import { loadDocket } from "@/lib/landing-court"
 import CourtSection from "@/components/landing/court-section"
 import {
@@ -118,6 +119,7 @@ function Receipt({
 }
 
 function Chapter({
+  id,
   kicker,
   title,
   accent,
@@ -125,6 +127,7 @@ function Chapter({
   reverse = false,
   children,
 }: {
+  id?: string
   kicker: string
   title: string
   accent: string
@@ -133,7 +136,10 @@ function Chapter({
   children: React.ReactNode
 }) {
   return (
-    <article className="grid items-center gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24">
+    <article
+      id={id}
+      className="grid scroll-mt-32 items-center gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24"
+    >
       <GsapReveal className={cn("space-y-5", reverse && "md:order-2")}>
         <SectionHeader
           align="start"
@@ -151,6 +157,15 @@ function Chapter({
     </article>
   )
 }
+
+const CHAPTERS = [
+  { id: "domains", label: "Domains" },
+  { id: "handles", label: "Handles" },
+  { id: "chatbots", label: "Chatbots" },
+  { id: "apps", label: "Apps" },
+  { id: "court", label: "Idea Court" },
+  { id: "faq", label: "Questions" },
+]
 
 export default async function ProductPage() {
   const [specimens, docket] = await Promise.all([
@@ -180,7 +195,7 @@ export default async function ProductPage() {
               </>
             }
             accent="“check”?"
-            lede="No black box and no made-up score. Four checks run while you watch, and each one comes with its receipts."
+            lede="No black box and no made-up score. Four checks run on every name while you watch, each with its receipts. Idea Court then tests the idea itself."
           />
 
           <div
@@ -221,10 +236,13 @@ export default async function ProductPage() {
         </div>
       </section>
 
+      <ChapterBar chapters={CHAPTERS} />
+
       {/* The checks, one chapter each */}
       <section className="border-b px-4">
         <div className="mx-auto max-w-7xl divide-y">
           <Chapter
+            id="domains"
             kicker="Domains"
             title="Checked live,"
             accent="not cached."
@@ -262,6 +280,7 @@ export default async function ProductPage() {
           </Chapter>
 
           <Chapter
+            id="handles"
             kicker="Social handles"
             title="Checked honestly,"
             accent="labeled plainly."
@@ -317,6 +336,7 @@ export default async function ProductPage() {
           </Chapter>
 
           <Chapter
+            id="chatbots"
             kicker="AI memory"
             title="The check"
             accent="nobody else runs."
@@ -361,6 +381,7 @@ export default async function ProductPage() {
           </Chapter>
 
           <Chapter
+            id="apps"
             kicker="App Store"
             title="Already an app"
             accent="called that?"
@@ -414,7 +435,7 @@ export default async function ProductPage() {
       ) : null}
 
       {/* Idea Court: the idea, before the name */}
-      <CourtSection cases={docket} />
+      <CourtSection id="court" cases={docket} />
 
       {/* Comparison */}
       <section className="border-b px-4 py-20 md:py-28">
