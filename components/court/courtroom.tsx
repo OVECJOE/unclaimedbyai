@@ -11,13 +11,17 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { toastApiError } from "@/lib/api-errors"
 import {
+  adjournCourt,
   answerCase,
   askForVerdict,
   bringToOrder,
   getCourt,
+  resumeCourt,
+  serveEvidence,
   sitAsJuror,
   type CourtCase,
   type CourtExhibit,
+  type CourtOrder,
   type CourtVerdict,
 } from "@/lib/court"
 
@@ -268,6 +272,44 @@ function AnswerBox({
   )
 }
 
+function EvidenceBox({
+  order,
+  busy,
+  onServe,
+}: {
+  order: CourtOrder
+  busy: string | null
+  onServe: (text: string) => void
+}) {
+  const [text, setText] = useState("")
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        onServe(text)
+        setText("")
+      }}
+      className="space-y-3 border-2 border-primary bg-card p-5 sm:p-6"
+    >
+      <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+        The judge&apos;s order
+      </p>
+      <p className="font-heading text-xl leading-snug">{order.ask}</p>
+      <Textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={3}
+        maxLength={2000}
+        required
+        placeholder="Bring what was ordered, with real numbers and names."
+      />
+      <Button type="submit" size="lg" disabled={busy !== null || text.trim().length === 0}>
+        {busy ? "Bringing it in" : "Bring the evidence"}
+      </Button>
+    </form>
+  )
+}
+
 const VERDICT_WORDS: Record<string, string> = {
   guilty: "Guilty as charged",
   not_proven: "Not proven",
@@ -482,28 +524,64 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
         ) : null}
 
         {inSession && !busy ? (
-          <div className="flex items-center gap-3 border bg-card p-5">
-            <span className="size-2.5 animate-pulse rounded-full bg-primary" />
-            <p>Court is in session.</p>
+          <div className="flex items-center justify-between gap-3 border bg-card p-5">
+            <span className="flex items-center gap-3">
+              <span className="size-2.5 animate-pulse rounded-full bg-primary" />
+              <p>Court is in session.</p>
+            </span>
+            <Button
+              variant="outline"
+              onClick={() =>
+                act("Adjourning the court.", () => adjournCourt(courtCase.id))
+              }
+            >
+              Adjourn the court
+            </Button>
           </div>
         ) : null}
 
         {adjourned ? (
-          <div className="border bg-card p-5">
-            <p className="font-heading text-xl">Court adjourned.</p>
-            <p className="mt-2 text-muted-foreground">
-              The hearing did not finish. The record below says what happened;
-              open a new case and the court will try again.
-            </p>
-            <Button className="mt-4" variant="outline" asChild>
-              <Link href="/court/new">Open a new case</Link>
-            </Button>
+          <div className="space-y-6">
+            {(courtCase.orders ?? []).find((order) => order.state === "open") ? (
+              <EvidenceBox
+                order={courtCase.orders.find((order) => order.state === "open")!}
+                busy={busy}
+                onServe={(text) =>
+                  act("Bringing the evidence in.", () =>
+                    serveEvidence(
+                      courtCase.id,
+                      courtCase.orders.find((order) => order.state === "open")!.id,
+                      text
+                    )
+                  )
+                }
+              />
+            ) : (
+              <div className="border bg-card p-5">
+                <p className="font-heading text-xl">Court adjourned.</p>
+                <p className="mt-2 text-muted-foreground">
+                  {courtCase.phase === "hearing"
+                    ? "The hearing did not finish. The record below says what happened; the court can take it up again."
+                    : "The case keeps its number and its place. Bring the court back when you are ready."}
+                </p>
+                <Button
+                  size="lg"
+                  className="mt-4"
+                  disabled={busy !== null}
+                  onClick={() =>
+                    act("Calling the court back.", () => resumeCourt(courtCase.id))
+                  }
+                >
+                  {busy ?? "Bring the court back into session"}
+                </Button>
+              </div>
+            )}
           </div>
         ) : null}
 
         <Record courtCase={courtCase} />
 
-        {courtCase.question ? (
+        {courtCase.question && courtCase.state === "trial" ? (
           <AnswerBox
             question={courtCase.question}
             busy={busy}

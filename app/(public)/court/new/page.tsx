@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import OpenCourt from "@/components/court/open-court"
+import YourCases from "@/components/court/your-cases"
 
 export const metadata: Metadata = {
   title: "Put your idea on trial",
@@ -25,6 +26,7 @@ export default function NewCourtPage() {
           </p>
         </div>
         <OpenCourt />
+        <YourCases />
         <p className="text-sm text-muted-foreground">
           If the court finds no case to answer, the idea is unclaimed and walks
           straight into naming. If it finds a case, you will meet the twenty

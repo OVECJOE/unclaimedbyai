@@ -45,6 +45,22 @@ export type CourtRuling = {
 
 export type CourtState = "hearing" | "adjourned" | "trial" | "closed"
 
+export type CourtOrder = {
+  id: number
+  ask: string
+  state: string
+  answer: { text?: string } | null
+}
+
+export type CaseBrief = {
+  id: string
+  brief: string
+  state: string
+  phase: string
+  verdict: string | null
+  created_at: string
+}
+
 export type CourtCase = {
   id: string
   brief: string
@@ -53,6 +69,7 @@ export type CourtCase = {
   question: string | null
   deliberating: boolean
   ruling: CourtRuling | null
+  orders: CourtOrder[]
   events: CourtEvent[]
   exhibits: CourtExhibit[]
 }
@@ -95,4 +112,27 @@ export function askForVerdict(id: string) {
   return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}/verdict`, {
     method: "POST",
   })
+}
+
+export function adjournCourt(id: string) {
+  return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}/adjourn`, {
+    method: "POST",
+  })
+}
+
+export function resumeCourt(id: string) {
+  return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}/resume`, {
+    method: "POST",
+  })
+}
+
+export function serveEvidence(id: string, orderId: number, text: string) {
+  return apiRequest<CourtCase>(
+    `/courts/${encodeURIComponent(id)}/orders/${orderId}/answer`,
+    { method: "POST", body: { text } }
+  )
+}
+
+export function myCourts() {
+  return apiRequest<CaseBrief[]>("/courts")
 }
