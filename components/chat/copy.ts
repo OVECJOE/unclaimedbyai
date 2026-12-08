@@ -25,7 +25,7 @@ export const STUDIOS: Record<
 export const FIRST_STUDIOS = ["coined", "blends", "borrowed"] as const
 
 export const DROPPED: Record<
-  Exclude<IdeaOutcome, "listed" | "spare">,
+  Exclude<IdeaOutcome, "listed" | "spare" | "alt_tld">,
   { label: string; short: string }
 > = {
   com_taken: { label: ".com taken", short: ".com taken" },

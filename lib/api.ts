@@ -212,6 +212,8 @@ export type BriefAttributes = {
 
 export type IdeaOutcome =
   | "listed"
+  /** The .com is taken, but a .io or .co is free. */
+  | "alt_tld"
   | "spare"
   | "com_taken"
   | "handles_taken"

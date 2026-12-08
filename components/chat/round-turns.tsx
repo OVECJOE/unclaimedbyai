@@ -109,8 +109,81 @@ function studioGroups(ideas: TraceIdea[]) {
   return [...groups.entries()]
 }
 
-const isLive = (idea: TraceIdea) =>
-  idea.outcome === "listed" || idea.outcome === null
+/** On the list: a free .com, or, when too few were found, a free .io or .co. */
+export const isListed = (idea: TraceIdea) =>
+  idea.outcome === "listed" || idea.outcome === "alt_tld"
+
+const isLive = (idea: TraceIdea) => isListed(idea) || idea.outcome === null
+
+function Sieve({ ideas, complete }: { ideas: TraceIdea[]; complete: boolean }) {
+  const taken = ideas.filter(
+    (idea) => idea.outcome === "com_taken" || idea.outcome === "handles_taken"
+  ).length
+  const other = ideas.filter(
+    (idea) =>
+      idea.outcome === "hard" ||
+      idea.outcome === "length" ||
+      idea.outcome === "close" ||
+      idea.outcome === "no_answer"
+  ).length
+  const free = ideas.filter(
+    (idea) => idea.outcome === "listed" || idea.outcome === "spare"
+  ).length
+  const elsewhere = ideas.filter((idea) => idea.outcome === "alt_tld").length
+  const checking = ideas.filter((idea) => idea.outcome === null).length
+  const decided = ideas.filter((idea) => idea.outcome !== null).slice(-6)
+  const cells: [string, number][] = [
+    ["Written", ideas.length],
+    ["Already taken", taken],
+    ["Set aside", other],
+    ["Free .com", free],
+  ]
+  return (
+    <div className="space-y-3 border bg-background/80 p-4">
+      <dl className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
+        {cells.map(([label, value]) => (
+          <div key={label} className="space-y-1 bg-background p-3">
+            <dt className="text-[0.6875rem] font-semibold tracking-widest text-muted-foreground uppercase">
+              {label}
+            </dt>
+            <dd
+              className={cn(
+                "font-heading text-3xl tabular-nums",
+                label === "Free .com" && value > 0 && "text-primary"
+              )}
+            >
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        {complete
+          ? `From ${plural(ideas.length, "idea")}, ${plural(free, "name")} had a free .com.${elsewhere ? ` ${plural(elsewhere, "more name")} had a free .io or .co, marked Not .com.` : ""} The rest were taken or set aside.`
+          : checking
+            ? `Checking ${plural(checking, "name")} against the registry…`
+            : "Looking for more names…"}
+      </p>
+      {decided.length ? (
+        <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+          {decided.map((idea) => (
+            <span
+              key={idea.name}
+              className={cn(
+                "animate-in fade-in-0",
+                isListed(idea) || idea.outcome === "spare"
+                  ? "font-medium text-primary"
+                  : "text-muted-foreground line-through"
+              )}
+            >
+              {idea.name}
+            </span>
+          ))}
+        </p>
+      ) : null}
+    </div>
+  )
+}
 
 function Studios({
   ideas,
@@ -134,12 +207,13 @@ function Studios({
         const left = budget - costs.slice(0, index).reduce((a, b) => a + b, 0)
         if (left <= 0) return null
         const live = mine.filter(isLive)
-        const listed = mine.filter((idea) => idea.outcome === "listed")
+        const listed = mine.filter(isListed)
         const checking = mine.some((idea) => idea.outcome === null) && !complete
         const examples = mine
           .flatMap((idea) =>
             idea.outcome &&
             idea.outcome !== "listed" &&
+            idea.outcome !== "alt_tld" &&
             idea.outcome !== "spare"
               ? [`${idea.name} (${DROPPED[idea.outcome].short})`]
               : []
@@ -159,7 +233,7 @@ function Studios({
             {live.length ? (
               <div className="flex flex-wrap gap-1.5">
                 {live.slice(0, left - 1).map((idea) =>
-                  idea.outcome === "listed" ? (
+                  isListed(idea) ? (
                     <Button
                       key={idea.name}
                       type="button"
@@ -169,6 +243,11 @@ function Studios({
                       className="animate-in tracking-normal normal-case fade-in-0 zoom-in-95"
                     >
                       {idea.name}
+                      {idea.outcome === "alt_tld" ? (
+                        <span className="ml-1.5 text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
+                          Not .com
+                        </span>
+                      ) : null}
                     </Button>
                   ) : (
                     <span
@@ -220,12 +299,15 @@ function studiosBody(
       0
     ),
     render: (budget) => (
-      <Studios
-        ideas={trace.ideas}
-        complete={complete}
-        budget={budget}
-        onName={onName}
-      />
+      <div className="space-y-3">
+        <Sieve ideas={trace.ideas} complete={complete} />
+        <Studios
+          ideas={trace.ideas}
+          complete={complete}
+          budget={budget}
+          onName={onName}
+        />
+      </div>
     ),
   }
 }
@@ -264,7 +346,7 @@ function droppedBody(trace: RunTrace): Body {
 
 export const listedIdeas = (trace: RunTrace | null) =>
   (trace?.ideas ?? [])
-    .filter((idea) => idea.outcome === "listed")
+    .filter(isListed)
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
 
 function Ranking({
@@ -307,6 +389,11 @@ function Ranking({
                       <AvatarFallback>{idea.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                     {idea.name}
+                    {idea.outcome === "alt_tld" ? (
+                      <span className="border px-1.5 py-0.5 text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
+                        Not .com
+                      </span>
+                    ) : null}
                   </span>
                   {idea.say ? (
                     <span className="mt-0.5 block pl-9 text-xs text-muted-foreground">
