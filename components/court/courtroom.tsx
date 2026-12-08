@@ -7,14 +7,18 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { toastApiError } from "@/lib/api-errors"
 import {
   answerCase,
+  askForVerdict,
   bringToOrder,
   getCourt,
+  sitAsJuror,
   type CourtCase,
   type CourtExhibit,
+  type CourtVerdict,
 } from "@/lib/court"
 
 const ROLES: Record<string, { label: string; tone: string }> = {
@@ -264,6 +268,149 @@ function AnswerBox({
   )
 }
 
+const VERDICT_WORDS: Record<string, string> = {
+  guilty: "Guilty as charged",
+  not_proven: "Not proven",
+  dismissed: "Case dismissed",
+}
+
+function splitLine(split: Record<string, Record<string, number>>, count: number) {
+  const tally = split?.[String(count)]
+  if (!tally) return null
+  return `The jury: ${tally.guilty ?? 0} guilty, ${tally.not_proven ?? 0} not proven, ${tally.dismissed ?? 0} dismissed.`
+}
+
+function Verdict({ verdict }: { verdict: CourtVerdict }) {
+  return (
+    <div className="border-2 border-primary bg-card p-6 sm:p-8">
+      <Stamp>The verdict</Stamp>
+      <h2 className="mt-4 font-heading text-4xl text-balance sm:text-5xl">
+        {VERDICT_WORDS[verdict.overall] ?? verdict.overall}
+      </h2>
+      {verdict.note ? <p className="mt-3 font-heading text-xl">{verdict.note}</p> : null}
+      <ol className="mt-6 space-y-5">
+        {verdict.counts.map((count) => (
+          <li key={count.count} className="border-l-2 border-primary pl-4">
+            <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+              Count {count.count} · {COUNT_TITLES[count.count] ?? "The charge"} ·{" "}
+              {VERDICT_WORDS[count.verdict] ?? count.verdict}
+            </p>
+            {count.why ? <p className="mt-1">{count.why}</p> : null}
+            <p className="mt-1 text-sm text-muted-foreground">
+              {splitLine(verdict.split, count.count)}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-6 text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+        The sentence
+      </p>
+      <ul className="mt-2 space-y-2">
+        {verdict.sentence.map((line) => (
+          <li key={line} className="border-l-2 border-primary pl-4">
+            {line}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Button size="lg" asChild>
+          <Link href="/">Now give it a name</Link>
+        </Button>
+        <Button variant="outline" size="lg" asChild>
+          <Link href="/court/new">Put another idea on trial</Link>
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+const CHOICES = ["guilty", "not_proven", "dismissed"]
+
+function JuryForm({
+  busy,
+  onSit,
+}: {
+  busy: string | null
+  onSit: (juror: { name: string; statement: string; votes: Record<string, string> }) => void
+}) {
+  const [name, setName] = useState("")
+  const [statement, setStatement] = useState("")
+  const [votes, setVotes] = useState<Record<string, string>>({
+    "1": "not_proven",
+    "2": "not_proven",
+    "3": "not_proven",
+  })
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        onSit({ name: name.trim(), statement: statement.trim(), votes })
+        setStatement("")
+      }}
+      className="space-y-3 border bg-card p-5 sm:p-6"
+    >
+      <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+        Sit on the jury
+      </p>
+      <p className="text-sm text-muted-foreground">
+        Speak before the jury retires. Your vote goes to the judge beside the
+        rest of the jury&apos;s.
+      </p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label htmlFor="juror-name" className="mb-1 block text-sm font-medium">
+            Your name (optional)
+          </label>
+          <Input
+            id="juror-name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={60}
+          />
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {(["1", "2", "3"] as const).map((count) => (
+            <div key={count}>
+              <label htmlFor={`vote-${count}`} className="mb-1 block text-sm font-medium">
+                Count {count}
+              </label>
+              <select
+                id={`vote-${count}`}
+                value={votes[count]}
+                onChange={(e) => setVotes({ ...votes, [count]: e.target.value })}
+                className="h-9 w-full border bg-background px-2 text-sm"
+              >
+                {CHOICES.map((choice) => (
+                  <option key={choice} value={choice}>
+                    {VERDICT_WORDS[choice]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <label htmlFor="juror-statement" className="mb-1 block text-sm font-medium">
+          What you say to the court
+        </label>
+        <Textarea
+          id="juror-statement"
+          value={statement}
+          onChange={(e) => setStatement(e.target.value)}
+          rows={3}
+          maxLength={600}
+          required
+          placeholder="What the record shows you, from where you sit."
+        />
+      </div>
+      <Button type="submit" size="lg" disabled={busy !== null || statement.trim().length === 0}>
+        {busy ? "Taking your seat" : "Take your seat"}
+      </Button>
+    </form>
+  )
+}
+
 export default function Courtroom({ initial }: { initial: CourtCase }) {
   const [courtCase, setCourtCase] = useState(initial)
   const [busy, setBusy] = useState<string | null>(null)
@@ -280,7 +427,7 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
   }
 
   useEffect(() => {
-    if (courtCase.state !== "hearing") return
+    if (courtCase.state !== "hearing" && !courtCase.deliberating) return
     let cancelled = false
     let attempts = 0
     const watch = async () => {
@@ -292,7 +439,7 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
           const fresh = await getCourt(courtCase.id)
           if (cancelled) return
           setCourtCase(fresh)
-          if (fresh.state !== "hearing") return
+          if (fresh.state !== "hearing" && !fresh.deliberating) return
         } catch {
           // A missed answer is not a verdict: keep watching.
         }
@@ -302,7 +449,7 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
     return () => {
       cancelled = true
     }
-  }, [courtCase.id, courtCase.state])
+  }, [courtCase.id, courtCase.state, courtCase.deliberating])
 
   const hearing = courtCase.state === "hearing"
   const adjourned = courtCase.state === "adjourned"
@@ -368,15 +515,39 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
           />
         ) : null}
 
-        {courtCase.phase === "deliberation" ? (
-          <div className="border bg-card p-5">
-            <p className="font-heading text-xl">
-              The record is complete. The jury deliberates.
-            </p>
-            <p className="mt-2 text-muted-foreground">
-              The verdict is the next thing this court says.
-            </p>
-          </div>
+        {courtCase.phase === "deliberation" && !courtCase.ruling?.verdict ? (
+          courtCase.deliberating ? (
+            <div className="flex items-center gap-3 border bg-card p-5">
+              <span className="size-2.5 animate-pulse rounded-full bg-primary" />
+              <p>The jury is out. The judge waits for the split.</p>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              <JuryForm
+                busy={busy}
+                onSit={(juror) =>
+                  act("Taking your seat.", () => sitAsJuror(courtCase.id, juror))
+                }
+              />
+              <div className="border-2 border-primary bg-card p-5 sm:p-6">
+                <p className="font-heading text-xl">The jury has heard the record.</p>
+                <p className="mt-2 text-muted-foreground">
+                  Send them out. When they return, the judge weighs their split
+                  and pronounces.
+                </p>
+                <Button
+                  size="lg"
+                  className="mt-4"
+                  disabled={busy !== null}
+                  onClick={() =>
+                    act("The jury retires.", () => askForVerdict(courtCase.id))
+                  }
+                >
+                  {busy ?? "Send the jury out"}
+                </Button>
+              </div>
+            </div>
+          )
         ) : null}
 
         {courtCase.exhibits.length > 0 ? (
@@ -392,13 +563,17 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
           </div>
         ) : null}
 
-        <Ruling
-          courtCase={courtCase}
-          busy={busy}
-          onStart={() =>
-            act("Calling the court to order.", () => bringToOrder(courtCase.id))
-          }
-        />
+        {courtCase.ruling?.verdict ? (
+          <Verdict verdict={courtCase.ruling.verdict} />
+        ) : (
+          <Ruling
+            courtCase={courtCase}
+            busy={busy}
+            onStart={() =>
+              act("Calling the court to order.", () => bringToOrder(courtCase.id))
+            }
+          />
+        )}
       </div>
     </section>
   )

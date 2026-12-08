@@ -20,10 +20,27 @@ export type CourtCount = {
   evidence: string[]
 }
 
+export type VerdictCount = {
+  count: number
+  verdict: "guilty" | "not_proven" | "dismissed"
+  why: string
+}
+
+export type JurySplit = Record<string, Record<string, number>>
+
+export type CourtVerdict = {
+  counts: VerdictCount[]
+  overall: string
+  note: string
+  sentence: string[]
+  split: JurySplit
+}
+
 export type CourtRuling = {
   indict: boolean
   note: string
   counts: CourtCount[]
+  verdict?: CourtVerdict
 }
 
 export type CourtState = "hearing" | "adjourned" | "trial" | "closed"
@@ -34,6 +51,7 @@ export type CourtCase = {
   state: CourtState
   phase: string
   question: string | null
+  deliberating: boolean
   ruling: CourtRuling | null
   events: CourtEvent[]
   exhibits: CourtExhibit[]
@@ -60,5 +78,21 @@ export function answerCase(id: string, text: string) {
   return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}/answers`, {
     method: "POST",
     body: { text },
+  })
+}
+
+export function sitAsJuror(
+  id: string,
+  juror: { name: string; statement: string; votes: Record<string, string> }
+) {
+  return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}/jurors`, {
+    method: "POST",
+    body: juror,
+  })
+}
+
+export function askForVerdict(id: string) {
+  return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}/verdict`, {
+    method: "POST",
   })
 }
