@@ -148,7 +148,11 @@ export default function PostArticle({ post }: { post: Post }) {
               </h2>
               <FaqList>
                 {post.faqs.map((faq, index) => (
-                  <FaqItem key={index} question={faq.question}>
+                  <FaqItem
+                    key={index}
+                    question={faq.question}
+                    className="blog-prose"
+                  >
                     <MdxContent source={faq.answer} />
                   </FaqItem>
                 ))}

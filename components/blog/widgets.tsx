@@ -1,6 +1,7 @@
 import Link from "next/link"
 import type { ComponentPropsWithoutRef, ReactNode } from "react"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { cn } from "@/lib/utils"
 import CodeBlock from "./code-block"
 import CompanyCard from "./company-card"
@@ -80,7 +81,22 @@ function Anchor({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
   return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
 }
 
+/** A "- [ ]" item in a post: the shadcn checkbox, shown and not editable.
+ *  Any other input has no place in a post and renders nothing. */
+function TaskBox({ type, checked }: ComponentPropsWithoutRef<"input">) {
+  if (type !== "checkbox") return null
+  return (
+    <Checkbox
+      checked={Boolean(checked)}
+      disabled
+      aria-label={checked ? "Done" : "To do"}
+      className="absolute start-0 top-[0.5em] disabled:opacity-100"
+    />
+  )
+}
+
 export const mdxComponents = {
+  input: TaskBox,
   Callout,
   Cta,
   Figure,

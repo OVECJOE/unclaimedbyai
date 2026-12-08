@@ -222,6 +222,15 @@
     list-style: disc;
     padding-inline-start: 1.5rem;
   }
+  /* A checklist: no bullet, the box takes its place at the left. */
+  .blog-prose :where(ul.contains-task-list) {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+  .blog-prose :where(li.task-list-item) {
+    position: relative;
+    padding-inline-start: 2rem;
+  }
   .blog-prose :where(ol) {
     list-style: decimal;
     padding-inline-start: 1.5rem;
