@@ -6,7 +6,6 @@ import Suite from "@/components/landing/suite"
 import ReditabBanner from "@/components/landing/reditab-banner"
 import PricingTeaser from "@/components/landing/pricing-teaser"
 import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
-import FinalCta from "@/components/landing/final-cta"
 import { SectionHeader } from "@/components/public/section-header"
 import GsapReveal from "@/components/about/gsap-reveal"
 import { JsonLd } from "@/components/app/json-ld"
@@ -79,7 +78,6 @@ export default async function Page() {
 
       <PricingTeaser signedIn={signedIn} />
       <FaqTeaser />
-      <FinalCta signedIn={signedIn} names={fieldNames} />
     </>
   )
 }

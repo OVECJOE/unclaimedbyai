@@ -13,16 +13,16 @@ import {
 } from "@/components/dashboard/nav"
 
 /**
- * The phone shell: a fixed bottom bar, five destinations, thumb reach.
+ * The phone shell: a fixed bottom bar, four destinations, thumb reach.
+ * Billing is not a destination; it sits in the avatar menu with Account.
  */
 export default function MobileNav() {
   const pathname = usePathname()
   const items = [
-    ...topNavItems.slice(0, 1),
+    topNavItems[0],
     courtNavItem,
     historyNavItem,
     watchlistNavItem,
-    ...topNavItems.slice(1, 2),
   ]
 
   return (

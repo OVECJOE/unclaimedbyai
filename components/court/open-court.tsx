@@ -1,19 +1,18 @@
 "use client"
 
 // The clerk at the door of the court: one paragraph about the idea, and the
-// hearing begins.
+// hearing begins. The court lives behind the dashboard, so the person is
+// known and no human check is ever shown here.
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { useTurnstile } from "@/components/public/turnstile"
-import { ApiError, getMe } from "@/lib/api"
+import { ApiError } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import { openCourt, theBench, type Judge } from "@/lib/court"
 
 export default function OpenCourt() {
   const router = useRouter()
-  const { widget, verify } = useTurnstile("open_court")
   const [brief, setBrief] = useState("")
   const [judge, setJudge] = useState("house")
   const [bench, setBench] = useState<Judge[]>([])
@@ -29,15 +28,8 @@ export default function OpenCourt() {
     setBusy(true)
     setError(null)
     try {
-      const user = await getMe(5000).catch(() => null)
-      const opened = user
-        ? await openCourt(brief, judge)
-        : await verify((token) => openCourt(brief, judge, token))
-      if (!opened) {
-        setBusy(false)
-        return
-      }
-      router.push(`/court/${opened.id}`)
+      const opened = await openCourt(brief, judge)
+      router.push(`/dashboard/court/${opened.id}`)
     } catch (err) {
       setBusy(false)
       setError(
@@ -120,7 +112,6 @@ export default function OpenCourt() {
           The hearing is free. It names what the market already holds.
         </p>
       </div>
-      {widget}
     </form>
   )
 }

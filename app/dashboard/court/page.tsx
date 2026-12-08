@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import CaseList from "@/components/court/case-list"
-import OpenCourt from "@/components/court/open-court"
 import DashboardPageHeader from "@/components/dashboard/page-header"
+import { Button } from "@/components/ui/button"
 import { ApiError } from "@/lib/api"
 import { apiServer } from "@/lib/api-server"
 import type { CaseBrief } from "@/lib/court"
@@ -27,26 +27,23 @@ export default async function DashboardCourtPage() {
       <div className="mx-auto max-w-7xl space-y-6">
         <DashboardPageHeader
           title="Idea Court"
-          description="Put an idea on trial. The hearing names what the market already holds, the prosecutor drills you on it, the jury deliberates and the judge pronounces. Every case keeps its number and its record here."
+          description="Every case keeps its number and its record: the hearing, the trial, the jury and the verdict."
+          actions={
+            <Button asChild size="lg">
+              <Link href="/dashboard/court/new">Start a new case</Link>
+            </Button>
+          }
         />
-        <OpenCourt />
         {cases.length > 0 ? (
-          <div className="space-y-3">
-            <h2 className="font-heading text-2xl">Your cases</h2>
-            <CaseList cases={cases} base="/dashboard/court" />
+          <CaseList cases={cases} base="/dashboard/court" />
+        ) : (
+          <div className="border bg-card p-5">
+            <p className="font-heading text-xl">The court has heard nothing yet.</p>
+            <p className="mt-2 text-muted-foreground">
+              Bring an idea and the clerk will open the hearing.
+            </p>
           </div>
-        ) : null}
-        <p className="text-sm text-muted-foreground">
-          A case you dismiss can go on{" "}
-          <Link href="/court/docket" className="underline underline-offset-4">
-            the public docket
-          </Link>
-          , record and verdict. Guests can always use the court at{" "}
-          <Link href="/court/new" className="underline underline-offset-4">
-            /court/new
-          </Link>
-          .
-        </p>
+        )}
       </div>
     </section>
   )

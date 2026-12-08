@@ -5,6 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import {
   Compass01Icon,
+  CreditCardIcon,
   Logout02Icon,
   Search01Icon,
   UserIcon,
@@ -49,6 +50,12 @@ export default function MobileHeader({ user }: { user: ApiUser }) {
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
+            <DropdownMenuItem asChild>
+              <Link href="/dashboard/billing">
+                <HugeiconsIcon icon={CreditCardIcon} />
+                Billing
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link href="/dashboard/account">
                 <HugeiconsIcon icon={UserIcon} />
