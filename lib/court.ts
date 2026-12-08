@@ -59,6 +59,8 @@ export type CaseBrief = {
   phase: string
   verdict: string | null
   needs_you: boolean
+  /** False while a trial is under way. */
+  deletable: boolean
   created_at: string
 }
 
@@ -144,6 +146,7 @@ export type CourtCase = {
   thinking: boolean
   /** The hearing or the jury has run far past its time and may be asked again. */
   stalled: boolean
+  deletable: boolean
   /** The count under examination, 1 to 3, and 4 for the defense. */
   count: number | null
   ruling: CourtRuling | null
@@ -258,6 +261,12 @@ export function resumeCourt(id: string) {
       method: "POST",
     }
   )
+}
+
+export function deleteCourt(id: string) {
+  return apiRequest<void>(`/api/v1/courts/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+  })
 }
 
 export function removeFile(id: string, fileId: number) {

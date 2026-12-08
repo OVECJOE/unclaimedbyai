@@ -4,6 +4,7 @@ import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import type { CaseBrief } from "@/lib/court"
+import DeleteCase from "./delete-case"
 import { OVERALL_WORDS } from "./labels"
 
 const STATES: Record<string, string> = {
@@ -30,10 +31,10 @@ export default function CaseList({
   return (
     <ul className="divide-y border bg-card">
       {cases.map((one) => (
-        <li key={one.id}>
+        <li key={one.id} className="flex items-center">
           <Link
             href={`${base}/${one.id}`}
-            className="flex items-center justify-between gap-4 p-4 transition-colors hover:bg-secondary/40 sm:p-5"
+            className="flex min-w-0 flex-1 items-center justify-between gap-4 p-4 transition-colors hover:bg-secondary/40 sm:p-5"
           >
             <span className="min-w-0 space-y-1">
               <span className="line-clamp-2 font-heading text-lg leading-snug">
@@ -60,6 +61,11 @@ export default function CaseList({
               />
             </span>
           </Link>
+          {one.deletable ? (
+            <span className="shrink-0 pr-3">
+              <DeleteCase id={one.id} brief={one.brief} size="xs" />
+            </span>
+          ) : null}
         </li>
       ))}
     </ul>

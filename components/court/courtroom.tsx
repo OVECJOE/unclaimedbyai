@@ -22,6 +22,7 @@ import {
   type CourtCase,
   type Speaking,
 } from "@/lib/court"
+import DeleteCase from "./delete-case"
 import { stepOf } from "./labels"
 import { EvidenceTray } from "./files"
 import {
@@ -371,6 +372,13 @@ export default function Courtroom({
           <h1 className="font-heading text-4xl text-balance sm:text-5xl">
             {readOnly ? "An idea the court dismissed." : "Your idea on trial."}
           </h1>
+          {!readOnly && courtCase.deletable ? (
+            <DeleteCase
+              id={courtCase.id}
+              brief={courtCase.brief}
+              goTo="/dashboard/court"
+            />
+          ) : null}
         </header>
 
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-rows-[auto_1fr]">
