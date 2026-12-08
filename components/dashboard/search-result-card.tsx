@@ -170,7 +170,7 @@ export function SearchResultCard({
                   {formatDateTime(createdAt)}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 {topPick ? (
                   <>
                     <Avatar size="sm">
@@ -216,7 +216,7 @@ export function SearchResultCard({
               </div>
             </div>
 
-            <AvatarGroup>
+            <AvatarGroup className="max-sm:hidden">
               {namesPreview.map((name, index) => (
                 <Avatar key={index}>
                   <AvatarImage src={name.logo} alt={name.name} />
@@ -235,7 +235,7 @@ export function SearchResultCard({
         </div>
       </Link>
 
-      <div className="absolute right-2 bottom-3 z-10 flex opacity-100 transition-opacity focus-visible:opacity-100 pointer-fine:opacity-0 pointer-fine:group-focus-within:opacity-100 pointer-fine:group-hover:opacity-100">
+      <div className="z-10 flex justify-end px-2 pb-2 opacity-100 transition-opacity focus-visible:opacity-100 sm:absolute sm:right-2 sm:bottom-3 sm:p-0 pointer-fine:opacity-0 pointer-fine:group-focus-within:opacity-100 pointer-fine:group-hover:opacity-100">
         {picker ? (
           <Button
             variant="ghost"

@@ -81,7 +81,8 @@ export default function SearchHistoryToolbar() {
         </form>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs text-muted-foreground">
-            Filters as you type. Press / to jump here.
+            Filters as you type
+            <span className="max-sm:hidden">. Press / to jump here</span>.
           </p>
           <Tabs
             value={type || "all"}

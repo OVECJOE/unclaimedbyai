@@ -367,54 +367,27 @@ export default async function SearchResultNamePage({
             ) : null}
           </div>
 
-          {better.length || listed.length > 1 ? (
-            <div className="grid gap-px border bg-border sm:grid-cols-2">
-              {better.length ? (
-                <div className="space-y-2 bg-card p-4">
-                  <h2 className={EYEBROW}>Scored higher on this search</h2>
-                  <ul className="space-y-1">
-                    {better.map((item) => (
-                      <li
-                        key={item.id}
-                        className="flex items-baseline justify-between gap-3"
-                      >
-                        <Link
-                          href={item.href}
-                          className="truncate font-heading text-lg font-semibold text-primary underline-offset-4 hover:underline"
-                        >
-                          {item.name}
-                        </Link>
-                        <span className="font-mono text-sm text-muted-foreground tabular-nums">
-                          {item.score}/100
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : (
-                <div className="space-y-1 bg-card p-4">
-                  <h2 className={EYEBROW}>Where it stands</h2>
-                  <p className="text-sm">
-                    {report
-                      ? "No name on this search scored higher."
-                      : "Run the check to see how it compares."}
-                  </p>
-                </div>
-              )}
-              <div className="space-y-2 bg-card p-4">
-                <h2 className={EYEBROW}>Is the idea itself sound?</h2>
-                <p className="text-sm text-muted-foreground">
-                  A good name does not save a weak idea. Put it on trial before
-                  you commit to this one.
-                </p>
-                <Button size="sm" variant="outline" asChild>
-                  <Link
-                    href={`/dashboard/court/new?brief=${encodeURIComponent(search.query.slice(0, 400))}`}
+          {better.length ? (
+            <div className="space-y-2 border bg-card p-4">
+              <h2 className={EYEBROW}>Scored higher on this search</h2>
+              <ul className="space-y-1">
+                {better.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex items-baseline justify-between gap-3"
                   >
-                    Put the idea on trial
-                  </Link>
-                </Button>
-              </div>
+                    <Link
+                      href={item.href}
+                      className="truncate font-heading text-lg font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      {item.name}
+                    </Link>
+                    <span className="font-mono text-sm text-muted-foreground tabular-nums">
+                      {item.score}/100
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ) : null}
 
@@ -570,6 +543,22 @@ export default async function SearchResultNamePage({
                 </>
               ) : null}
               {listed.length > 1 ? others : null}
+              {listed.length > 1 ? (
+                <div className="space-y-2 border bg-card p-4">
+                  <h2 className={EYEBROW}>Is the idea itself sound?</h2>
+                  <p className="text-sm text-muted-foreground">
+                    A good name does not save a weak idea. Put it on trial
+                    before you commit.
+                  </p>
+                  <Button size="sm" variant="outline" asChild>
+                    <Link
+                      href={`/dashboard/court/new?brief=${encodeURIComponent(search.query.slice(0, 400))}`}
+                    >
+                      Put the idea on trial
+                    </Link>
+                  </Button>
+                </div>
+              ) : null}
             </aside>
           </div>
         </div>

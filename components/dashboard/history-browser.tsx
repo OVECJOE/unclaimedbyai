@@ -91,7 +91,7 @@ function CaseRow({ item, isNew }: { item: CaseBrief; isNew: boolean }) {
         {item.brief}
       </h5>
       <p className="text-sm text-muted-foreground">
-        {status}, case {item.id}, {formatDateTime(item.created_at)}
+        {status}, {formatDateTime(item.created_at)}
       </p>
     </Link>
   )
