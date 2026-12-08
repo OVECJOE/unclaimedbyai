@@ -61,7 +61,7 @@ export function creditPackBenefits(credits: number): string[] {
     `${credits} credits, yours until spent`,
     `Or ${Math.floor(credits / CREDIT_COSTS.search)} extra searches, or ${credits} re-checks`,
     trials > 0
-      ? `Or ${trials} Idea Court ${trials === 1 ? "trial" : "trials"}, where your idea is cross-examined`
+      ? `Or ${trials} Idea Court ${trials === 1 ? "trial" : "trials"}, cross-examined live, with your documents and recordings as evidence`
       : "Mix and match across all of it",
     "Spend them on the site, in Telegram or in the extension. They never expire",
   ]
@@ -82,7 +82,7 @@ export function proBenefits(limits: {
     `${limits.max_searches} searches a month, with 2 free new rounds on each`,
     `${limits.max_checks_per_name} checks per name, so availability stays fresh while you decide`,
     `Watch ${PRO_WATCH_SLOTS} names: we recheck domains and handles every few hours and tell you the moment one is taken`,
-    `${PRO_TRIALS} Idea Court trials a month, worth ${PRO_TRIALS * CREDIT_COSTS.trial} credits`,
+    `${PRO_TRIALS} Idea Court trials a month, worth ${PRO_TRIALS * CREDIT_COSTS.trial} credits, with files and recordings as evidence`,
     "Watch alerts also show on the browser extension's badge",
     "Higher daily limits on free first checks",
   ]

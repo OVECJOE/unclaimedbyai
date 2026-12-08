@@ -284,7 +284,13 @@
      contents list there, they would cover it. */
   @media (min-width: 80rem) {
     .blog-breakout
-      > :where(figure, pre, table, p:has(> img:only-child), p:has(> a:only-child > img:only-child)) {
+      > :where(
+        figure,
+        pre,
+        table,
+        p:has(> img:only-child),
+        p:has(> a:only-child > img:only-child)
+      ) {
       margin-inline: -6rem;
       max-width: none;
       width: calc(100% + 12rem);
@@ -738,20 +744,38 @@ div[data-sonner-toast] [data-button][data-cancel] {
   transform-origin: bottom;
   transition: transform 0.3s ease;
 }
-.uba-meter > span:nth-child(1) { transform: scaleY(0.45); }
-.uba-meter > span:nth-child(2) { transform: scaleY(0.8); }
-.uba-meter > span:nth-child(3) { transform: scaleY(0.6); }
+.uba-meter > span:nth-child(1) {
+  transform: scaleY(0.45);
+}
+.uba-meter > span:nth-child(2) {
+  transform: scaleY(0.8);
+}
+.uba-meter > span:nth-child(3) {
+  transform: scaleY(0.6);
+}
 .uba-meter[data-playing] > span {
   animation: uba-meter 0.42s ease-in-out infinite alternate;
 }
-.uba-meter[data-playing] > span:nth-child(2) { animation-duration: 0.31s; animation-delay: -0.12s; }
-.uba-meter[data-playing] > span:nth-child(3) { animation-duration: 0.37s; animation-delay: -0.2s; }
+.uba-meter[data-playing] > span:nth-child(2) {
+  animation-duration: 0.31s;
+  animation-delay: -0.12s;
+}
+.uba-meter[data-playing] > span:nth-child(3) {
+  animation-duration: 0.37s;
+  animation-delay: -0.2s;
+}
 @keyframes uba-meter {
-  from { transform: scaleY(0.25); }
-  to { transform: scaleY(1); }
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .uba-meter[data-playing] > span { animation: none; }
+  .uba-meter[data-playing] > span {
+    animation: none;
+  }
 }
 
 /* Horizontal scrollbars are hidden everywhere. Wide tables, code and
@@ -769,6 +793,66 @@ div[data-sonner-toast] [data-button][data-cancel] {
   scrollbar-width: none;
 }
 
+/* The vertical scrollbar is a registry ruler: a track of fine tick marks,
+   a longer one every fifth, and a square violet slider with a grip. It
+   belongs to this product (a docket you scan), not to the browser.
+   Chromium and Safari draw the ruler; Firefox cannot, so it gets the same
+   colours on a thin bar. The ruler is skipped on touch screens, whose
+   bars float and vanish by themselves. */
+@supports selector(::-webkit-scrollbar) {
+  *::-webkit-scrollbar {
+    width: 12px;
+  }
+  *::-webkit-scrollbar-track {
+    background:
+      repeating-linear-gradient(
+          to bottom,
+          color-mix(in oklab, var(--foreground) 40%, transparent) 0 1px,
+          transparent 1px 40px
+        )
+        right / 9px 100% no-repeat,
+      repeating-linear-gradient(
+          to bottom,
+          color-mix(in oklab, var(--foreground) 24%, transparent) 0 1px,
+          transparent 1px 8px
+        )
+        right / 4px 100% no-repeat;
+  }
+  *::-webkit-scrollbar-thumb {
+    min-height: 44px;
+    background-color: var(--primary);
+    background-image:
+      linear-gradient(#fff, #fff), linear-gradient(#fff, #fff),
+      linear-gradient(#fff, #fff);
+    background-size:
+      4px 1px,
+      4px 1px,
+      4px 1px;
+    background-position:
+      center calc(50% - 4px),
+      center 50%,
+      center calc(50% + 4px);
+    background-repeat: no-repeat;
+    background-clip: padding-box;
+    border-left: 3px solid transparent;
+    border-right: 1px solid transparent;
+    opacity: 0.85;
+  }
+  *::-webkit-scrollbar-thumb:hover,
+  *::-webkit-scrollbar-thumb:active {
+    background-color: color-mix(in oklab, var(--primary) 82%, #000);
+  }
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) transparent;
+  }
+}
+
 /* A soft edge on whichever side of a sideways-scrolling area still has
    more to show, so hidden scrollbars don't hide that it scrolls. Pure
    CSS: the cover gradients scroll with the content and mask the shadow
@@ -780,10 +864,18 @@ div[data-sonner-toast] [data-button][data-cancel] {
       2.5rem 100% no-repeat local,
     linear-gradient(to left, var(--background) 30%, transparent) right center /
       2.5rem 100% no-repeat local,
-    linear-gradient(to right, color-mix(in oklab, var(--foreground) 22%, transparent), transparent) left center /
-      0.875rem 100% no-repeat scroll,
-    linear-gradient(to left, color-mix(in oklab, var(--foreground) 22%, transparent), transparent) right center /
-      0.875rem 100% no-repeat scroll;
+    linear-gradient(
+        to right,
+        color-mix(in oklab, var(--foreground) 22%, transparent),
+        transparent
+      )
+      left center / 0.875rem 100% no-repeat scroll,
+    linear-gradient(
+        to left,
+        color-mix(in oklab, var(--foreground) 22%, transparent),
+        transparent
+      )
+      right center / 0.875rem 100% no-repeat scroll;
 }
 
 /* Ranked result cards: a nearly invisible light that drifts behind the
@@ -794,10 +886,18 @@ div[data-sonner-toast] [data-button][data-cancel] {
   content-visibility: auto;
   contain-intrinsic-size: auto 220px;
 }
-[data-tier="excellent"] { --aura: 34 197 94; }
-[data-tier="good"] { --aura: 101 163 13; }
-[data-tier="okay"] { --aura: 245 158 11; }
-[data-tier="poor"] { --aura: 239 68 68; }
+[data-tier="excellent"] {
+  --aura: 34 197 94;
+}
+[data-tier="good"] {
+  --aura: 101 163 13;
+}
+[data-tier="okay"] {
+  --aura: 245 158 11;
+}
+[data-tier="poor"] {
+  --aura: 239 68 68;
+}
 .card-aura {
   position: absolute;
   inset: -45%;
@@ -805,31 +905,60 @@ div[data-sonner-toast] [data-button][data-cancel] {
   pointer-events: none;
   opacity: 0.16;
   background:
-    radial-gradient(34% 34% at 22% 32%, rgb(var(--aura, 124 58 237) / 0.5), transparent 70%),
-    radial-gradient(30% 30% at 78% 68%, rgb(var(--aura, 124 58 237) / 0.32), transparent 70%);
+    radial-gradient(
+      34% 34% at 22% 32%,
+      rgb(var(--aura, 124 58 237) / 0.5),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 30% at 78% 68%,
+      rgb(var(--aura, 124 58 237) / 0.32),
+      transparent 70%
+    );
   animation: aura-drift 24s ease-in-out infinite alternate;
   will-change: transform;
 }
-.dark .card-aura { opacity: 0.22; }
-.card-aura-lead { opacity: 0.3; }
-.dark .card-aura-lead { opacity: 0.38; }
+.dark .card-aura {
+  opacity: 0.22;
+}
+.card-aura-lead {
+  opacity: 0.3;
+}
+.dark .card-aura-lead {
+  opacity: 0.38;
+}
 .card-sheen {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent 40%, rgb(var(--aura, 124 58 237) / 0.1) 50%, transparent 60%);
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgb(var(--aura, 124 58 237) / 0.1) 50%,
+    transparent 60%
+  );
   transform: translateX(-100%);
   transition: transform 0.9s ease;
 }
-.group:hover > .card-sheen { transform: translateX(100%); }
+.group:hover > .card-sheen {
+  transform: translateX(100%);
+}
 @keyframes aura-drift {
-  from { transform: translate3d(-5%, -3%, 0) rotate(0deg); }
-  to { transform: translate3d(5%, 4%, 0) rotate(8deg); }
+  from {
+    transform: translate3d(-5%, -3%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(5%, 4%, 0) rotate(8deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card-aura { animation: none; }
-  .card-sheen { display: none; }
+  .card-aura {
+    animation: none;
+  }
+  .card-sheen {
+    display: none;
+  }
 }
 
 /* Skeletons: one soft sweep of light over a muted block, the same
@@ -839,21 +968,34 @@ div[data-sonner-toast] [data-button][data-cancel] {
   overflow: hidden;
   background-color: var(--muted);
 }
-.skeleton-faint { background-color: color-mix(in oklab, var(--muted) 45%, transparent); }
-.skeleton-soft { background-color: color-mix(in oklab, var(--muted) 65%, transparent); }
+.skeleton-faint {
+  background-color: color-mix(in oklab, var(--muted) 45%, transparent);
+}
+.skeleton-soft {
+  background-color: color-mix(in oklab, var(--muted) 65%, transparent);
+}
 .skeleton::after {
   content: "";
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--background) 60%, transparent), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--background) 60%, transparent),
+    transparent
+  );
   animation: skeleton-sweep 1.7s ease-in-out infinite;
 }
 @keyframes skeleton-sweep {
-  to { transform: translateX(100%); }
+  to {
+    transform: translateX(100%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .skeleton::after { display: none; }
+  .skeleton::after {
+    display: none;
+  }
 }
 
 @keyframes letterfall {

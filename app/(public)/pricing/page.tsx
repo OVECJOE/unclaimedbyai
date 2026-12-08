@@ -124,7 +124,7 @@ const COSTS = [
   {
     action: "Idea Court hearing",
     credits: "Free",
-    note: "Who already builds your idea, before you spend anything",
+    note: "Who already builds your idea, with their websites, before you spend anything",
   },
   {
     action: "Re-check a name",
@@ -144,7 +144,7 @@ const COSTS = [
   {
     action: "Idea Court trial",
     credits: String(CREDIT_COSTS.trial),
-    note: `Cross-examination, jury and verdict. Pro includes ${PRO_TRIALS} a month`,
+    note: `Live cross-examination, your files and recordings as evidence, a jury and a verdict. Pro includes ${PRO_TRIALS} a month`,
   },
   {
     action: "Visiting judge at your trial",
