@@ -455,13 +455,14 @@ export default function PostForm({ post }: { post: Post | null }) {
               >
                 Preview
               </Link>
-              <button
+              <Button
                 type="button"
+                variant="link"
+                className="h-auto p-0"
                 onClick={() => setSide(true)}
-                className="underline underline-offset-4"
               >
                 Preview beside
-              </button>
+              </Button>
               {status === "published" ? (
                 <Link
                   href={`/blog/${liveSlug}`}
@@ -752,13 +753,9 @@ export default function PostForm({ post }: { post: Post | null }) {
               Shows the last save. It reloads each time you save
               {status === "draft" ? ", and drafts save themselves" : ""}.
             </span>
-            <button
-              type="button"
-              onClick={() => setSide(false)}
-              className="font-semibold text-primary underline underline-offset-4"
-            >
+            <Button type="button" variant="link" onClick={() => setSide(false)}>
               Close
-            </button>
+            </Button>
           </div>
           <iframe
             key={savedAt?.getTime() ?? 0}

@@ -8,6 +8,8 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons"
 import type { PostSummary } from "@/lib/blog/types"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import PostRow from "./post-row"
 
@@ -74,7 +76,7 @@ export default function BlogExplorer({
             icon={Search01Icon}
             className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground"
           />
-          <input
+          <Input
             ref={input}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -84,20 +86,22 @@ export default function BlogExplorer({
             type="search"
             placeholder="Search every post"
             autoComplete="off"
-            className="h-12 w-full border bg-background pr-24 pl-12 text-base outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
+            className="h-12 pr-24 pl-12 text-base"
           />
           {query ? (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-xs"
               aria-label="Clear the search"
               onClick={() => {
                 setQuery("")
                 input.current?.focus()
               }}
-              className="absolute top-1/2 right-3 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground"
+              className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground"
             >
               <HugeiconsIcon icon={Cancel01Icon} className="size-5" />
-            </button>
+            </Button>
           ) : (
             <kbd className="absolute top-1/2 right-4 hidden -translate-y-1/2 border px-1.5 py-0.5 font-mono text-[0.625rem] text-muted-foreground sm:block">
               Press /
@@ -156,16 +160,16 @@ export default function BlogExplorer({
               <p className="text-muted-foreground">
                 Try a shorter word, or clear the filters to see everything.
               </p>
-              <button
+              <Button
                 type="button"
-                className="text-sm font-semibold text-primary underline underline-offset-4"
+                variant="link"
                 onClick={() => {
                   setQuery("")
                   setTopic(null)
                 }}
               >
                 Show all posts
-              </button>
+              </Button>
             </div>
           )}
         </section>
@@ -186,18 +190,18 @@ function Chip({
   children: React.ReactNode
 }) {
   return (
-    <button
+    <Button
       type="button"
+      size="xs"
+      variant={active ? "default" : "outline"}
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-8 items-center border px-3 text-[0.6875rem] font-semibold tracking-widest uppercase transition-colors",
-        active
-          ? "border-primary bg-primary text-primary-foreground"
-          : "border-primary/30 text-primary hover:bg-primary/10"
+        "text-[0.6875rem] tracking-widest uppercase",
+        active ? "" : "border-primary/30 text-primary"
       )}
     >
       {children}
-    </button>
+    </Button>
   )
 }

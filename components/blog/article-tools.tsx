@@ -6,6 +6,7 @@
 // page; nothing is added to the words themselves.
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
+import { Button } from "@/components/ui/button"
 
 type Pick = { text: string; x: number; y: number }
 
@@ -89,9 +90,11 @@ export default function ArticleTools({
       }}
       className="z-[70] flex divide-x border bg-foreground text-background"
     >
-      <button
+      <Button
         type="button"
-        className="px-3 py-2 text-xs font-semibold tracking-wide uppercase hover:bg-primary"
+        variant="ghost"
+        size="sm"
+        className="rounded-none text-xs tracking-wide text-background uppercase hover:bg-primary hover:text-primary-foreground"
         onClick={() => {
           void navigator.clipboard
             .writeText(`${quote} ${title}, ${url}`)
@@ -100,10 +103,12 @@ export default function ArticleTools({
         }}
       >
         Copy quote
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
-        className="px-3 py-2 text-xs font-semibold tracking-wide uppercase hover:bg-primary"
+        variant="ghost"
+        size="sm"
+        className="rounded-none text-xs tracking-wide text-background uppercase hover:bg-primary hover:text-primary-foreground"
         onClick={() => {
           window.open(
             `https://twitter.com/intent/tweet?text=${encodeURIComponent(quote)}&url=${encodeURIComponent(url)}`,
@@ -114,7 +119,7 @@ export default function ArticleTools({
         }}
       >
         Post on X
-      </button>
+      </Button>
     </div>
   )
 }

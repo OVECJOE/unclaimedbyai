@@ -9,6 +9,15 @@ import { useState, useTransition } from "react"
 import { toast } from "sonner"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
 import {
   Dialog,
   DialogClose,
@@ -94,40 +103,41 @@ export default function PostsTable({ posts }: { posts: AdminPostRow[] }) {
         </div>
       ) : null}
 
-      <div className="w-full overflow-x-auto border">
-        <table className="w-full text-sm">
-          <thead className="bg-muted/50 text-left text-xs tracking-widest text-muted-foreground uppercase">
-            <tr>
-              <th className="w-10 p-3">
-                <input
-                  type="checkbox"
+      <div className="border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-10">
+                <Checkbox
                   aria-label="Choose every post on this page"
                   checked={all}
-                  onChange={() => setChosen(all ? [] : posts.map((p) => p.id))}
+                  onCheckedChange={() =>
+                    setChosen(all ? [] : posts.map((p) => p.id))
+                  }
                 />
-              </th>
-              <th className="p-3 font-semibold">Title</th>
-              <th className="p-3 font-semibold">Status</th>
-              <th className="p-3 text-right font-semibold">Boosts</th>
-              <th className="p-3 text-right font-semibold">Comments</th>
-              <th className="p-3 font-semibold">Updated</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y">
+              </TableHead>
+              <TableHead>Title</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Boosts</TableHead>
+              <TableHead className="text-right">Comments</TableHead>
+              <TableHead>Updated</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {posts.map((post) => (
-              <tr
+              <TableRow
                 key={post.id}
+                data-state={chosen.includes(post.id) ? "selected" : undefined}
                 className={chosen.includes(post.id) ? "bg-primary/5" : ""}
               >
-                <td className="p-3">
-                  <input
-                    type="checkbox"
+                <TableCell>
+                  <Checkbox
                     aria-label={`Choose ${post.title || "Untitled"}`}
                     checked={chosen.includes(post.id)}
-                    onChange={() => toggle(post.id)}
+                    onCheckedChange={() => toggle(post.id)}
                   />
-                </td>
-                <td className="max-w-md p-3">
+                </TableCell>
+                <TableCell className="max-w-md">
                   <Link
                     href={`/admin/blog/${post.id}`}
                     className="font-medium underline-offset-4 hover:underline"
@@ -138,8 +148,8 @@ export default function PostsTable({ posts }: { posts: AdminPostRow[] }) {
                     {post.authorName}
                     {post.tags.length ? `, ${post.tags.join(", ")}` : ""}
                   </p>
-                </td>
-                <td className="p-3">
+                </TableCell>
+                <TableCell>
                   <Badge
                     variant={
                       post.status === "published" ? "default" : "secondary"
@@ -147,16 +157,20 @@ export default function PostsTable({ posts }: { posts: AdminPostRow[] }) {
                   >
                     {post.status}
                   </Badge>
-                </td>
-                <td className="p-3 text-right tabular-nums">{post.boosts}</td>
-                <td className="p-3 text-right tabular-nums">{post.comments}</td>
-                <td className="p-3 whitespace-nowrap text-muted-foreground">
+                </TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {post.boosts}
+                </TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {post.comments}
+                </TableCell>
+                <TableCell className="whitespace-nowrap text-muted-foreground">
                   {formatDateTime(post.updatedAt)}
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
 
       <Dialog open={confirming} onOpenChange={setConfirming}>

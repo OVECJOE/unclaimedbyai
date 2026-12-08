@@ -19,6 +19,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import {
   SearchResultCard,
   type SearchResultCardProps,
@@ -275,14 +276,13 @@ export default function HistoryBrowser({
                     />
                   ) : (
                     <div className="relative">
-                      <input
-                        type="checkbox"
+                      <Checkbox
                         checked={chosen.includes(entry.key)}
-                        onChange={(event) =>
-                          toggle(entry.key, event.target.checked)
+                        onCheckedChange={(value) =>
+                          toggle(entry.key, value === true)
                         }
                         aria-label={`Choose the case "${entry.item.brief}"`}
-                        className="absolute top-5 left-2 z-10 size-4 accent-primary"
+                        className="absolute top-5 left-2 z-10"
                       />
                       <CaseRow item={entry.item} isNew={isNew} />
                     </div>

@@ -5,6 +5,14 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Input } from "@/components/ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+} from "@/components/ui/select"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 const TABS = [
   { value: "all", label: "All" },
@@ -48,24 +56,15 @@ export default function PostsFilters() {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div role="tablist" aria-label="Status" className="flex border">
-        {TABS.map((tab) => (
-          <button
-            key={tab.value}
-            type="button"
-            role="tab"
-            aria-selected={status === tab.value}
-            onClick={() => go({ status: tab.value })}
-            className={`px-3 py-2 text-xs font-semibold tracking-widest uppercase ${
-              status === tab.value
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-primary"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <Tabs value={status} onValueChange={(value) => go({ status: value })}>
+        <TabsList>
+          {TABS.map((tab) => (
+            <TabsTrigger key={tab.value} value={tab.value}>
+              {tab.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
       <Input
         type="search"
         value={q}
@@ -74,18 +73,20 @@ export default function PostsFilters() {
         aria-label="Search posts"
         className="max-w-xs"
       />
-      <select
-        value={sort}
-        onChange={(event) => go({ sort: event.target.value })}
-        aria-label="Sort posts"
-        className="h-9 border bg-background px-2 text-sm"
-      >
-        {SORTS.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <Select value={sort} onValueChange={(value) => go({ sort: value })}>
+        <SelectTrigger aria-label="Sort posts" className="w-48">
+          <span>{SORTS.find((o) => o.value === sort)?.label ?? "Sort"}</span>
+        </SelectTrigger>
+        <SelectContent position="popper">
+          <SelectGroup>
+            {SORTS.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
     </div>
   )
 }

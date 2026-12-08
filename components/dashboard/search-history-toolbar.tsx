@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useTransition } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Search01Icon } from "@hugeicons/core-free-icons"
 import { Input } from "@/components/ui/input"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import SearchHistoryFilters from "@/components/dashboard/search-history-filters"
 
 export default function SearchHistoryToolbar() {
@@ -82,27 +83,18 @@ export default function SearchHistoryToolbar() {
           <p className="text-xs text-muted-foreground">
             Filters as you type. Press / to jump here.
           </p>
-          <div role="group" aria-label="Show" className="flex border">
-            {[
-              { value: "", label: "Everything" },
-              { value: "names", label: "Names" },
-              { value: "ideas", label: "Ideas on trial" },
-            ].map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                aria-pressed={type === option.value}
-                onClick={() => go({ type: option.value })}
-                className={`px-3 py-1.5 text-xs font-semibold tracking-widest uppercase ${
-                  type === option.value
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-primary"
-                }`}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
+          <Tabs
+            value={type || "all"}
+            onValueChange={(value) =>
+              go({ type: value === "all" ? "" : value })
+            }
+          >
+            <TabsList>
+              <TabsTrigger value="all">Everything</TabsTrigger>
+              <TabsTrigger value="names">Names</TabsTrigger>
+              <TabsTrigger value="ideas">Ideas on trial</TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
       </div>
       <SearchHistoryFilters show="mobile" />

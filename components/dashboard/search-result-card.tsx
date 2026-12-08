@@ -19,6 +19,7 @@ import {
   AvatarFallback,
 } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import {
   Dialog,
@@ -136,12 +137,11 @@ export function SearchResultCard({
   return (
     <div className={`group relative ${picker?.selected ? "bg-primary/5" : ""}`}>
       {picker ? (
-        <input
-          type="checkbox"
+        <Checkbox
           checked={picker.selected}
-          onChange={(event) => picker.onSelect(event.target.checked)}
+          onCheckedChange={(value) => picker.onSelect(value === true)}
           aria-label={`Choose the search "${query}"`}
-          className="absolute top-5 left-2 z-10 size-4 accent-primary"
+          className="absolute top-5 left-2 z-10"
         />
       ) : null}
       <Link
