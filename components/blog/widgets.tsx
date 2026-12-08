@@ -2,6 +2,7 @@ import Link from "next/link"
 import type { ComponentPropsWithoutRef, ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import CodeBlock from "./code-block"
 import CompanyCard from "./company-card"
 
 const toneClass = {
@@ -85,4 +86,5 @@ export const mdxComponents = {
   Figure,
   CompanyCard,
   a: Anchor,
+  pre: CodeBlock,
 }

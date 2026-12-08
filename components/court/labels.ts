@@ -12,6 +12,19 @@ export const ROLES: Record<string, string> = {
   jury: "Jury",
 }
 
+/** Each voice in the record has its own colour, in both themes, so a long
+ *  record can be read by who is speaking before a word of it. */
+export const ROLE_TONE: Record<string, string> = {
+  bailiff: "text-slate-600 dark:text-slate-300",
+  stenographer: "text-amber-700 dark:text-amber-300",
+  grand_jury: "text-teal-700 dark:text-teal-300",
+  judge: "text-rose-700 dark:text-rose-300",
+  prosecutor: "text-orange-700 dark:text-orange-300",
+  defendant: "text-primary",
+  jury: "text-emerald-700 dark:text-emerald-300",
+  clerk: "text-sky-700 dark:text-sky-300",
+}
+
 export const EXHIBITS: Record<string, string> = {
   competitors: "Who already builds it",
   ai_knowledge: "What AI already knows",

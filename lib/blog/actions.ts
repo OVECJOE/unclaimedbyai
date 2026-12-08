@@ -18,6 +18,8 @@ import {
   getEditorByEmail,
   hashToken,
   moderateComment,
+  removePosts,
+  setPostsStatus,
   storeLoginToken,
   updateEditorSocials,
   updatePost,
@@ -439,4 +441,33 @@ export async function boostSignal(
         inserted: false,
         message: "You already boosted this one.",
       }
+}
+
+export type BulkResult =
+  { ok: true; changed: number } | { ok: false; message: string }
+
+/** Publish, unpublish or delete several posts from the admin's table. */
+export async function bulkPosts(
+  ids: number[],
+  action: "publish" | "unpublish" | "delete"
+): Promise<BulkResult> {
+  await requireEditor()
+  const clean = [...new Set(ids)].filter((id) => Number.isInteger(id) && id > 0)
+  if (clean.length === 0 || clean.length > 100) {
+    return { ok: false, message: "Choose between 1 and 100 posts." }
+  }
+  try {
+    const slugs =
+      action === "delete"
+        ? await removePosts(clean)
+        : await setPostsStatus(
+            clean,
+            action === "publish" ? "published" : "draft"
+          )
+    revalidateBlog(slugs)
+    return { ok: true, changed: slugs.length }
+  } catch (error) {
+    console.error("Bulk post action failed", error)
+    return { ok: false, message: "That did not go through. Try again." }
+  }
 }

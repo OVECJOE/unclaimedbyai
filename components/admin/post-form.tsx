@@ -137,6 +137,21 @@ export default function PostForm({ post }: { post: Post | null }) {
     return () => window.removeEventListener("beforeunload", warn)
   }, [dirty])
 
+  // A draft that already exists saves itself a few seconds after you stop
+  // typing. Published posts never do: a live page changes only when asked.
+  const autosave = useRef(save)
+  useEffect(() => {
+    autosave.current = save
+  })
+  useEffect(() => {
+    if (!dirty || !id || status !== "draft" || pending) return
+    const timer = window.setTimeout(() => autosave.current("draft", true), 8000)
+    return () => window.clearTimeout(timer)
+  }, [dirty, id, status, pending, title, body, excerpt, tags, slug, faqs])
+
+  const words = body.trim() ? body.trim().split(/\s+/).length : 0
+  const minutes = Math.max(1, Math.round(words / 220))
+
   function edit<T>(setter: (value: T) => void) {
     return (value: T) => {
       setter(value)
@@ -179,7 +194,7 @@ export default function PostForm({ post }: { post: Post | null }) {
     setDirty(true)
   }
 
-  function save(nextStatus: PostStatus) {
+  function save(nextStatus: PostStatus, quiet = false) {
     startTransition(async () => {
       const result = await savePost({
         id,
@@ -203,6 +218,8 @@ export default function PostForm({ post }: { post: Post | null }) {
       })
 
       if (!result.ok) {
+        // A background save that cannot go through waits for the writer.
+        if (quiet) return
         setIssues(result.issues)
         toast.error(
           result.issues.length === 1
@@ -282,6 +299,19 @@ export default function PostForm({ post }: { post: Post | null }) {
             }}
             uploadImage={uploadImage}
           />
+          <p className="text-xs text-muted-foreground" aria-live="polite">
+            {words.toLocaleString()} {words === 1 ? "word" : "words"}, about{" "}
+            {minutes} min read.{" "}
+            {pending
+              ? "Saving…"
+              : dirty
+                ? id && status === "draft"
+                  ? "Unsaved changes, saving shortly."
+                  : "Unsaved changes."
+                : savedAt
+                  ? `Saved at ${savedAt.toLocaleTimeString()}.`
+                  : ""}
+          </p>
 
           <section className="space-y-4">
             <div className="space-y-1">
@@ -611,6 +641,24 @@ export default function PostForm({ post }: { post: Post | null }) {
             <AccordionItem value="seo">
               <AccordionTrigger>Search and sharing</AccordionTrigger>
               <AccordionContent className="space-y-4">
+                <div className="space-y-1 border p-3">
+                  <p className="truncate text-xs text-muted-foreground">
+                    unclaimedbyai.com / blog / {slugify(slug) || "your-post"}
+                  </p>
+                  <p className="line-clamp-2 text-base text-primary">
+                    {seoTitle.trim() || title || "Post title"}
+                  </p>
+                  <p className="line-clamp-3 text-xs text-muted-foreground">
+                    {seoDescription.trim() ||
+                      excerpt ||
+                      "The search description appears here."}
+                  </p>
+                  <p className="pt-1 text-[0.6875rem] text-muted-foreground">
+                    How it may look in search. Titles run to about 60 characters
+                    ({(seoTitle.trim() || title).length}) and descriptions to
+                    about 155 ({(seoDescription.trim() || excerpt).length}).
+                  </p>
+                </div>
                 <div className="space-y-2">
                   <Label htmlFor="seo-title">Search title</Label>
                   <Input

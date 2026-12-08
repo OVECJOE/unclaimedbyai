@@ -30,15 +30,39 @@ const SEGMENT: Record<string, string> = {
   dismissed: "bg-primary",
 }
 
-function Actions({ brief, nextCase }: { brief: string; nextCase: string }) {
+function Actions({
+  brief,
+  nextCase,
+  blocked = false,
+}: {
+  brief: string
+  nextCase: string
+  /** The court found the idea guilty: naming it now would be naming a
+   *  charge that stands. */
+  blocked?: boolean
+}) {
   return (
-    <div className="flex flex-wrap gap-3">
-      <Button size="lg" asChild>
-        <Link href={handoff(brief)}>Now give it a name</Link>
-      </Button>
-      <Button variant="outline" size="lg" asChild>
-        <Link href={nextCase}>Put another idea on trial</Link>
-      </Button>
+    <div className="space-y-3">
+      <div className="flex flex-wrap gap-3">
+        {blocked ? (
+          <Button size="lg" disabled aria-describedby="name-blocked">
+            Now give it a name
+          </Button>
+        ) : (
+          <Button size="lg" asChild>
+            <Link href={handoff(brief)}>Now give it a name</Link>
+          </Button>
+        )}
+        <Button variant={blocked ? "default" : "outline"} size="lg" asChild>
+          <Link href={nextCase}>Put another idea on trial</Link>
+        </Button>
+      </div>
+      {blocked ? (
+        <p id="name-blocked" className="text-sm text-muted-foreground">
+          The court found the charges stand. Work through what to do next, then
+          put the sharper idea on trial. Naming comes after an idea survives.
+        </p>
+      ) : null}
     </div>
   )
 }
@@ -143,7 +167,11 @@ export function VerdictCard({
           <Link href="/dashboard/court/new">Put your own idea on trial</Link>
         </Button>
       ) : (
-        <Actions brief={brief} nextCase={nextCase} />
+        <Actions
+          brief={brief}
+          nextCase={nextCase}
+          blocked={verdict.overall === "guilty"}
+        />
       )}
     </div>
   )

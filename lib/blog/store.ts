@@ -5,7 +5,9 @@ import { getSql } from "./db"
 import { tagToSlug } from "./tags"
 import type {
   AdminCommentRow,
+  AdminPostFilter,
   AdminPostRow,
+  AdminStats,
   AuthorSocial,
   BlogComment,
   BlogFaq,
@@ -253,31 +255,31 @@ export type TagSummary = { tag: string; slug: string; count: number }
  * first; counts are summed before sorting so the blog index can show
  * the busiest topics first.
  */
-export const listPublishedTags = cache(async function listPublishedTags(): Promise<
-  TagSummary[]
-> {
-  if (!configured()) return []
+export const listPublishedTags = cache(
+  async function listPublishedTags(): Promise<TagSummary[]> {
+    if (!configured()) return []
 
-  const sql = getSql()
-  const rows = (await sql`
+    const sql = getSql()
+    const rows = (await sql`
     select unnest(tags) as tag, count(*)::int as count
     from blog_posts where status = 'published'
     group by 1
   `) as { tag: string; count: number }[]
 
-  const bySlug = new Map<string, TagSummary>()
-  for (const row of rows) {
-    const slug = tagToSlug(row.tag)
-    if (!slug) continue
-    const existing = bySlug.get(slug)
-    if (existing) existing.count += row.count
-    else bySlug.set(slug, { tag: row.tag, slug, count: row.count })
-  }
+    const bySlug = new Map<string, TagSummary>()
+    for (const row of rows) {
+      const slug = tagToSlug(row.tag)
+      if (!slug) continue
+      const existing = bySlug.get(slug)
+      if (existing) existing.count += row.count
+      else bySlug.set(slug, { tag: row.tag, slug, count: row.count })
+    }
 
-  return [...bySlug.values()].sort(
-    (a, b) => b.count - a.count || a.tag.localeCompare(b.tag)
-  )
-})
+    return [...bySlug.values()].sort(
+      (a, b) => b.count - a.count || a.tag.localeCompare(b.tag)
+    )
+  }
+)
 
 /**
  * All published posts carrying a tag, newest first. Returns null for a
@@ -356,50 +358,6 @@ export const getPublishedPost = cache(async function getPublishedPost(
 export async function getPostById(id: number): Promise<Post | null> {
   const rows = await queryPosts(`${POST_SELECT} where p.id = $1`, [id])
   return rows[0] ? toPost(rows[0]) : null
-}
-
-export async function listAllPosts(
-  page = 1,
-  pageSize = 20
-): Promise<Paged<AdminPostRow>> {
-  const safePage = Number.isFinite(page) ? Math.max(1, Math.floor(page)) : 1
-  const safePageSize = Number.isFinite(pageSize)
-    ? Math.min(Math.max(1, Math.floor(pageSize)), 100)
-    : 20
-  const sql = getSql()
-  const [rows, counts] = await Promise.all([
-    sql`
-      select p.id::int as id, p.slug, p.title, p.status, p.updated_at,
-        e.name as author_name
-      from blog_posts p join blog_editors e on e.id = p.author_id
-      order by p.updated_at desc, p.id desc
-      limit ${safePageSize} offset ${(safePage - 1) * safePageSize}
-    ` as unknown as Promise<
-      {
-        id: number
-        slug: string
-        title: string
-        status: PostStatus
-        updated_at: Date | string
-        author_name: string
-      }[]
-    >,
-    sql`select count(*)::int as total from blog_posts` as unknown as Promise<
-      { total: number }[]
-    >,
-  ])
-
-  return {
-    items: rows.map((row) => ({
-      id: row.id,
-      slug: row.slug,
-      title: row.title,
-      status: row.status,
-      updatedAt: iso(row.updated_at),
-      authorName: row.author_name,
-    })),
-    total: counts[0]?.total ?? 0,
-  }
 }
 
 export async function createPost(
@@ -863,4 +821,152 @@ export async function boostRateCount(
       and created_at > now() - make_interval(secs => ${windowMs / 1000})
   `) as { total: number }[]
   return rows[0]?.total ?? 0
+}
+
+const ADMIN_SORTS: Record<AdminPostFilter["sort"], string> = {
+  updated: "p.updated_at desc, p.id desc",
+  published: "p.published_at desc nulls last, p.id desc",
+  title: "lower(p.title) asc, p.id asc",
+  boosts: "boosts desc, p.updated_at desc",
+}
+
+type AdminPostSqlRow = {
+  id: number
+  slug: string
+  title: string
+  status: PostStatus
+  updated_at: Date | string
+  published_at: Date | string | null
+  tags: string[] | null
+  author_name: string
+  boosts: number
+  comments: number
+}
+
+/** The admin's posts table: filtered by status and a search over title,
+ *  slug and tags, sorted, one page at a time, with boosts and comments
+ *  counted in the same query. */
+export async function listAdminPosts(
+  filter: AdminPostFilter,
+  page: number,
+  pageSize: number
+): Promise<Paged<AdminPostRow>> {
+  if (!configured()) return { items: [], total: 0 }
+  const params: unknown[] = []
+  const where: string[] = []
+  if (filter.status !== "all") {
+    params.push(filter.status)
+    where.push(`p.status = $${params.length}`)
+  }
+  const needle = filter.q.trim().slice(0, 80)
+  if (needle) {
+    params.push(`%${needle.replace(/[\\%_]/g, "\\$&")}%`)
+    const at = `$${params.length}`
+    where.push(
+      `(p.title ilike ${at} or p.slug ilike ${at} or array_to_string(p.tags, ' ') ilike ${at})`
+    )
+  }
+  const clause = where.length ? `where ${where.join(" and ")}` : ""
+  const size = Math.min(Math.max(1, Math.floor(pageSize)), 100)
+  const offset = (Math.max(1, Math.floor(page)) - 1) * size
+  const sql = getSql()
+  const [rows, counts] = await Promise.all([
+    sql.query(
+      `select p.id::int as id, p.slug, p.title, p.status, p.updated_at,
+         p.published_at, p.tags, e.name as author_name,
+         (select count(*)::int from blog_signals s
+            where s.post_id = p.id and s.comment_id is null) as boosts,
+         (select count(*)::int from blog_comments c
+            where c.post_id = p.id and c.status = 'approved') as comments
+       from blog_posts p join blog_editors e on e.id = p.author_id
+       ${clause}
+       order by ${ADMIN_SORTS[filter.sort] ?? ADMIN_SORTS.updated}
+       limit ${size} offset ${offset}`,
+      params
+    ) as unknown as Promise<AdminPostSqlRow[]>,
+    sql.query(
+      `select count(*)::int as total from blog_posts p ${clause}`,
+      params
+    ) as unknown as Promise<{ total: number }[]>,
+  ])
+  return {
+    items: rows.map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      title: row.title,
+      status: row.status,
+      updatedAt: iso(row.updated_at),
+      publishedAt: row.published_at ? iso(row.published_at) : null,
+      authorName: row.author_name,
+      tags: row.tags ?? [],
+      boosts: row.boosts,
+      comments: row.comments,
+    })),
+    total: counts[0]?.total ?? 0,
+  }
+}
+
+export async function adminStats(): Promise<AdminStats> {
+  if (!configured()) {
+    return {
+      posts: 0,
+      published: 0,
+      drafts: 0,
+      pendingComments: 0,
+      comments: 0,
+      boosts: 0,
+    }
+  }
+  const sql = getSql()
+  const rows = (await sql`
+    select
+      (select count(*)::int from blog_posts) as posts,
+      (select count(*)::int from blog_posts where status = 'published') as published,
+      (select count(*)::int from blog_posts where status = 'draft') as drafts,
+      (select count(*)::int from blog_comments where status = 'pending') as pending,
+      (select count(*)::int from blog_comments where status = 'approved') as comments,
+      (select count(*)::int from blog_signals where comment_id is null) as boosts
+  `) as {
+    posts: number
+    published: number
+    drafts: number
+    pending: number
+    comments: number
+    boosts: number
+  }[]
+  const row = rows[0]
+  return {
+    posts: row?.posts ?? 0,
+    published: row?.published ?? 0,
+    drafts: row?.drafts ?? 0,
+    pendingComments: row?.pending ?? 0,
+    comments: row?.comments ?? 0,
+    boosts: row?.boosts ?? 0,
+  }
+}
+
+/** Publish or unpublish several posts at once. A post published for the
+ *  first time gets its date; one published before keeps it. */
+export async function setPostsStatus(
+  ids: number[],
+  status: PostStatus
+): Promise<string[]> {
+  if (!configured() || ids.length === 0) return []
+  const rows = (await getSql().query(
+    `update blog_posts set status = $1,
+       published_at = case when $1 = 'published'
+         then coalesce(published_at, now()) else published_at end
+     where id = any($2::bigint[]) returning slug`,
+    [status, ids]
+  )) as unknown as { slug: string }[]
+  return rows.map((row) => row.slug)
+}
+
+export async function removePosts(ids: number[]): Promise<string[]> {
+  if (!configured() || ids.length === 0) return []
+  const rows = (await getSql().query(
+    `delete from blog_posts where id = any($1::bigint[]) returning slug`,
+    [ids]
+  )) as unknown as { slug: string }[]
+  return rows.map((row) => row.slug)
 }

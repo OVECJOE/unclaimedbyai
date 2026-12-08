@@ -57,7 +57,26 @@ export type AdminPostRow = {
   title: string
   status: PostStatus
   updatedAt: string
+  publishedAt: string | null
   authorName: string
+  tags: string[]
+  boosts: number
+  comments: number
+}
+
+export type AdminPostFilter = {
+  status: PostStatus | "all"
+  q: string
+  sort: "updated" | "published" | "title" | "boosts"
+}
+
+export type AdminStats = {
+  posts: number
+  published: number
+  drafts: number
+  pendingComments: number
+  comments: number
+  boosts: number
 }
 
 export type PostRedirect = { redirectTo: string }

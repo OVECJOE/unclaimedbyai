@@ -47,10 +47,13 @@ function Cover({
   post,
   sizes,
   priority = false,
+  small = false,
 }: {
   post: PostSummary
   sizes: string
   priority?: boolean
+  /** A thumbnail: the title stand-in is set small enough to fit. */
+  small?: boolean
 }) {
   const hasCover = post.coverImageUrl && isSafeCoverUrl(post.coverImageUrl)
   return (
@@ -72,7 +75,10 @@ function Cover({
         ) : (
           <p
             aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center p-6 text-center font-heading text-3xl text-muted-foreground/70"
+            className={cn(
+              "absolute inset-0 flex items-center justify-center text-center font-heading text-muted-foreground/70",
+              small ? "p-1.5 text-[0.6875rem] leading-tight" : "p-6 text-3xl"
+            )}
           >
             {post.title}
           </p>
@@ -156,6 +162,57 @@ export default function BlogCard({
               <DateLabel value={post.publishedAt} />
             </p>
           ) : null}
+        </div>
+      </Link>
+    </li>
+  )
+}
+
+/** The front page's big story: cover on top, a large serif title under it. */
+export function FeatureCard({ post }: { post: PostSummary }) {
+  return (
+    <li className="list-none">
+      <Link href={`/blog/${post.slug}`} className="group block space-y-5">
+        <Cover post={post} priority sizes="(max-width: 1024px) 100vw, 780px" />
+        <div className="space-y-3">
+          <PostMeta post={post} />
+          <h2 className="font-heading text-4xl leading-[1.05] text-balance decoration-primary/60 underline-offset-4 group-hover:underline md:text-5xl">
+            {post.title}
+          </h2>
+          {post.excerpt ? (
+            <p className="line-clamp-3 text-pretty text-muted-foreground md:text-lg">
+              {post.excerpt}
+            </p>
+          ) : null}
+          <p className="text-sm text-muted-foreground">
+            {post.author.name}
+            {post.publishedAt ? (
+              <>
+                {", "}
+                <DateLabel value={post.publishedAt} dateStyle="long" />
+              </>
+            ) : null}
+          </p>
+        </div>
+      </Link>
+    </li>
+  )
+}
+
+/** A second-string story beside the feature: small cover, short title. */
+export function CompactCard({ post }: { post: PostSummary }) {
+  return (
+    <li className="list-none border-t first:border-t-0 lg:first:border-t">
+      <Link
+        href={`/blog/${post.slug}`}
+        className="group grid grid-cols-[7rem_minmax(0,1fr)] gap-4 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[6.5rem_minmax(0,1fr)] xl:grid-cols-[8rem_minmax(0,1fr)]"
+      >
+        <Cover post={post} sizes="144px" small />
+        <div className="min-w-0 space-y-1.5">
+          <PostMeta post={post} />
+          <h3 className="font-heading text-xl leading-tight text-balance decoration-primary/60 underline-offset-4 group-hover:underline xl:text-2xl">
+            {post.title}
+          </h3>
         </div>
       </Link>
     </li>

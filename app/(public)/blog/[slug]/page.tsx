@@ -6,7 +6,7 @@ import PostBoost from "@/components/blog/post-boost"
 import BoostStateProvider from "@/components/blog/boost-state"
 import CommentSection from "@/components/blog/comment-section"
 import PrompterCta from "@/components/public/prompter-cta"
-import BlogCard from "@/components/blog/blog-card"
+import { CompactCard, FeatureCard } from "@/components/blog/blog-card"
 import {
   getPublishedPost,
   listPublishedSlugs,
@@ -163,11 +163,18 @@ export default async function BlogPostPage({ params }: PageProps) {
             <h2 id="keep-reading" className="font-heading text-3xl">
               Keep reading
             </h2>
-            <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((entry) => (
-                <BlogCard key={entry.id} post={entry} headingLevel="h3" />
-              ))}
-            </ul>
+            <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
+              <ul>
+                <FeatureCard post={related[0]} />
+              </ul>
+              {related.length > 1 ? (
+                <ul className="lg:border-l lg:pl-10">
+                  {related.slice(1).map((entry) => (
+                    <CompactCard key={entry.id} post={entry} />
+                  ))}
+                </ul>
+              ) : null}
+            </div>
           </div>
         </section>
       ) : null}

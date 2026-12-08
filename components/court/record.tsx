@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
 import type { CourtCase, CourtExhibit } from "@/lib/court"
-import { EXHIBITS, ROLES } from "./labels"
+import { EXHIBITS, ROLE_TONE, ROLES } from "./labels"
 import RivalList, { rivalsOf } from "./rivals"
 
 const EYEBROW =
@@ -182,15 +182,13 @@ export function Record({
       {shown.map((event, index) => (
         <li
           key={events.length - shown.length + index}
-          className={`grid gap-1 p-3 sm:grid-cols-[7rem_1fr] sm:gap-4 ${
+          className={`space-y-1.5 p-3 ${
             event.role === "defendant" ? "bg-primary/5" : ""
           }`}
         >
           <p
             className={`text-[0.6875rem] font-semibold tracking-widest uppercase ${
-              event.role === "defendant"
-                ? "text-primary"
-                : "text-muted-foreground"
+              ROLE_TONE[event.role] ?? "text-muted-foreground"
             }`}
           >
             {ROLES[event.role] ?? event.role}

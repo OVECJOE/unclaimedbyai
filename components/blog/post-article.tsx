@@ -16,11 +16,14 @@ import { extractHeadings } from "@/lib/blog/headings"
 import { MdxContent } from "@/lib/blog/mdx"
 import { isSafeCoverUrl } from "@/lib/blog/cover-image"
 import { tagToSlug } from "@/lib/blog/tags"
+import { SITE_URL } from "@/lib/site"
 import type { Post } from "@/lib/blog/types"
 import { cn } from "@/lib/utils"
 import { coverTransitionName } from "./blog-card"
 import DateLabel from "./date-label"
+import ArticleTools from "./article-tools"
 import ReadingProgress from "./reading-progress"
+import ShareBar from "./share-bar"
 import WebsiteFavicon from "./website-favicon"
 
 /**
@@ -32,6 +35,7 @@ import WebsiteFavicon from "./website-favicon"
  * tables step out past the text on wide screens so they have room.
  */
 export default function PostArticle({ post }: { post: Post }) {
+  const url = `${SITE_URL}/blog/${post.slug}`
   // Two or more headings is the threshold for a rail worth reading;
   // a short post with a lone section is better without one.
   const headings = extractHeadings(post.bodyMdx)
@@ -40,7 +44,8 @@ export default function PostArticle({ post }: { post: Post }) {
 
   return (
     <article>
-      <ReadingProgress targetId="post-body" />
+      <ReadingProgress targetId="post-body" minutes={post.readingMinutes} />
+      <ArticleTools bodyId="post-body" url={url} title={post.title} />
 
       <header className="px-4 pt-10 pb-10 md:pt-16 md:pb-12">
         <div className="mx-auto max-w-3xl space-y-6 sm:text-center">
@@ -79,6 +84,7 @@ export default function PostArticle({ post }: { post: Post }) {
             </p>
           ) : null}
           <Byline post={post} />
+          <ShareBar url={url} title={post.title} />
         </div>
       </header>
 
