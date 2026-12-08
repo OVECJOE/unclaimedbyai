@@ -134,6 +134,14 @@ export default function Courtroom({
   const dismissed =
     dismissedAtHearing || (!!verdict && verdict.overall === "dismissed")
   const id = courtCase.id
+  // A short reply card stays on screen while the long record scrolls beside
+  // it. Tall cards (the charges, the jury form) scroll with the page instead.
+  const pinned =
+    !readOnly &&
+    !finished &&
+    (courtCase.state === "adjourned"
+      ? !!openOrder
+      : courtCase.state === "trial" && !!courtCase.question)
 
   function move() {
     if (verdict) {
@@ -309,7 +317,11 @@ export default function Courtroom({
           <div className="lg:col-start-2 lg:row-start-1">
             <Brief text={courtCase.brief} />
           </div>
-          <div className="space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <div
+            className={`space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 ${
+              pinned ? "lg:sticky lg:top-6" : ""
+            }`}
+          >
             {step !== null && !finished ? <CourtProgress step={step} /> : null}
 
             {move()}

@@ -2,7 +2,7 @@
 
 // What was said in court, and what the clerk found: both open on a tap, so
 // the page leads with the answer and keeps the detail one tap away.
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
 import type { CourtCase, CourtExhibit } from "@/lib/court"
@@ -142,6 +142,7 @@ export function Record({
 }) {
   const [open, setOpen] = useState(false)
   const [all, setAll] = useState(false)
+  const scroller = useRef<HTMLDivElement>(null)
   // The question being asked sits in "your move", so the record stops short of it.
   const events =
     !finished &&
@@ -149,6 +150,12 @@ export function Record({
     courtCase.events.at(-1)?.text === courtCase.question
       ? courtCase.events.slice(0, -1)
       : courtCase.events
+  const total = events.length
+  // The newest line is the one that matters: keep it in view as it arrives.
+  useEffect(() => {
+    const box = scroller.current
+    if (box) box.scrollTop = box.scrollHeight
+  }, [total, all, open])
   if (events.length === 0) return null
   const live = !finished
   const shown = live && !all ? events.slice(-4) : events
@@ -201,7 +208,12 @@ export function Record({
     return (
       <section className="space-y-3 border bg-card p-4 sm:p-5">
         <h2 className="font-heading text-xl">What has been said</h2>
-        {list}
+        <div
+          ref={scroller}
+          className="-mx-2 px-2 lg:max-h-[calc(100vh-18rem)] lg:overflow-y-auto"
+        >
+          {list}
+        </div>
       </section>
     )
   }
@@ -212,7 +224,9 @@ export function Record({
       open={open}
       onToggle={() => setOpen(!open)}
     >
-      {list}
+      <div ref={scroller} className="max-h-[70vh] overflow-y-auto">
+        {list}
+      </div>
     </Section>
   )
 }
