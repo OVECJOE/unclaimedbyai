@@ -27,10 +27,12 @@ export default function PrompterCta({
   defaultValue = "",
   defaultMode = "name",
   onModeChange,
+  onCourtChange,
 }: {
   defaultValue?: string
   defaultMode?: PrompterMode
   onModeChange?: (mode: PrompterMode) => void
+  onCourtChange?: (court: boolean) => void
 }) {
   const [pending, setPending] = useState(false)
   const [lastMode, setLastMode] = useState<PrompterMode>("name")
@@ -82,7 +84,16 @@ export default function PrompterCta({
     return user
   }
 
-  async function onSubmit(value: string, mode: PrompterMode) {
+  async function onSubmit(value: string, mode: PrompterMode, court: boolean) {
+    if (court) {
+      // The court lives behind the dashboard: signed in, the clerk waits
+      // with the brief in hand; anyone else passes the auth page first
+      // and comes back to it.
+      const back = `/dashboard/court/new?brief=${encodeURIComponent(value)}`
+      const user = await resolveUser()
+      router.push(user ? back : `/auth?next=${encodeURIComponent(back)}`)
+      return
+    }
     setPending(true)
     setLastMode(mode)
     try {
@@ -173,12 +184,13 @@ export default function PrompterCta({
     <div className="space-y-3">
       <Prompter
         key={prefill ? "prefilled" : "prompter"}
-        onSubmit={(value, mode) => void onSubmit(value, mode)}
+        onSubmit={(value, mode, court) => void onSubmit(value, mode, court)}
         pending={pending}
         defaultValue={prefill ? prefill.brief : defaultValue}
         // Pages open ready for a check unless they say otherwise. A deep
         // link's explicit mode still wins.
         defaultMode={prefill?.mode ?? defaultMode}
+        onCourtChange={onCourtChange}
         onModeChange={onModeChange}
       />
       {pending ? (

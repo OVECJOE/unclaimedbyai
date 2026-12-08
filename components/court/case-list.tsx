@@ -29,7 +29,12 @@ export default function CaseList({
                 ? one.verdict === "dismissed"
                   ? "case dismissed"
                   : one.verdict
-                : (STATES[one.state] ?? one.state)}
+                : (STATES[one.state] ?? one.state)} ·{" "}
+              {new Date(one.created_at).toLocaleDateString(undefined, {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
             </span>
           </Link>
         </li>

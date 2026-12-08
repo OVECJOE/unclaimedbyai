@@ -11,10 +11,16 @@ import { ApiError } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import { openCourt, theBench, type Judge } from "@/lib/court"
 
-export default function OpenCourt() {
+export default function OpenCourt({
+  initialBrief = "",
+  initialJudge = "house",
+}: {
+  initialBrief?: string
+  initialJudge?: string
+}) {
   const router = useRouter()
-  const [brief, setBrief] = useState("")
-  const [judge, setJudge] = useState("house")
+  const [brief, setBrief] = useState(initialBrief)
+  const [judge, setJudge] = useState(initialJudge)
   const [bench, setBench] = useState<Judge[]>([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)

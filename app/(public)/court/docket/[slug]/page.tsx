@@ -15,10 +15,13 @@ export const metadata: Metadata = {
 
 export default async function PublicCasePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>
+  searchParams: Promise<{ view?: string }>
 }) {
   const { slug } = await params
+  const { view } = await searchParams
   let courtCase: CourtCase
   try {
     courtCase = await apiServer<CourtCase>(`/courts/docket/${encodeURIComponent(slug)}`)
@@ -26,5 +29,11 @@ export default async function PublicCasePage({
     if (error instanceof ApiError && error.status === 404) notFound()
     throw error
   }
-  return <Courtroom initial={courtCase} />
+  return (
+    <Courtroom
+      initial={courtCase}
+      basePath={`/court/docket/${slug}`}
+      view={view}
+    />
+  )
 }

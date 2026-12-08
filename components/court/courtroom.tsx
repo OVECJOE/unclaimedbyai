@@ -500,12 +500,96 @@ function JuryForm({
   )
 }
 
+const VIEWS = [
+  { value: "record", label: "The record" },
+  { value: "exhibits", label: "The exhibits" },
+  { value: "jury", label: "The jury" },
+  { value: "verdict", label: "The verdict" },
+]
+
+/** The part in the address, or the part the case has reached. */
+function viewOf(courtCase: CourtCase, asked: string | undefined): string {
+  if (asked && VIEWS.some((one) => one.value === asked)) return asked
+  if (courtCase.state === "closed") return "verdict"
+  if (courtCase.phase === "deliberation") return "jury"
+  return "record"
+}
+
+function JuryBox({
+  courtCase,
+  busy,
+  basePath,
+  onSit,
+  onDeliberate,
+}: {
+  courtCase: CourtCase
+  busy: string | null
+  basePath: string
+  onSit: (juror: { name: string; statement: string; votes: Record<string, string> }) => void
+  onDeliberate: () => void
+}) {
+  const verdict = courtCase.ruling?.verdict
+  if (courtCase.deliberating) {
+    return (
+      <div className="flex items-center gap-3 border bg-card p-5">
+        <span className="size-2.5 animate-pulse rounded-full bg-primary" />
+        <p>The jury is out. The judge waits for the split.</p>
+      </div>
+    )
+  }
+  if (verdict) {
+    return (
+      <div className="border bg-card p-5">
+        <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+          The jury&apos;s split
+        </p>
+        <ul className="mt-3 space-y-2">
+          {verdict.counts.map((count) => (
+            <li key={count.count} className="flex items-baseline justify-between gap-3">
+              <span className="text-muted-foreground">
+                Count {count.count} · {COUNT_TITLES[count.count] ?? "The charge"}
+              </span>
+              <span className="text-sm">{splitLine(verdict.split, count.count)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          The judge has pronounced. Read it in{" "}
+          <Link href={`${basePath}?view=verdict`} className="underline underline-offset-4">
+            the verdict
+          </Link>
+          .
+        </p>
+      </div>
+    )
+  }
+  return (
+    <>
+      <JuryForm busy={busy} onSit={onSit} />
+      <div className="border-2 border-primary bg-card p-5 sm:p-6">
+        <p className="font-heading text-xl">The jury has heard the record.</p>
+        <p className="mt-2 text-muted-foreground">
+          Send them out. When they return, the judge weighs their split and
+          pronounces.
+        </p>
+        <Button size="lg" className="mt-4" disabled={busy !== null} onClick={onDeliberate}>
+          {busy ?? "Send the jury out"}
+        </Button>
+      </div>
+    </>
+  )
+}
+
 export default function Courtroom({
   initial,
   nextCase = "/court/new",
+  basePath = "",
+  view: asked,
 }: {
   initial: CourtCase
   nextCase?: string
+  basePath?: string
+  view?: string
 }) {
   const [courtCase, setCourtCase] = useState(initial)
   const [busy, setBusy] = useState<string | null>(null)
@@ -549,6 +633,12 @@ export default function Courtroom({
   const hearing = courtCase.state === "hearing"
   const adjourned = courtCase.state === "adjourned"
   const inSession = !hearing && !adjourned && courtCase.phase !== "deliberation"
+  const view = viewOf(courtCase, asked)
+  const openOrder = (courtCase.orders ?? []).find((order) => order.state === "open")
+  const dismissed =
+    !!courtCase.ruling &&
+    (!courtCase.ruling.indict || courtCase.ruling.verdict?.overall === "dismissed")
+  const hrefFor = (part: string) => (basePath ? `${basePath}?view=${part}` : `?view=${part}`)
 
   return (
     <section className="px-4 py-10 md:py-14">
@@ -556,7 +646,9 @@ export default function Courtroom({
         <header className="space-y-3">
           <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
             Case No. {courtCase.id} · Idea Court · {courtCase.judge_name}
-            {courtCase.state !== "hearing" ? ` · ${PHASES[courtCase.phase] ?? courtCase.phase}` : ""}
+            {courtCase.state !== "hearing" && courtCase.phase !== "hearing"
+              ? ` · ${PHASES[courtCase.phase] ?? courtCase.phase}`
+              : ""}
           </p>
           <h1 className="font-heading text-4xl text-balance sm:text-5xl">
             The idea stands accused.
@@ -566,156 +658,139 @@ export default function Courtroom({
           </p>
         </header>
 
-        {hearing ? (
-          <div className="flex items-center gap-3 border bg-card p-5">
-            <span className="size-2.5 animate-pulse rounded-full bg-primary" />
-            <p>
-              Court is in session. The clerk is gathering evidence and the
-              grand jury is waiting on it.
-            </p>
-          </div>
-        ) : null}
-
-        {inSession && !busy ? (
-          <div className="flex items-center justify-between gap-3 border bg-card p-5">
-            <span className="flex items-center gap-3">
-              <span className="size-2.5 animate-pulse rounded-full bg-primary" />
-              <p>Court is in session.</p>
-            </span>
-            <Button
-              variant="outline"
-              onClick={() =>
-                act("Adjourning the court.", () => adjournCourt(courtCase.id))
-              }
+        <nav aria-label="Parts of the case" className="flex flex-wrap gap-2">
+          {VIEWS.map((one) => (
+            <Link
+              key={one.value}
+              href={hrefFor(one.value)}
+              aria-current={view === one.value ? "page" : undefined}
+              className={`border px-3 py-1.5 text-sm ${
+                view === one.value ? "border-primary bg-primary/5 font-semibold" : ""
+              }`}
             >
-              Adjourn the court
-            </Button>
-          </div>
-        ) : null}
+              {one.label}
+            </Link>
+          ))}
+        </nav>
 
-        {adjourned ? (
-          <div className="space-y-6">
-            {(courtCase.orders ?? []).find((order) => order.state === "open") ? (
-              <EvidenceBox
-                order={courtCase.orders.find((order) => order.state === "open")!}
-                busy={busy}
-                onServe={(text) =>
-                  act("Bringing the evidence in.", () =>
-                    serveEvidence(
-                      courtCase.id,
-                      courtCase.orders.find((order) => order.state === "open")!.id,
-                      text
-                    )
-                  )
-                }
-              />
-            ) : (
-              <div className="border bg-card p-5">
-                <p className="font-heading text-xl">Court adjourned.</p>
-                <p className="mt-2 text-muted-foreground">
-                  {courtCase.phase === "hearing"
-                    ? "The hearing did not finish. The record below says what happened; the court can take it up again."
-                    : "The case keeps its number and its place. Bring the court back when you are ready."}
+        {view === "record" ? (
+          <>
+            {hearing ? (
+              <div className="flex items-center gap-3 border bg-card p-5">
+                <span className="size-2.5 animate-pulse rounded-full bg-primary" />
+                <p>
+                  Court is in session. The clerk is gathering evidence and the
+                  grand jury is waiting on it.
                 </p>
+              </div>
+            ) : null}
+
+            {inSession && !busy ? (
+              <div className="flex items-center justify-between gap-3 border bg-card p-5">
+                <span className="flex items-center gap-3">
+                  <span className="size-2.5 animate-pulse rounded-full bg-primary" />
+                  <p>Court is in session.</p>
+                </span>
                 <Button
-                  size="lg"
-                  className="mt-4"
-                  disabled={busy !== null}
-                  onClick={() =>
-                    act("Calling the court back.", () => resumeCourt(courtCase.id))
-                  }
+                  variant="outline"
+                  onClick={() => act("Adjourning the court.", () => adjournCourt(courtCase.id))}
                 >
-                  {busy ?? "Bring the court back into session"}
+                  Adjourn the court
                 </Button>
               </div>
-            )}
-          </div>
-        ) : null}
+            ) : null}
 
-        <Record courtCase={courtCase} />
-
-        {courtCase.question && courtCase.state === "trial" ? (
-          <AnswerBox
-            question={courtCase.question}
-            busy={busy}
-            onAnswer={(text) =>
-              act("The court is considering your answer.", () =>
-                answerCase(courtCase.id, text)
+            {adjourned ? (
+              openOrder ? (
+                <EvidenceBox
+                  order={openOrder}
+                  busy={busy}
+                  onServe={(text) =>
+                    act("Bringing the evidence in.", () => serveEvidence(courtCase.id, openOrder.id, text))
+                  }
+                />
+              ) : (
+                <div className="border bg-card p-5">
+                  <p className="font-heading text-xl">Court adjourned.</p>
+                  <p className="mt-2 text-muted-foreground">
+                    {courtCase.phase === "hearing"
+                      ? "The hearing did not finish. The record below says what happened; the court can take it up again."
+                      : "The case keeps its number and its place. Bring the court back when you are ready."}
+                  </p>
+                  <Button
+                    size="lg"
+                    className="mt-4"
+                    disabled={busy !== null}
+                    onClick={() => act("Calling the court back.", () => resumeCourt(courtCase.id))}
+                  >
+                    {busy ?? "Bring the court back into session"}
+                  </Button>
+                </div>
               )
-            }
-          />
+            ) : null}
+
+            <Record courtCase={courtCase} />
+
+            {courtCase.question && courtCase.state === "trial" ? (
+              <AnswerBox
+                question={courtCase.question}
+                busy={busy}
+                onAnswer={(text) =>
+                  act("The court is considering your answer.", () => answerCase(courtCase.id, text))
+                }
+              />
+            ) : null}
+          </>
         ) : null}
 
-        {courtCase.phase === "deliberation" && !courtCase.ruling?.verdict ? (
-          courtCase.deliberating ? (
-            <div className="flex items-center gap-3 border bg-card p-5">
-              <span className="size-2.5 animate-pulse rounded-full bg-primary" />
-              <p>The jury is out. The judge waits for the split.</p>
+        {view === "exhibits" ? (
+          courtCase.exhibits.length > 0 ? (
+            <div className="space-y-6">
+              {courtCase.exhibits.map((exhibit, index) => (
+                <Exhibit
+                  key={`${exhibit.kind}-${index}`}
+                  exhibit={exhibit}
+                  letter={String.fromCharCode(65 + index)}
+                />
+              ))}
             </div>
           ) : (
-            <div className="space-y-6">
-              <JuryForm
-                busy={busy}
-                onSit={(juror) =>
-                  act("Taking your seat.", () => sitAsJuror(courtCase.id, juror))
-                }
-              />
-              <div className="border-2 border-primary bg-card p-5 sm:p-6">
-                <p className="font-heading text-xl">The jury has heard the record.</p>
-                <p className="mt-2 text-muted-foreground">
-                  Send them out. When they return, the judge weighs their split
-                  and pronounces.
-                </p>
-                <Button
-                  size="lg"
-                  className="mt-4"
-                  disabled={busy !== null}
-                  onClick={() =>
-                    act("The jury retires.", () => askForVerdict(courtCase.id))
-                  }
-                >
-                  {busy ?? "Send the jury out"}
-                </Button>
-              </div>
+            <div className="border bg-card p-5">
+              <p>The clerk has filed no exhibits yet.</p>
             </div>
           )
         ) : null}
 
-        {courtCase.exhibits.length > 0 ? (
-          <div className="space-y-6">
-            <h2 className="font-heading text-2xl">The exhibits</h2>
-            {courtCase.exhibits.map((exhibit, index) => (
-              <Exhibit
-                key={`${exhibit.kind}-${index}`}
-                exhibit={exhibit}
-                letter={String.fromCharCode(65 + index)}
-              />
-            ))}
-          </div>
+        {view === "jury" ? (
+          <JuryBox
+            courtCase={courtCase}
+            busy={busy}
+            basePath={basePath}
+            onSit={(juror) => act("Taking your seat.", () => sitAsJuror(courtCase.id, juror))}
+            onDeliberate={() => act("The jury retires.", () => askForVerdict(courtCase.id))}
+          />
         ) : null}
 
-        {courtCase.ruling?.verdict ? (
-          <Verdict verdict={courtCase.ruling.verdict} brief={courtCase.brief} nextCase={nextCase} />
-        ) : (
-          <Ruling
-            courtCase={courtCase}
-            nextCase={nextCase}
-            busy={busy}
-            onStart={() =>
-              act("Calling the court to order.", () => bringToOrder(courtCase.id))
-            }
-          />
-        )}
-
-        {courtCase.ruling &&
-        (!courtCase.ruling.indict || courtCase.ruling.verdict?.overall === "dismissed") ? (
-          <PublishRow
-            courtCase={courtCase}
-            busy={busy}
-            onPublish={() =>
-              act("Publishing the case.", () => publishCase(courtCase.id))
-            }
-          />
+        {view === "verdict" ? (
+          <>
+            {courtCase.ruling?.verdict ? (
+              <Verdict verdict={courtCase.ruling.verdict} brief={courtCase.brief} nextCase={nextCase} />
+            ) : (
+              <Ruling
+                courtCase={courtCase}
+                nextCase={nextCase}
+                busy={busy}
+                onStart={() => act("Calling the court to order.", () => bringToOrder(courtCase.id))}
+              />
+            )}
+            {dismissed ? (
+              <PublishRow
+                courtCase={courtCase}
+                busy={busy}
+                onPublish={() => act("Publishing the case.", () => publishCase(courtCase.id))}
+              />
+            ) : null}
+          </>
         ) : null}
       </div>
     </section>

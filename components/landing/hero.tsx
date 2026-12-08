@@ -22,6 +22,12 @@ const COPY: Record<
   },
 }
 
+const COURT_COPY = {
+  question: "Got an idea?",
+  answer: "Put it on trial.",
+  body: "The court asks the market and the chatbots who has already built it, then a prosecutor drills you on the record until a judge pronounces. The hearing is free.",
+}
+
 /**
  * The landing hero: the promise and the box, over a field of letters
  * that hides real names and answers the cursor (see LetterField). The
@@ -34,7 +40,8 @@ export default function Hero({
   names: string[]
 }) {
   const [mode, setMode] = useState<PrompterMode>("idea")
-  const copy = COPY[mode]
+  const [court, setCourt] = useState(false)
+  const copy = court ? COURT_COPY : COPY[mode]
 
   return (
     <section className="relative isolate overflow-hidden border-b">
@@ -66,7 +73,7 @@ export default function Hero({
 
         <div className="mt-10 space-y-5">
           <div data-field-avoid className="mx-auto max-w-prose">
-            <PrompterCta defaultMode="idea" onModeChange={setMode} />
+            <PrompterCta defaultMode="idea" onModeChange={setMode} onCourtChange={setCourt} />
           </div>
           <div data-field-avoid className="mx-auto w-fit max-w-2xl">
             <ExampleChips />

@@ -61,6 +61,28 @@ export type CaseBrief = {
   created_at: string
 }
 
+export type CaseList = {
+  cases: CaseBrief[]
+  total: number
+}
+
+export type CourtStats = {
+  month: string
+  opened: number
+  dismissed: number
+  indicted: number
+  verdicts: Record<string, number>
+  trials: number
+  visiting_trials: number
+  spent_credits: number
+  visiting_cost: number
+  standing: Record<string, number>
+  published: number
+  trials_used: number
+  max_trials: number
+  trials_left: number
+}
+
 export type Judge = {
   key: string
   name: string
@@ -169,6 +191,15 @@ export function serveEvidence(id: string, orderId: number, text: string) {
   )
 }
 
-export function myCourts() {
-  return apiRequest<CaseBrief[]>("/courts")
+export function myCourts(state = "", page = 1) {
+  const params = new URLSearchParams()
+  if (state) params.set("state", state)
+  if (page > 1) params.set("page", String(page))
+  const query = params.toString()
+  return apiRequest<CaseList>(`/courts${query ? `?${query}` : ""}`)
+}
+
+export function courtStats(month = "") {
+  const query = month ? `?month=${encodeURIComponent(month)}` : ""
+  return apiRequest<CourtStats>(`/courts/stats${query}`)
 }

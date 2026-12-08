@@ -13,10 +13,13 @@ export const metadata: Metadata = {
 
 export default async function DashboardCasePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ view?: string }>
 }) {
   const { id } = await params
+  const { view } = await searchParams
   let courtCase: CourtCase
   try {
     courtCase = await apiServer<CourtCase>(`/courts/${encodeURIComponent(id)}`)
@@ -25,5 +28,12 @@ export default async function DashboardCasePage({
     if (error instanceof ApiError && error.status === 401) redirect("/auth")
     throw error
   }
-  return <Courtroom initial={courtCase} nextCase="/dashboard/court" />
+  return (
+    <Courtroom
+      initial={courtCase}
+      nextCase="/dashboard/court"
+      basePath={`/dashboard/court/${id}`}
+      view={view}
+    />
+  )
 }

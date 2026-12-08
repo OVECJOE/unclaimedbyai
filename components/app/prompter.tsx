@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Textarea } from "@/components/ui/textarea"
+import { Switch } from "@/components/ui/switch"
 import { Button } from "@/components/ui/button"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpIcon } from "@hugeicons/core-free-icons"
@@ -35,6 +36,9 @@ export type PrompterFillDetail = { value: string; mode: PrompterMode }
 export function fillPrompter(detail: PrompterFillDetail) {
   window.dispatchEvent(new CustomEvent(PROMPTER_FILL_EVENT, { detail }))
 }
+
+const COURT_HINT =
+  "Put the idea itself on trial: the court asks the market who has already built it, then a prosecutor drills you on the record until a judge pronounces."
 
 const MODES: { value: PrompterMode; label: string; hint: string }[] = [
   {
@@ -89,8 +93,9 @@ export default function Prompter({
   defaultMode = "idea",
   autoFocus = false,
   onModeChange,
+  onCourtChange,
 }: {
-  onSubmit?: (value: string, mode: PrompterMode) => void
+  onSubmit?: (value: string, mode: PrompterMode, court: boolean) => void
   pending?: boolean
   defaultValue?: string
   /** Which tab opens first, set by the extension through the URL. */
@@ -98,9 +103,14 @@ export default function Prompter({
   autoFocus?: boolean
   /** Lets the surrounding copy follow the selected mode. */
   onModeChange?: (mode: PrompterMode) => void
+  /** Lets the surrounding copy follow the court switch. */
+  onCourtChange?: (court: boolean) => void
 }) {
   const [value, setValue] = useState(defaultValue)
   const [mode, setMode] = useState<PrompterMode>(defaultMode)
+  // The court switch belongs to the idea mode alone: turning it on asks
+  // the court about the brief instead of the naming studios.
+  const [court, setCourt] = useState(false)
   const ghostText = useTypewriter(
     EXAMPLES,
     mode !== "name" && value.length === 0
@@ -144,14 +154,23 @@ export default function Prompter({
     // The launch chord is seeded by the brief itself: every idea
     // sounds like the idea it was born from, and never twice the same.
     playSound("launch", `${mode}:${value.trim()}`)
-    track("prompter_submit", mode)
-    onSubmit?.(value.trim(), mode)
+    track("prompter_submit", court ? "court" : mode)
+    onSubmit?.(value.trim(), mode, court)
   }
 
   function switchMode(next: PrompterMode) {
     if (next === mode) return
     setMode(next)
     setValue("")
+    if (court) {
+      setCourt(false)
+      onCourtChange?.(false)
+    }
+  }
+
+  function switchCourt(next: boolean) {
+    setCourt(next)
+    onCourtChange?.(next)
   }
 
   return (
@@ -182,9 +201,17 @@ export default function Prompter({
               onClick={() => switchMode(option.value)}
             />
           ))}
+          {mode === "idea" ? (
+            <label className="ml-auto flex cursor-pointer items-center gap-2 text-sm">
+              <span>Put it on trial</span>
+              <Switch checked={court} onCheckedChange={switchCourt} />
+            </label>
+          ) : null}
         </div>
         <p className="mb-2 text-start text-xs text-muted-foreground">
-          {MODES.find((option) => option.value === mode)?.hint}
+          {court
+            ? COURT_HINT
+            : MODES.find((option) => option.value === mode)?.hint}
         </p>
         <Textarea
           id="prompt"
@@ -244,13 +271,17 @@ export default function Prompter({
             data-sound="none"
             className="gap-2"
           >
-            {mode === "name"
+            {court
               ? pending
-                ? "Checking…"
-                : "Check this name"
-              : pending
-                ? "Starting…"
-                : "Generate names"}
+                ? "Opening the court…"
+                : "Put it on trial"
+              : mode === "name"
+                ? pending
+                  ? "Checking…"
+                  : "Check this name"
+                : pending
+                  ? "Starting…"
+                  : "Generate names"}
             <HugeiconsIcon icon={ArrowUpIcon} className="size-4" />
           </Button>
         </div>
