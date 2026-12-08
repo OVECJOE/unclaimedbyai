@@ -40,7 +40,10 @@ export default function RivalList({
   const shown = limit ? rivals.slice(0, limit) : rivals
   return (
     <ul
-      className={cn("grid gap-px border bg-border", wide && "sm:grid-cols-2")}
+      className={cn(
+        "grid grid-cols-[minmax(0,1fr)] gap-px border bg-border",
+        wide && "sm:grid-cols-[repeat(2,minmax(0,1fr))]"
+      )}
     >
       {shown.map((rival) => (
         <li key={rival.name} className="flex gap-3 bg-card p-3">
