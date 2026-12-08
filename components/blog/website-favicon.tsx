@@ -13,23 +13,30 @@ function faviconSrc(url: string): string | null {
   }
 }
 
-export default function WebsiteFavicon({ url }: { url: string }) {
+export default function WebsiteFavicon({
+  url,
+  size = 20,
+}: {
+  url: string
+  size?: number
+}) {
   const src = faviconSrc(url)
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
 
   if (!src || failedUrl === url) {
-    return <HugeiconsIcon icon={Globe02Icon} size="1.25rem" />
+    return <HugeiconsIcon icon={Globe02Icon} size={size} />
   }
 
   return (
     <Image
       src={src}
       alt=""
-      width={20}
-      height={20}
+      width={size}
+      height={size}
       unoptimized
       onError={() => setFailedUrl(url)}
-      className="size-5 object-contain"
+      style={{ width: size, height: size }}
+      className="object-contain"
     />
   )
 }

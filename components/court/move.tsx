@@ -6,8 +6,9 @@ import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import type { CourtCase } from "@/lib/court"
+import type { CourtCase, Speaking } from "@/lib/court"
 import { COUNT_TITLES, VERDICT_WORDS } from "./labels"
+import RivalList, { rivalsOf } from "./rivals"
 
 const EYEBROW =
   "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
@@ -32,6 +33,8 @@ export function ReplyCard({
   busy,
   onSend,
   onAdjourn,
+  extra,
+  allowEmpty = false,
 }: {
   eyebrow: string
   question: string
@@ -41,6 +44,10 @@ export function ReplyCard({
   busy: string | null
   onSend: (text: string) => Promise<boolean>
   onAdjourn?: () => void
+  /** Room under the box, for files. */
+  extra?: React.ReactNode
+  /** Files alone are enough to send. */
+  allowEmpty?: boolean
 }) {
   const [text, setText] = useState("")
   const box = useRef<HTMLTextAreaElement>(null)
@@ -53,7 +60,7 @@ export function ReplyCard({
   }, [question])
 
   async function send() {
-    if (busy !== null || text.trim().length === 0) return
+    if (busy !== null || (text.trim().length === 0 && !allowEmpty)) return
     if (await onSend(text)) setText("")
   }
 
@@ -91,6 +98,7 @@ export function ReplyCard({
           {text.length} of 2000. Ctrl or Cmd + Enter sends.
         </p>
       </div>
+      {extra}
       {busy ? (
         <div className="space-y-2" role="status">
           <Working />
@@ -98,7 +106,11 @@ export function ReplyCard({
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-3">
-          <Button type="submit" size="lg" disabled={text.trim().length === 0}>
+          <Button
+            type="submit"
+            size="lg"
+            disabled={text.trim().length === 0 && !allowEmpty}
+          >
             {submit}
           </Button>
           {onAdjourn ? (
@@ -109,6 +121,66 @@ export function ReplyCard({
         </div>
       )}
     </form>
+  )
+}
+
+/** The court heard the answer and is replying: the prosecutor is shown
+ *  mid-sentence, a few words at a time, as the reply is written. */
+export function ListeningCard({
+  speaking,
+  working,
+}: {
+  speaking: Speaking | null
+  working: string
+}) {
+  const react = speaking?.react ?? ""
+  const question = speaking?.question ?? ""
+  const clerk = speaking?.role === "clerk"
+  const started = react.length > 0 || question.length > 0
+  return (
+    <div
+      className="space-y-4 border-2 border-primary bg-card p-5 sm:p-6"
+      role="status"
+      aria-live="polite"
+    >
+      <p className={EYEBROW}>{clerk ? "The clerk" : "The court heard you"}</p>
+      {started ? (
+        <div className="space-y-3">
+          {react ? (
+            <p
+              className={
+                question
+                  ? "text-muted-foreground italic"
+                  : "font-heading text-2xl leading-snug text-balance sm:text-3xl"
+              }
+            >
+              {react}
+              {!question ? <Caret /> : null}
+            </p>
+          ) : null}
+          {question ? (
+            <p className="font-heading text-2xl leading-snug text-balance sm:text-3xl">
+              {question}
+              <Caret />
+            </p>
+          ) : null}
+        </div>
+      ) : (
+        <div className="space-y-2">
+          <Working />
+          <p className="font-heading text-2xl leading-snug">{working}</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Caret() {
+  return (
+    <span
+      aria-hidden
+      className="ml-1 inline-block h-[1em] w-0.5 translate-y-0.5 animate-pulse bg-primary"
+    />
   )
 }
 
@@ -170,6 +242,9 @@ export function StartTrialCard({
 }) {
   const ruling = courtCase.ruling
   if (!ruling) return null
+  const rivals = rivalsOf(
+    courtCase.exhibits.find((one) => one.kind === "competitors")?.payload ?? {}
+  )
   return (
     <div className="space-y-5 border-2 border-primary bg-card p-5 sm:p-6">
       <p className={EYEBROW}>The hearing is over</p>
@@ -178,6 +253,17 @@ export function StartTrialCard({
       </h2>
       {ruling.note ? (
         <p className="text-muted-foreground">{ruling.note}</p>
+      ) : null}
+      {rivals.length > 0 ? (
+        <div className="space-y-2">
+          <p className={EYEBROW}>Who you would be up against</p>
+          <RivalList rivals={rivals} limit={4} wide />
+          {rivals.length > 4 ? (
+            <p className="text-xs text-muted-foreground">
+              {rivals.length - 4} more are listed under what the clerk found.
+            </p>
+          ) : null}
+        </div>
       ) : null}
       <ol className="divide-y border">
         {ruling.counts.map((count) => (

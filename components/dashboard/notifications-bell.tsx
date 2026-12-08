@@ -9,7 +9,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { getNotifications, type NotificationItem } from "@/lib/api"
+import { API_ORIGIN, getNotifications, type NotificationItem } from "@/lib/api"
+import { useEventStream } from "@/lib/use-event-stream"
 import { playSound } from "@/lib/sound/engine"
 import { cn } from "@/lib/utils"
 
@@ -79,9 +80,8 @@ export default function NotificationsBell({
    *  already played for, so the chord sounds once per arrival. */
   const floorRef = useRef<number | null>(null)
 
-  const refresh = useCallback(async () => {
-    try {
-      const fresh = await getNotifications(seenRef.current)
+  const merge = useCallback((fresh: NotificationItem[]) => {
+    {
       if (!fresh.length) return
       if (floorRef.current !== null && fresh[0].id > floorRef.current) {
         playSound("reveal", `notifications:${fresh[0].id}`)
@@ -95,26 +95,48 @@ export default function NotificationsBell({
         ]
         return merged.sort((a, b) => b.id - a.id).slice(0, 30)
       })
-    } catch {
-      // A quiet inbox beats a loud error; the next tick tries again.
     }
   }, [])
+
+  const refresh = useCallback(async () => {
+    try {
+      merge(await getNotifications(seenRef.current))
+    } catch {
+      // A quiet inbox beats a loud error; the next ask tries again.
+    }
+  }, [merge])
+
+  // Events arrive over one open connection the moment the watch sweep
+  // records them. The timer below only runs if that connection cannot be held.
+  const [from, setFrom] = useState<number | null>(null)
+  const status = useEventStream(
+    from === null
+      ? null
+      : `${API_ORIGIN}/api/v1/notifications/stream?after_id=${from}`,
+    { notifications: (data) => merge(data as NotificationItem[]) },
+    true
+  )
 
   useEffect(() => {
     seenRef.current = readSeen()
     setSeen(seenRef.current)
     setLoaded(true)
+    setFrom(seenRef.current)
     void refresh()
-    const timer = setInterval(() => void refresh(), POLL_MS)
     const onVisible = () => {
       if (document.visibilityState === "visible") void refresh()
     }
     document.addEventListener("visibilitychange", onVisible)
     return () => {
-      clearInterval(timer)
       document.removeEventListener("visibilitychange", onVisible)
     }
   }, [refresh])
+
+  useEffect(() => {
+    if (status !== "down") return
+    const timer = setInterval(() => void refresh(), POLL_MS)
+    return () => clearInterval(timer)
+  }, [status, refresh])
 
   const unseen = loaded ? items.filter((item) => item.id > seen).length : 0
 

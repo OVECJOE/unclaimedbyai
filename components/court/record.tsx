@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
 import type { CourtCase, CourtExhibit } from "@/lib/court"
 import { EXHIBITS, ROLES } from "./labels"
+import RivalList, { rivalsOf } from "./rivals"
 
 const EYEBROW =
   "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
@@ -70,7 +71,12 @@ function Exhibit({
       </p>
       {exhibit.kind === "competitors" ? (
         <>
-          <ul className="flex flex-wrap gap-2">
+          {rivalsOf(payload).length > 0 ? (
+            <RivalList rivals={rivalsOf(payload)} />
+          ) : null}
+          <ul
+            className={`flex flex-wrap gap-2 ${rivalsOf(payload).length > 0 ? "hidden" : ""}`}
+          >
             {names(payload.names).map((name) => (
               <li key={name} className="border px-2.5 py-1 text-sm">
                 {name}

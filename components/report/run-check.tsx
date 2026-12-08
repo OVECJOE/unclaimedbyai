@@ -8,6 +8,7 @@ import { AvailabilityList } from "@/components/dashboard/availability-list"
 import ShortageDialog from "@/components/dashboard/shortage-dialog"
 import { SocialAvailabilityList } from "@/components/dashboard/social-icons"
 import {
+  API_ORIGIN,
   ApiError,
   getSearchResults,
   listChecks,
@@ -16,6 +17,7 @@ import {
 } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import { liveStepLabel } from "@/lib/step-label"
+import { useEventStream } from "@/lib/use-event-stream"
 import { cn } from "@/lib/utils"
 
 const EVERY_MS = 3000
@@ -64,8 +66,39 @@ export default function RunCheck({
     router.refresh()
   }, [router, reportHref])
 
+  // The answer arrives over the search's own live stream: a first check
+  // when the name shows up in the results, a fresh one when its attempt
+  // number goes up. Asking on a timer is only the net under it, for a
+  // stream that cannot be held or one that closed before the answer.
+  const status = useEventStream(
+    running
+      ? `${API_ORIGIN}/api/v1/searches/${searchId}/stream?q=${encodeURIComponent(name)}`
+      : null,
+    {
+      message: (data) => {
+        const frame = data as {
+          items?: { id: number; attempt?: number }[]
+          pending?: { id: number; job?: Job }[]
+        }
+        const item = frame.items?.find((one) => one.id === nameId)
+        if (first && item) return finish()
+        if (!first && item && (item.attempt ?? 0) > latestAttempt) {
+          toast.success("Fresh results are in.")
+          return finish()
+        }
+        const next = frame.pending?.find((one) => one.id === nameId)?.job
+        if (next) setJob(next)
+        if (next?.status === "failed" || next?.status === "canceled") {
+          setRunning(false)
+          setProblem("The check didn't finish. Try it again.")
+        }
+      },
+    }
+  )
+  const asking = running && (status === "down" || status === "ended")
+
   useEffect(() => {
-    if (!running) return
+    if (!asking) return
     let stopped = false
     let timer = 0
     const began = Date.now()
@@ -108,7 +141,7 @@ export default function RunCheck({
       stopped = true
       window.clearTimeout(timer)
     }
-  }, [running, first, searchId, name, nameId, latestAttempt, finish])
+  }, [asking, first, searchId, name, nameId, latestAttempt, finish])
 
   async function start() {
     setStarting(true)

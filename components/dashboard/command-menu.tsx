@@ -86,7 +86,7 @@ export function CommandMenuButton({ className }: { className?: string }) {
       )}
     >
       <HugeiconsIcon icon={Search01Icon} className="size-4 shrink-0" />
-      <span className="flex-1">Search or jump to…</span>
+      <span className="flex-1 truncate">Search…</span>
       <kbd className="hidden border px-1.5 py-0.5 font-mono text-[0.625rem] lg:block">
         Ctrl K
       </kbd>

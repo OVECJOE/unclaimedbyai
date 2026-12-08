@@ -6,11 +6,13 @@
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { toastApiError } from "@/lib/api-errors"
+import { useEventStream } from "@/lib/use-event-stream"
 import {
   adjournCourt,
   answerCase,
   askForVerdict,
   bringToOrder,
+  courtStreamUrl,
   getCourt,
   publishCase,
   resumeCourt,
@@ -18,10 +20,13 @@ import {
   sitAsJuror,
   unpublishCase,
   type CourtCase,
+  type Speaking,
 } from "@/lib/court"
 import { stepOf } from "./labels"
+import { EvidenceTray } from "./files"
 import {
   JuryCard,
+  ListeningCard,
   ReplyCard,
   ResumeCard,
   StartTrialCard,
@@ -97,8 +102,27 @@ export default function Courtroom({
   }
 
   const working = courtCase.state === "hearing" || courtCase.deliberating
+  const waiting = working || courtCase.thinking
+  const over = courtCase.state === "closed"
+  const live = !readOnly && !(over && !courtCase.thinking)
+
+  // The court talks to this page over one open connection: the case
+  // whenever it changes, and the prosecutor's reply as it is written.
+  const [speaking, setSpeaking] = useState<Speaking | null>(null)
+  const status = useEventStream(
+    live ? courtStreamUrl(courtCase.id) : null,
+    {
+      case: (data) => setCourtCase(data as CourtCase),
+      typing: (data) => setSpeaking(data as Speaking | null),
+    },
+    // The server rests a connection after ten minutes: open it again.
+    live
+  )
+
+  // Only when the stream cannot be held does the page ask on a timer.
+  const fallback = live && status === "down" && waiting
   useEffect(() => {
-    if (readOnly || !working) return
+    if (!fallback) return
     let cancelled = false
     const watch = async () => {
       setLost(false)
@@ -111,7 +135,12 @@ export default function Courtroom({
           const fresh = await getCourt(courtCase.id)
           if (cancelled) return
           setCourtCase(fresh)
-          if (fresh.state !== "hearing" && !fresh.deliberating) return
+          if (
+            fresh.state !== "hearing" &&
+            !fresh.deliberating &&
+            !fresh.thinking
+          )
+            return
         } catch {
           // A missed answer is not a verdict: keep watching.
         }
@@ -122,7 +151,7 @@ export default function Courtroom({
     return () => {
       cancelled = true
     }
-  }, [courtCase.id, working, readOnly])
+  }, [courtCase.id, fallback])
 
   const verdict = courtCase.ruling?.verdict
   const dismissedAtHearing = courtCase.state === "closed" && !verdict
@@ -197,6 +226,18 @@ export default function Courtroom({
         />
       )
     }
+    if (courtCase.thinking && !courtCase.question && !courtCase.stalled) {
+      return (
+        <ListeningCard
+          speaking={speaking}
+          working={
+            courtCase.phase === "charges" || courtCase.phase === "hearing"
+              ? "The prosecutor is preparing the first question."
+              : "The prosecutor is reading your answer."
+          }
+        />
+      )
+    }
     if (courtCase.state === "adjourned") {
       if (openOrder) {
         return (
@@ -207,6 +248,18 @@ export default function Courtroom({
             submit="Hand it to the court"
             busyText="The court is reading what you brought."
             busy={busy}
+            allowEmpty={(courtCase.files ?? []).some(
+              (file) =>
+                file.order_id === openOrder.id && file.state !== "failed"
+            )}
+            extra={
+              <EvidenceTray
+                courtCase={courtCase}
+                orderId={openOrder.id}
+                onCase={setCourtCase}
+                disabled={busy !== null}
+              />
+            }
             onSend={(text) =>
               act("Bringing the evidence in.", () =>
                 serveEvidence(id, openOrder.id, text)
@@ -272,6 +325,13 @@ export default function Courtroom({
           submit="Answer"
           busyText="The court is reading your answer."
           busy={busy}
+          extra={
+            <EvidenceTray
+              courtCase={courtCase}
+              onCase={setCourtCase}
+              disabled={busy !== null}
+            />
+          }
           onSend={(text) =>
             act("The court is considering your answer.", () =>
               answerCase(id, text)
@@ -345,7 +405,7 @@ export default function Courtroom({
           </div>
         </div>
 
-        {lost && !readOnly && working ? (
+        {lost && !readOnly && waiting ? (
           <Button variant="outline" onClick={() => window.location.reload()}>
             Refresh the case
           </Button>

@@ -1,4 +1,4 @@
-import { apiRequest } from "./api"
+import { API_ORIGIN, apiRequest } from "./api"
 
 /** One case at Idea Court, as the API reports it. */
 
@@ -100,6 +100,24 @@ export type DocketEntry = {
   published_at: string
 }
 
+/** A file the defendant brought, and what the court read in it. */
+export type CourtFile = {
+  id: number
+  name: string
+  kind: "document" | "audio"
+  size: number
+  state: "uploading" | "processing" | "ready" | "failed"
+  note: string | null
+  summary: string | null
+  order_id: number | null
+}
+
+/** Someone already selling what the idea describes. */
+export type Rival = { name: string; url: string; does: string }
+
+/** A speaker mid-turn, before it is on the record. */
+export type Speaking = { role: string; react: string; question: string }
+
 export type CourtCase = {
   id: string
   brief: string
@@ -109,6 +127,8 @@ export type CourtCase = {
   published: string | null
   question: string | null
   deliberating: boolean
+  /** The court heard the last answer and is preparing its reply. */
+  thinking: boolean
   /** The hearing or the jury has run far past its time and may be asked again. */
   stalled: boolean
   /** The count under examination, 1 to 3, and 4 for the defense. */
@@ -117,6 +137,12 @@ export type CourtCase = {
   orders: CourtOrder[]
   events: CourtEvent[]
   exhibits: CourtExhibit[]
+  files: CourtFile[]
+}
+
+/** The address of a case's live stream. */
+export function courtStreamUrl(id: string) {
+  return `${API_ORIGIN}/api/v1/courts/${encodeURIComponent(id)}/stream`
 }
 
 export function openCourt(brief: string, judge: string) {
@@ -218,6 +244,19 @@ export function resumeCourt(id: string) {
     {
       method: "POST",
     }
+  )
+}
+
+export function removeFile(id: string, fileId: number) {
+  return apiRequest<void>(
+    `/api/v1/courts/${encodeURIComponent(id)}/files/${fileId}`,
+    { method: "DELETE" }
+  )
+}
+
+export function fileLink(id: string, fileId: number) {
+  return apiRequest<{ url: string }>(
+    `/api/v1/courts/${encodeURIComponent(id)}/files/${fileId}/link`
   )
 }
 
