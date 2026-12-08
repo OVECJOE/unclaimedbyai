@@ -203,49 +203,59 @@ export default function HistoryBrowser({
         <div
           role="toolbar"
           aria-label="Actions for the chosen rows"
-          className="sticky top-2 z-20 flex flex-wrap items-center gap-2 border bg-card p-3"
+          className="sticky top-14 z-20 space-y-2 border bg-card p-3 sm:flex sm:items-center sm:gap-2 sm:space-y-0 md:top-2"
         >
-          <span className="mr-auto text-sm font-medium">
-            {chosen.length} chosen
-          </span>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => {
-              togglePin(chosen, !allPinned)
-              setChosen([])
-            }}
-          >
-            {allPinned ? "Unpin" : "Pin"}
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={searchIds.length < 2 || searchIds.length > 4}
-            title={
-              searchIds.length < 2 || searchIds.length > 4
-                ? "Choose two to four searches to compare"
-                : undefined
-            }
-            onClick={() =>
-              router.push(
-                `/dashboard/history/compare?ids=${searchIds.join(",")}`
-              )
-            }
-          >
-            Compare
-          </Button>
-          <Button
-            size="sm"
-            variant="destructive"
-            disabled={searchIds.length === 0}
-            onClick={() => setConfirming(true)}
-          >
-            Delete
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setChosen([])}>
-            Clear
-          </Button>
+          <div className="flex items-center justify-between gap-3 sm:mr-auto">
+            <span className="text-sm font-medium">{chosen.length} chosen</span>
+            <Button
+              size="xs"
+              variant="ghost"
+              className="sm:order-last"
+              onClick={() => setChosen([])}
+            >
+              Clear
+            </Button>
+          </div>
+          <div className="grid grid-cols-3 gap-2 sm:flex">
+            <Button
+              size="sm"
+              variant="outline"
+              className="px-2 sm:px-4"
+              onClick={() => {
+                togglePin(chosen, !allPinned)
+                setChosen([])
+              }}
+            >
+              {allPinned ? "Unpin" : "Pin"}
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="px-2 sm:px-4"
+              disabled={searchIds.length < 2 || searchIds.length > 4}
+              title={
+                searchIds.length < 2 || searchIds.length > 4
+                  ? "Choose two to four searches to compare"
+                  : undefined
+              }
+              onClick={() =>
+                router.push(
+                  `/dashboard/history/compare?ids=${searchIds.join(",")}`
+                )
+              }
+            >
+              Compare
+            </Button>
+            <Button
+              size="sm"
+              variant="destructive"
+              className="px-2 sm:px-4"
+              disabled={searchIds.length === 0}
+              onClick={() => setConfirming(true)}
+            >
+              Delete
+            </Button>
+          </div>
         </div>
       ) : null}
 

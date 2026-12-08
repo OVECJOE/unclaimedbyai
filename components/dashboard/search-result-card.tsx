@@ -159,11 +159,6 @@ export function SearchResultCard({
                       New
                     </span>
                   ) : null}
-                  {picker?.pinned ? (
-                    <span className="mr-2 align-middle font-sans text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
-                      Pinned
-                    </span>
-                  ) : null}
                   {query}
                 </h5>
                 <p className="text-xs leading-4 text-muted-foreground">
