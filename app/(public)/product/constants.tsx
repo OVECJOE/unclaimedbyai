@@ -102,7 +102,7 @@ export const FAQS: {
     id: "what-is-unclaimedbyai",
     question: "What is UnclaimedbyAI, exactly?",
     answer:
-      "A name checker for the age of AI. Describe what you are building and it suggests a shortlist of names, listing only names whose .com is unregistered. Run the full check on any of them: domains, social handles, App Store apps, and, with a free account, what ChatGPT, Claude and Perplexity already associate with the name. You can also skip generation and check a name you already have. Generate, check, watch: one place, from blank page to claimed name.",
+      "A name checker for the age of AI. Describe what you are building and it suggests a shortlist of names, listing only names whose .com is unregistered. Run the full check on any of them: domains, social handles, App Store apps, and, with a free account, what ChatGPT, Claude and Perplexity already associate with the name. You can also skip generation and check a name you already have. Before the name, Idea Court puts the idea itself on trial. Generate, check, watch: one place, from blank page to claimed name.",
     body: (
       <FaqAnswer lead="A name checker for the age of AI. One place, from a blank page to a claimed name.">
         <p className="text-base leading-7">

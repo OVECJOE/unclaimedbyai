@@ -11,6 +11,8 @@ import { JsonLd } from "@/components/app/json-ld"
 import { SITE_NAME, SITE_URL, offersJsonLd, pageMetadata } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { loadRealSpecimens } from "@/lib/landing-reports"
+import { loadDocket } from "@/lib/landing-court"
+import CourtSection from "@/components/landing/court-section"
 import {
   DOMAIN_STATUSES,
   FAQS,
@@ -151,7 +153,10 @@ function Chapter({
 }
 
 export default async function ProductPage() {
-  const specimens = await loadRealSpecimens(4)
+  const [specimens, docket] = await Promise.all([
+    loadRealSpecimens(4),
+    loadDocket(3),
+  ])
   return (
     <>
       <JsonLd data={productJsonLd} />
@@ -407,6 +412,9 @@ export default async function ProductPage() {
           </div>
         </section>
       ) : null}
+
+      {/* Idea Court: the idea, before the name */}
+      <CourtSection cases={docket} />
 
       {/* Comparison */}
       <section className="border-b px-4 py-20 md:py-28">

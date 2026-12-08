@@ -3,6 +3,7 @@ import Hero from "@/components/landing/hero"
 import VerdictSpecimen from "@/components/landing/verdict-specimen"
 import LandGrabs from "@/components/landing/land-grabs"
 import Suite from "@/components/landing/suite"
+import CourtSection from "@/components/landing/court-section"
 import ReditabBanner from "@/components/landing/reditab-banner"
 import PricingTeaser from "@/components/landing/pricing-teaser"
 import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
@@ -12,6 +13,7 @@ import { JsonLd } from "@/components/app/json-ld"
 import { homeJsonLd, pageMetadata, SITE_URL } from "@/lib/site"
 import { getMeServer } from "@/lib/api-server"
 import { loadRealSpecimens } from "@/lib/landing-reports"
+import { loadDocket } from "@/lib/landing-court"
 
 // The schema mirrors what the page shows: the six landing questions,
 // not the product page's full set.
@@ -37,9 +39,10 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default async function Page() {
-  const [user, specimens] = await Promise.all([
+  const [user, specimens, docket] = await Promise.all([
     getMeServer().catch(() => null),
     loadRealSpecimens(4),
+    loadDocket(3),
   ])
   const signedIn = Boolean(user)
 
@@ -73,6 +76,8 @@ export default async function Page() {
           </div>
         </section>
       ) : null}
+
+      <CourtSection cases={docket} className="bg-sidebar" />
 
       <Suite />
 

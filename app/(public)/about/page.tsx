@@ -9,6 +9,7 @@ import {
 import CountUp from "@/components/about/count-up"
 import GsapReveal from "@/components/about/gsap-reveal"
 import PrompterCta from "@/components/public/prompter-cta"
+import ProductMap from "@/components/public/product-map"
 import LetterField from "@/components/fields/letter-field"
 import RegistryField from "@/components/fields/registry-field"
 import { JsonLd } from "@/components/app/json-ld"
@@ -291,6 +292,8 @@ export default function AboutPage() {
           </GsapReveal>
         </div>
       </section>
+
+      <ProductMap />
 
       {/* CTA */}
       <section className="relative isolate overflow-hidden px-4 py-20 md:py-28">

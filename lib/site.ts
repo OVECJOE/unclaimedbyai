@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 export const SITE_NAME = "UnclaimedbyAI"
 export const SITE_URL = "https://www.unclaimedbyai.com"
 export const SITE_DESCRIPTION =
-  "A name checker for founders and creators. Check any name against live .com registration, real social handles, and what GPT, Claude, and Perplexity already associate with it, all before you register. No name yet? We can suggest options worth checking."
+  "A name checker for founders and creators. Check any name against live .com registration, real social handles, and what GPT, Claude, and Perplexity already associate with it, all before you register. No name yet? We can suggest options worth checking, and Idea Court tests the idea behind them."
 export const OG_PATH = "/og-image.png?v=2"
 
 export const FREE_SEARCHES = 3
@@ -51,6 +51,7 @@ export const FREE_BENEFITS = [
   "Free account adds what ChatGPT, Claude and Perplexity already say about it",
   `${FREE_SEARCHES} searches a month: describe your idea, get a checked shortlist`,
   "Idea Court hearing, free: who already builds your idea",
+  "Telegram bot and browser extension: check a name from a chat or any web page",
 ]
 
 /** What a credit pack buys, said as things done rather than a unit. */
@@ -62,7 +63,7 @@ export function creditPackBenefits(credits: number): string[] {
     trials > 0
       ? `Or ${trials} Idea Court ${trials === 1 ? "trial" : "trials"}, where your idea is cross-examined`
       : "Mix and match across all of it",
-    "Never expire, on any plan",
+    "Spend them on the site, in Telegram or in the extension. They never expire",
   ]
 }
 
@@ -82,6 +83,7 @@ export function proBenefits(limits: {
     `${limits.max_checks_per_name} checks per name, so availability stays fresh while you decide`,
     `Watch ${PRO_WATCH_SLOTS} names: we recheck domains and handles every few hours and tell you the moment one is taken`,
     `${PRO_TRIALS} Idea Court trials a month, worth ${PRO_TRIALS * CREDIT_COSTS.trial} credits`,
+    "Watch alerts also show on the browser extension's badge",
     "Higher daily limits on free first checks",
   ]
 }

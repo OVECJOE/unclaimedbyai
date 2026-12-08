@@ -27,7 +27,7 @@ const TIERS = [
     cadence: "forever, no card",
     pitch: "Find out if a name or an idea has a chance.",
     lines: [
-      "Full check on any name, free",
+      "Check any name free: on the web, in Telegram or in the extension",
       "Hear who already builds your idea, free",
       `${FREE_SEARCHES} searches a month`,
       "What AI chatbots say about it, with a free account",
@@ -60,7 +60,7 @@ const TIERS = [
       `Extra search: ${CREDIT_COSTS.search} credits`,
       `Re-check a name: ${CREDIT_COSTS.recheck} credit`,
       `Idea Court trial: ${CREDIT_COSTS.trial} credits`,
-      "No subscription, no expiry",
+      "Spend them on the site, in Telegram or in the extension",
     ],
     cta: "See packs",
     href: "/pricing#credits",

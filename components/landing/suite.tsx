@@ -38,14 +38,14 @@ const MORE = [
   {
     id: undefined,
     title: "A watch on your shortlist",
-    body: "Save the names you like. With Pro we check them again every few hours and email you the moment a website address or username gets taken.",
+    body: "Save the names you like. With Pro we check them again every few hours, and email you and flag the extension the moment a website address or username gets taken.",
     href: "/pricing",
     cta: "See Pro",
   },
   {
     id: "telegram",
     title: "Telegram, on the go",
-    body: "Send our bot your idea and get names back in the chat, or send a name to see what is still free. No account needed to start.",
+    body: "Send our bot your idea and get names back in the chat, or send a name to see what is still free. No account needed to start; sign in and it spends your own allowance.",
     href: TELEGRAM_BOT_URL,
     cta: "Open in Telegram",
   },
@@ -64,7 +64,7 @@ export default function Suite() {
           align="start"
           eyebrow="More than a check"
           title="No name yet? Start from your idea."
-          lede="Checking a name is free. When you need more, the same account finds you a name and keeps an eye on the ones you like."
+          lede="Checking a name is free. The same account finds you a name, keeps an eye on the ones you like, and tests the idea behind them."
         />
 
         <GsapReveal>

@@ -45,7 +45,7 @@ export async function GET(): Promise<Response> {
   const lines: string[] = [
     "# UnclaimedbyAI",
     "",
-    "> A name-checking and naming platform for founders. Generate name ideas from a brief, check one exact name across domains, social handles, apps and AI associations, poll results while they stream in, and keep a watchlist that rechecks names and emails you the moment something is claimed. Free to start, priced in credits.",
+    "> A name-checking and naming platform for founders. Generate name ideas from a brief, check one exact name across domains, social handles, apps and AI associations, poll results while they stream in, and keep a watchlist that rechecks names and emails you the moment something is claimed, and put the idea itself on trial in Idea Court: who already builds it, whether anyone has asked for it, whether there is money in it. Also in a Telegram bot and a Chrome extension. Free to start, priced in credits.",
     "",
     "The product decides whether a name is safe to build on: it scores names out of 100 across domain availability, open social handles, and, with a free account, what major AI models already associate with the name. An API exposes the same pipeline for scripts, keyed per account.",
     "",
@@ -54,6 +54,7 @@ export async function GET(): Promise<Response> {
     `- [Home](${SITE_URL}/): What the product does, in one screen.`,
     `- [How it works](${SITE_URL}/product): The check pipeline, explained.`,
     `- [Pricing](${SITE_URL}/pricing): Free and Pro tiers, and what a credit buys.`,
+    `- [Idea Court docket](${SITE_URL}/court/docket): Ideas the court dismissed, with the record and the verdict, published by their owners.`,
     "",
     // The worked example is a name someone has really checked. With no
     // report yet, there is no guide.
