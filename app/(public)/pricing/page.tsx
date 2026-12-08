@@ -18,7 +18,11 @@ import { getMeServer } from "@/lib/api-server"
 import {
   CURRENCY_SYMBOL,
   PRICING_DESCRIPTION,
-  FREE_SEARCHES,
+  CREDIT_COSTS,
+  FREE_BENEFITS,
+  PRO_TRIALS,
+  creditPackBenefits,
+  packPitch,
   PLANS,
   PRO_LIMITS,
   PRO_PRICE,
@@ -114,22 +118,37 @@ const COSTS = [
   {
     action: "First check on any name",
     credits: "Free",
-    note: "Every plan, within daily fair use",
+    note: "Domains, handles and app stores. Every plan, within daily fair use",
+  },
+  {
+    action: "Idea Court hearing",
+    credits: "Free",
+    note: "Who already builds your idea, before you spend anything",
   },
   {
     action: "Re-check a name",
-    credits: "1",
-    note: "Availability is what changes",
+    credits: String(CREDIT_COSTS.recheck),
+    note: "Availability is what changes while you decide",
   },
   {
     action: "New round of names",
-    credits: "1",
+    credits: String(CREDIT_COSTS.round),
     note: "After 2 free on each search",
   },
   {
     action: "Search past your allowance",
-    credits: "2",
-    note: "A generated, checked shortlist",
+    credits: String(CREDIT_COSTS.search),
+    note: "A shortlist, generated and checked",
+  },
+  {
+    action: "Idea Court trial",
+    credits: String(CREDIT_COSTS.trial),
+    note: `Cross-examination, jury and verdict. Pro includes ${PRO_TRIALS} a month`,
+  },
+  {
+    action: "Visiting judge at your trial",
+    credits: `+${CREDIT_COSTS.visitingJudge}`,
+    note: "A different judge, a different temperament",
   },
 ]
 
@@ -174,12 +193,9 @@ export default async function PricingPage() {
       title: "Free",
       price: 0,
       cadence: "forever. No card, ever.",
-      label: "For finding out whether a name, or this tool, is for you.",
-      benefits: [
-        "First check on every name stays free",
-        `${FREE_SEARCHES} searches a month`,
-        "2 free new rounds of names on each search",
-      ],
+      label:
+        "Find out if a name, or an idea, has a chance, before you spend a cent.",
+      benefits: FREE_BENEFITS,
       cta: signedIn ? "Open your dashboard" : "Start free",
       href: signedIn ? "/dashboard" : "/auth",
       featured: false,
@@ -188,7 +204,8 @@ export default async function PricingPage() {
       title: "Pro",
       price: PRO_PRICE,
       cadence: "a month. Cancel from Billing any time.",
-      label: "For the person who has stopped browsing and started building.",
+      label:
+        "Keep watch while you build. Know the moment a name you love is taken, and put your idea on trial.",
       benefits: proBenefits(PRO_LIMITS),
       cta: signedIn ? "Upgrade to Pro" : "Start with Pro",
       href: signedIn ? "/dashboard/billing" : "/auth",
@@ -216,7 +233,7 @@ export default async function PricingPage() {
             eyebrow="Pricing"
             title="Checking is free."
             accent="Depth costs pocket change."
-            lede="Generate names and check them without paying anything. When you need more searches or fresher results, use Pro or credits you buy once."
+            lede="Check any name and hear what the market holds for your idea without paying anything. Pay when you want more searches, fresher results, a watch on your favourites, or your idea put on trial."
           />
 
           <div
@@ -243,7 +260,7 @@ export default async function PricingPage() {
                   </h2>
                   {tier.featured ? (
                     <span className="bg-primary px-2 py-0.5 font-mono text-[0.625rem] font-semibold tracking-widest text-primary-foreground uppercase">
-                      Everything included
+                      Most popular
                     </span>
                   ) : null}
                 </div>
@@ -293,7 +310,7 @@ export default async function PricingPage() {
             eyebrow="Credits"
             title="Top up once."
             accent="Spend whenever."
-            lede="Credits sit on top of any plan and never expire. Going past your monthly allowance draws from them, so running out of plan never blocks you while credits last."
+            lede="No subscription. Credits pay for searches, re-checks, new rounds and Idea Court trials, sit on top of any plan and never expire. Running out of plan never blocks you while credits last."
           />
 
           {calculatorPacks.length > 0 ? (
@@ -330,14 +347,13 @@ export default async function PricingPage() {
                         {perCredit.toFixed(2)} per credit, once
                       </p>
                     </div>
+                    <p className="font-heading text-xl leading-snug">
+                      {packPitch(pack.credits)}
+                    </p>
                     <ul className="flex-1 space-y-2 border-t pt-5 text-sm">
-                      <Benefit>
-                        {pack.credits} credits, yours until spent
-                      </Benefit>
-                      <Benefit>
-                        Up to {pack.credits} re-checks, or{" "}
-                        {Math.floor(pack.credits / 2)} extra searches
-                      </Benefit>
+                      {creditPackBenefits(pack.credits).map((line) => (
+                        <Benefit key={line}>{line}</Benefit>
+                      ))}
                     </ul>
                     {user ? (
                       <BuyButton

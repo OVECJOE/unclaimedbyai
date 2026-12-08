@@ -19,7 +19,10 @@ import {
   CURRENCY_SYMBOL,
   PRO_LIMITS,
   PRO_PRICE,
+  CREDIT_COSTS,
+  PRO_TRIALS,
   creditPackBenefits,
+  packPitch,
   proBenefits,
 } from "@/lib/site"
 
@@ -128,6 +131,23 @@ export default async function BillingPage({
                     used={plan.used_searches}
                     max={plan.max_searches}
                   />
+                  {plan.max_trials > 0 ? (
+                    <UsageBar
+                      label="Idea Court trials"
+                      used={plan.used_trials}
+                      max={plan.max_trials}
+                    />
+                  ) : (
+                    <p className="text-sm text-muted-foreground">
+                      Idea Court trials cost {CREDIT_COSTS.trial} credits each.
+                      Pro includes {PRO_TRIALS} a month.
+                    </p>
+                  )}
+                  {plan.watch_slots > 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                      You can watch up to {plan.watch_slots} names.
+                    </p>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -161,7 +181,7 @@ export default async function BillingPage({
               <div className="relative grid gap-6 bg-card/80 p-6 backdrop-blur-sm md:grid-cols-2 md:items-center">
                 <div className="space-y-2 self-start">
                   <p className="text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
-                    Most capable
+                    Most popular
                   </p>
                   <p className="font-heading text-3xl font-semibold">Pro</p>
                   <p className="flex items-baseline gap-2">
@@ -174,8 +194,8 @@ export default async function BillingPage({
                     </span>
                   </p>
                   <p className="max-w-prose text-sm text-muted-foreground">
-                    For the person who has stopped browsing and started
-                    building.
+                    Keep watch while you build. Know the moment a name you love
+                    is taken, and put your idea on trial.
                   </p>
                 </div>
                 <div className="space-y-4">
@@ -215,7 +235,7 @@ export default async function BillingPage({
                   <PriceCard
                     key={pack.slug}
                     title={pack.title}
-                    label={`${CURRENCY_SYMBOL}${perCredit.toFixed(2)} per credit.`}
+                    label={`${packPitch(pack.credits)} ${CURRENCY_SYMBOL}${perCredit.toFixed(2)} per credit.`}
                     price={{
                       currency: CURRENCY_SYMBOL,
                       amount: pack.price_minor / 100,

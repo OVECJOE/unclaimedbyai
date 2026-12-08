@@ -1,5 +1,11 @@
 import type { ReactNode } from "react"
-import { BASE_RATE, PRO_PRICE } from "@/lib/site"
+import {
+  BASE_RATE,
+  CREDIT_COSTS,
+  PRO_PRICE,
+  PRO_TRIALS,
+  PRO_WATCH_SLOTS,
+} from "@/lib/site"
 import {
   GithubIcon,
   InstagramIcon,
@@ -464,16 +470,19 @@ export const FAQS: {
   {
     id: "how-do-credits-work",
     question: "How do credits work?",
-    answer: `Credits are the pay-as-you-go layer on top of the free plan. A search past your monthly allowance costs 2, re-checking a name costs 1, and so does a new round of names after the 2 free ones on each search. The first check on every name is free, within a daily fair-use limit. Credits never expire, cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs, and they only buy those three things: searches, re-checks and new rounds.`,
+    answer: `Credits are the pay-as-you-go layer on top of the free plan. A search past your monthly allowance costs ${CREDIT_COSTS.search}, re-checking a name costs ${CREDIT_COSTS.recheck}, and so does a new round of names after the 2 free ones on each search. An Idea Court trial costs ${CREDIT_COSTS.trial}, plus ${CREDIT_COSTS.visitingJudge} for a visiting judge. The first check on every name and the Idea Court hearing are free, within a daily fair-use limit. Credits never expire and cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs.`,
     body: (
-      <FaqAnswer lead="Credits are the pay-as-you-go layer on top of the free plan. Three things cost them, and nothing else does.">
+      <FaqAnswer lead="Credits are the pay-as-you-go layer on top of the free plan. Five things cost them, and the rest is free.">
         <FaqFacts
           label="What things cost"
           rows={[
-            ["search (past allowance)", "2 credits"],
-            ["re-check a name", "1 credit"],
-            ["new round (after 2 free)", "1 credit"],
+            ["search (past allowance)", `${CREDIT_COSTS.search} credits`],
+            ["re-check a name", `${CREDIT_COSTS.recheck} credit`],
+            ["new round (after 2 free)", `${CREDIT_COSTS.round} credit`],
+            ["Idea Court trial", `${CREDIT_COSTS.trial} credits`],
+            ["visiting judge, on top", `${CREDIT_COSTS.visitingJudge} credits`],
             ["first check, every name", "free, daily fair use"],
+            ["Idea Court hearing", "free"],
           ]}
         />
         <p className="text-base leading-7">
@@ -482,10 +491,10 @@ export const FAQS: {
             {"$"}
             {BASE_RATE.toFixed(2)} each
           </strong>
-          at the single rate and less in packs, they never expire, and they only
-          buy those three things. The monthly search allowance on your plan
-          always spends first; credits pick up when it runs dry, so running out
-          of plan never blocks you.
+          at the single rate and less in packs, and they never expire. The
+          monthly search and trial allowance on your plan always spends first;
+          credits pick up when it runs dry, so running out of plan never blocks
+          you.
         </p>
       </FaqAnswer>
     ),
@@ -493,7 +502,7 @@ export const FAQS: {
   {
     id: "is-unclaimedbyai-free-to-use",
     question: "Is UnclaimedbyAI free to use?",
-    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches, re-checks and new rounds without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, and the watchlist. Without an account you can check a name, or confirm your email to get one set of name ideas with one new round. Chatbot answers need a free account.`,
+    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches, re-checks, new rounds and Idea Court trials without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, ${PRO_TRIALS} Idea Court trials a month, and a watchlist of ${PRO_WATCH_SLOTS} names. Without an account you can check a name, or confirm your email to get one set of name ideas with one new round. Chatbot answers need a free account.`,
     body: (
       <FaqAnswer lead="Yes, and the free tier is a real product, not a demo that ends at the good part.">
         <p className="text-base leading-7">
@@ -511,13 +520,15 @@ export const FAQS: {
         />
         <p className="text-base leading-7">
           When you need more than that, <strong>credits</strong> buy extra
-          searches, re-checks and new rounds with no subscription attached. And{" "}
+          searches, re-checks, new rounds and Idea Court trials with no
+          subscription attached. And{" "}
           <strong>
             Pro, at {"$"}
             {PRO_PRICE} a month
           </strong>
           , is for people who live in the tool: fifty searches a month, five
-          checks per name, and the watchlist.
+          checks per name, {PRO_TRIALS} Idea Court trials and a watchlist of{" "}
+          {PRO_WATCH_SLOTS} names.
         </p>
         <p className="text-base leading-7">
           The distinction is simple. Credits are for occasional depth. Pro is

@@ -690,6 +690,11 @@ export type PlanInfo = {
   max_checks_per_name: number
   watchlist_enabled: boolean
   used_searches: number
+  /** Idea Court trials the plan covers a month, and how many are used. */
+  max_trials: number
+  used_trials: number
+  /** Names the person may keep under watch right now. */
+  watch_slots: number
   credits: number
   /** A subscription exists but its payment did not go through. */
   payment_due?: boolean

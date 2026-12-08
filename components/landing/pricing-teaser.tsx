@@ -5,8 +5,11 @@ import GsapReveal from "@/components/about/gsap-reveal"
 import { SectionHeader } from "@/components/public/section-header"
 import { Button } from "@/components/ui/button"
 import {
+  CREDIT_COSTS,
   FREE_SEARCHES,
   PLANS,
+  PRO_TRIALS,
+  PRO_WATCH_SLOTS,
   PRO_LIMITS,
   PRO_PRICE,
   formatPrice,
@@ -22,10 +25,12 @@ const TIERS = [
     name: "Free",
     price: "$0",
     cadence: "forever, no card",
+    pitch: "Find out if a name or an idea has a chance.",
     lines: [
-      "First check on every name, free",
+      "Full check on any name, free",
+      "Hear who already builds your idea, free",
       `${FREE_SEARCHES} searches a month`,
-      "2 free new rounds per search",
+      "What AI chatbots say about it, with a free account",
     ],
     cta: "Start free",
     href: "/auth",
@@ -35,10 +40,12 @@ const TIERS = [
     name: "Pro",
     price: formatPrice(PRO_PRICE),
     cadence: "a month, cancel any time",
+    pitch: "Keep watch while you build.",
     lines: [
+      `Watch ${PRO_WATCH_SLOTS} names and hear the moment one is taken`,
       `${PRO_LIMITS.max_searches} searches a month`,
+      `${PRO_TRIALS} Idea Court trials a month`,
       `${PRO_LIMITS.max_checks_per_name} checks per name`,
-      "Watchlist, rechecked every few hours",
     ],
     cta: "Go Pro",
     href: "/pricing",
@@ -48,10 +55,12 @@ const TIERS = [
     name: "Credits",
     price: `from ${formatPrice(cheapestCredit)}`,
     cadence: "per credit, never expire",
+    pitch: "Pay only for the depth you use.",
     lines: [
-      "Re-check a name: 1 credit",
-      "Extra round of names: 1 credit",
-      "Extra search: 2 credits",
+      `Extra search: ${CREDIT_COSTS.search} credits`,
+      `Re-check a name: ${CREDIT_COSTS.recheck} credit`,
+      `Idea Court trial: ${CREDIT_COSTS.trial} credits`,
+      "No subscription, no expiry",
     ],
     cta: "See packs",
     href: "/pricing#credits",
@@ -68,7 +77,7 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
           eyebrow="What it costs"
           title="Free where it matters."
           accent="Cheap where it goes deep."
-          lede="Checking a name the first time never costs anything. You only pay when you want more searches, re-checks, new rounds, or someone keeping watch."
+          lede="Checking a name the first time never costs anything, and neither does hearing who already builds your idea. You only pay for more searches, re-checks, a watch on your favourites, or putting your idea on trial."
         />
 
         <GsapReveal
@@ -104,7 +113,8 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
                   {tier.cadence}
                 </p>
               </div>
-              <ul className="flex-1 space-y-2.5 text-sm">
+              <p className="font-heading text-xl leading-snug">{tier.pitch}</p>
+              <ul className="flex-1 space-y-2.5 border-t pt-5 text-sm">
                 {tier.lines.map((line) => (
                   <li key={line} className="flex items-start gap-2">
                     <HugeiconsIcon

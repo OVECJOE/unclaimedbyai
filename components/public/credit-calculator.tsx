@@ -5,7 +5,12 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { cn } from "@/lib/utils"
-import { CURRENCY_SYMBOL, PRO_PRICE } from "@/lib/site"
+import {
+  CREDIT_COSTS,
+  CURRENCY_SYMBOL,
+  PRO_PRICE,
+  PRO_TRIALS,
+} from "@/lib/site"
 
 export type CalculatorPack = {
   slug: string
@@ -18,25 +23,33 @@ const ACTIONS = [
   {
     key: "rechecks",
     label: "Names to re-check",
-    hint: "1 credit each. The first check on every name stays free.",
-    cost: 1,
+    hint: `${CREDIT_COSTS.recheck} credit each. The first check on every name stays free.`,
+    cost: CREDIT_COSTS.recheck,
     max: 100,
     initial: 12,
   },
   {
     key: "searches",
     label: "Searches past your free allowance",
-    hint: "2 credits each.",
-    cost: 2,
+    hint: `${CREDIT_COSTS.search} credits each.`,
+    cost: CREDIT_COSTS.search,
     max: 50,
     initial: 4,
   },
   {
     key: "rounds",
     label: "New rounds past the 2 free on a search",
-    hint: "1 credit each.",
-    cost: 1,
+    hint: `${CREDIT_COSTS.round} credit each.`,
+    cost: CREDIT_COSTS.round,
     max: 50,
+    initial: 0,
+  },
+  {
+    key: "trials",
+    label: "Ideas to put on trial in Idea Court",
+    hint: `${CREDIT_COSTS.trial} credits each. The hearing is always free.`,
+    cost: CREDIT_COSTS.trial,
+    max: 10,
     initial: 0,
   },
 ] as const
@@ -66,6 +79,7 @@ export default function CreditCalculator({
     rechecks: ACTIONS[0].initial,
     searches: ACTIONS[1].initial,
     rounds: ACTIONS[2].initial,
+    trials: ACTIONS[3].initial,
   })
 
   const total = ACTIONS.reduce(
@@ -91,8 +105,12 @@ export default function CreditCalculator({
   const cheapestRate = packs.length
     ? Math.min(...packs.map((pack) => pack.amount / pack.credits))
     : 0
-  const searchSpend = values.searches * 2 * cheapestRate
-  const suggestPro = searchSpend > PRO_PRICE
+  // What Pro would cover: the searches, and the first trials of the month.
+  const proCovers =
+    (values.searches * CREDIT_COSTS.search +
+      Math.min(values.trials, PRO_TRIALS) * CREDIT_COSTS.trial) *
+    cheapestRate
+  const suggestPro = proCovers > PRO_PRICE
 
   return (
     <div className="grid gap-px overflow-hidden border border-border bg-border lg:grid-cols-[1.4fr_1fr]">
@@ -176,7 +194,7 @@ export default function CreditCalculator({
           )}
         >
           {suggestPro
-            ? `At this many searches, Pro at ${money(PRO_PRICE)} a month is cheaper. It includes 50 searches and the watchlist.`
+            ? `At this much, Pro at ${money(PRO_PRICE)} a month is cheaper. It includes 50 searches, ${PRO_TRIALS} Idea Court trials and the watchlist.`
             : "Only searching a little? Credits are cheaper than a subscription."}
         </p>
 

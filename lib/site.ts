@@ -28,14 +28,49 @@ export function formatPrice(amount: number): string {
   return `${CURRENCY_SYMBOL}${amount.toFixed(2)}`
 }
 
-/** What a credit pack buys, in the vocabulary the pivot introduced. */
+/**
+ * What a credit costs to spend, mirroring COST_* in the API's plans service.
+ * Every card, table and FAQ answer renders from here.
+ */
+export const CREDIT_COSTS = {
+  search: 2,
+  recheck: 1,
+  round: 1,
+  trial: 8,
+  visitingJudge: 4,
+} as const
+
+/** Pro's court trials a month and watch slots, mirroring the Pro plan row
+ *  and WATCH_SLOTS_PRO in the API. */
+export const PRO_TRIALS = 2
+export const PRO_WATCH_SLOTS = 25
+
+/** What the free plan gives, in the words a founder would use. */
+export const FREE_BENEFITS = [
+  "Full check on any name, free: .com, .ai, .io and .co, social handles and app stores",
+  "Free account adds what ChatGPT, Claude and Perplexity already say about it",
+  `${FREE_SEARCHES} searches a month: describe your idea, get a checked shortlist`,
+  "Idea Court hearing, free: who already builds your idea",
+]
+
+/** What a credit pack buys, said as things done rather than a unit. */
 export function creditPackBenefits(credits: number): string[] {
+  const trials = Math.floor(credits / CREDIT_COSTS.trial)
   return [
     `${credits} credits, yours until spent`,
-    "Run a search for 2 credits",
-    "Re-check a name for 1 credit",
-    "An extra round of names for 1 credit",
+    `Or ${Math.floor(credits / CREDIT_COSTS.search)} extra searches, or ${credits} re-checks`,
+    trials > 0
+      ? `Or ${trials} Idea Court ${trials === 1 ? "trial" : "trials"}, where your idea is cross-examined`
+      : "Mix and match across all of it",
+    "Never expire, on any plan",
   ]
+}
+
+/** One line that says who each pack is for. Keyed by the pack's size. */
+export function packPitch(credits: number): string {
+  if (credits <= 20) return "Enough to settle one name."
+  if (credits <= 50) return "Enough to compare a whole shortlist."
+  return "Enough to name a company and keep checking."
 }
 
 export function proBenefits(limits: {
@@ -43,10 +78,11 @@ export function proBenefits(limits: {
   max_checks_per_name: number
 }): string[] {
   return [
-    `${limits.max_searches} searches a month`,
-    "2 free new rounds on each search, then 1 credit",
-    `${limits.max_checks_per_name} checks per name, so availability stays fresh`,
-    "Watchlist, so a name you love gets re-checked for you",
+    `${limits.max_searches} searches a month, with 2 free new rounds on each`,
+    `${limits.max_checks_per_name} checks per name, so availability stays fresh while you decide`,
+    `Watch ${PRO_WATCH_SLOTS} names: we recheck domains and handles every few hours and tell you the moment one is taken`,
+    `${PRO_TRIALS} Idea Court trials a month, worth ${PRO_TRIALS * CREDIT_COSTS.trial} credits`,
+    "Higher daily limits on free first checks",
   ]
 }
 
@@ -75,7 +111,7 @@ const planSummary = PLANS.map(
   (plan) => `${plan.credits} for ${formatPrice(plan.amount)}`
 )
 
-export const PRICING_DESCRIPTION = `Start free with ${FREE_SEARCHES} searches a month and a free first check on every name. Buy credits for extra searches, re-checks and new rounds: ${planSummary
+export const PRICING_DESCRIPTION = `Start free with ${FREE_SEARCHES} searches a month and a free first check on every name. Buy credits for extra searches, re-checks, new rounds and Idea Court trials: ${planSummary
   .slice(0, -1)
   .join(", ")}, or ${planSummary[planSummary.length - 1]}.`
 
