@@ -5,6 +5,7 @@ import MobileHeader from "@/components/dashboard/mobile-header"
 import MobileNav from "@/components/dashboard/mobile-nav"
 import DashboardTour from "@/components/dashboard/tour"
 import CommandMenuHost from "@/components/dashboard/command-menu-host"
+import { headers } from "next/headers"
 import { getMeServer } from "@/lib/api-server"
 import { ApiError } from "@/lib/api"
 import { redirect } from "next/navigation"
@@ -18,7 +19,12 @@ export default async function DashboardLayout({
     if (error instanceof ApiError && error.status === 401) return null
     throw error
   })
-  if (!user) redirect("/auth")
+  if (!user) {
+    // The guest keeps their place: they come back to the page they asked
+    // for once they have signed up.
+    const path = (await headers()).get("x-pathname") ?? "/dashboard"
+    redirect(`/auth?next=${encodeURIComponent(path)}`)
+  }
   if (!user.onboarded) redirect("/welcome")
   return (
     <div className="min-h-screen">

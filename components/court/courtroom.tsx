@@ -582,7 +582,7 @@ function JuryBox({
 
 export default function Courtroom({
   initial,
-  nextCase = "/court/new",
+  nextCase = "/dashboard/court/new",
   basePath = "",
   view: asked,
 }: {

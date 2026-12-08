@@ -53,7 +53,7 @@ export default async function DocketPage() {
           </ul>
         )}
         <Button size="lg" asChild>
-          <Link href="/court/new">Put your idea on trial</Link>
+          <Link href="/dashboard/court/new">Put your idea on trial</Link>
         </Button>
       </div>
     </section>
