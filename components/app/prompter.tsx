@@ -37,8 +37,7 @@ export function fillPrompter(detail: PrompterFillDetail) {
   window.dispatchEvent(new CustomEvent(PROMPTER_FILL_EVENT, { detail }))
 }
 
-const COURT_HINT =
-  "Put the idea itself on trial: the court asks the market who has already built it, then a prosecutor drills you on the record until a judge pronounces."
+const COURT_HINT = "This paragraph becomes the brief the court hears."
 
 const MODES: { value: PrompterMode; label: string; hint: string }[] = [
   {
@@ -203,7 +202,7 @@ export default function Prompter({
           ))}
           {mode === "idea" ? (
             <label className="ml-auto flex cursor-pointer items-center gap-2 text-sm">
-              <span>Put it on trial</span>
+              <span>Take it to court</span>
               <Switch checked={court} onCheckedChange={switchCourt} />
             </label>
           ) : null}
@@ -274,7 +273,7 @@ export default function Prompter({
             {court
               ? pending
                 ? "Opening the court…"
-                : "Put it on trial"
+                : "Open the court"
               : mode === "name"
                 ? pending
                   ? "Checking…"

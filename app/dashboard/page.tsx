@@ -38,7 +38,7 @@ export default async function DashboardHomePage() {
     }),
     apiServer<MeStats>("/api/v1/me/stats").catch((): MeStats | null => null),
     apiServer<PlanInfo>("/api/v1/plan").catch((): PlanInfo | null => null),
-    apiServer<CheckedList>("/api/v1/names/checked?page_size=6").catch(
+    apiServer<CheckedList>("/api/v1/names/checked?page_size=3").catch(
       (): CheckedList | null => null
     ),
   ])
@@ -86,7 +86,7 @@ export default async function DashboardHomePage() {
           <div className="min-w-0 border bg-card">
             <div className="flex items-baseline justify-between gap-3 border-b px-5 py-3">
               <h2 className="font-heading text-xl font-semibold">
-                Names you checked
+                Recent name checks
               </h2>
               <Link
                 href="/dashboard/watchlist?tab=browse"
