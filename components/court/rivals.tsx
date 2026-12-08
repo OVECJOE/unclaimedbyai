@@ -5,7 +5,7 @@
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import WebsiteFavicon from "@/components/blog/website-favicon"
-import type { Rival } from "@/lib/court"
+import { SCALES, type Rival } from "@/lib/court"
 import { cn } from "@/lib/utils"
 
 export function rivalsOf(payload: Record<string, unknown>): Rival[] {
@@ -45,7 +45,7 @@ export default function RivalList({
         wide && "sm:grid-cols-[repeat(2,minmax(0,1fr))]"
       )}
     >
-      {shown.map((rival) => (
+      {shown.map((rival, index) => (
         <li key={rival.name} className="flex gap-3 bg-card p-3">
           <span
             aria-hidden
@@ -84,6 +84,12 @@ export default function RivalList({
                 </span>
               ) : null}
             </div>
+            <p className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
+              No. {index + 1}
+              {rival.scale && SCALES[rival.scale]
+                ? `, ${SCALES[rival.scale]}`
+                : ""}
+            </p>
             {rival.does ? (
               <p className="text-sm leading-snug text-muted-foreground">
                 {rival.does}

@@ -14,6 +14,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import type { RunTrace, SearchRound, TraceIdea } from "@/lib/api"
+import { SCALES } from "@/lib/court"
 import { diceLogo } from "@/lib/result-mappers"
 import { cn } from "@/lib/utils"
 import { DROPPED, FIRST_STUDIOS, STUDIOS, plural } from "./copy"
@@ -82,7 +83,12 @@ function briefBody(trace: RunTrace): Body {
 function marketBody(trace: RunTrace): Body {
   const market = trace.market ?? {}
   const rows = rowsOf([
-    ["Stay away from", market.competitors],
+    [
+      "Stay away from, biggest first",
+      market.ranked?.length
+        ? market.ranked.map((one) => `${one.name} (${SCALES[one.scale]})`)
+        : market.competitors,
+    ],
     ["Customer words", market.customer_words],
     ["Overused parts", market.crowded],
   ])

@@ -203,6 +203,12 @@ export type BriefAttributes = {
   /** What a web search found in this market before naming started. */
   market?: {
     competitors?: string[]
+    /** Competitors strongest first, only ones whose site still answers. */
+    ranked?: {
+      name: string
+      url: string
+      scale: "leader" | "established" | "niche" | "new"
+    }[]
     customer_words?: string[]
     crowded?: string[]
   }

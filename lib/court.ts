@@ -113,7 +113,20 @@ export type CourtFile = {
 }
 
 /** Someone already selling what the idea describes. */
-export type Rival = { name: string; url: string; does: string }
+export const SCALES = {
+  leader: "Leader",
+  established: "Established",
+  niche: "Niche",
+  new: "New",
+} as const
+
+export type Rival = {
+  name: string
+  url: string
+  does: string
+  /** How big it is in its market, from the web search. */
+  scale?: keyof typeof SCALES
+}
 
 /** A speaker mid-turn, before it is on the record. */
 export type Speaking = { role: string; react: string; question: string }

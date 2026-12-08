@@ -257,10 +257,10 @@ export function StartTrialCard({
       {rivals.length > 0 ? (
         <div className="space-y-2">
           <p className={EYEBROW}>Who you would be up against</p>
-          <RivalList rivals={rivals} limit={4} wide />
-          {rivals.length > 4 ? (
+          <RivalList rivals={rivals} limit={2} wide />
+          {rivals.length > 2 ? (
             <p className="text-xs text-muted-foreground">
-              {rivals.length - 4} more are listed under what the clerk found.
+              {rivals.length - 2} more are listed under what the clerk found.
             </p>
           ) : null}
         </div>
