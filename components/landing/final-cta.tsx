@@ -24,21 +24,24 @@ export default function FinalCta({
           data-field-avoid
           className="font-heading text-5xl leading-[0.98] tracking-tight text-balance md:text-6xl"
         >
-          Got a name in mind?{" "}
+          Got an idea in mind?{" "}
           <span className="text-primary">See who else does.</span>
         </h2>
         <p
           data-field-avoid
           className="max-w-xl text-lg text-muted-foreground sm:mx-auto"
         >
-          The first check on every name is free. It takes less than a minute,
-          and you don&apos;t need an account.
+          The indictment hearing is free, takes about a minute, and needs no
+          account. So does the first check of any name.
         </p>
         <div
           data-field-avoid
           className="mx-auto flex w-full flex-col gap-3 sm:w-fit sm:flex-row"
         >
-          <FocusPrompterButton className="h-12 px-10">
+          <Button asChild size="lg" className="h-12 px-10">
+            <Link href="/court/new">Put your idea on trial</Link>
+          </Button>
+          <FocusPrompterButton variant="outline" className="h-12 px-10">
             Check a name now
           </FocusPrompterButton>
           <Button asChild variant="outline" size="lg" className="h-12 px-10">
