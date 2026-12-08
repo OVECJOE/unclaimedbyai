@@ -16,6 +16,7 @@ import {
   askForVerdict,
   bringToOrder,
   getCourt,
+  publishCase,
   resumeCourt,
   serveEvidence,
   sitAsJuror,
@@ -160,6 +161,40 @@ function Record({ courtCase }: { courtCase: CourtCase }) {
   )
 }
 
+function PublishRow({
+  courtCase,
+  busy,
+  onPublish,
+}: {
+  courtCase: CourtCase
+  busy: string | null
+  onPublish: () => void
+}) {
+  if (courtCase.published) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        This case is on the public docket:{" "}
+        <Link href={`/court/docket/${courtCase.published}`} className="underline underline-offset-4">
+          read it there
+        </Link>
+        .
+      </p>
+    )
+  }
+  return (
+    <div className="border bg-card p-5">
+      <p className="font-heading text-xl">A dismissed case can be shown.</p>
+      <p className="mt-2 text-muted-foreground">
+        Put this one on the public docket, record and verdict, and it reads as
+        proof for the next person with an idea. It stays private until you do.
+      </p>
+      <Button variant="outline" className="mt-4" onClick={onPublish} disabled={busy !== null}>
+        {busy ? "Publishing" : "Publish this case to the docket"}
+      </Button>
+    </div>
+  )
+}
+
 function Ruling({
   courtCase,
   onStart,
@@ -187,7 +222,7 @@ function Ruling({
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button size="lg" asChild>
-            <Link href="/">Now give it a name</Link>
+            <Link href={handoff(courtCase.brief)}>Now give it a name</Link>
           </Button>
           <Button variant="outline" size="lg" asChild>
             <Link href="/court/new">Put another idea on trial</Link>
@@ -310,6 +345,8 @@ function EvidenceBox({
   )
 }
 
+const handoff = (brief: string) => `/?mode=idea&brief=${encodeURIComponent(brief)}`
+
 const VERDICT_WORDS: Record<string, string> = {
   guilty: "Guilty as charged",
   not_proven: "Not proven",
@@ -322,7 +359,7 @@ function splitLine(split: Record<string, Record<string, number>>, count: number)
   return `The jury: ${tally.guilty ?? 0} guilty, ${tally.not_proven ?? 0} not proven, ${tally.dismissed ?? 0} dismissed.`
 }
 
-function Verdict({ verdict }: { verdict: CourtVerdict }) {
+function Verdict({ verdict, brief }: { verdict: CourtVerdict; brief: string }) {
   return (
     <div className="border-2 border-primary bg-card p-6 sm:p-8">
       <Stamp>The verdict</Stamp>
@@ -356,7 +393,7 @@ function Verdict({ verdict }: { verdict: CourtVerdict }) {
       </ul>
       <div className="mt-6 flex flex-wrap gap-3">
         <Button size="lg" asChild>
-          <Link href="/">Now give it a name</Link>
+          <Link href={handoff(brief)}>Now give it a name</Link>
         </Button>
         <Button variant="outline" size="lg" asChild>
           <Link href="/court/new">Put another idea on trial</Link>
@@ -502,7 +539,7 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
       <div className="mx-auto max-w-3xl space-y-8">
         <header className="space-y-3">
           <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-            Case No. {courtCase.id} · Idea Court
+            Case No. {courtCase.id} · Idea Court · {courtCase.judge_name}
             {courtCase.state !== "hearing" ? ` · ${PHASES[courtCase.phase] ?? courtCase.phase}` : ""}
           </p>
           <h1 className="font-heading text-4xl text-balance sm:text-5xl">
@@ -642,7 +679,7 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
         ) : null}
 
         {courtCase.ruling?.verdict ? (
-          <Verdict verdict={courtCase.ruling.verdict} />
+          <Verdict verdict={courtCase.ruling.verdict} brief={courtCase.brief} />
         ) : (
           <Ruling
             courtCase={courtCase}
@@ -652,6 +689,17 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
             }
           />
         )}
+
+        {courtCase.ruling &&
+        (!courtCase.ruling.indict || courtCase.ruling.verdict?.overall === "dismissed") ? (
+          <PublishRow
+            courtCase={courtCase}
+            busy={busy}
+            onPublish={() =>
+              act("Publishing the case.", () => publishCase(courtCase.id))
+            }
+          />
+        ) : null}
       </div>
     </section>
   )

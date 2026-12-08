@@ -61,11 +61,29 @@ export type CaseBrief = {
   created_at: string
 }
 
+export type Judge = {
+  key: string
+  name: string
+  model: string
+  visiting: boolean
+  temperament: string
+}
+
+export type DocketEntry = {
+  slug: string
+  brief: string
+  verdict: string | null
+  note: string | null
+  published_at: string
+}
+
 export type CourtCase = {
   id: string
   brief: string
   state: CourtState
   phase: string
+  judge_name: string
+  published: string | null
   question: string | null
   deliberating: boolean
   ruling: CourtRuling | null
@@ -74,11 +92,29 @@ export type CourtCase = {
   exhibits: CourtExhibit[]
 }
 
-export function openCourt(brief: string, cf_turnstile_token?: string) {
+export function openCourt(brief: string, judge: string, cf_turnstile_token?: string) {
   return apiRequest<{ id: string; state: CourtState }>("/courts", {
     method: "POST",
-    body: { brief, cf_turnstile_token },
+    body: { brief, judge, cf_turnstile_token },
   })
+}
+
+export function theBench() {
+  return apiRequest<Judge[]>("/courts/judges")
+}
+
+export function publishCase(id: string) {
+  return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}/publish`, {
+    method: "POST",
+  })
+}
+
+export function theDocket() {
+  return apiRequest<DocketEntry[]>("/courts/docket")
+}
+
+export function aPublicCase(slug: string) {
+  return apiRequest<CourtCase>(`/courts/docket/${encodeURIComponent(slug)}`)
 }
 
 export function getCourt(id: string) {
