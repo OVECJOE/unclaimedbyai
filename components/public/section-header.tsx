@@ -27,13 +27,7 @@ export function SectionHeader({
 }) {
   const centered = align === "center"
   return (
-    <div
-      className={cn(
-        "space-y-4",
-        centered && "sm:text-center",
-        className
-      )}
-    >
+    <div className={cn("space-y-4", centered && "sm:text-center", className)}>
       <p
         data-field-avoid
         className={cn(

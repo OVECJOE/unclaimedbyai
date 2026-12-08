@@ -1,6 +1,8 @@
 "use client"
 
-import CommandMenu, { useCommandMenu } from "@/components/dashboard/command-menu"
+import CommandMenu, {
+  useCommandMenu,
+} from "@/components/dashboard/command-menu"
 
 /** Mounted once in the dashboard layout so the shortcut works everywhere. */
 export default function CommandMenuHost() {

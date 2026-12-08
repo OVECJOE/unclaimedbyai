@@ -130,15 +130,14 @@ export default function DomainChip({
     </>
   )
 
-  const base = cn(
-    "inline-flex items-center border",
-    SIZES[size],
-    config.chip
-  )
+  const base = cn("inline-flex items-center border", SIZES[size], config.chip)
 
   if (!link) {
     return (
-      <span title={config.inertTitle(domain)} className={cn(base, "cursor-default")}>
+      <span
+        title={config.inertTitle(domain)}
+        className={cn(base, "cursor-default")}
+      >
         {body}
       </span>
     )
@@ -152,7 +151,7 @@ export default function DomainChip({
       title={`${config.verb} ${domain} at Namecheap`}
       className={cn(
         base,
-        "cursor-pointer outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50",
+        "cursor-pointer transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50",
         config.linkChip
       )}
     >

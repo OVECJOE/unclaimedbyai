@@ -7,7 +7,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="scroll-fade relative w-full overflow-x-auto"
+      className="relative w-full scroll-fade overflow-x-auto"
     >
       <table
         data-slot="table"

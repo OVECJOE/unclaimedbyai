@@ -105,8 +105,8 @@ export default function HandleList({
         (s) => SEEN_ONLY.has(s.platform) && s.status === "available"
       ) ? (
         <p className="pt-3 text-xs text-muted-foreground">
-          &ldquo;No account found&rdquo; is not a promise that the handle can
-          be registered.
+          &ldquo;No account found&rdquo; is not a promise that the handle can be
+          registered.
         </p>
       ) : null}
     </>

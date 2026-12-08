@@ -127,10 +127,9 @@ export default function SoundBridge() {
       for (const record of records) {
         for (const node of record.addedNodes) {
           if (!(node instanceof Element)) continue
-          const toast =
-            node.matches?.("li[data-sonner-toast]")
-              ? node
-              : node.querySelector?.("li[data-sonner-toast]")
+          const toast = node.matches?.("li[data-sonner-toast]")
+            ? node
+            : node.querySelector?.("li[data-sonner-toast]")
           if (!toast || toast.getAttribute("data-type") !== "error") continue
           playSound("error", (toast.textContent ?? "error").slice(0, 80))
         }

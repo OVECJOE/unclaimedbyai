@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
+import ModerationKeys from "@/components/admin/moderation-keys"
 import {
   DeleteCommentButton,
   ModerationButtons,
@@ -23,7 +24,11 @@ function CommentCard({
   children: React.ReactNode
 }) {
   return (
-    <div className="space-y-2 border p-4">
+    <div
+      data-comment-card
+      tabIndex={-1}
+      className="space-y-2 border p-4 outline-none focus-visible:border-primary focus-visible:bg-primary/5"
+    >
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="font-semibold">{comment.authorName}</span>
         <span className="text-muted-foreground">
@@ -77,6 +82,10 @@ export default async function AdminCommentsPage() {
                 the rest up.
               </p>
             ) : null}
+            <ModerationKeys />
+            <p className="text-xs text-muted-foreground">
+              Keys: J and K move between comments, A approves, R rejects.
+            </p>
             <div className="space-y-4">
               {rendered.map((comment) => (
                 <CommentCard key={comment.id} comment={comment}>

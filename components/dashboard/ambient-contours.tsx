@@ -1,7 +1,11 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { prefersReducedMotion, readPalette, runField } from "@/components/fields/kit"
+import {
+  prefersReducedMotion,
+  readPalette,
+  runField,
+} from "@/components/fields/kit"
 
 /**
  * The dashboard's background: faint contour lines, like a topographic
@@ -178,7 +182,8 @@ export default function AmbientContours() {
       lastNow = now
       pointer.x += (pointer.tx - pointer.x) * Math.min(1, delta * 0.004)
       pointer.y += (pointer.ty - pointer.y) * Math.min(1, delta * 0.004)
-      pointer.amp += ((pointerOn ? 1 : 0) - pointer.amp) * Math.min(1, delta * 0.002)
+      pointer.amp +=
+        ((pointerOn ? 1 : 0) - pointer.amp) * Math.min(1, delta * 0.002)
       pulse *= Math.pow(0.5, delta / 450)
 
       sample(now)

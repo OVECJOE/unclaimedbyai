@@ -158,7 +158,13 @@ export type SearchItem = {
   category: string
   name_count: number
   created_at: string
-  top: { name: string; score: number; tier: string } | null
+  top: {
+    name: string
+    score: number
+    tier: string
+    /** Whether its .com is free; null when not answered. */
+    com_free?: boolean | null
+  } | null
   preview_names: string[]
 }
 

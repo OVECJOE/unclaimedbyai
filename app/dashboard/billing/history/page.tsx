@@ -137,7 +137,7 @@ export default async function HistoryPage({
         </div>
 
         {ledger && ledger.items.length > 0 ? (
-          <div className="mt-8 space-y-3 border-t pt-6 mb-8">
+          <div className="mt-8 mb-8 space-y-3 border-t pt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-heading text-xl font-semibold">
                 Credit history
@@ -196,8 +196,8 @@ export default async function HistoryPage({
             </Table>
             {ledger.items.length > LEDGER_SHOWN ? (
               <p className="text-xs text-muted-foreground">
-                Showing the {LEDGER_SHOWN} most recent of{" "}
-                {ledger.items.length} movements.
+                Showing the {LEDGER_SHOWN} most recent of {ledger.items.length}{" "}
+                movements.
               </p>
             ) : null}
           </div>

@@ -125,6 +125,7 @@ export default function PostForm({ post }: { post: Post | null }) {
   const [uploading, setUploading] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [dirty, setDirty] = useState(false)
+  const [side, setSide] = useState(false)
   const [pending, startTransition] = useTransition()
   const fileInput = useRef<HTMLInputElement>(null)
   const issuesAlert = useRef<HTMLDivElement>(null)
@@ -454,6 +455,13 @@ export default function PostForm({ post }: { post: Post | null }) {
               >
                 Preview
               </Link>
+              <button
+                type="button"
+                onClick={() => setSide(true)}
+                className="underline underline-offset-4"
+              >
+                Preview beside
+              </button>
               {status === "published" ? (
                 <Link
                   href={`/blog/${liveSlug}`}
@@ -734,6 +742,32 @@ export default function PostForm({ post }: { post: Post | null }) {
           )}
         </div>
       </div>
+      {side && id ? (
+        <aside
+          aria-label="Preview of the saved post"
+          className="fixed inset-y-0 right-0 z-[60] flex w-[min(100vw,52rem)] flex-col border-l bg-background"
+        >
+          <div className="flex items-center justify-between gap-3 border-b p-3 text-sm">
+            <span className="text-muted-foreground">
+              Shows the last save. It reloads each time you save
+              {status === "draft" ? ", and drafts save themselves" : ""}.
+            </span>
+            <button
+              type="button"
+              onClick={() => setSide(false)}
+              className="font-semibold text-primary underline underline-offset-4"
+            >
+              Close
+            </button>
+          </div>
+          <iframe
+            key={savedAt?.getTime() ?? 0}
+            src={`/admin/blog/${id}/preview`}
+            title="Post preview"
+            className="min-h-0 w-full flex-1"
+          />
+        </aside>
+      ) : null}
     </>
   )
 }

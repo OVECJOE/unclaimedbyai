@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import type { NameResult } from "@/lib/constants"
+import { shortlistLink } from "@/lib/shortlist-link"
 import { useLocalList } from "@/lib/use-local-list"
 
 export function shortlistKey(searchId: string | number) {
@@ -81,6 +82,23 @@ export default function ExportMenu({
     }
   }
 
+  async function copyLink() {
+    const url = shortlistLink({
+      brief: query,
+      names: scope.map((r) => ({
+        name: r.name,
+        score: r.score,
+        com: r.domains.find((d) => d.tld === "com")?.available ?? null,
+      })),
+    })
+    try {
+      await navigator.clipboard.writeText(url)
+      toast.success("Link copied. Anyone with it can read the list.")
+    } catch {
+      toast.error("Could not copy the link.")
+    }
+  }
+
   function download() {
     const blob = new Blob([toCsv(scope)], { type: "text/csv;charset=utf-8" })
     const url = URL.createObjectURL(blob)
@@ -116,6 +134,9 @@ export default function ExportMenu({
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => void copy()}>
           Copy as a list
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => void copyLink()}>
+          Copy a read-only link
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={download}>
           Download as spreadsheet

@@ -19,8 +19,19 @@ export function tagToSlug(tag: string): string {
 // Detection", and an "Ai" heading is exactly the kind of detail that
 // makes a page look machine-stamped.
 const ACRONYMS = new Set([
-  "ai", "api", "crm", "cta", "gpt", "llm", "llms", "mvp", "rdap", "saas",
-  "seo", "ui", "ux",
+  "ai",
+  "api",
+  "crm",
+  "cta",
+  "gpt",
+  "llm",
+  "llms",
+  "mvp",
+  "rdap",
+  "saas",
+  "seo",
+  "ui",
+  "ux",
 ])
 
 /**

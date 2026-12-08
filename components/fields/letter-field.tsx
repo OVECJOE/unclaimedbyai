@@ -256,7 +256,10 @@ export default function LetterField({
       const rects = avoidRects(host!)
       for (const c of cells) c.covered = inside(rects, c.x, c.y)
       const per = quiet ? 100 : claimMode ? 60 : 70
-      const target = Math.max(5, Math.floor((cols * rows) / (small ? per * 0.8 : per)))
+      const target = Math.max(
+        5,
+        Math.floor((cols * rows) / (small ? per * 0.8 : per))
+      )
       for (let i = 0; i < target; i++) scatterWord(pool[i % pool.length])
 
       lens.x = lens.tx = width * 0.5
@@ -578,12 +581,10 @@ export default function LetterField({
     let typeTimer = 0
     const onInput = (event: Event) => {
       const target = event.target
-      if (
-        !(
-          target instanceof HTMLTextAreaElement ||
-          target instanceof HTMLInputElement
-        )
-      )
+      if (!(
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLInputElement
+      ))
         return
       window.clearTimeout(typeTimer)
       typeTimer = window.setTimeout(() => {

@@ -18,12 +18,7 @@ import {
  */
 export default function MobileNav() {
   const pathname = usePathname()
-  const items = [
-    topNavItems[0],
-    courtNavItem,
-    historyNavItem,
-    watchlistNavItem,
-  ]
+  const items = [topNavItems[0], courtNavItem, historyNavItem, watchlistNavItem]
 
   return (
     <nav

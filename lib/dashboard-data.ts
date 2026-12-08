@@ -63,5 +63,6 @@ export function toCardProps(item: SearchItem): SearchResultCardProps {
     createdAt: item.created_at,
     tier: item.top ? toTier(item.top.tier) : undefined,
     score: item.top?.score ?? null,
+    comFree: item.top?.com_free ?? null,
   }
 }

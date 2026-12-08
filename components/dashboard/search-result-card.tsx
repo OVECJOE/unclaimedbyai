@@ -52,6 +52,8 @@ export type SearchResultCardProps = {
   tier?: GradeTier
   /** The best name's score out of 100, once any name is checked. */
   score?: number | null
+  /** Whether the best name's .com is free; null when unknown. */
+  comFree?: boolean | null
   /** Set when the row can be ticked, pinned and flagged as new. */
   picker?: {
     selected: boolean
@@ -71,6 +73,7 @@ export function SearchResultCard({
   createdAt,
   tier,
   score,
+  comFree,
   picker,
 }: SearchResultCardProps) {
   const router = useRouter()
@@ -198,6 +201,13 @@ export function SearchResultCard({
                   </span>
                 ) : null}
                 {tier && <TierBadge tier={tier} />}
+                {comFree === null || comFree === undefined ? null : (
+                  <span
+                    className={`text-xs font-semibold ${comFree ? "text-green-700 dark:text-green-400" : "text-muted-foreground"}`}
+                  >
+                    .com {comFree ? "free" : "taken"}
+                  </span>
+                )}
                 {topPick ? (
                   <span className="text-xs text-muted-foreground">
                     {nameCount} {nameCount === 1 ? "name" : "names"}

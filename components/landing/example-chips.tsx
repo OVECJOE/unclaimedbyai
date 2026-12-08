@@ -38,7 +38,9 @@ export default function ExampleChips({ className }: { className?: string }) {
         <button
           key={example.label}
           type="button"
-          onClick={() => fillPrompter({ value: example.value, mode: example.mode })}
+          onClick={() =>
+            fillPrompter({ value: example.value, mode: example.mode })
+          }
           className="inline-flex min-h-8 items-center gap-1.5 border border-border bg-background px-2.5 py-1 transition-colors hover:border-primary/50 hover:text-primary"
         >
           <span

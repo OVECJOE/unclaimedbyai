@@ -57,6 +57,7 @@ export function ModerationButtons({ id }: { id: number }) {
         type="button"
         size="sm"
         disabled={pending}
+        data-act="approve"
         onClick={() => run("approve", id)}
       >
         {active === "approve" ? "Approving…" : "Approve"}
@@ -66,6 +67,7 @@ export function ModerationButtons({ id }: { id: number }) {
         variant="outline"
         size="sm"
         disabled={pending}
+        data-act="reject"
         onClick={() => run("reject", id)}
       >
         {active === "reject" ? "Rejecting…" : "Reject"}
