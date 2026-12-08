@@ -44,7 +44,7 @@ export default function RecentChecks({ items }: { items: CheckedNameItem[] }) {
                 ) : (
                   "Not checked yet"
                 )}
-                {item.watch_id ? " · On your watchlist" : ""}
+                {item.watch_id ? ", on your watchlist" : ""}
               </span>
             </span>
             <span className="text-right text-xs text-muted-foreground tabular-nums">

@@ -28,7 +28,9 @@ export default async function DashboardCasePage({
   const { id } = await params
   let courtCase: CourtCase
   try {
-    courtCase = await apiServer<CourtCase>(`/api/v1/courts/${encodeURIComponent(id)}`)
+    courtCase = await apiServer<CourtCase>(
+      `/api/v1/courts/${encodeURIComponent(id)}`
+    )
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) notFound()
     if (error instanceof ApiError && error.status === 401) redirect("/auth")

@@ -34,9 +34,6 @@ export function PostMeta({
       {post.tags[0] ? (
         <>
           <span className="truncate text-primary">{post.tags[0]}</span>
-          <span aria-hidden="true" className="text-muted-foreground">
-            ·
-          </span>
         </>
       ) : null}
       <span className="shrink-0 text-muted-foreground">
@@ -111,7 +108,7 @@ export default function BlogCard({
           />
           <div className="space-y-4">
             <PostMeta post={post} />
-            <Heading className="font-heading text-4xl leading-[1.05] text-balance underline-offset-4 decoration-primary/60 group-hover:underline md:text-5xl">
+            <Heading className="font-heading text-4xl leading-[1.05] text-balance decoration-primary/60 underline-offset-4 group-hover:underline md:text-5xl">
               {post.title}
             </Heading>
             {post.excerpt ? (
@@ -123,7 +120,7 @@ export default function BlogCard({
               {post.author.name}
               {post.publishedAt ? (
                 <>
-                  {" · "}
+                  {", "}
                   <DateLabel value={post.publishedAt} dateStyle="long" />
                 </>
               ) : null}
@@ -146,7 +143,7 @@ export default function BlogCard({
         />
         <div className="flex flex-1 flex-col gap-2">
           <PostMeta post={post} />
-          <Heading className="font-heading text-2xl leading-tight text-balance underline-offset-4 decoration-primary/60 group-hover:underline">
+          <Heading className="font-heading text-2xl leading-tight text-balance decoration-primary/60 underline-offset-4 group-hover:underline">
             {post.title}
           </Heading>
           {post.excerpt ? (

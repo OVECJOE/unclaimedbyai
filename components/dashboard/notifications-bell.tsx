@@ -148,9 +148,8 @@ export default function NotificationsBell({
         >
           <HugeiconsIcon icon={BellIcon} className="size-4" />
           {unseen > 0 ? (
-            <span className="absolute top-1 right-1.5">
-              <span className="absolute block size-2 animate-ping rounded-full bg-primary/60 motion-reduce:hidden" />
-              <span className="relative block size-2 rounded-full bg-primary" />
+            <span className="absolute top-0.5 right-0 flex min-w-4 items-center justify-center bg-primary px-1 text-[0.625rem] leading-4 font-semibold text-primary-foreground">
+              {unseen > 9 ? "9+" : unseen}
             </span>
           ) : null}
         </button>

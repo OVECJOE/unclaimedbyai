@@ -1,9 +1,15 @@
 import Link from "next/link"
+import { HugeiconsIcon } from "@hugeicons/react"
 import Image from "next/image"
 import { ViewTransition } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 import TableOfContents from "@/components/legal/table-of-contents"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { FaqItem, FaqList } from "@/components/ui/faq-list"
 import { SOCIAL_PLATFORMS } from "@/lib/blog/socials"
 import { extractHeadings } from "@/lib/blog/headings"
@@ -38,33 +44,31 @@ export default function PostArticle({ post }: { post: Post }) {
 
       <header className="px-4 pt-10 pb-10 md:pt-16 md:pb-12">
         <div className="mx-auto max-w-3xl space-y-6 sm:text-center">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6875rem] font-semibold tracking-widest uppercase sm:justify-center">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <HugeiconsIcon icon={ArrowLeft01Icon} className="size-3.5" />
-              Blog
-            </Link>
-            {topic ? (
-              <>
-                <span aria-hidden="true" className="text-muted-foreground">
-                  /
-                </span>
-                <Link
-                  href={`/blog/tag/${tagToSlug(topic)}`}
-                  className="text-primary hover:underline"
-                >
-                  {topic}
-                </Link>
-              </>
-            ) : null}
-            <span aria-hidden="true" className="text-muted-foreground">
-              ·
-            </span>
-            <span className="text-muted-foreground">
-              {post.readingMinutes} min read
-            </span>
+          <Breadcrumb>
+            <BreadcrumbList className="sm:justify-center">
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/" className="text-primary">
+                  Home
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/blog">Blog</BreadcrumbLink>
+              </BreadcrumbItem>
+              {topic ? (
+                <>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbLink href={`/blog/tag/${tagToSlug(topic)}`}>
+                      {topic}
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                </>
+              ) : null}
+            </BreadcrumbList>
+          </Breadcrumb>
+          <p className="text-[0.6875rem] font-semibold tracking-widest text-muted-foreground uppercase">
+            {post.readingMinutes} min read
           </p>
           <h1 className="font-heading text-4xl leading-[1.05] text-balance break-words sm:text-5xl md:text-6xl">
             {post.title}
@@ -191,7 +195,7 @@ function Byline({ post }: { post: Post }) {
           </span>
           {post.publishedAt ? (
             <>
-              {" · "}
+              {", "}
               <DateLabel value={post.publishedAt} dateStyle="long" />
             </>
           ) : null}

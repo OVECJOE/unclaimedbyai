@@ -224,7 +224,7 @@ export default async function ProductPage() {
             title="Checked live,"
             accent="not cached."
             receipt={
-              <Receipt path="rdap · vantis">
+              <Receipt path="rdap for vantis">
                 <div className="space-y-3">
                   {DOMAIN_STATUSES.map((row) => (
                     <div
@@ -238,7 +238,7 @@ export default async function ProductPage() {
                     </div>
                   ))}
                   <p className="border-t pt-3 text-xs text-muted-foreground">
-                    answered by the registry · seconds ago
+                    answered by the registry, seconds ago
                   </p>
                 </div>
               </Receipt>
@@ -262,7 +262,7 @@ export default async function ProductPage() {
             accent="labeled plainly."
             reverse
             receipt={
-              <Receipt path="handles · vantis">
+              <Receipt path="handles for vantis">
                 <div className="space-y-3">
                   {SOCIAL_HANDLES.map((row) => (
                     <div
@@ -286,7 +286,7 @@ export default async function ProductPage() {
                             <span className={row.open ? TONE.open : TONE.taken}>
                               {row.open ? "open" : "taken"}
                             </span>
-                            <span className="text-muted-foreground"> · </span>
+                            <span className="text-muted-foreground">, </span>
                             <span className={row.exact ? TONE.open : TONE.warn}>
                               {row.exact ? "exact" : "best guess"}
                             </span>
@@ -316,7 +316,7 @@ export default async function ProductPage() {
             title="The check"
             accent="nobody else runs."
             receipt={
-              <Receipt path="ask · chatgpt · claude · perplexity">
+              <Receipt path="ask chatgpt, claude, perplexity">
                 <p className="mb-4 text-xs text-muted-foreground">
                   &ldquo;What is Vantis?&rdquo; asked cold, with no hint about
                   your idea.
@@ -361,7 +361,7 @@ export default async function ProductPage() {
             accent="called that?"
             reverse
             receipt={
-              <Receipt path="app store · vantis">
+              <Receipt path="app store for vantis">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-4">
                     <span className="truncate">Vantis</span>

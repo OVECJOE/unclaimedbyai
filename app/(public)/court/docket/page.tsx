@@ -45,10 +45,7 @@ export default async function DocketPage() {
                     {one.brief}
                   </span>
                   <span className="mt-1 block text-sm text-muted-foreground">
-                    {one.verdict === "dismissed"
-                      ? "Case dismissed"
-                      : one.verdict}{" "}
-                    ·{" "}
+                    Case dismissed, shown on{" "}
                     {new Date(one.published_at).toLocaleDateString(undefined, {
                       year: "numeric",
                       month: "long",

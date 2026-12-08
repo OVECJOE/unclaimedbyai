@@ -23,6 +23,14 @@ import ScoreBreakdown from "@/components/report/score-breakdown"
 import ReportSection from "@/components/report/section"
 import ReportSummary, { firstTab } from "@/components/report/summary"
 import { TierBadge } from "@/components/tier-badge"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { registrarLink } from "@/lib/affiliate"
@@ -183,13 +191,31 @@ export default async function SearchResultNamePage({
             <PaymentFlag />
           </Suspense>
 
-          <Link
-            href={backHref}
-            className="flex min-h-8 items-center gap-2 text-sm text-primary md:min-h-0"
-          >
-            <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4 shrink-0" />
-            <span className="truncate">{search.query}</span>
-          </Link>
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/dashboard" className="text-primary">
+                  Dashboard
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/dashboard/history">
+                  History
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink href={backHref} className="max-w-48 truncate">
+                  {search.query}
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>{nameItem.name}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
 
           {older ? (
             <p className="border border-amber-500/50 bg-amber-500/10 p-3 text-sm">

@@ -298,7 +298,7 @@ export default function Courtroom({
         {crumbs}
         <header className="space-y-3">
           <p className={EYEBROW}>
-            Case No. {courtCase.id} · Judge: {courtCase.judge_name}
+            Case No. {courtCase.id}, judged by {courtCase.judge_name}
           </p>
           <h1 className="font-heading text-4xl text-balance sm:text-5xl">
             {readOnly ? "An idea the court dismissed." : "Your idea on trial."}

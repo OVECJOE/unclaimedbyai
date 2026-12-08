@@ -6,6 +6,7 @@ import {
   type ReactNode,
   type ButtonHTMLAttributes,
 } from "react"
+import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { StarIcon } from "@hugeicons/core-free-icons"
@@ -144,6 +145,7 @@ export function WatchForm({
   const [platforms, setPlatforms] = useState<string[]>(
     initialPlatforms ?? DEFAULT_PLATFORMS
   )
+  const router = useRouter()
   const [pending, setPending] = useState(false)
 
   async function submit() {
@@ -176,7 +178,7 @@ export function WatchForm({
           action: {
             label: "See plans",
             onClick: () => {
-              window.location.href = "/dashboard/billing"
+              router.push("/dashboard/billing")
             },
           },
         })

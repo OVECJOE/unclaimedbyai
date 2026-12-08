@@ -204,8 +204,8 @@ export const FAQS: {
           label="Three kinds of answer"
           rows={[
             ["GitHub", "public API, exact yes or no"],
-            ["X · YouTube", "live page check, best guess"],
-            ["Instagram · TikTok", "looked up when you open a name"],
+            ["X and YouTube", "live page check, best guess"],
+            ["Instagram and TikTok", "looked up when you open a name"],
           ]}
         />
         <p className="text-base leading-7">

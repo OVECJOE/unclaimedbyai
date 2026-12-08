@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { ApiError, createCheckout, getMe, listPacks } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
@@ -16,6 +17,7 @@ export default function BuyReportButton({
 }: {
   label?: string
 }) {
+  const router = useRouter()
   const [pending, setPending] = useState(false)
 
   async function buy() {
@@ -25,7 +27,8 @@ export default function BuyReportButton({
       if (!user) {
         // Pricing is the public path: it lists the packs and handles
         // the sign-in handoff from there.
-        window.location.href = "/pricing"
+        setPending(false)
+        router.push("/pricing")
         return
       }
       const packs = await listPacks()

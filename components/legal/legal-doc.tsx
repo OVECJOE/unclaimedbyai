@@ -90,7 +90,7 @@ export default function LegalDoc({
           </nav>
           <SectionHeader as="h1" eyebrow={eyebrow} title={title} lede={lede}>
             <p className="font-mono text-xs text-muted-foreground">
-              Last updated {updated} · {readTime} read
+              Last updated {updated}, {readTime} read
             </p>
           </SectionHeader>
 

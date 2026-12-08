@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { Suspense } from "react"
+import { Suspense, cache } from "react"
 import LiveSearch from "@/components/dashboard/live-search"
 import { TableSkeleton } from "@/components/skeletons/shared"
 import DirectCheckKickoff from "@/components/public/direct-check-kickoff"
@@ -27,6 +27,9 @@ import { OG_PATH, SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
 
+// The metadata and the page both ask for the same search; ask once.
+const lookup = cache((name: string) => searchByQuery(name))
+
 type PageProps = {
   params: Promise<{ name: string }>
   searchParams: Promise<{ s?: string; sid?: string }>
@@ -38,7 +41,7 @@ export async function generateMetadata({
   const { name } = await params
   const decoded = slugToName(name)
   // A name nobody has checked has nothing to index yet.
-  const checked = await searchByQuery(decoded).then(
+  const checked = await lookup(decoded).then(
     () => true,
     () => false
   )
@@ -131,9 +134,9 @@ export default async function CheckNamePage({
   }
 
   // Phase two: someone already checked this name, show them the report.
-  let search: Awaited<ReturnType<typeof searchByQuery>> | null = null
+  let search: Awaited<ReturnType<typeof lookup>> | null = null
   try {
-    search = await searchByQuery(decoded)
+    search = await lookup(decoded)
   } catch {
     search = null
   }
@@ -168,7 +171,7 @@ export default async function CheckNamePage({
     return (
       <>
         <ResultHero
-          eyebrow={`Checked ${formatDateTime(search.created_at)} · free to read`}
+          eyebrow={`Checked ${formatDateTime(search.created_at)}, free to read`}
           title={
             <>
               Is <span className="text-primary">&ldquo;{decoded}&rdquo;</span>{" "}

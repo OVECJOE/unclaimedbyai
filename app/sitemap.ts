@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { listPublishedForSitemap, listPublishedTags } from "@/lib/blog/store"
+import { challengeIsOpen } from "@/lib/challenge-config"
 import { SITE_URL } from "@/lib/site"
 import { nameToSlug } from "@/lib/utils"
 
@@ -33,15 +34,57 @@ async function publicReportUrls(): Promise<MetadataRoute.Sitemap> {
   }
 }
 
+async function docketUrls(): Promise<MetadataRoute.Sitemap> {
+  // Dismissed cases their owners chose to show: each one is a page about an
+  // idea the market has not heard of.
+  try {
+    const base = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8007"
+    const res = await fetch(`${base}/api/v1/courts/docket`, {
+      next: { revalidate: 3600 },
+    })
+    if (!res.ok) return []
+    const entries = (await res.json()) as {
+      slug: string
+      published_at: string
+    }[]
+    return entries.map((entry) => ({
+      url: `${SITE_URL}/court/docket/${entry.slug}`,
+      lastModified: new Date(entry.published_at),
+      changeFrequency: "yearly" as const,
+      priority: 0.4,
+    }))
+  } catch {
+    return []
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date()
-  const [posts, reports, tags] = await Promise.all([
+  const [posts, reports, tags, docket] = await Promise.all([
     listPublishedForSitemap(),
     publicReportUrls(),
     listPublishedTags(),
+    docketUrls(),
   ])
 
   return [
+    {
+      url: `${SITE_URL}/court/docket`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.5,
+    },
+    ...(challengeIsOpen()
+      ? [
+          {
+            url: `${SITE_URL}/challenge`,
+            lastModified,
+            changeFrequency: "weekly" as const,
+            priority: 0.6,
+          },
+        ]
+      : []),
+    ...docket,
     {
       url: `${SITE_URL}/`,
       lastModified,

@@ -102,7 +102,7 @@ function Chapter({
     >
       <div className="space-y-4">
         <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-          {index} of 3 · {label}
+          {index} of 3: {label}
         </p>
         <h2
           id={`chapter-${index}`}

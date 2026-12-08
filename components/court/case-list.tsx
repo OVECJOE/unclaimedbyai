@@ -40,7 +40,7 @@ export default function CaseList({
                 {one.brief}
               </span>
               <span className="block text-sm text-muted-foreground">
-                {status(one)} · Case No. {one.id} ·{" "}
+                {status(one)}, case {one.id}, opened{" "}
                 {new Date(one.created_at).toLocaleDateString(undefined, {
                   year: "numeric",
                   month: "short",

@@ -1,9 +1,12 @@
-import Link from "next/link"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
-import { Badge } from "@/components/ui/badge"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import DateLabel from "@/components/blog/date-label"
-import { BLOG_TITLE } from "@/lib/blog/config"
 import type { TagSummary } from "@/lib/blog/store"
 import TagScroller from "./tag-scroller"
 
@@ -30,17 +33,23 @@ export default function TagHero({
   return (
     <section className="border-b px-4 py-12 md:py-16">
       <div className="mx-auto max-w-3xl space-y-5 sm:text-center">
-        <div className="flex justify-center">
-          <Badge
-            className="bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-foreground"
-            asChild
-          >
-            <Link href="/blog">
-              <HugeiconsIcon icon={ArrowLeft01Icon} />
-              {BLOG_TITLE}
-            </Link>
-          </Badge>
-        </div>
+        <Breadcrumb>
+          <BreadcrumbList className="sm:justify-center">
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/" className="text-primary">
+                Home
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/blog">Blog</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{display}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
         <h1 className="font-heading text-4xl font-semibold wrap-break-word md:text-6xl">
           {display}
         </h1>
@@ -52,7 +61,7 @@ export default function TagHero({
             {count} {count === 1 ? "post" : "posts"}
             {latest ? (
               <>
-                {" · Latest "}
+                {", latest "}
                 <DateLabel value={latest} dateStyle="long" />
               </>
             ) : null}

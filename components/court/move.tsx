@@ -88,7 +88,7 @@ export function ReplyCard({
           placeholder={placeholder}
         />
         <p className="text-right text-xs text-muted-foreground">
-          {text.length} of 2000 · Ctrl or Cmd + Enter sends
+          {text.length} of 2000. Ctrl or Cmd + Enter sends.
         </p>
       </div>
       {busy ? (

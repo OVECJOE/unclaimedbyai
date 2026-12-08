@@ -101,7 +101,7 @@ export default async function DashboardCourtPage({
 
   return (
     <section className="px-4 py-10">
-      <div className="mx-auto max-w-7xl space-y-6">
+      <div className="mx-auto max-w-7xl space-y-8">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -125,81 +125,7 @@ export default async function DashboardCourtPage({
           }
         />
 
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-heading text-2xl">Your cases</h2>
-            <nav aria-label="Filter cases" className="flex flex-wrap gap-2">
-              {FILTERS.map((one) => (
-                <Link
-                  key={one.label}
-                  href={query({ state: one.value, page: 1 })}
-                  aria-current={state === one.value ? "page" : undefined}
-                  className={`border px-3 py-1.5 text-sm ${
-                    state === one.value
-                      ? "border-primary bg-primary/5 font-semibold"
-                      : ""
-                  }`}
-                >
-                  {one.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-          {list.cases.length === 0 ? (
-            <div className="border bg-card p-5">
-              <p className="font-heading text-xl">
-                {state ? "No case here." : "The court has heard nothing yet."}
-              </p>
-              <p className="mt-2 text-muted-foreground">
-                {state
-                  ? "Nothing matches this filter. Try All."
-                  : "Bring an idea and the clerk will look up who already builds it. The hearing is free."}
-              </p>
-            </div>
-          ) : (
-            <>
-              <CaseList cases={list.cases} base="/dashboard/court" />
-              {pages > 1 ? (
-                <nav
-                  aria-label="Pages"
-                  className="flex items-center justify-between gap-3"
-                >
-                  {page > 1 ? (
-                    <Link
-                      href={query({ page: page - 1 })}
-                      className="inline-flex items-center gap-1.5 underline underline-offset-4"
-                    >
-                      <HugeiconsIcon
-                        icon={ArrowLeft01Icon}
-                        className="size-4"
-                      />
-                      Newer cases
-                    </Link>
-                  ) : (
-                    <span />
-                  )}
-                  <p className="text-sm text-muted-foreground">
-                    Page {page} of {pages}
-                  </p>
-                  {page < pages ? (
-                    <Link
-                      href={query({ page: page + 1 })}
-                      className="inline-flex items-center gap-1.5 underline underline-offset-4"
-                    >
-                      Older cases
-                      <HugeiconsIcon
-                        icon={ArrowRight01Icon}
-                        className="size-4"
-                      />
-                    </Link>
-                  ) : (
-                    <span />
-                  )}
-                </nav>
-              ) : null}
-            </>
-          )}
-
+        <div className="space-y-4">
           <h2 className="font-heading text-2xl">How the month went</h2>
 
           <div
@@ -210,7 +136,7 @@ export default async function DashboardCourtPage({
           >
             <Button variant="ghost" size="icon" asChild>
               <Link
-                href={query({ month: monthShift(stats.month, -1) })}
+                href={query({ month: monthShift(stats.month, -1), page: 1 })}
                 aria-label={`The month before: ${monthName(monthShift(stats.month, -1))} ${monthYear(monthShift(stats.month, -1))}`}
               >
                 <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
@@ -224,7 +150,7 @@ export default async function DashboardCourtPage({
             </p>
             <Button variant="ghost" size="icon" asChild>
               <Link
-                href={query({ month: monthShift(stats.month, 1) })}
+                href={query({ month: monthShift(stats.month, 1), page: 1 })}
                 aria-label={`The month after: ${monthName(monthShift(stats.month, 1))} ${monthYear(monthShift(stats.month, 1))}`}
               >
                 <HugeiconsIcon icon={ArrowRight01Icon} className="size-5" />
@@ -312,6 +238,82 @@ export default async function DashboardCourtPage({
               </p>
             </div>
           </div>
+        </div>
+
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-heading text-2xl">Your cases</h2>
+            <nav aria-label="Filter cases" className="flex flex-wrap gap-2">
+              {FILTERS.map((one) => (
+                <Link
+                  key={one.label}
+                  href={query({ state: one.value, page: 1 })}
+                  aria-current={state === one.value ? "page" : undefined}
+                  className={`border px-3 py-1.5 text-sm ${
+                    state === one.value
+                      ? "border-primary bg-primary/5 font-semibold"
+                      : ""
+                  }`}
+                >
+                  {one.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          {list.cases.length === 0 ? (
+            <div className="border bg-card p-5">
+              <p className="font-heading text-xl">
+                {state ? "No case here." : "The court has heard nothing yet."}
+              </p>
+              <p className="mt-2 text-muted-foreground">
+                {state
+                  ? "Nothing matches this filter. Try All."
+                  : "Bring an idea and the clerk will look up who already builds it. The hearing is free."}
+              </p>
+            </div>
+          ) : (
+            <>
+              <CaseList cases={list.cases} base="/dashboard/court" />
+              {pages > 1 ? (
+                <nav
+                  aria-label="Pages"
+                  className="flex items-center justify-between gap-3"
+                >
+                  {page > 1 ? (
+                    <Link
+                      href={query({ page: page - 1 })}
+                      className="inline-flex items-center gap-1.5 underline underline-offset-4"
+                    >
+                      <HugeiconsIcon
+                        icon={ArrowLeft01Icon}
+                        className="size-4"
+                      />
+                      Newer cases
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                  <p className="text-sm text-muted-foreground">
+                    Page {page} of {pages}
+                  </p>
+                  {page < pages ? (
+                    <Link
+                      href={query({ page: page + 1 })}
+                      className="inline-flex items-center gap-1.5 underline underline-offset-4"
+                    >
+                      Older cases
+                      <HugeiconsIcon
+                        icon={ArrowRight01Icon}
+                        className="size-4"
+                      />
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                </nav>
+              ) : null}
+            </>
+          )}
         </div>
       </div>
     </section>

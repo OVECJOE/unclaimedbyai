@@ -571,7 +571,7 @@ export default function PostForm({ post }: { post: Post | null }) {
                     : "Drop an image here, or click to browse"}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  PNG, JPEG, WebP, GIF or AVIF · up to 4 MB
+                  PNG, JPEG, WebP, GIF or AVIF, up to 4 MB
                 </span>
               </button>
             )}

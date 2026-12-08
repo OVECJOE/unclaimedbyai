@@ -6,6 +6,7 @@ import StatsRow from "@/components/dashboard/stats-row"
 import ActivityChart from "@/components/dashboard/activity-chart"
 import DailyNameCard from "@/components/dashboard/daily-name-card"
 import OnboardingChecklist from "@/components/dashboard/onboarding-checklist"
+import CourtWaiting from "@/components/dashboard/court-waiting"
 import RecentChecks from "@/components/dashboard/recent-checks"
 import DashboardPageHeader from "@/components/dashboard/page-header"
 import { getMeServer, apiServer } from "@/lib/api-server"
@@ -15,6 +16,7 @@ import {
   type MeStats,
   type PlanInfo,
 } from "@/lib/api"
+import type { CaseList } from "@/lib/court"
 import { PRO_LIMITS } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
@@ -31,7 +33,7 @@ function greeting(name: string | null, email: string): string {
  * Every fetch fires together so the page paints in one pass.
  */
 export default async function DashboardHomePage() {
-  const [user, stats, plan, checked] = await Promise.all([
+  const [user, stats, plan, checked, cases] = await Promise.all([
     getMeServer().catch((error: unknown) => {
       if (error instanceof ApiError && error.status === 401) return null
       throw error
@@ -41,6 +43,7 @@ export default async function DashboardHomePage() {
     apiServer<CheckedList>("/api/v1/names/checked?page_size=3").catch(
       (): CheckedList | null => null
     ),
+    apiServer<CaseList>("/api/v1/courts").catch((): CaseList | null => null),
   ])
   if (!user) redirect("/auth")
 
@@ -72,6 +75,10 @@ export default async function DashboardHomePage() {
               </>
             ) : null
           }
+        />
+
+        <CourtWaiting
+          cases={(cases?.cases ?? []).filter((one) => one.needs_you)}
         />
 
         {/* The box comes first: it is what people are here to do.

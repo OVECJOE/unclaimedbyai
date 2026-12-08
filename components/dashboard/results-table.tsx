@@ -139,28 +139,16 @@ function AnimatedScore({ value }: { value: number }) {
 
 function ModelDots({ models }: { models: { model: string; ok: boolean }[] }) {
   const slots = Math.max(models.length, 3)
+  const answered = models.filter((probe) => probe.ok).length
   return (
     <span
       role="status"
-      aria-label={`${models.length} of ${slots} AI models responded`}
-      className="flex items-center gap-1.5"
+      title={models.map((probe) => probe.model).join(", ")}
+      className="text-xs text-muted-foreground"
     >
-      {Array.from({ length: slots }).map((_, index) => {
-        const probe = models[index]
-        return (
-          <span
-            key={index}
-            title={probe ? probe.model : "Waiting on a model"}
-            className={
-              probe
-                ? probe.ok
-                  ? "size-2 rounded-full bg-primary"
-                  : "size-2 rounded-full bg-destructive"
-                : "size-2 animate-pulse rounded-full bg-muted-foreground/30"
-            }
-          />
-        )
-      })}
+      {models.length < slots
+        ? `${answered} of ${slots} AIs answered so far`
+        : `${answered} of ${slots} AIs answered`}
     </span>
   )
 }
