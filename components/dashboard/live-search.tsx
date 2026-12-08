@@ -22,6 +22,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Button } from "@/components/ui/button"
 import GradingDistribution from "@/components/dashboard/grading-distribution"
 import ScoreSummary from "@/components/dashboard/score-summary"
+import ExportMenu from "@/components/dashboard/export-menu"
 import ResultsTable from "@/components/dashboard/results-table"
 import QueryUnfurl from "@/components/dashboard/query-unfurl"
 import ShortageDialog from "@/components/dashboard/shortage-dialog"
@@ -648,13 +649,31 @@ export default function LiveSearch({
           ) : null}
           <div className="space-y-5">
             {pausedNotice}
-            <SearchResultsToolbar
-              q={filters.q}
-              availableOnly={filters.availableOnly}
-              sort={filters.sort}
-              onFilter={(next) => applyFilters({ q: next })}
-              onChange={(patch) => applyFilters(patch)}
-            />
+            {/* Stays in view while the table scrolls, with the count of
+                what the filters leave. */}
+            <div className="sticky top-0 z-20 -mx-4 space-y-2 border-b bg-background/90 px-4 py-3 backdrop-blur-md md:top-0">
+              <SearchResultsToolbar
+                q={filters.q}
+                availableOnly={filters.availableOnly}
+                sort={filters.sort}
+                onFilter={(next) => applyFilters({ q: next })}
+                onChange={(patch) => applyFilters(patch)}
+              />
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-xs text-muted-foreground" aria-live="polite">
+                  {results.length} of {header.name_count}{" "}
+                  {header.name_count === 1 ? "name" : "names"}
+                  {filters.availableOnly || filters.q ? ", filtered" : ""}
+                </p>
+                {sid || visitor ? null : (
+                  <ExportMenu
+                    searchId={searchId}
+                    query={header.query}
+                    results={results}
+                  />
+                )}
+              </div>
+            </div>
             <ResultsTable
               results={results}
               searchId={String(searchId)}

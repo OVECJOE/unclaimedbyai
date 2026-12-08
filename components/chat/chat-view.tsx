@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import ExportMenu, { shortlistKey } from "@/components/dashboard/export-menu"
+import { useLocalList } from "@/lib/use-local-list"
 import Link from "next/link"
 import { toast } from "sonner"
 import CompareBar from "@/components/dashboard/compare-bar"
@@ -133,7 +135,8 @@ export default function ChatView({
   const [draft, setDraft] = useState("")
   const [busy, setBusy] = useState(false)
   const [openName, setOpenName] = useState<string | null>(null)
-  const [shortlisted, setShortlisted] = useState<string[]>([])
+  // Starred names are kept in this browser, per search.
+  const [shortlisted, setShortlisted] = useLocalList(shortlistKey(searchId))
   const turnstile = useTurnstile("anonymous_generate")
 
   const refine = header.refine
@@ -232,7 +235,7 @@ export default function ChatView({
           shortlist={{
             names: shortlisted,
             toggle: (name) =>
-              setShortlisted((current) => toggleShortlist(current, name)),
+              setShortlisted(toggleShortlist(shortlisted, name)),
           }}
           scoped={rounds.length > 1}
         />
@@ -385,9 +388,18 @@ export default function ChatView({
         )}
       >
         <div className={cn(COLUMN, "py-3")}>
-          <h1 className="truncate font-medium" title={header.query}>
-            {header.query}
-          </h1>
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="truncate font-medium" title={header.query}>
+              {header.query}
+            </h1>
+            {visitor ? null : (
+              <ExportMenu
+                searchId={searchId}
+                query={header.query}
+                results={results}
+              />
+            )}
+          </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             {meta}
           </div>
@@ -470,7 +482,7 @@ export default function ChatView({
             `/dashboard/history/${searchId}/results/${encodeURIComponent(name)}`
           }
           onRemove={(name) =>
-            setShortlisted((current) => toggleShortlist(current, name))
+            setShortlisted(toggleShortlist(shortlisted, name))
           }
           onClear={() => setShortlisted([])}
         />

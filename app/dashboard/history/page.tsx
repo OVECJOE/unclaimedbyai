@@ -9,7 +9,10 @@ import {
 } from "@/components/ui/breadcrumb"
 import { ITEMS_PER_PAGE } from "@/lib/constants"
 import { clampPage } from "@/lib/pagination"
-import { SearchResultCard } from "@/components/dashboard/search-result-card"
+import HistoryBrowser, {
+  type HistoryEntry,
+} from "@/components/dashboard/history-browser"
+import type { CaseBrief, CaseList } from "@/lib/court"
 import { PaginationWindow } from "@/components/ui/pagination-window"
 import SearchHistoryToolbar from "@/components/dashboard/search-history-toolbar"
 import Link from "next/link"
@@ -24,12 +27,17 @@ import { apiServer } from "@/lib/api-server"
 
 export const dynamic = "force-dynamic"
 
+/** Twenty rows a page: the timeline reads best with a day or two in view. */
+const HISTORY_PAGE = 20
+
 export type HistoryFilters = {
   q?: string
   sort?: string
   from?: string
   to?: string
   quality?: string
+  /** "names" or "ideas"; empty shows both together. */
+  type?: string
 }
 
 function historyQuery(
@@ -56,6 +64,7 @@ function pageHref(page: number, filters: HistoryFilters): string {
   if (filters.from) params.set("from", filters.from)
   if (filters.to) params.set("to", filters.to)
   if (filters.quality) params.set("quality", filters.quality)
+  if (filters.type) params.set("type", filters.type)
   const query = params.toString()
   return query ? `/dashboard/history?${query}` : "/dashboard/history"
 }
@@ -70,8 +79,17 @@ async function HistoryList({
   filters: HistoryFilters
 }) {
   let data: SearchList
+  // Only the cases are asked for: their own pages (twenty to a page) and
+  // their own total decide the page count.
+
   try {
-    data = await apiServer<SearchList>(historyQuery(page, pageSize, filters))
+    if (filters.type === "ideas") {
+      const list = await apiServer<CaseList>(`/api/v1/courts?page=${page}`)
+
+      data = { items: [], total: list.total, page, page_size: 20 }
+    } else {
+      data = await apiServer<SearchList>(historyQuery(page, pageSize, filters))
+    }
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) redirect("/auth")
     if (error instanceof ApiError && error.status === 429) {
@@ -79,10 +97,13 @@ async function HistoryList({
     }
     throw error
   }
-  const pageCount = Math.max(1, Math.ceil(data.total / pageSize))
+  const pageCount = Math.max(
+    1,
+    Math.ceil(data.total / (filters.type === "ideas" ? 20 : pageSize))
+  )
   const currentPage = clampPage(page, pageCount)
   let items = data.items
-  if (currentPage !== page) {
+  if (currentPage !== page && filters.type !== "ideas") {
     let clamped: SearchList | null
     try {
       clamped = await apiServer<SearchList>(
@@ -97,19 +118,61 @@ async function HistoryList({
     }
     items = clamped.items
   }
-  const cards = items.map((item) => toCardProps(item))
   const filtered = Boolean(
-    filters.q || filters.from || filters.to || filters.quality
+    filters.q || filters.from || filters.to || filters.quality || filters.type
   )
+  const dated = !filters.sort || filters.sort === "newest"
+  const entries: HistoryEntry[] = items.map((item) => ({
+    kind: "search",
+    key: `s:${item.id}`,
+    createdAt: item.created_at,
+    card: toCardProps(item),
+  }))
+  if (filters.type !== "names" && !filters.quality) {
+    const cases = await apiServer<CaseList>(
+      `/api/v1/courts?page=${filters.type === "ideas" ? currentPage : 1}`
+    )
+      .then((list) => list.cases)
+      .catch((): CaseBrief[] => [])
+    const needle = (filters.q ?? "").toLowerCase()
+    const from = filters.from ? new Date(filters.from).getTime() : 0
+    const to = filters.to ? new Date(filters.to).getTime() + 864e5 : Infinity
+    const newest = items[0] ? new Date(items[0].created_at).getTime() : Infinity
+    const oldest = items.length
+      ? new Date(items[items.length - 1].created_at).getTime()
+      : 0
+    for (const one of cases) {
+      const at = new Date(one.created_at).getTime()
+      if (needle && !one.brief.toLowerCase().includes(needle)) continue
+      if (at < from || at >= to) continue
+      // Mixed in only where they belong in time: inside the span of this
+      // page of searches (page one reaches up to the present).
+      if (filters.type !== "ideas") {
+        if (!dated) continue
+        if (at < oldest && items.length >= pageSize) continue
+        if (currentPage > 1 && at > newest) continue
+      }
+      entries.push({
+        kind: "case",
+        key: `c:${one.id}`,
+        createdAt: one.created_at,
+        item: one,
+      })
+    }
+    entries.sort((a, b) =>
+      dated || filters.type === "ideas"
+        ? b.createdAt.localeCompare(a.createdAt)
+        : 0
+    )
+  }
 
   return (
     <div className="space-y-5">
-      {cards.length ? (
-        <div className="grid grid-cols-1 gap-3 divide-y divide-border">
-          {cards.map((card) => (
-            <SearchResultCard key={card.id} {...card} />
-          ))}
-        </div>
+      {entries.length ? (
+        <HistoryBrowser
+          entries={entries}
+          grouped={dated || filters.type === "ideas"}
+        />
       ) : (
         <div className="flex flex-col items-start gap-4 border border-dashed p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
@@ -166,6 +229,10 @@ export default async function SearchHistoryPage({
     from: params.from || undefined,
     to: params.to || undefined,
     quality: params.quality || undefined,
+    type:
+      params.type === "names" || params.type === "ideas"
+        ? params.type
+        : undefined,
   }
 
   const totalParams = new URLSearchParams()
@@ -176,8 +243,11 @@ export default async function SearchHistoryPage({
   if (filters.from) totalParams.set("from", filters.from)
   if (filters.to) totalParams.set("to", filters.to)
   if (filters.quality) totalParams.set("quality", filters.quality)
-  const total = await apiServer<SearchList>(
-    `/api/v1/searches?${totalParams.toString()}`
+  const ideas = filters.type === "ideas"
+  const total = await (
+    ideas
+      ? apiServer<CaseList>("/api/v1/courts")
+      : apiServer<SearchList>(`/api/v1/searches?${totalParams.toString()}`)
   )
     .then((data) => data.total)
     .catch(() => null)
@@ -205,7 +275,14 @@ export default async function SearchHistoryPage({
             actions={
               total !== null ? (
                 <span className="text-sm font-semibold text-muted-foreground">
-                  {total} {total === 1 ? "search" : "searches"}
+                  {total}{" "}
+                  {ideas
+                    ? total === 1
+                      ? "case"
+                      : "cases"
+                    : total === 1
+                      ? "search"
+                      : "searches"}
                 </span>
               ) : null
             }
@@ -214,7 +291,7 @@ export default async function SearchHistoryPage({
           <Suspense fallback={<ListSkeleton rows={ITEMS_PER_PAGE} />}>
             <HistoryList
               page={parsed}
-              pageSize={ITEMS_PER_PAGE}
+              pageSize={HISTORY_PAGE}
               filters={filters}
             />
           </Suspense>

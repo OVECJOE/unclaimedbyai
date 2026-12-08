@@ -18,6 +18,7 @@ import DomainBoard, { Domains } from "@/components/report/domain-board"
 import HandleList from "@/components/report/handle-list"
 import LiveLookups from "@/components/report/live-lookups"
 import NameList, { type ListedName } from "@/components/report/name-list"
+import NameStepper from "@/components/report/name-stepper"
 import RunCheck from "@/components/report/run-check"
 import ScoreBreakdown from "@/components/report/score-breakdown"
 import ReportSection from "@/components/report/section"
@@ -49,6 +50,10 @@ import { toTier } from "@/lib/result-mappers"
 import { formatDateTime } from "@/lib/utils"
 
 export const dynamic = "force-dynamic"
+
+function daysSince(iso: string): number {
+  return Math.floor((Date.now() - new Date(iso).getTime()) / 864e5)
+}
 
 const EYEBROW =
   "text-xs font-semibold tracking-wider text-muted-foreground uppercase"
@@ -155,6 +160,17 @@ export default async function SearchResultNamePage({
   const tier = report ? toTier(report.overall_risk_level) : null
   const older = report !== null && report.attempt_no !== latest?.attempt_no
   const keeper = report !== null && report.overall_score >= 80
+  // Names get claimed while you decide: say how old the answer is, and
+  // turn it amber once it has been a week.
+  const ageDays = report ? daysSince(report.created_at) : 0
+  const stale = ageDays >= 7
+  const better = report
+    ? listed
+        .filter(
+          (item) => item.score !== null && item.score > report.overall_score
+        )
+        .slice(0, 3)
+    : []
   const summaryText =
     report && view && step
       ? [
@@ -191,31 +207,39 @@ export default async function SearchResultNamePage({
             <PaymentFlag />
           </Suspense>
 
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/dashboard" className="text-primary">
-                  Dashboard
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/dashboard/history">
-                  History
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink href={backHref} className="max-w-48 truncate">
-                  {search.query}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>{nameItem.name}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="/dashboard" className="text-primary">
+                    Dashboard
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="/dashboard/history">
+                    History
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbLink href={backHref} className="max-w-48 truncate">
+                    {search.query}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{nameItem.name}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+            <NameStepper
+              previous={
+                previous ? { name: previous.name, href: previous.href } : null
+              }
+              next={next ? { name: next.name, href: next.href } : null}
+            />
+          </div>
 
           {older ? (
             <p className="border border-amber-500/50 bg-amber-500/10 p-3 text-sm">
@@ -322,8 +346,14 @@ export default async function SearchResultNamePage({
                     <span className="sm:hidden">
                       Checked {formatDateTime(report.created_at).split(",")[0]}.
                     </span>
-                    <span className="hidden sm:inline">
-                      Checked {formatDateTime(report.created_at)}.{" "}
+                    <span
+                      className={`hidden sm:inline ${stale ? "font-medium text-amber-700 dark:text-amber-400" : ""}`}
+                    >
+                      Checked {formatDateTime(report.created_at)}
+                      {ageDays >= 1
+                        ? `, ${ageDays} ${ageDays === 1 ? "day" : "days"} ago`
+                        : ", today"}
+                      {stale ? ", worth checking again" : ""}.{" "}
                     </span>
                     <a
                       href="#this-check"
@@ -336,6 +366,57 @@ export default async function SearchResultNamePage({
               </section>
             ) : null}
           </div>
+
+          {better.length || listed.length > 1 ? (
+            <div className="grid gap-px border bg-border sm:grid-cols-2">
+              {better.length ? (
+                <div className="space-y-2 bg-card p-4">
+                  <h2 className={EYEBROW}>Scored higher on this search</h2>
+                  <ul className="space-y-1">
+                    {better.map((item) => (
+                      <li
+                        key={item.id}
+                        className="flex items-baseline justify-between gap-3"
+                      >
+                        <Link
+                          href={item.href}
+                          className="truncate font-heading text-lg font-semibold text-primary underline-offset-4 hover:underline"
+                        >
+                          {item.name}
+                        </Link>
+                        <span className="font-mono text-sm text-muted-foreground tabular-nums">
+                          {item.score}/100
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <div className="space-y-1 bg-card p-4">
+                  <h2 className={EYEBROW}>Where it stands</h2>
+                  <p className="text-sm">
+                    {report
+                      ? "No name on this search scored higher."
+                      : "Run the check to see how it compares."}
+                  </p>
+                </div>
+              )}
+              <div className="space-y-2 bg-card p-4">
+                <h2 className={EYEBROW}>Is the idea itself sound?</h2>
+                <p className="text-sm text-muted-foreground">
+                  A good name does not save a weak idea. Put it on trial before
+                  you commit to this one.
+                </p>
+                <Button size="sm" variant="outline" asChild>
+                  <Link
+                    href={`/dashboard/court/new?brief=${encodeURIComponent(search.query.slice(0, 400))}`}
+                  >
+                    Put the idea on trial
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          ) : null}
 
           <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div className="min-w-0 space-y-4 md:space-y-6">

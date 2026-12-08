@@ -39,6 +39,8 @@ import { SocialAvailabilityList } from "@/components/dashboard/social-icons"
 import { useTurnstile } from "@/components/public/turnstile"
 import { WatchButton } from "@/components/dashboard/watch-button"
 import CompareBar, { COMPARE_MAX } from "@/components/dashboard/compare-bar"
+import { shortlistKey } from "@/components/dashboard/export-menu"
+import { useLocalList } from "@/lib/use-local-list"
 import { nextStep } from "@/lib/name-results"
 import { liveStepLabel } from "@/lib/step-label"
 
@@ -745,7 +747,7 @@ export default function ResultsTable({
   const [expanded, setExpanded] = useState(false)
   const [selected, setSelected] = useState<number[]>([])
   const [firing, setFiring] = useState(false)
-  const [ownShortlist, setOwnShortlist] = useState<string[]>([])
+  const [ownShortlist, setOwnShortlist] = useLocalList(shortlistKey(searchId))
   const shortlisted = shortlist?.names ?? ownShortlist
   // Anonymous spend calls need a Turnstile token, and this page is the
   // only surface where people can act without ever having seen the
@@ -768,7 +770,7 @@ export default function ResultsTable({
           onToggle:
             shortlist?.toggle ??
             ((target: string) =>
-              setOwnShortlist((current) => toggleShortlist(current, target))),
+              setOwnShortlist(toggleShortlist(ownShortlist, target))),
         }
       : undefined
 
@@ -1127,7 +1129,7 @@ export default function ResultsTable({
             `/dashboard/history/${searchId}/results/${encodeURIComponent(name)}`
           }
           onRemove={(name) =>
-            setOwnShortlist((current) => toggleShortlist(current, name))
+            setOwnShortlist(toggleShortlist(ownShortlist, name))
           }
           onClear={() => setOwnShortlist([])}
         />

@@ -50,6 +50,16 @@ export type SearchResultCardProps = {
   namesPreview: { name: string; logo: string }[]
   createdAt: string
   tier?: GradeTier
+  /** The best name's score out of 100, once any name is checked. */
+  score?: number | null
+  /** Set when the row can be ticked, pinned and flagged as new. */
+  picker?: {
+    selected: boolean
+    onSelect: (value: boolean) => void
+    pinned: boolean
+    onPin: () => void
+    isNew: boolean
+  }
 }
 
 export function SearchResultCard({
@@ -60,6 +70,8 @@ export function SearchResultCard({
   topPick,
   createdAt,
   tier,
+  score,
+  picker,
 }: SearchResultCardProps) {
   const router = useRouter()
   const [busy, setBusy] = useState(false)
@@ -119,17 +131,36 @@ export function SearchResultCard({
   }
 
   return (
-    <div className="group relative">
+    <div className={`group relative ${picker?.selected ? "bg-primary/5" : ""}`}>
+      {picker ? (
+        <input
+          type="checkbox"
+          checked={picker.selected}
+          onChange={(event) => picker.onSelect(event.target.checked)}
+          aria-label={`Choose the search "${query}"`}
+          className="absolute top-5 left-2 z-10 size-4 accent-primary"
+        />
+      ) : null}
       <Link
         href={`/dashboard/history/${id}`}
         as={`/dashboard/history/${id}`}
         className="block"
       >
-        <div className="px-2 py-4">
+        <div className={`py-4 pr-2 ${picker ? "pl-8" : "pl-2"}`}>
           <div className="flex items-start justify-between gap-6 px-1">
             <div className="flex min-w-0 flex-col gap-2">
               <div className="space-y-1">
                 <h5 className="line-clamp-3 truncate font-heading text-lg font-semibold md:text-xl">
+                  {picker?.isNew ? (
+                    <span className="mr-2 border border-primary px-1.5 py-0.5 align-middle font-sans text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
+                      New
+                    </span>
+                  ) : null}
+                  {picker?.pinned ? (
+                    <span className="mr-2 align-middle font-sans text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
+                      Pinned
+                    </span>
+                  ) : null}
                   {query}
                 </h5>
                 <p className="text-xs leading-4 text-muted-foreground">
@@ -160,7 +191,18 @@ export function SearchResultCard({
                       : "No names yet"}
                   </p>
                 )}
+                {typeof score === "number" ? (
+                  <span className="font-mono text-sm font-semibold tabular-nums">
+                    {score}
+                    <span className="text-muted-foreground">/100</span>
+                  </span>
+                ) : null}
                 {tier && <TierBadge tier={tier} />}
+                {topPick ? (
+                  <span className="text-xs text-muted-foreground">
+                    {nameCount} {nameCount === 1 ? "name" : "names"}
+                  </span>
+                ) : null}
               </div>
             </div>
 
@@ -184,6 +226,18 @@ export function SearchResultCard({
       </Link>
 
       <div className="absolute right-2 bottom-3 z-10 flex opacity-100 transition-opacity focus-visible:opacity-100 pointer-fine:opacity-0 pointer-fine:group-focus-within:opacity-100 pointer-fine:group-hover:opacity-100">
+        {picker ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-pressed={picker.pinned}
+            aria-label={`${picker.pinned ? "Unpin" : "Pin"} the search "${query}"`}
+            className="text-xs text-muted-foreground hover:text-primary"
+            onClick={picker.onPin}
+          >
+            {picker.pinned ? "Unpin" : "Pin"}
+          </Button>
+        ) : null}
         <Button
           variant="ghost"
           size="icon-sm"
