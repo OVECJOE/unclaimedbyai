@@ -1,11 +1,15 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import CaseList from "@/components/court/case-list"
 import DashboardPageHeader from "@/components/dashboard/page-header"
 import { Button } from "@/components/ui/button"
 import { ApiError } from "@/lib/api"
 import { apiServer } from "@/lib/api-server"
+import { GLASS } from "@/lib/glass"
+import { cn } from "@/lib/utils"
 import type { CaseList as CasePage, CourtStats } from "@/lib/court"
 
 export const dynamic = "force-dynamic"
@@ -30,12 +34,15 @@ const STANDING: Record<string, string> = {
   adjourned: "adjourned",
 }
 
-function monthLabel(month: string) {
+function monthName(month: string) {
   return new Date(`${month}-01T00:00:00Z`).toLocaleDateString(undefined, {
     month: "long",
-    year: "numeric",
     timeZone: "UTC",
   })
+}
+
+function monthYear(month: string) {
+  return month.slice(0, 4)
 }
 
 function monthShift(month: string, by: number) {
@@ -95,14 +102,27 @@ export default async function DashboardCourtPage({
           }
         />
 
-        <div className="flex items-center justify-between gap-3 border bg-card p-4">
-          <Link href={query({ month: monthShift(stats.month, -1) })} className="underline underline-offset-4">
-            ‹ {monthLabel(monthShift(stats.month, -1))}
-          </Link>
-          <p className="font-heading text-xl">{monthLabel(stats.month)}</p>
-          <Link href={query({ month: monthShift(stats.month, 1) })} className="underline underline-offset-4">
-            {monthLabel(monthShift(stats.month, 1))} ›
-          </Link>
+        <div className={cn(GLASS, "flex items-center justify-between gap-2 px-3 py-4 sm:px-5")}>
+          <Button variant="ghost" size="icon" asChild>
+            <Link
+              href={query({ month: monthShift(stats.month, -1) })}
+              aria-label={`The month before: ${monthName(monthShift(stats.month, -1))} ${monthYear(monthShift(stats.month, -1))}`}
+            >
+              <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
+            </Link>
+          </Button>
+          <p className="text-center font-heading text-3xl leading-none tracking-tight sm:text-4xl">
+            {monthName(stats.month)}{" "}
+            <span className="text-muted-foreground">{monthYear(stats.month)}</span>
+          </p>
+          <Button variant="ghost" size="icon" asChild>
+            <Link
+              href={query({ month: monthShift(stats.month, 1) })}
+              aria-label={`The month after: ${monthName(monthShift(stats.month, 1))} ${monthYear(monthShift(stats.month, 1))}`}
+            >
+              <HugeiconsIcon icon={ArrowRight01Icon} className="size-5" />
+            </Link>
+          </Button>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -202,8 +222,12 @@ export default async function DashboardCourtPage({
               {pages > 1 ? (
                 <nav aria-label="Pages" className="flex items-center justify-between gap-3">
                   {page > 1 ? (
-                    <Link href={query({ page: page - 1 })} className="underline underline-offset-4">
-                      ‹ Newer cases
+                    <Link
+                      href={query({ page: page - 1 })}
+                      className="inline-flex items-center gap-1.5 underline underline-offset-4"
+                    >
+                      <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
+                      Newer cases
                     </Link>
                   ) : (
                     <span />
@@ -212,8 +236,12 @@ export default async function DashboardCourtPage({
                     Page {page} of {pages}
                   </p>
                   {page < pages ? (
-                    <Link href={query({ page: page + 1 })} className="underline underline-offset-4">
-                      Older cases ›
+                    <Link
+                      href={query({ page: page + 1 })}
+                      className="inline-flex items-center gap-1.5 underline underline-offset-4"
+                    >
+                      Older cases
+                      <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
                     </Link>
                   ) : (
                     <span />
