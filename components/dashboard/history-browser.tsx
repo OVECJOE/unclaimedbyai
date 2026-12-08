@@ -27,7 +27,8 @@ import {
 import { OVERALL_WORDS } from "@/components/court/labels"
 import { formatDateTime } from "@/lib/utils"
 import { deleteSearch, restoreSearch } from "@/lib/api"
-import type { CaseBrief } from "@/lib/court"
+import CaseMenu from "@/components/court/delete-case"
+import { deleteCourt, type CaseBrief } from "@/lib/court"
 import { useLocalList, useLocalText, writeLocal } from "@/lib/use-local-list"
 
 export type HistoryEntry =
@@ -69,7 +70,7 @@ function CaseRow({ item, isNew }: { item: CaseBrief; isNew: boolean }) {
     : item.state === "closed"
       ? "Case dismissed"
       : (CASE_STATE[item.state] ?? item.state)
-  return (
+  const link = (
     <Link
       href={`/dashboard/court/${item.id}`}
       className="block py-4 pr-2 pl-8 transition-colors hover:bg-secondary/40"
@@ -94,6 +95,16 @@ function CaseRow({ item, isNew }: { item: CaseBrief; isNew: boolean }) {
         {status}, {formatDateTime(item.created_at)}
       </p>
     </Link>
+  )
+  return (
+    <div className="group relative">
+      {link}
+      {item.deletable ? (
+        <div className="z-10 flex justify-end px-2 pb-2 sm:absolute sm:right-2 sm:bottom-3 sm:p-0 pointer-fine:opacity-0 pointer-fine:group-focus-within:opacity-100 pointer-fine:group-hover:opacity-100">
+          <CaseMenu id={item.id} brief={item.brief} variant="icon" />
+        </div>
+      ) : null}
+    </div>
   )
 }
 
@@ -143,6 +154,16 @@ export default function HistoryBrowser({
   const searchIds = chosen
     .filter((key) => key.startsWith("s:"))
     .map((key) => key.slice(2))
+  const casesChosen = chosen
+    .filter((key) => key.startsWith("c:"))
+    .flatMap((key) => {
+      const entry = entries.find((one) => one.key === key)
+      return entry && entry.kind === "case" ? [entry.item] : []
+    })
+  const caseIds = casesChosen
+    .filter((one) => one.deletable)
+    .map((one) => one.id)
+  const keptCases = casesChosen.length - caseIds.length
   const allPinned =
     chosen.length > 0 && chosen.every((key) => pins.includes(key))
 
@@ -169,12 +190,25 @@ export default function HistoryBrowser({
         // Carry on: report what did go through.
       }
     }
+    let casesGone = 0
+    for (const id of caseIds) {
+      try {
+        await deleteCourt(id)
+        casesGone += 1
+      } catch {
+        // Reported below with the rest.
+      }
+    }
     setBusy(false)
     setConfirming(false)
     setChosen([])
     router.refresh()
-    if (done.length < ids.length) {
-      toast.error(`${ids.length - done.length} could not be deleted.`)
+    const failed = ids.length - done.length + (caseIds.length - casesGone)
+    if (failed) toast.error(`${failed} could not be deleted.`)
+    if (casesGone) {
+      toast.success(
+        `${casesGone} ${casesGone === 1 ? "case" : "cases"} deleted.`
+      )
     }
     if (done.length) {
       toast(
@@ -250,7 +284,7 @@ export default function HistoryBrowser({
               size="sm"
               variant="destructive"
               className="px-2 sm:px-4"
-              disabled={searchIds.length === 0}
+              disabled={searchIds.length + caseIds.length === 0}
               onClick={() => setConfirming(true)}
             >
               Delete
@@ -308,17 +342,35 @@ export default function HistoryBrowser({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Delete {searchIds.length}{" "}
-              {searchIds.length === 1 ? "search" : "searches"}?
+              Delete{" "}
+              {[
+                searchIds.length
+                  ? `${searchIds.length} ${searchIds.length === 1 ? "search" : "searches"}`
+                  : "",
+                caseIds.length
+                  ? `${caseIds.length} Idea Court ${caseIds.length === 1 ? "case" : "cases"}`
+                  : "",
+              ]
+                .filter(Boolean)
+                .join(" and ")}
+              ?
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Each one&apos;s search slot comes back. Undo sits in the toast for
-              a few seconds. Idea Court cases you ticked are left alone.
+              {searchIds.length
+                ? "Each search's slot comes back, and Undo sits in the toast for a few seconds. "
+                : ""}
+              {caseIds.length
+                ? "A deleted case goes for good, with its record, files and docket entry. "
+                : ""}
+              {keptCases
+                ? `${keptCases} ${keptCases === 1 ? "case is" : "cases are"} on trial and ${keptCases === 1 ? "stays" : "stay"}.`
+                : ""}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Keep them</AlertDialogCancel>
             <AlertDialogAction
+              variant="destructive"
               disabled={busy}
               onClick={(event) => {
                 event.preventDefault()

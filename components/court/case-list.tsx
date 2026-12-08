@@ -4,7 +4,7 @@ import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import type { CaseBrief } from "@/lib/court"
-import DeleteCase from "./delete-case"
+import CaseMenu from "./delete-case"
 import { OVERALL_WORDS } from "./labels"
 
 const STATES: Record<string, string> = {
@@ -61,11 +61,9 @@ export default function CaseList({
               />
             </span>
           </Link>
-          {one.deletable ? (
-            <span className="shrink-0 pr-3">
-              <DeleteCase id={one.id} brief={one.brief} size="xs" />
-            </span>
-          ) : null}
+          <span className="flex w-12 shrink-0 justify-center pr-2">
+            {one.deletable ? <CaseMenu id={one.id} brief={one.brief} /> : null}
+          </span>
         </li>
       ))}
     </ul>

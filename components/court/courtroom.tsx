@@ -22,7 +22,7 @@ import {
   type CourtCase,
   type Speaking,
 } from "@/lib/court"
-import DeleteCase from "./delete-case"
+import CaseMenu from "./delete-case"
 import { stepOf } from "./labels"
 import { EvidenceTray } from "./files"
 import {
@@ -41,14 +41,24 @@ const EYEBROW =
   "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
 
 /** The idea itself, kept short unless the person wants all of it. */
-function Brief({ text }: { text: string }) {
+function Brief({
+  text,
+  menu,
+}: {
+  text: string
+  /** Case actions, shown beside the heading when there are any. */
+  menu?: React.ReactNode
+}) {
   const [all, setAll] = useState(false)
   const long = text.length > 240
   return (
     <div className="space-y-1 border bg-card p-4">
-      <p className="text-[0.6875rem] font-semibold tracking-widest text-muted-foreground uppercase">
-        The idea
-      </p>
+      <div className="-my-1 flex items-center justify-between gap-2">
+        <p className="text-[0.6875rem] font-semibold tracking-widest text-muted-foreground uppercase">
+          The idea
+        </p>
+        {menu ? <span className="-mr-2">{menu}</span> : null}
+      </div>
       <p
         className={`font-heading text-xl leading-snug ${long && !all ? "line-clamp-3" : ""}`}
       >
@@ -372,18 +382,22 @@ export default function Courtroom({
           <h1 className="font-heading text-4xl text-balance sm:text-5xl">
             {readOnly ? "An idea the court dismissed." : "Your idea on trial."}
           </h1>
-          {!readOnly && courtCase.deletable ? (
-            <DeleteCase
-              id={courtCase.id}
-              brief={courtCase.brief}
-              goTo="/dashboard/court"
-            />
-          ) : null}
         </header>
 
         <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-rows-[auto_1fr]">
           <div className="lg:col-start-2 lg:row-start-1">
-            <Brief text={courtCase.brief} />
+            <Brief
+              text={courtCase.brief}
+              menu={
+                !readOnly && courtCase.deletable ? (
+                  <CaseMenu
+                    id={courtCase.id}
+                    brief={courtCase.brief}
+                    goTo="/dashboard/court"
+                  />
+                ) : null
+              }
+            />
           </div>
           <div
             className={`space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 ${
