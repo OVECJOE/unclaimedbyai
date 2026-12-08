@@ -15,6 +15,7 @@ import {
   CommandDialog,
 } from "@/components/ui/command"
 import {
+  courtNavItem,
   historyNavItem,
   watchlistNavItem,
   topNavItems,
@@ -30,6 +31,7 @@ export const OPEN_EVENT = "uba:open-command-menu"
 
 const PAGES: Page[] = [
   topNavItems[0],
+  courtNavItem,
   historyNavItem,
   watchlistNavItem,
   ...topNavItems.slice(1),

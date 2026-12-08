@@ -1,6 +1,7 @@
 import {
   Clock01Icon,
   CreditCardIcon,
+  GavelIcon,
   Home01Icon,
   UserIcon,
   Watch01Icon,
@@ -18,6 +19,12 @@ export const topNavItems: NavItem[] = [
   { href: "/dashboard/billing", label: "Billing", icon: CreditCardIcon },
   { href: "/dashboard/account", label: "Account", icon: UserIcon },
 ]
+
+export const courtNavItem: NavItem = {
+  href: "/dashboard/court",
+  label: "Idea Court",
+  icon: GavelIcon,
+}
 
 export const historyNavItem: NavItem = {
   href: "/dashboard/history",

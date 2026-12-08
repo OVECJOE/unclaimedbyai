@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils"
 import type { ApiUser } from "@/lib/api"
 import { signOut } from "@/lib/sign-out"
 import {
+  courtNavItem,
   historyNavItem,
   isActivePath,
   topNavItems,
@@ -90,7 +91,7 @@ export default function DashboardSidebar({ user }: { user?: ApiUser | null }) {
           Home
         </Link>
 
-        {[historyNavItem, watchlistNavItem].map((item) => (
+        {[courtNavItem, historyNavItem, watchlistNavItem].map((item) => (
           <Link
             key={item.href}
             href={item.href}

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "@/lib/utils"
 import {
+  courtNavItem,
   historyNavItem,
   isActivePath,
   topNavItems,
@@ -12,12 +13,13 @@ import {
 } from "@/components/dashboard/nav"
 
 /**
- * The phone shell: a fixed bottom bar, four destinations, thumb reach.
+ * The phone shell: a fixed bottom bar, five destinations, thumb reach.
  */
 export default function MobileNav() {
   const pathname = usePathname()
   const items = [
     ...topNavItems.slice(0, 1),
+    courtNavItem,
     historyNavItem,
     watchlistNavItem,
     ...topNavItems.slice(1, 2),

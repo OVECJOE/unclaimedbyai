@@ -199,10 +199,12 @@ function Ruling({
   courtCase,
   onStart,
   busy,
+  nextCase,
 }: {
   courtCase: CourtCase
   onStart: () => void
   busy: string | null
+  nextCase: string
 }) {
   const ruling = courtCase.ruling
   if (!ruling) return null
@@ -225,7 +227,7 @@ function Ruling({
             <Link href={handoff(courtCase.brief)}>Now give it a name</Link>
           </Button>
           <Button variant="outline" size="lg" asChild>
-            <Link href="/court/new">Put another idea on trial</Link>
+            <Link href={nextCase}>Put another idea on trial</Link>
           </Button>
         </div>
       </div>
@@ -359,7 +361,15 @@ function splitLine(split: Record<string, Record<string, number>>, count: number)
   return `The jury: ${tally.guilty ?? 0} guilty, ${tally.not_proven ?? 0} not proven, ${tally.dismissed ?? 0} dismissed.`
 }
 
-function Verdict({ verdict, brief }: { verdict: CourtVerdict; brief: string }) {
+function Verdict({
+  verdict,
+  brief,
+  nextCase,
+}: {
+  verdict: CourtVerdict
+  brief: string
+  nextCase: string
+}) {
   return (
     <div className="border-2 border-primary bg-card p-6 sm:p-8">
       <Stamp>The verdict</Stamp>
@@ -396,7 +406,7 @@ function Verdict({ verdict, brief }: { verdict: CourtVerdict; brief: string }) {
           <Link href={handoff(brief)}>Now give it a name</Link>
         </Button>
         <Button variant="outline" size="lg" asChild>
-          <Link href="/court/new">Put another idea on trial</Link>
+          <Link href={nextCase}>Put another idea on trial</Link>
         </Button>
       </div>
     </div>
@@ -490,7 +500,13 @@ function JuryForm({
   )
 }
 
-export default function Courtroom({ initial }: { initial: CourtCase }) {
+export default function Courtroom({
+  initial,
+  nextCase = "/court/new",
+}: {
+  initial: CourtCase
+  nextCase?: string
+}) {
   const [courtCase, setCourtCase] = useState(initial)
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -679,10 +695,11 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
         ) : null}
 
         {courtCase.ruling?.verdict ? (
-          <Verdict verdict={courtCase.ruling.verdict} brief={courtCase.brief} />
+          <Verdict verdict={courtCase.ruling.verdict} brief={courtCase.brief} nextCase={nextCase} />
         ) : (
           <Ruling
             courtCase={courtCase}
+            nextCase={nextCase}
             busy={busy}
             onStart={() =>
               act("Calling the court to order.", () => bringToOrder(courtCase.id))
