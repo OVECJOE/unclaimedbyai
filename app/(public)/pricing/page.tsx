@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/public/section-header"
 import CreditCalculator, {
   type CalculatorPack,
 } from "@/components/public/credit-calculator"
+import PlanChooser from "@/components/public/plan-chooser"
 import { cn } from "@/lib/utils"
 import RegistryField from "@/components/fields/registry-field"
 import type { Metadata } from "next"
@@ -236,6 +237,8 @@ export default async function PricingPage() {
             lede="Check any name and hear what the market holds for your idea without paying anything. Pay when you want more searches, fresher results, a watch on your favourites, or your idea put on trial."
           />
 
+          <PlanChooser />
+
           <div
             data-field-avoid
             className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2"
@@ -243,8 +246,9 @@ export default async function PricingPage() {
             {tiers.map((tier) => (
               <article
                 key={tier.title}
+                id={`plan-${tier.title.toLowerCase()}`}
                 className={cn(
-                  "relative flex flex-col gap-6 p-6 sm:p-10",
+                  "relative flex scroll-mt-24 flex-col gap-6 p-6 transition-shadow data-[picked=true]:ring-2 data-[picked=true]:ring-primary data-[picked=true]:ring-inset sm:p-10",
                   tier.featured ? "bg-primary/5" : "bg-background"
                 )}
               >
@@ -314,7 +318,10 @@ export default async function PricingPage() {
           />
 
           {calculatorPacks.length > 0 ? (
-            <div className="grid gap-px overflow-hidden border border-border bg-border md:grid-cols-3">
+            <div
+              id="credit-packs"
+              className="grid scroll-mt-24 gap-px overflow-hidden border border-border bg-border data-[picked=true]:ring-2 data-[picked=true]:ring-primary data-[picked=true]:ring-inset md:grid-cols-3"
+            >
               {calculatorPacks.map((pack) => {
                 const amount = pack.amount
                 const perCredit = amount / pack.credits
