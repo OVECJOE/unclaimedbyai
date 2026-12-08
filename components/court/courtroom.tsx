@@ -585,11 +585,14 @@ export default function Courtroom({
   nextCase = "/dashboard/court/new",
   basePath = "",
   view: asked,
+  crumbs,
 }: {
   initial: CourtCase
   nextCase?: string
   basePath?: string
   view?: string
+  /** The dashboard's breadcrumb, when the court sits inside it. */
+  crumbs?: React.ReactNode
 }) {
   const [courtCase, setCourtCase] = useState(initial)
   const [busy, setBusy] = useState<string | null>(null)
@@ -643,6 +646,7 @@ export default function Courtroom({
   return (
     <section className="px-4 py-10 md:py-14">
       <div className="mx-auto max-w-3xl space-y-8">
+        {crumbs}
         <header className="space-y-3">
           <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
             Case No. {courtCase.id} · Idea Court · {courtCase.judge_name}

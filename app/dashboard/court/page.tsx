@@ -4,6 +4,14 @@ import { redirect } from "next/navigation"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import CaseList from "@/components/court/case-list"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import DashboardPageHeader from "@/components/dashboard/page-header"
 import { Button } from "@/components/ui/button"
 import { ApiError } from "@/lib/api"
@@ -92,6 +100,19 @@ export default async function DashboardCourtPage({
   return (
     <section className="px-4 py-10">
       <div className="mx-auto max-w-7xl space-y-6">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/dashboard" className="text-primary">
+                Dashboard
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Idea Court</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
         <DashboardPageHeader
           title="Idea Court"
           description="Every case keeps its number and its record: the hearing, the trial, the jury and the verdict."

@@ -1,4 +1,13 @@
 import DashboardPageHeader from "@/components/dashboard/page-header"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+
 import { redirect } from "next/navigation"
 import { Suspense } from "react"
 import WatchlistTabs from "@/components/dashboard/watchlist-tabs"
@@ -32,6 +41,19 @@ export default async function WatchlistPage({
   return (
     <section className="px-4 py-10">
       <div className="mx-auto max-w-7xl space-y-6">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/dashboard" className="text-primary">
+                Dashboard
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Watchlist</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
         <DashboardPageHeader
           title="Watchlist"
           description="Pick the names you are considering, then let us guard them. We recheck their domains and handles every few hours and email you the moment something changes, so you hear it here before you read it anywhere else."
