@@ -33,6 +33,7 @@ export type CourtCase = {
   brief: string
   state: CourtState
   phase: string
+  question: string | null
   ruling: CourtRuling | null
   events: CourtEvent[]
   exhibits: CourtExhibit[]
@@ -47,4 +48,17 @@ export function openCourt(brief: string, cf_turnstile_token?: string) {
 
 export function getCourt(id: string) {
   return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}`)
+}
+
+export function bringToOrder(id: string) {
+  return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}/trial`, {
+    method: "POST",
+  })
+}
+
+export function answerCase(id: string, text: string) {
+  return apiRequest<CourtCase>(`/courts/${encodeURIComponent(id)}/answers`, {
+    method: "POST",
+    body: { text },
+  })
 }

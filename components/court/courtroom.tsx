@@ -2,11 +2,20 @@
 
 // The courtroom: the idea in the dock, the record kept under it, the exhibits
 // stamped, and the ruling at the end. The hearing runs in the background at
-// the API, so the record grows while the page watches it.
+// the API; the trial itself is turn by turn, and the defendant answers in
+// person.
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { getCourt, type CourtCase, type CourtExhibit } from "@/lib/court"
+import { Textarea } from "@/components/ui/textarea"
+import { toastApiError } from "@/lib/api-errors"
+import {
+  answerCase,
+  bringToOrder,
+  getCourt,
+  type CourtCase,
+  type CourtExhibit,
+} from "@/lib/court"
 
 const ROLES: Record<string, { label: string; tone: string }> = {
   bailiff: { label: "Bailiff", tone: "text-primary" },
@@ -16,6 +25,16 @@ const ROLES: Record<string, { label: string; tone: string }> = {
   prosecutor: { label: "The prosecutor", tone: "text-primary" },
   defendant: { label: "The defendant", tone: "text-foreground" },
   jury: { label: "The jury", tone: "text-muted-foreground" },
+}
+
+const PHASES: Record<string, string> = {
+  hearing: "The hearing",
+  charges: "The charges",
+  prosecution: "Cross-examination",
+  defense: "The defense",
+  closing: "Closing",
+  deliberation: "Deliberation",
+  verdict: "The verdict",
 }
 
 const EXHIBITS: Record<string, string> = {
@@ -133,7 +152,15 @@ function Record({ courtCase }: { courtCase: CourtCase }) {
   )
 }
 
-function Ruling({ courtCase }: { courtCase: CourtCase }) {
+function Ruling({
+  courtCase,
+  onStart,
+  busy,
+}: {
+  courtCase: CourtCase
+  onStart: () => void
+  busy: string | null
+}) {
   const ruling = courtCase.ruling
   if (!ruling) return null
   if (!ruling.indict) {
@@ -189,12 +216,68 @@ function Ruling({ courtCase }: { courtCase: CourtCase }) {
         The trial is the next sitting of this court. This case keeps its
         number and its record until then.
       </p>
+      {courtCase.phase === "hearing" ? (
+        <Button size="lg" className="mt-4" onClick={onStart} disabled={busy !== null}>
+          {busy ?? "Call the court to order"}
+        </Button>
+      ) : null}
     </div>
+  )
+}
+
+function AnswerBox({
+  question,
+  onAnswer,
+  busy,
+}: {
+  question: string
+  onAnswer: (text: string) => void
+  busy: string | null
+}) {
+  const [text, setText] = useState("")
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        onAnswer(text)
+        setText("")
+      }}
+      className="space-y-3 border-2 border-primary bg-card p-5 sm:p-6"
+    >
+      <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
+        The defendant answers
+      </p>
+      <p className="font-heading text-xl leading-snug">{question}</p>
+      <Textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={3}
+        maxLength={2000}
+        required
+        placeholder="Answer the question the record has heard."
+      />
+      <Button type="submit" size="lg" disabled={busy !== null || text.trim().length === 0}>
+        {busy ? "Answering" : "Answer the court"}
+      </Button>
+      {busy ? <p className="text-sm text-muted-foreground">{busy}</p> : null}
+    </form>
   )
 }
 
 export default function Courtroom({ initial }: { initial: CourtCase }) {
   const [courtCase, setCourtCase] = useState(initial)
+  const [busy, setBusy] = useState<string | null>(null)
+
+  async function act(label: string, run: () => Promise<CourtCase>) {
+    setBusy(label)
+    try {
+      setCourtCase(await run())
+    } catch (error) {
+      toastApiError(error, "The court could not continue. Try again.")
+    } finally {
+      setBusy(null)
+    }
+  }
 
   useEffect(() => {
     if (courtCase.state !== "hearing") return
@@ -223,6 +306,7 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
 
   const hearing = courtCase.state === "hearing"
   const adjourned = courtCase.state === "adjourned"
+  const inSession = !hearing && !adjourned && courtCase.phase !== "deliberation"
 
   return (
     <section className="px-4 py-10 md:py-14">
@@ -230,6 +314,7 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
         <header className="space-y-3">
           <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
             Case No. {courtCase.id} · Idea Court
+            {courtCase.state !== "hearing" ? ` · ${PHASES[courtCase.phase] ?? courtCase.phase}` : ""}
           </p>
           <h1 className="font-heading text-4xl text-balance sm:text-5xl">
             The idea stands accused.
@@ -249,6 +334,13 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
           </div>
         ) : null}
 
+        {inSession && !busy ? (
+          <div className="flex items-center gap-3 border bg-card p-5">
+            <span className="size-2.5 animate-pulse rounded-full bg-primary" />
+            <p>Court is in session.</p>
+          </div>
+        ) : null}
+
         {adjourned ? (
           <div className="border bg-card p-5">
             <p className="font-heading text-xl">Court adjourned.</p>
@@ -264,6 +356,29 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
 
         <Record courtCase={courtCase} />
 
+        {courtCase.question ? (
+          <AnswerBox
+            question={courtCase.question}
+            busy={busy}
+            onAnswer={(text) =>
+              act("The court is considering your answer.", () =>
+                answerCase(courtCase.id, text)
+              )
+            }
+          />
+        ) : null}
+
+        {courtCase.phase === "deliberation" ? (
+          <div className="border bg-card p-5">
+            <p className="font-heading text-xl">
+              The record is complete. The jury deliberates.
+            </p>
+            <p className="mt-2 text-muted-foreground">
+              The verdict is the next thing this court says.
+            </p>
+          </div>
+        ) : null}
+
         {courtCase.exhibits.length > 0 ? (
           <div className="space-y-6">
             <h2 className="font-heading text-2xl">The exhibits</h2>
@@ -277,7 +392,13 @@ export default function Courtroom({ initial }: { initial: CourtCase }) {
           </div>
         ) : null}
 
-        <Ruling courtCase={courtCase} />
+        <Ruling
+          courtCase={courtCase}
+          busy={busy}
+          onStart={() =>
+            act("Calling the court to order.", () => bringToOrder(courtCase.id))
+          }
+        />
       </div>
     </section>
   )
