@@ -114,10 +114,10 @@ export type CourtCase = {
   exhibits: CourtExhibit[]
 }
 
-export function openCourt(brief: string, judge: string, cf_turnstile_token?: string) {
+export function openCourt(brief: string, judge: string) {
   return apiRequest<{ id: string; state: CourtState }>("/api/v1/courts", {
     method: "POST",
-    body: { brief, judge, cf_turnstile_token },
+    body: { brief, judge },
   })
 }
 
