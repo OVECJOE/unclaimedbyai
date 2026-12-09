@@ -13,6 +13,7 @@ import {
   Mic01Icon,
 } from "@hugeicons/core-free-icons"
 import { toast } from "sonner"
+import Spoken from "./spoken"
 import { Button } from "@/components/ui/button"
 import { toastApiError } from "@/lib/api-errors"
 import {
@@ -288,9 +289,10 @@ export function EvidenceTray({
                   </div>
                 ) : null}
                 {file.state === "ready" ? (
-                  <p className="text-sm text-muted-foreground">
-                    {file.summary}
-                  </p>
+                  <Spoken
+                    text={file.summary ?? ""}
+                    className="text-sm text-muted-foreground"
+                  />
                 ) : null}
                 {file.state === "failed" ? (
                   <p className="text-sm text-destructive" role="alert">

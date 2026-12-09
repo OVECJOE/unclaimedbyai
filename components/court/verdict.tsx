@@ -5,6 +5,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import Spoken from "./spoken"
 import type { CourtCase, CourtVerdict } from "@/lib/court"
 import {
   COUNT_TITLES,
@@ -117,9 +118,10 @@ export function VerdictCard({
           {OVERALL_WORDS[verdict.overall] ?? verdict.overall}
         </h2>
         {verdict.note ? (
-          <p className="font-heading text-xl leading-snug text-muted-foreground">
-            {verdict.note}
-          </p>
+          <Spoken
+            text={verdict.note}
+            className="font-heading text-xl leading-snug text-muted-foreground"
+          />
         ) : null}
       </div>
 
@@ -138,9 +140,10 @@ export function VerdictCard({
                 {VERDICT_WORDS[count.verdict] ?? count.verdict}
               </span>
             </div>
-            <p className="text-sm">
-              {count.why || VERDICT_MEANING[count.verdict]}
-            </p>
+            <Spoken
+              text={count.why || VERDICT_MEANING[count.verdict]}
+              className="text-sm"
+            />
             <Split verdict={verdict} count={count.count} />
           </li>
         ))}
@@ -194,9 +197,10 @@ export function DismissedCard({
         Case dismissed.
       </h2>
       {courtCase.ruling?.note ? (
-        <p className="font-heading text-xl leading-snug text-muted-foreground">
-          {courtCase.ruling.note}
-        </p>
+        <Spoken
+          text={courtCase.ruling.note}
+          className="font-heading text-xl leading-snug text-muted-foreground"
+        />
       ) : null}
       <p>
         The market has no name for this idea and nothing built to copy. The idea

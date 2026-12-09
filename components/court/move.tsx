@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea"
 import type { CourtCase, Speaking } from "@/lib/court"
 import { COUNT_TITLES, VERDICT_WORDS } from "./labels"
 import RivalList, { rivalsOf } from "./rivals"
+import Spoken from "./spoken"
 
 const EYEBROW =
   "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
@@ -74,9 +75,10 @@ export function ReplyCard({
       className="space-y-4 border-2 border-primary bg-card p-5 sm:p-6"
     >
       <p className={EYEBROW}>{eyebrow}</p>
-      <p className="font-heading text-2xl leading-snug text-balance sm:text-3xl">
-        {question}
-      </p>
+      <Spoken
+        text={question}
+        className="font-heading text-2xl leading-snug text-balance sm:text-3xl"
+      />
       <div className="space-y-1">
         <Textarea
           ref={box}
@@ -147,22 +149,26 @@ export function ListeningCard({
       {started ? (
         <div className="space-y-3">
           {react ? (
-            <p
-              className={
-                question
-                  ? "text-muted-foreground italic"
-                  : "font-heading text-2xl leading-snug text-balance sm:text-3xl"
-              }
-            >
-              {react}
+            <div>
+              <Spoken
+                text={react}
+                className={
+                  question
+                    ? "text-muted-foreground italic"
+                    : "font-heading text-2xl leading-snug text-balance sm:text-3xl"
+                }
+              />
               {!question ? <Caret /> : null}
-            </p>
+            </div>
           ) : null}
           {question ? (
-            <p className="font-heading text-2xl leading-snug text-balance sm:text-3xl">
-              {question}
+            <div>
+              <Spoken
+                text={question}
+                className="font-heading text-2xl leading-snug text-balance sm:text-3xl"
+              />
               <Caret />
-            </p>
+            </div>
           ) : null}
         </div>
       ) : (
@@ -252,7 +258,7 @@ export function StartTrialCard({
         There is a case to answer.
       </h2>
       {ruling.note ? (
-        <p className="text-muted-foreground">{ruling.note}</p>
+        <Spoken text={ruling.note} className="text-muted-foreground" />
       ) : null}
       {rivals.length > 0 ? (
         <div className="space-y-2">
@@ -271,11 +277,15 @@ export function StartTrialCard({
             <p className={EYEBROW}>
               Count {count.count}: {COUNT_TITLES[count.count] ?? "The charge"}
             </p>
-            <p className="font-heading text-lg leading-snug">{count.charge}</p>
+            <Spoken
+              text={count.charge}
+              className="font-heading text-lg leading-snug"
+            />
             {count.evidence.length > 0 ? (
-              <p className="text-sm text-muted-foreground">
-                Evidence: {count.evidence.join("; ")}
-              </p>
+              <Spoken
+                text={`Evidence: ${count.evidence.join("; ")}`}
+                className="text-sm text-muted-foreground"
+              />
             ) : null}
           </li>
         ))}

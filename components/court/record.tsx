@@ -8,6 +8,7 @@ import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
 import type { CourtCase, CourtExhibit } from "@/lib/court"
 import { EXHIBITS, ROLE_TONE, ROLES } from "./labels"
 import RivalList, { rivalsOf } from "./rivals"
+import Spoken from "./spoken"
 
 const EYEBROW =
   "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
@@ -193,7 +194,8 @@ export function Record({
           >
             {ROLES[event.role] ?? event.role}
           </p>
-          <p
+          <Spoken
+            text={event.text}
             className={
               event.role === "judge"
                 ? "font-heading text-lg leading-snug"
@@ -201,9 +203,7 @@ export function Record({
                   ? "text-sm text-muted-foreground"
                   : ""
             }
-          >
-            {event.text}
-          </p>
+          />
         </li>
       ))}
     </ul>

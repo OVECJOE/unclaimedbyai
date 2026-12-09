@@ -34,6 +34,8 @@ import {
   WorkingCard,
 } from "./move"
 import CourtProgress from "./progress"
+import { rivalsOf } from "./rivals"
+import { RivalsProvider } from "./spoken"
 import { Exhibits, Record } from "./record"
 import { DismissedCard, PublishPanel, VerdictCard } from "./verdict"
 
@@ -371,68 +373,78 @@ export default function Courtroom({
     )
   }
 
+  const rivals = rivalsOf(
+    courtCase.exhibits.find((one) => one.kind === "competitors")?.payload ?? {}
+  )
+
   return (
-    <section className="px-4 py-8 md:py-12">
-      <div className="mx-auto max-w-7xl space-y-6">
-        {crumbs}
-        <header className="space-y-3">
-          <p className={EYEBROW}>
-            Case No. {courtCase.id}, judged by {courtCase.judge_name}
-          </p>
-          <h1 className="font-heading text-4xl text-balance sm:text-5xl">
-            {readOnly ? "An idea the court dismissed." : "Your idea on trial."}
-          </h1>
-        </header>
+    <RivalsProvider rivals={rivals}>
+      <section className="px-4 py-8 md:py-12">
+        <div className="mx-auto max-w-7xl space-y-6">
+          {crumbs}
+          <header className="space-y-3">
+            <p className={EYEBROW}>
+              Case No. {courtCase.id}, judged by {courtCase.judge_name}
+            </p>
+            <h1 className="font-heading text-4xl text-balance sm:text-5xl">
+              {readOnly
+                ? "An idea the court dismissed."
+                : "Your idea on trial."}
+            </h1>
+          </header>
 
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-rows-[auto_1fr]">
-          <div className="lg:col-start-2 lg:row-start-1">
-            <Brief
-              text={courtCase.brief}
-              menu={
-                !readOnly && courtCase.deletable ? (
-                  <CaseMenu
-                    id={courtCase.id}
-                    brief={courtCase.brief}
-                    goTo="/dashboard/court"
-                  />
-                ) : null
-              }
-            />
-          </div>
-          <div
-            className={`space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 ${
-              pinned ? "lg:sticky lg:top-6" : ""
-            }`}
-          >
-            {step !== null && !finished ? <CourtProgress step={step} /> : null}
-
-            {move()}
-
-            {!readOnly && dismissed && finished ? (
-              <PublishPanel
-                courtCase={courtCase}
-                busy={busy}
-                onPublish={() =>
-                  void act("Publishing the case.", () => publishCase(id))
-                }
-                onUnpublish={() =>
-                  void act("Taking it down.", () => unpublishCase(id))
+          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-rows-[auto_1fr]">
+            <div className="lg:col-start-2 lg:row-start-1">
+              <Brief
+                text={courtCase.brief}
+                menu={
+                  !readOnly && courtCase.deletable ? (
+                    <CaseMenu
+                      id={courtCase.id}
+                      brief={courtCase.brief}
+                      goTo="/dashboard/court"
+                    />
+                  ) : null
                 }
               />
-            ) : null}
-          </div>
-          <div className="space-y-6 lg:col-start-2 lg:row-start-2">
-            <Exhibits courtCase={courtCase} />
-            <Record courtCase={courtCase} finished={finished} />
-          </div>
-        </div>
+            </div>
+            <div
+              className={`space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 ${
+                pinned ? "lg:sticky lg:top-6" : ""
+              }`}
+            >
+              {step !== null && !finished ? (
+                <CourtProgress step={step} />
+              ) : null}
 
-        {lost && !readOnly && waiting ? (
-          <Button variant="outline" onClick={() => window.location.reload()}>
-            Refresh the case
-          </Button>
-        ) : null}
-      </div>
-    </section>
+              {move()}
+
+              {!readOnly && dismissed && finished ? (
+                <PublishPanel
+                  courtCase={courtCase}
+                  busy={busy}
+                  onPublish={() =>
+                    void act("Publishing the case.", () => publishCase(id))
+                  }
+                  onUnpublish={() =>
+                    void act("Taking it down.", () => unpublishCase(id))
+                  }
+                />
+              ) : null}
+            </div>
+            <div className="space-y-6 lg:col-start-2 lg:row-start-2">
+              <Exhibits courtCase={courtCase} />
+              <Record courtCase={courtCase} finished={finished} />
+            </div>
+          </div>
+
+          {lost && !readOnly && waiting ? (
+            <Button variant="outline" onClick={() => window.location.reload()}>
+              Refresh the case
+            </Button>
+          ) : null}
+        </div>
+      </section>
+    </RivalsProvider>
   )
 }
