@@ -763,7 +763,90 @@ div[data-sonner-toast] [data-button][data-cancel] {
   }
 }
 
+/* Manga texture: fine hatching across the panel, and speed lines radiating
+   from the speaker for the big moments. Static, so they cost nothing. */
+.court-hatch {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    color-mix(in oklab, var(--foreground) 9%, transparent) 6px 7px
+  );
+}
+
+.court-speed {
+  background: repeating-conic-gradient(
+    from 0deg at 18% 62%,
+    color-mix(in oklab, var(--primary) 30%, transparent) 0 1.2deg,
+    transparent 1.2deg 7deg
+  );
+  mask-image: radial-gradient(circle at 18% 62%, transparent 22%, black 62%);
+}
+
+@keyframes court-cut {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes court-sfx {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.15) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+@keyframes court-mouth {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.3);
+  }
+}
+
+@keyframes court-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .court-cut {
+    animation: court-cut 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+
+  .court-sfx {
+    animation: court-sfx 0.4s ease-out both;
+    transform: rotate(-6deg);
+  }
+
+  .court-mouth {
+    animation: court-mouth 0.28s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .court-ring {
+    animation: court-ring 1.2s ease-out infinite;
+  }
+
   .court-knock {
     animation: court-knock 0.5s ease-out;
     transform-origin: bottom right;

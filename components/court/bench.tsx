@@ -9,16 +9,14 @@
 // second place to act, so it is hidden from assistive technology. Motion is
 // transform and opacity only, and stops for anyone who asks for less.
 import { useEffect, useRef, useState } from "react"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { GavelIcon } from "@hugeicons/core-free-icons"
 import { playSound } from "@/lib/sound/engine"
 import type { CourtCase, CourtEvent, Speaking } from "@/lib/court"
 import { COUNT_TITLES, VERDICT_WORDS } from "./labels"
+import CourtPlan from "./plan"
+import Portrait, { type Who } from "./portraits"
 import { cn } from "@/lib/utils"
 
 type Seat = "judge" | "prosecutor" | "you" | "clerk" | "jury"
-
-const SEATS: Seat[] = ["judge", "prosecutor", "you", "clerk", "jury"]
 
 const LABELS: Record<Seat, string> = {
   judge: "Judge",
@@ -47,6 +45,23 @@ function seatOf(role: string): Seat | null {
     default:
       return null
   }
+}
+
+const JUROR_KEYS = [
+  "Tired Operator",
+  "Angel Investor",
+  "Would-Be User",
+  "Sceptical Engineer",
+]
+
+/** What the plan is showing, in a few words. */
+const CAPTION: Record<Seat | "none", (juror: string | null) => string> = {
+  judge: () => "The judge presides from the bench",
+  prosecutor: () => "The prosecutor rises to the lectern",
+  you: () => "You take the witness stand",
+  clerk: () => "The clerk rises",
+  jury: (juror) => (juror ? `${juror} rises` : "The jury speaks"),
+  none: () => "The court is in session",
 }
 
 const TAG =
@@ -138,80 +153,101 @@ export default function CourtBench({
     seen.current = judgeLines
   }, [judgeLines])
 
-  const place = active ? SEATS.indexOf(active) : 0
+  const intense =
+    !!verdict ||
+    !!courtCase.events.at(-1)?.text.startsWith("The charges are amended")
+  const who: Who | null = !now
+    ? null
+    : now.seat === "jury"
+      ? ((JUROR_KEYS.find((key) => key === now.juror) ??
+          "Tired Operator") as Who)
+      : (now.seat as Who)
+  const portrait: Who = yourTurn ? "you" : (who ?? "judge")
+  const portraitSeat: Seat = yourTurn ? "you" : (now?.seat ?? "judge")
+  // The bench and the jury sit on the left of the frame, the defence on
+  // the right, so the answer to a question looks back across the room.
+  const flip = portraitSeat === "you" || portraitSeat === "prosecutor"
+  const cutKey = `${portraitSeat}-${now?.juror ?? ""}-${yourTurn}-${
+    now?.typing ? "typing" : courtCase.events.length
+  }`
 
   return (
     <section aria-hidden className="border bg-card">
-      <div className="relative grid grid-cols-5 border-b">
-        {SEATS.map((seat) => (
-          <div
-            key={seat}
-            className={cn(
-              "min-w-0 px-1.5 py-2.5 transition-colors duration-300 sm:px-4 sm:py-3",
-              seat === active ? "text-primary" : "text-muted-foreground"
-            )}
-          >
-            <p className="flex items-center gap-1 truncate text-[0.5rem] font-semibold tracking-wide uppercase min-[400px]:text-[0.5625rem] sm:gap-1.5 sm:text-[0.625rem] sm:tracking-widest">
-              {LABELS[seat]}
-              {seat === "judge" ? (
-                <HugeiconsIcon
-                  key={knock}
-                  icon={GavelIcon}
-                  className={cn("size-3", knock > 0 && "court-knock")}
-                />
-              ) : null}
-            </p>
-            <p className="mt-0.5 hidden truncate font-heading text-base text-foreground sm:block">
-              {seat === "judge"
-                ? courtCase.judge_name
-                : seat === "prosecutor"
-                  ? "The prosecution"
-                  : seat === "you"
-                    ? "The defendant"
-                    : seat === "clerk"
-                      ? "The clerk"
-                      : "Four jurors"}
-            </p>
-          </div>
-        ))}
-        <span
-          className="court-slide absolute bottom-[-1px] left-0 h-0.5 w-1/5 bg-primary"
-          style={{ transform: `translateX(${place * 100}%)` }}
-        />
-      </div>
-
-      <div className="min-h-[7.5rem] px-4 py-4 sm:min-h-[8.5rem] sm:px-6 sm:py-5">
-        {yourTurn ? (
-          <div key="turn" className="court-line space-y-2">
-            <p className="flex items-center gap-2 text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
-              <span className={cn(TAG, "border-primary")}>Your turn</span>
-            </p>
-            <p className="font-heading text-xl font-semibold sm:text-2xl">
-              The court awaits your answer.
-            </p>
-          </div>
-        ) : now ? (
-          <div
-            key={now.typing ? "typing" : courtCase.events.length}
-            className="court-line space-y-1.5"
-          >
-            <p className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
-              {now.juror
-                ? `${LABELS[now.seat]}, ${now.juror}`
-                : LABELS[now.seat]}
-            </p>
-            <p className="line-clamp-3 font-heading text-xl leading-snug font-semibold sm:text-2xl">
-              {now.text}
-              {now.typing ? (
-                <span className="ml-1 inline-block h-[1em] w-0.5 translate-y-0.5 animate-pulse bg-primary" />
-              ) : null}
-            </p>
-          </div>
-        ) : (
-          <p className="font-heading text-xl font-semibold sm:text-2xl">
-            The court is about to sit.
+      <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="border-b p-3 md:border-r md:border-b-0">
+          <CourtPlan
+            speaker={active}
+            juror={now?.juror ? ((now.juror as Who) ?? null) : null}
+          />
+          <p className="mt-1 text-center text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
+            {CAPTION[active ?? "none"](now?.juror ?? null)}
           </p>
-        )}
+        </div>
+
+        <div
+          key={cutKey}
+          className="court-cut relative flex min-h-60 items-end gap-3 overflow-hidden p-4 sm:gap-5 sm:p-6"
+        >
+          <span className="court-hatch pointer-events-none absolute inset-0" />
+          {intense ? (
+            <span className="court-speed pointer-events-none absolute inset-0" />
+          ) : null}
+          {knock > 0 && portraitSeat === "judge" ? (
+            <span
+              key={knock}
+              className="court-sfx pointer-events-none absolute top-3 right-4 font-heading text-3xl font-semibold text-primary uppercase italic sm:text-5xl"
+            >
+              Knock!
+            </span>
+          ) : null}
+
+          <Portrait
+            who={portrait}
+            speaking={!yourTurn}
+            className={cn(
+              "relative z-10 w-24 shrink-0 sm:w-36",
+              flip && "order-last"
+            )}
+          />
+
+          <div className="relative z-10 min-w-0 flex-1 self-center">
+            <p className="mb-1.5 text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
+              {yourTurn ? (
+                <span className={cn(TAG, "border-primary")}>Your turn</span>
+              ) : now?.juror ? (
+                `${LABELS[portraitSeat]}, ${now.juror}`
+              ) : (
+                LABELS[portraitSeat]
+              )}
+            </p>
+            <div className="relative border-2 border-foreground bg-card p-3 sm:p-4">
+              <span
+                className={cn(
+                  "absolute top-1/2 size-3 -translate-y-1/2 rotate-45 border-foreground bg-card",
+                  flip
+                    ? "-right-[0.4375rem] border-t-2 border-r-2"
+                    : "-left-[0.4375rem] border-b-2 border-l-2"
+                )}
+              />
+              {yourTurn ? (
+                <p className="font-heading text-xl font-semibold sm:text-2xl">
+                  The court awaits your answer.
+                </p>
+              ) : now ? (
+                <p className="line-clamp-5 font-heading text-lg leading-snug font-semibold sm:text-2xl">
+                  {now.text}
+                  {now.typing ? (
+                    <span className="ml-1 inline-block h-[1em] w-0.5 translate-y-0.5 animate-pulse bg-primary" />
+                  ) : null}
+                </p>
+              ) : (
+                <p className="font-heading text-xl font-semibold sm:text-2xl">
+                  The court is about to sit.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
       {counts.length > 0 ? (
