@@ -31,6 +31,7 @@ export type SoundMood =
   | "reward" // money moments: credits, payment, unlock
   | "page" // moving to another page: a low air
   | "key" // typing in a box that asks for it: a tiny tick
+  | "gavel" // the court's gavel: a dry, low knock, twice
 
 export type PlayOptions = {
   /** Where it happened, -1 (left edge) to 1 (right edge). */
@@ -645,6 +646,35 @@ function schedule(mood: SoundMood, out: Out, rng: () => number): void {
         release: 0.8,
         gain: 0.06,
         send: 0.5,
+      })
+      break
+    }
+    case "gavel": {
+      // Two dry knocks: a low tone dropping fast, with a short wooden
+      // tick on top. Quiet enough to sit under the page, firm enough to
+      // read as a ruling.
+      ;[0, 0.17].forEach((at, i) => {
+        tone(out, {
+          hz: 170 - i * 14,
+          glideTo: 52,
+          at,
+          attack: 0.002,
+          release: 0.12,
+          gain: 0.2 - i * 0.03,
+          type: "triangle",
+          lp: 900,
+          send: 0.12,
+        })
+        tone(out, {
+          hz: 1500,
+          at,
+          attack: 0.001,
+          release: 0.03,
+          gain: 0.05,
+          type: "square",
+          lp: 2600,
+          send: 0.05,
+        })
       })
       break
     }

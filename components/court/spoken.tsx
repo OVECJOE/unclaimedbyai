@@ -1,23 +1,21 @@
 "use client"
 
 import { createContext, useContext, useMemo, type ReactNode } from "react"
-import type { Content, Parent, PhrasingContent, Root } from "mdast"
-import remarkGfm from "remark-gfm"
-import remarkParse from "remark-parse"
-import { unified } from "unified"
 import type { Rival } from "@/lib/court"
 import { cn } from "@/lib/utils"
 
 /**
  * What the court says, drawn as the markdown it was written in, with
- * every rival it names linked to that rival's own site. The judge and
- * the prosecutor speak about real companies; a reader who has never
- * heard of one should be a tap away from finding out who it is, not
- * pasting a name into another tab.
+ * every rival it names linked to that rival's own site. The judge and the
+ * prosecutor speak about real companies; a reader who has never heard of
+ * one should be a tap away from finding out who it is, not pasting a name
+ * into another tab.
  *
- * The text is parsed to a syntax tree and drawn node by node, so
- * nothing is ever injected as HTML. Only http and https links are
- * kept, and a link the model wrote itself is never linked again.
+ * The court writes a small slice of markdown: paragraphs, lists, bold,
+ * italics, code and links. A small reader for exactly that keeps a full
+ * markdown parser out of the page, so it loads and updates fast. Nothing
+ * is ever injected as HTML, only http and https links are kept, and a link
+ * the model wrote itself is never linked again.
  */
 
 const RivalsContext = createContext<Rival[]>([])
@@ -34,8 +32,6 @@ export function RivalsProvider({
   )
 }
 
-const parser = unified().use(remarkParse).use(remarkGfm)
-
 function safe(url: string): string | null {
   try {
     const parsed = new URL(url)
@@ -51,26 +47,23 @@ function escape(text: string) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 }
 
+type Pattern = { named: Rival[]; regex: RegExp }
+
 /** A pattern for every rival name that has somewhere to link to. Longest
  *  first, so "Local Roots" wins over a rival called "Local". */
-function patternFor(rivals: Rival[]) {
+function patternFor(rivals: Rival[]): Pattern | null {
   const named = rivals
     .filter((rival) => rival.name.trim().length >= 3 && safe(rival.url))
     .sort((a, b) => b.name.length - a.name.length)
   if (named.length === 0) return null
-  const alternatives = named.map((rival) => escape(rival.name.trim()))
+  const names = named.map((rival) => escape(rival.name.trim())).join("|")
   return {
     named,
-    regex: new RegExp(
-      `(?<![\\p{L}\\p{N}])(${alternatives.join("|")})(?![\\p{L}\\p{N}])`,
-      "giu"
-    ),
+    regex: new RegExp(`(?<![\\p{L}\\p{N}])(${names})(?![\\p{L}\\p{N}])`, "giu"),
   }
 }
 
-type Pattern = NonNullable<ReturnType<typeof patternFor>>
-
-function Link({ href, children }: { href: string; children: ReactNode }) {
+function A({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
       href={href}
@@ -83,193 +76,128 @@ function Link({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
-function Text({ value, pattern }: { value: string; pattern: Pattern | null }) {
-  if (!pattern) return <>{value}</>
+/** Plain words, with each rival the court names turned into a link. */
+function Words({ text, pattern }: { text: string; pattern: Pattern | null }) {
+  if (!pattern) return <>{text}</>
   const parts: ReactNode[] = []
   let last = 0
-  for (const match of value.matchAll(pattern.regex)) {
+  for (const match of text.matchAll(pattern.regex)) {
     const at = match.index ?? 0
     const rival = pattern.named.find(
       (one) => one.name.trim().toLowerCase() === match[0].toLowerCase()
     )
     const href = rival ? safe(rival.url) : null
     if (!href) continue
-    if (at > last) parts.push(value.slice(last, at))
+    if (at > last) parts.push(text.slice(last, at))
     parts.push(
-      <Link key={`${at}-${match[0]}`} href={href}>
+      <A key={`${at}-${match[0]}`} href={href}>
         {match[0]}
-      </Link>
+      </A>
     )
     last = at + match[0].length
   }
-  if (last === 0) return <>{value}</>
-  if (last < value.length) parts.push(value.slice(last))
+  if (last === 0) return <>{text}</>
+  if (last < text.length) parts.push(text.slice(last))
   return <>{parts}</>
 }
 
+const INLINE =
+  /(\*\*[^*]+\*\*|\[[^\]\n]+\]\([^)\s]+\)|`[^`\n]+`|\*[^*\s][^*\n]*\*|_[^_\s][^_\n]*_)/
+
 function Inline({
-  nodes,
+  text,
   pattern,
   linked = false,
 }: {
-  nodes: PhrasingContent[]
+  text: string
   pattern: Pattern | null
   linked?: boolean
 }) {
+  const pieces = text.split(INLINE)
   return (
     <>
-      {nodes.map((node, index) => {
-        const key = index
-        switch (node.type) {
-          case "text":
-            return (
-              <Text
-                key={key}
-                value={node.value}
-                pattern={linked ? null : pattern}
+      {pieces.map((piece, index) => {
+        if (index % 2 === 0)
+          return (
+            <Words key={index} text={piece} pattern={linked ? null : pattern} />
+          )
+        if (piece.startsWith("**"))
+          return (
+            <strong key={index}>
+              <Inline
+                text={piece.slice(2, -2)}
+                pattern={pattern}
+                linked={linked}
               />
-            )
-          case "strong":
-            return (
-              <strong key={key}>
-                <Inline
-                  nodes={node.children}
-                  pattern={pattern}
-                  linked={linked}
-                />
-              </strong>
-            )
-          case "emphasis":
-            return (
-              <em key={key}>
-                <Inline
-                  nodes={node.children}
-                  pattern={pattern}
-                  linked={linked}
-                />
-              </em>
-            )
-          case "delete":
-            return (
-              <del key={key}>
-                <Inline
-                  nodes={node.children}
-                  pattern={pattern}
-                  linked={linked}
-                />
-              </del>
-            )
-          case "inlineCode":
-            return (
-              <code key={key} className="bg-muted px-1 font-mono text-[0.85em]">
-                {node.value}
-              </code>
-            )
-          case "break":
-            return <br key={key} />
-          case "link": {
-            const href = safe(node.url)
-            const inner = (
-              <Inline nodes={node.children} pattern={pattern} linked />
-            )
-            return href ? (
-              <Link key={key} href={href}>
-                {inner}
-              </Link>
-            ) : (
-              <span key={key}>{inner}</span>
-            )
-          }
-          case "html":
-            return <span key={key}>{node.value}</span>
-          default:
-            return null
+            </strong>
+          )
+        if (piece.startsWith("`"))
+          return (
+            <code key={index} className="bg-muted px-1 font-mono text-[0.85em]">
+              {piece.slice(1, -1)}
+            </code>
+          )
+        if (piece.startsWith("[")) {
+          const close = piece.indexOf("](")
+          const href = safe(piece.slice(close + 2, -1))
+          const label = (
+            <Inline text={piece.slice(1, close)} pattern={pattern} linked />
+          )
+          return href ? (
+            <A key={index} href={href}>
+              {label}
+            </A>
+          ) : (
+            <span key={index}>{label}</span>
+          )
         }
+        return (
+          <em key={index}>
+            <Inline
+              text={piece.slice(1, -1)}
+              pattern={pattern}
+              linked={linked}
+            />
+          </em>
+        )
       })}
     </>
   )
 }
 
-function Block({
-  node,
-  pattern,
-  inline,
-}: {
-  node: Content
-  pattern: Pattern | null
-  /** Keep paragraphs as spans, for a line that sits inside a heading size. */
-  inline: boolean
-}) {
-  switch (node.type) {
-    case "paragraph":
-      return inline ? (
-        <Inline nodes={node.children} pattern={pattern} />
-      ) : (
-        <p>
-          <Inline nodes={node.children} pattern={pattern} />
-        </p>
-      )
-    case "heading":
-      return (
-        <p className="font-semibold">
-          <Inline nodes={node.children} pattern={pattern} />
-        </p>
-      )
-    case "list": {
-      const Tag = node.ordered ? "ol" : "ul"
-      return (
-        <Tag
-          className={cn(
-            "space-y-1 ps-5",
-            node.ordered ? "list-decimal" : "list-disc"
-          )}
-        >
-          {node.children.map((item, index) => (
-            <li key={index}>
-              <Blocks node={item} pattern={pattern} inline />
-            </li>
-          ))}
-        </Tag>
-      )
-    }
-    case "blockquote":
-      return (
-        <blockquote className="border-s-2 ps-3 text-muted-foreground">
-          <Blocks node={node} pattern={pattern} inline={false} />
-        </blockquote>
-      )
-    case "code":
-      return (
-        <pre className="overflow-x-auto bg-muted p-2 font-mono text-sm whitespace-pre-wrap">
-          {node.value}
-        </pre>
-      )
-    case "thematicBreak":
-      return <hr />
-    default:
-      return null
-  }
-}
+type Block =
+  { kind: "p"; text: string } | { kind: "ul" | "ol"; items: string[] }
 
-function Blocks({
-  node,
-  pattern,
-  inline,
-}: {
-  node: Parent
-  pattern: Pattern | null
-  inline: boolean
-}) {
-  const children = node.children as Content[]
-  // A single paragraph inside a list item reads best without a wrapper.
-  const only = inline && children.length === 1
-  return (
-    <>
-      {children.map((child, index) => (
-        <Block key={index} node={child} pattern={pattern} inline={only} />
-      ))}
-    </>
-  )
+const BULLET = /^\s*[-*]\s+(.*)$/
+const NUMBER = /^\s*\d+[.)]\s+(.*)$/
+
+/** Lines into paragraphs and lists. A blank line ends a paragraph; a run of
+ *  bullet or numbered lines is one list. */
+function blocks(text: string): Block[] {
+  const out: Block[] = []
+  let paragraph: string[] = []
+  const flush = () => {
+    if (paragraph.length) out.push({ kind: "p", text: paragraph.join(" ") })
+    paragraph = []
+  }
+  for (const line of text.split(/\r?\n/)) {
+    const bullet = BULLET.exec(line)
+    const number = NUMBER.exec(line)
+    const item = bullet ?? number
+    if (item) {
+      flush()
+      const kind = bullet ? "ul" : "ol"
+      const prior = out.at(-1)
+      if (prior && prior.kind === kind) prior.items.push(item[1])
+      else out.push({ kind, items: [item[1]] })
+    } else if (line.trim() === "") {
+      flush()
+    } else {
+      paragraph.push(line.trim())
+    }
+  }
+  flush()
+  return out
 }
 
 /**
@@ -284,11 +212,31 @@ export default function Spoken({
   className?: string
 }) {
   const rivals = useContext(RivalsContext)
-  const tree = useMemo(() => parser.parse(text) as Root, [text])
   const pattern = useMemo(() => patternFor(rivals), [rivals])
+  const parts = useMemo(() => blocks(text), [text])
   return (
     <div className={cn("space-y-3 break-words", className)}>
-      <Blocks node={tree} pattern={pattern} inline={false} />
+      {parts.map((part, index) =>
+        part.kind === "p" ? (
+          <p key={index}>
+            <Inline text={part.text} pattern={pattern} />
+          </p>
+        ) : (
+          <ul
+            key={index}
+            className={cn(
+              "space-y-1 ps-5",
+              part.kind === "ol" ? "list-decimal" : "list-disc"
+            )}
+          >
+            {part.items.map((item, at) => (
+              <li key={at}>
+                <Inline text={item} pattern={pattern} />
+              </li>
+            ))}
+          </ul>
+        )
+      )}
     </div>
   )
 }

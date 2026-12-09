@@ -715,67 +715,25 @@ div[data-sonner-toast] [data-button][data-cancel] {
   }
 }
 
-/* The courtroom scene: a floor of faint tiles, the speaker's lift, the
-   gavel's fall, a stamp coming down, and each line arriving. Motion only
-   where it is welcome. Position and tilt use the individual transform
-   properties, so the animation can scale the stamp without losing them. */
-.court-floor {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 2.5rem 2.5rem;
-  background-position: center bottom;
+/* The courtroom bench: a bar that slides to whoever speaks, a gavel that
+   knocks, each line arriving, and a tag settling into place. Transform and
+   opacity only, and only where motion is welcome. */
+.court-slide {
+  transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 
-.court-stamp {
-  background-color: var(--card);
-  pointer-events: none;
-  rotate: -6deg;
-  translate: -50% -50%;
-  white-space: nowrap;
-}
-
-.court-stamp-top {
-  translate: -50% 0;
-}
-
-@keyframes court-lift {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes court-gavel {
+@keyframes court-knock {
   0% {
-    transform: rotate(-55deg);
+    transform: rotate(0deg);
   }
-  35% {
-    transform: rotate(14deg);
+  30% {
+    transform: rotate(-35deg);
   }
-  55% {
-    transform: rotate(-6deg);
+  60% {
+    transform: rotate(8deg);
   }
   100% {
     transform: rotate(0deg);
-  }
-}
-
-@keyframes court-stamp {
-  0% {
-    opacity: 0;
-    scale: 2.2;
-  }
-  60% {
-    opacity: 1;
-    scale: 0.94;
-  }
-  100% {
-    opacity: 1;
-    scale: 1;
   }
 }
 
@@ -790,51 +748,39 @@ div[data-sonner-toast] [data-button][data-cancel] {
   }
 }
 
-@keyframes court-glass {
-  0%,
+@keyframes court-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
   100% {
     opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-@keyframes court-mouth {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(0.2);
+    transform: scale(1);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .court-mouth {
-    animation: court-mouth 0.3s steps(2, end) infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .court-speaker {
-    animation: court-lift 1.1s ease-in-out infinite;
-  }
-
-  .court-gavel {
-    animation: court-gavel 0.6s ease-out;
-  }
-
-  .court-stamp {
-    animation: court-stamp 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  .court-knock {
+    animation: court-knock 0.5s ease-out;
+    transform-origin: bottom right;
   }
 
   .court-line {
     animation: court-line 0.3s ease-out;
   }
 
-  .court-glass {
-    animation: court-glass 1.2s ease-in-out infinite;
+  .court-pop {
+    animation: court-pop 0.35s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .court-slide {
+    transition: none;
   }
 }
 

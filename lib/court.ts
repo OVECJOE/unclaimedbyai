@@ -34,6 +34,8 @@ export type CourtVerdict = {
   note: string
   sentence: string[]
   split: JurySplit
+  /** Each juror's own votes, by count. Cases heard before this was kept have none. */
+  jurors?: { name: string; votes: Record<string, string> }[]
 }
 
 export type CourtRuling = {

@@ -34,7 +34,7 @@ import {
   WorkingCard,
 } from "./move"
 import CourtProgress from "./progress"
-import CourtroomScene from "./scene"
+import CourtBench from "./bench"
 import { rivalsOf } from "./rivals"
 import { RivalsProvider } from "./spoken"
 import { Exhibits, Record } from "./record"
@@ -394,7 +394,7 @@ export default function Courtroom({
             </h1>
           </header>
 
-          <CourtroomScene courtCase={courtCase} speaking={speaking} />
+          <CourtBench courtCase={courtCase} speaking={speaking} />
 
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-rows-[auto_1fr]">
             <div className="lg:col-start-2 lg:row-start-1">
