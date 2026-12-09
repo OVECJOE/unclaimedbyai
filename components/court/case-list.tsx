@@ -61,9 +61,11 @@ export default function CaseList({
               />
             </span>
           </Link>
-          <span className="flex w-12 shrink-0 justify-center pr-2">
-            {one.deletable ? <CaseMenu id={one.id} brief={one.brief} /> : null}
-          </span>
+          {one.deletable ? (
+            <span className="flex w-12 shrink-0 justify-center pr-2">
+              <CaseMenu id={one.id} brief={one.brief} />
+            </span>
+          ) : null}
         </li>
       ))}
     </ul>
