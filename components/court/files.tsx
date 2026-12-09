@@ -238,7 +238,7 @@ export function EvidenceTray({
           if (!disabled) bring(event.dataTransfer.files)
         }}
         className={cn(
-          "flex flex-wrap items-center gap-3 border border-dashed p-3 transition-colors",
+          "flex flex-col items-start gap-3 border border-dashed p-3 transition-colors sm:flex-row sm:items-center",
           over ? "border-primary bg-primary/5" : "border-border"
         )}
       >
@@ -264,7 +264,7 @@ export function EvidenceTray({
           <HugeiconsIcon icon={AttachmentIcon} className="size-4" />
           Bring a file
         </Button>
-        <p className="min-w-0 flex-1 text-xs text-muted-foreground">
+        <p className="min-w-0 text-xs text-muted-foreground sm:flex-1">
           Drop a document or a recording here. PDF, Word, text, CSV, mp3, wav or
           m4a. The court reads it and quotes it back.
         </p>
