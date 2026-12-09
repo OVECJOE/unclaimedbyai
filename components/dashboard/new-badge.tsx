@@ -1,43 +1,21 @@
 "use client"
 
-import { useEffect, useSyncExternalStore } from "react"
-import { usePathname } from "next/navigation"
+import { useSyncExternalStore } from "react"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
-const KEY = "uba-court-new-seen"
-const EVENT = "uba-court-new-seen"
+/** The last day the Idea Court is flagged as new: 30 days from 9 December 2026. */
+const UNTIL = Date.UTC(2027, 0, 8)
 
-function subscribe(onChange: () => void) {
-  window.addEventListener(EVENT, onChange)
-  return () => window.removeEventListener(EVENT, onChange)
-}
-
-const seen = () => window.localStorage.getItem(KEY) === "1"
-
-/**
- * A "New" flag for the Idea Court link. It shows until the court has
- * been opened once, then stays away for good. The server render and the
- * first client render both say "seen", so there is no hydration flash.
- */
-export default function NewBadge({
-  href,
-  className,
-}: {
-  href: string
-  className?: string
-}) {
-  const pathname = usePathname()
-  const isSeen = useSyncExternalStore(subscribe, seen, () => true)
-  const inside = pathname === href || pathname.startsWith(`${href}/`)
-
-  useEffect(() => {
-    if (!inside || seen()) return
-    window.localStorage.setItem(KEY, "1")
-    window.dispatchEvent(new Event(EVENT))
-  }, [inside])
-
-  if (isSeen) return null
+/** A "New" flag for the Idea Court link. It shows for everyone until the
+ *  date above, then goes away by itself. */
+export default function NewBadge({ className }: { className?: string }) {
+  const current = useSyncExternalStore(
+    () => () => {},
+    () => Date.now() < UNTIL,
+    () => true
+  )
+  if (!current) return null
   return (
     <Badge
       className={cn(

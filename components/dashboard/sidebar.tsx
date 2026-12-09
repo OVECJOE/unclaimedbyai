@@ -105,7 +105,7 @@ export default function DashboardSidebar({ user }: { user?: ApiUser | null }) {
             <HugeiconsIcon icon={item.icon} className="size-4" />
             {item.label}
             {item.href === courtNavItem.href ? (
-              <NewBadge href={item.href} className="ml-auto" />
+              <NewBadge className="ml-auto" />
             ) : null}
           </Link>
         ))}

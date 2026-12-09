@@ -41,10 +41,7 @@ export default function MobileNav() {
             <span className="relative">
               <HugeiconsIcon icon={item.icon} className="size-5" />
               {item.href === courtNavItem.href ? (
-                <NewBadge
-                  href={item.href}
-                  className="absolute -top-1.5 left-full -ml-1.5"
-                />
+                <NewBadge className="absolute -top-1.5 left-full -ml-1.5" />
               ) : null}
             </span>
             {item.label}
