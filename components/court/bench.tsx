@@ -174,11 +174,13 @@ export default function CourtBench({
   return (
     <section aria-hidden className="border bg-card">
       <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div className="border-b p-3 md:border-r md:border-b-0">
-          <CourtPlan
-            speaker={active}
-            juror={now?.juror ? ((now.juror as Who) ?? null) : null}
-          />
+        <div className="border-b p-2 sm:p-3 md:border-r md:border-b-0">
+          <div className="aspect-[320/192] overflow-hidden md:aspect-[320/232]">
+            <CourtPlan
+              speaker={active}
+              juror={now?.juror ? ((now.juror as Who) ?? null) : null}
+            />
+          </div>
           <p className="mt-1 text-center text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
             {CAPTION[active ?? "none"](now?.juror ?? null)}
           </p>
@@ -186,7 +188,7 @@ export default function CourtBench({
 
         <div
           key={cutKey}
-          className="court-cut relative flex min-h-60 items-end gap-3 overflow-hidden p-4 sm:gap-5 sm:p-6"
+          className="court-cut relative flex min-h-36 items-end gap-3 overflow-hidden p-3 sm:min-h-60 sm:gap-5 sm:p-6"
         >
           <span className="court-hatch pointer-events-none absolute inset-0" />
           {intense ? (
@@ -205,7 +207,7 @@ export default function CourtBench({
             who={portrait}
             speaking={!yourTurn}
             className={cn(
-              "relative z-10 w-24 shrink-0 sm:w-36",
+              "relative z-10 w-16 shrink-0 sm:w-36",
               flip && "order-last"
             )}
           />
@@ -234,7 +236,7 @@ export default function CourtBench({
                   The court awaits your answer.
                 </p>
               ) : now ? (
-                <p className="line-clamp-5 font-heading text-lg leading-snug font-semibold sm:text-2xl">
+                <p className="line-clamp-4 font-heading text-base leading-snug font-semibold sm:line-clamp-5 sm:text-2xl">
                   {now.text}
                   {now.typing ? (
                     <span className="ml-1 inline-block h-[1em] w-0.5 translate-y-0.5 animate-pulse bg-primary" />
@@ -251,7 +253,7 @@ export default function CourtBench({
       </div>
 
       {counts.length > 0 ? (
-        <ol className="grid divide-y border-t sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <ol className="grid grid-cols-3 divide-x border-t">
           {counts.map((count) => {
             const ruled = verdict?.counts.find(
               (one) => one.count === count.count
@@ -264,8 +266,8 @@ export default function CourtBench({
                   ? "Heard"
                   : null
             return (
-              <li key={count.count} className="min-w-0 space-y-1 p-3 sm:p-4">
-                <div className="flex min-h-6 flex-wrap items-center justify-between gap-2">
+              <li key={count.count} className="min-w-0 space-y-1 p-2.5 sm:p-4">
+                <div className="flex flex-col items-start gap-1 sm:min-h-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
                   <p className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
                     Count {count.count}
                   </p>
@@ -300,17 +302,24 @@ export default function CourtBench({
                             : "border-foreground/30 text-muted-foreground"
                         )}
                       >
-                        {standing}
+                        {standing === "Being questioned" ? (
+                          <>
+                            <span className="sm:hidden">Now</span>
+                            <span className="hidden sm:inline">{standing}</span>
+                          </>
+                        ) : (
+                          standing
+                        )}
                       </span>
                     ) : null}
                   </span>
                 </div>
-                <p className="font-heading text-lg font-semibold">
+                <p className="font-heading text-sm leading-tight font-semibold sm:text-lg">
                   {COUNT_TITLES[count.count] ?? "The charge"}
                 </p>
                 <p
                   key={count.charge}
-                  className="court-line line-clamp-2 text-sm text-muted-foreground"
+                  className="court-line line-clamp-2 hidden text-sm text-muted-foreground sm:block"
                 >
                   {count.charge}
                 </p>

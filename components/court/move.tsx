@@ -56,8 +56,14 @@ export function ReplyCard({
 
   // A new question is the new thing to do: bring it into view and focus it.
   useEffect(() => {
-    card.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })
-    box.current?.focus({ preventScroll: true })
+    // On a phone the question goes to the top of the screen; the keyboard
+    // stays down until the person taps the box.
+    const phone = !window.matchMedia("(min-width: 768px)").matches
+    card.current?.scrollIntoView({
+      behavior: "smooth",
+      block: phone ? "start" : "nearest",
+    })
+    if (!phone) box.current?.focus({ preventScroll: true })
   }, [question])
 
   async function send() {
@@ -72,12 +78,12 @@ export function ReplyCard({
         e.preventDefault()
         void send()
       }}
-      className="space-y-4 border-2 border-primary bg-card p-5 sm:p-6"
+      className="flex scroll-mt-20 flex-col gap-4 border-2 border-primary bg-card p-4 sm:p-6"
     >
       <p className={EYEBROW}>{eyebrow}</p>
       <Spoken
         text={question}
-        className="font-heading text-2xl leading-snug text-balance sm:text-3xl"
+        className="font-heading text-xl leading-snug text-balance sm:text-3xl"
       />
       <div className="space-y-1">
         <Textarea
@@ -97,10 +103,13 @@ export function ReplyCard({
           placeholder={placeholder}
         />
         <p className="text-right text-xs text-muted-foreground">
-          {text.length} of 2000. Ctrl or Cmd + Enter sends.
+          {text.length} of 2000
+          <span className="hidden pointer-fine:inline">
+            . Ctrl or Cmd + Enter sends.
+          </span>
         </p>
       </div>
-      {extra}
+      <div className="max-sm:order-last">{extra}</div>
       {busy ? (
         <div className="space-y-2" role="status">
           <Working />
@@ -111,12 +120,19 @@ export function ReplyCard({
           <Button
             type="submit"
             size="lg"
+            className="max-sm:h-12 max-sm:w-full"
             disabled={text.trim().length === 0 && !allowEmpty}
           >
             {submit}
           </Button>
           {onAdjourn ? (
-            <Button type="button" variant="ghost" size="lg" onClick={onAdjourn}>
+            <Button
+              type="button"
+              variant="ghost"
+              size="lg"
+              className="max-sm:w-full"
+              onClick={onAdjourn}
+            >
               Pause the trial
             </Button>
           ) : null}

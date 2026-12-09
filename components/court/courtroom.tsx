@@ -167,6 +167,15 @@ export default function Courtroom({
     }
   }, [courtCase.id, fallback])
 
+  // On a phone the question sits below the stage. When the court starts
+  // replying, take the page back up to it so the reply is seen being given.
+  const replying = courtCase.thinking && !readOnly
+  useEffect(() => {
+    if (!replying) return
+    if (window.matchMedia("(min-width: 768px)").matches) return
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }, [replying])
+
   const verdict = courtCase.ruling?.verdict
   const dismissedAtHearing = courtCase.state === "closed" && !verdict
   const finished = !!verdict || dismissedAtHearing
@@ -380,14 +389,14 @@ export default function Courtroom({
 
   return (
     <RivalsProvider rivals={rivals}>
-      <section className="px-4 py-8 md:py-12">
-        <div className="mx-auto max-w-7xl space-y-6">
+      <section className="px-4 py-5 md:py-12">
+        <div className="mx-auto max-w-7xl space-y-4 md:space-y-6">
           {crumbs}
           <header className="space-y-3">
             <p className={EYEBROW}>
               Case No. {courtCase.id}, judged by {courtCase.judge_name}
             </p>
-            <h1 className="font-heading text-4xl text-balance sm:text-5xl">
+            <h1 className="font-heading text-3xl text-balance sm:text-5xl">
               {readOnly
                 ? "An idea the court dismissed."
                 : "Your idea on trial."}
@@ -397,7 +406,7 @@ export default function Courtroom({
           <CourtBench courtCase={courtCase} speaking={speaking} />
 
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-rows-[auto_1fr]">
-            <div className="lg:col-start-2 lg:row-start-1">
+            <div className="max-lg:order-2 lg:col-start-2 lg:row-start-1">
               <Brief
                 text={courtCase.brief}
                 menu={
@@ -412,7 +421,7 @@ export default function Courtroom({
               />
             </div>
             <div
-              className={`space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 ${
+              className={`space-y-4 max-lg:order-1 md:space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 ${
                 pinned ? "lg:sticky lg:top-6" : ""
               }`}
             >
@@ -435,7 +444,7 @@ export default function Courtroom({
                 />
               ) : null}
             </div>
-            <div className="space-y-6 lg:col-start-2 lg:row-start-2">
+            <div className="space-y-6 max-lg:order-3 lg:col-start-2 lg:row-start-2">
               <Exhibits courtCase={courtCase} />
               {finished ? null : (
                 <Record courtCase={courtCase} finished={finished} />
