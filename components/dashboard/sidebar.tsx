@@ -27,6 +27,7 @@ import {
   topNavItems,
   watchlistNavItem,
 } from "@/components/dashboard/nav"
+import NewBadge from "@/components/dashboard/new-badge"
 
 export function UserAvatar({ user }: { user?: ApiUser | null }) {
   const src = user ? accountAvatarUrl(user) : null
@@ -103,6 +104,9 @@ export default function DashboardSidebar({ user }: { user?: ApiUser | null }) {
           >
             <HugeiconsIcon icon={item.icon} className="size-4" />
             {item.label}
+            {item.href === courtNavItem.href ? (
+              <NewBadge href={item.href} className="ml-auto" />
+            ) : null}
           </Link>
         ))}
 

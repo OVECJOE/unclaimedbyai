@@ -11,6 +11,7 @@ import {
   topNavItems,
   watchlistNavItem,
 } from "@/components/dashboard/nav"
+import NewBadge from "@/components/dashboard/new-badge"
 
 /**
  * The phone shell: a fixed bottom bar, four destinations, thumb reach.
@@ -37,7 +38,15 @@ export default function MobileNav() {
               active ? "text-primary" : "text-muted-foreground"
             )}
           >
-            <HugeiconsIcon icon={item.icon} className="size-5" />
+            <span className="relative">
+              <HugeiconsIcon icon={item.icon} className="size-5" />
+              {item.href === courtNavItem.href ? (
+                <NewBadge
+                  href={item.href}
+                  className="absolute -top-1.5 left-full -ml-1.5"
+                />
+              ) : null}
+            </span>
             {item.label}
           </Link>
         )
