@@ -13,14 +13,14 @@ import { GLASS } from "@/lib/glass"
 import { cn } from "@/lib/utils"
 
 const EXAMPLES = [
-  "A pay-per-report tool that checks if a name is taken",
-  "An AI note-taking app for teams",
-  "A project management tool for freelancers",
-  "A workout tracker for climbers",
-  "A budgeting app for creatives",
-  "A marketplace where neighbors swap garden seeds",
-  "A newsletter about building hardware",
-  "A language exchange app for travelers",
+  "A tool that turns a freelancer's finished project into a one-page case study",
+  "Texts pet owners a week before a vaccination or licence is due",
+  "Invoice reminders that chase late clients politely so freelancers don't have to",
+  "Meal plans built from what is already in your fridge and on sale nearby",
+  "A shared calendar for families split across two households",
+  "Maintenance schedules for landlords who manage a few rental flats",
+  "A booking page for independent music teachers, with lesson reminders",
+  "Used climbing gear, inspected and resold by local gyms",
 ]
 
 export type PrompterMode = "idea" | "name"
@@ -270,7 +270,7 @@ export default function Prompter({
           aria-describedby="prompt-limit"
           placeholder={
             mode === "name"
-              ? "e.g. Nexuare"
+              ? "e.g. Casefolio"
               : value.length === 0
                 ? ghostText
                 : undefined

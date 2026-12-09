@@ -4,16 +4,17 @@ import { fillPrompter, type PrompterMode } from "@/components/app/prompter"
 import { cn } from "@/lib/utils"
 
 const EXAMPLES: { label: string; value: string; mode: PrompterMode }[] = [
-  { label: "Quillfern", value: "Quillfern", mode: "name" },
-  { label: "Nexuare", value: "Nexuare", mode: "name" },
+  { label: "Casefolio", value: "Casefolio", mode: "name" },
+  { label: "Proofpage", value: "Proofpage", mode: "name" },
   {
-    label: "A budgeting app for creatives",
-    value: "A budgeting app for creatives",
+    label: "Case studies for freelancers",
+    value:
+      "A tool that turns a freelancer's finished project into a one-page case study",
     mode: "idea",
   },
   {
-    label: "Coffee subscription for remote teams",
-    value: "A coffee subscription for remote teams",
+    label: "Pet vaccination reminders",
+    value: "Texts pet owners a week before a vaccination or licence is due",
     mode: "idea",
   },
 ]
