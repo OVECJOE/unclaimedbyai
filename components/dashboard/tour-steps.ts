@@ -26,18 +26,48 @@ export function stepsFor(pathname: string, navigate: Navigate): DriveStep[] {
   return []
 }
 
+/** The sidebar is hidden below the md breakpoint, so its steps only run where it shows. */
+function sidebarVisible(): boolean {
+  return window.matchMedia("(min-width: 768px)").matches
+}
+
 function homeSteps(navigate: Navigate): DriveStep[] {
+  const sidebar: DriveStep[] = sidebarVisible()
+    ? [
+        {
+          element: '[data-tour="nav-idea-court"]',
+          popover: {
+            title: "Test the idea, not just the name",
+            description:
+              "Idea Court puts your idea on trial: it finds your real rivals, asks for evidence, and gives a verdict on whether it is worth building. Cases you start appear here.",
+            side: "right",
+            align: "start",
+          },
+        },
+        {
+          element: '[data-tour="nav-history"]',
+          popover: {
+            title: "Everything you have run",
+            description:
+              "Searches, checks, and cases in one list. Pin the ones you love, tick several to delete them, and open any search to ask for another round.",
+            side: "right",
+            align: "start",
+          },
+        },
+      ]
+    : []
   return [
     {
       element: '[data-tour="prompter"]',
       popover: {
         title: "Start with a brief",
         description:
-          "Describe what you are building and press Generate. You watch the names being suggested and ranked, step by step, then ask for changes: two more rounds are free on each search. Name mode checks one exact name instead.",
+          "Describe what you are building and press Generate. You watch the names being suggested and ranked, step by step, then ask for changes: two more rounds are free on each search, and anything you tell us, like shorter, no suffixes, a different feel, shapes the next names. Name mode checks one exact name instead.",
         side: "bottom",
         align: "center",
       },
     },
+    ...sidebar,
     {
       element: '[data-tour="stats"]',
       popover: {

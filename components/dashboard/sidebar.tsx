@@ -94,6 +94,7 @@ export default function DashboardSidebar({ user }: { user?: ApiUser | null }) {
         {[courtNavItem, historyNavItem, watchlistNavItem].map((item) => (
           <Link
             key={item.href}
+            data-tour={`nav-${item.label.toLowerCase().replace(" ", "-")}`}
             href={item.href}
             aria-current={
               isActivePath(pathname, item.href) ? "page" : undefined

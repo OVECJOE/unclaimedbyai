@@ -688,8 +688,24 @@ div[data-sonner-toast] [data-button][data-cancel] {
   color: var(--foreground);
 }
 
-.driver-popover.tour-popover .driver-popover-arrow {
-  border-color: var(--card);
+/* The arrow is a CSS triangle: three transparent borders and one
+   coloured one, chosen by the side class. Setting border-color on all
+   four sides would fill it into a square, so each side recolours only
+   the edge that forms the point. */
+.driver-popover.tour-popover .driver-popover-arrow-side-top {
+  border-top-color: var(--card);
+}
+
+.driver-popover.tour-popover .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--card);
+}
+
+.driver-popover.tour-popover .driver-popover-arrow-side-left {
+  border-left-color: var(--card);
+}
+
+.driver-popover.tour-popover .driver-popover-arrow-side-right {
+  border-right-color: var(--card);
 }
 
 @media (prefers-reduced-motion: reduce) {
