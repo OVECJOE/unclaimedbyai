@@ -69,12 +69,12 @@ export function PriceCard({
       <CardContent>
         <ul>
           {benefits.map((benefit, index) => (
-            <li key={index} className="flex items-center gap-1">
+            <li key={index} className="flex items-start gap-2 py-0.5">
               <HugeiconsIcon
                 icon={CheckmarkBadgeIcon}
-                className="text-primary"
+                className="mt-0.5 size-4 shrink-0 text-primary"
               />
-              {benefit}
+              <span className="min-w-0">{benefit}</span>
             </li>
           ))}
         </ul>
