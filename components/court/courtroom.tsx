@@ -434,9 +434,17 @@ export default function Courtroom({
             </div>
             <div className="space-y-6 lg:col-start-2 lg:row-start-2">
               <Exhibits courtCase={courtCase} />
-              <Record courtCase={courtCase} finished={finished} />
+              {finished ? null : (
+                <Record courtCase={courtCase} finished={finished} />
+              )}
             </div>
           </div>
+
+          {finished ? (
+            <div className="max-w-3xl">
+              <Record courtCase={courtCase} finished={finished} />
+            </div>
+          ) : null}
 
           {lost && !readOnly && waiting ? (
             <Button variant="outline" onClick={() => window.location.reload()}>

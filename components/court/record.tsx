@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
-import type { CourtCase, CourtExhibit } from "@/lib/court"
+import type { CourtCase, CourtEvent, CourtExhibit } from "@/lib/court"
 import { EXHIBITS, ROLE_TONE, ROLES } from "./labels"
 import RivalList, { rivalsOf } from "./rivals"
 import Spoken from "./spoken"
@@ -138,6 +138,17 @@ export function Exhibits({ courtCase }: { courtCase: CourtCase }) {
   )
 }
 
+/** A juror speaks as "The Tired Operator: ..."; the name belongs in the
+ *  label, so the four jurors are told apart before a word is read. */
+function whoSpeaks(event: CourtEvent): { label: string; text: string } {
+  const label = ROLES[event.role] ?? event.role
+  if (event.role !== "jury") return { label, text: event.text }
+  const named = /^(The [A-Z][A-Za-z' -]{2,40}): ([\s\S]+)$/.exec(event.text)
+  return named
+    ? { label: `${label}, ${named[1]}`, text: named[2] }
+    : { label, text: event.text }
+}
+
 /** The record, newest at the bottom. While the trial runs the last few lines
  *  show; the rest open on a tap. A finished case starts closed. */
 export function Record({
@@ -180,32 +191,35 @@ export function Record({
           </button>
         </li>
       ) : null}
-      {shown.map((event, index) => (
-        <li
-          key={events.length - shown.length + index}
-          className={`space-y-1.5 p-3 ${
-            event.role === "defendant" ? "bg-primary/5" : ""
-          }`}
-        >
-          <p
-            className={`text-[0.6875rem] font-semibold tracking-widest uppercase ${
-              ROLE_TONE[event.role] ?? "text-muted-foreground"
+      {shown.map((event, index) => {
+        const speaker = whoSpeaks(event)
+        return (
+          <li
+            key={events.length - shown.length + index}
+            className={`space-y-1.5 p-3 ${
+              event.role === "defendant" ? "bg-primary/5" : ""
             }`}
           >
-            {ROLES[event.role] ?? event.role}
-          </p>
-          <Spoken
-            text={event.text}
-            className={
-              event.role === "judge"
-                ? "font-heading text-lg leading-snug"
-                : event.role === "stenographer" || event.role === "bailiff"
-                  ? "text-sm text-muted-foreground"
-                  : ""
-            }
-          />
-        </li>
-      ))}
+            <p
+              className={`text-[0.6875rem] font-semibold tracking-widest uppercase ${
+                ROLE_TONE[event.role] ?? "text-muted-foreground"
+              }`}
+            >
+              {speaker.label}
+            </p>
+            <Spoken
+              text={speaker.text}
+              className={
+                event.role === "judge"
+                  ? "font-heading text-lg leading-snug"
+                  : event.role === "stenographer" || event.role === "bailiff"
+                    ? "text-sm text-muted-foreground"
+                    : ""
+              }
+            />
+          </li>
+        )
+      })}
     </ul>
   )
   if (live) {
@@ -228,7 +242,7 @@ export function Record({
       open={open}
       onToggle={() => setOpen(!open)}
     >
-      <div ref={scroller} className="max-h-[70vh] overflow-y-auto">
+      <div ref={scroller} className="max-w-3xl">
         {list}
       </div>
     </Section>
