@@ -5,7 +5,7 @@ import * as art from "./art"
 import { kit } from "./kit"
 import { lectern } from "./lectern"
 import { COURT, palette } from "./palette"
-import { person } from "./people"
+import { person, type Person } from "./people"
 import { JURY, room, SEATS } from "./room"
 
 export type Shot =
@@ -35,38 +35,25 @@ export type Setting = {
   /** Where the sheet is drawn when it lies on the lectern. */
   layer: HTMLElement
   paper: HTMLElement
-  /** The letter field printed on the board, or null to skip the case file. */
-  field: HTMLCanvasElement | null
-  title: string
-  idea: string
-  heading: string
   /** Someone asked for less motion: the camera cuts instead of travelling. */
   still: boolean
   /** The graphics memory was taken back and given again: build anew. */
   onLost: () => void
 }
 
-export async function build({
-  canvas,
-  layer,
-  paper,
-  field,
-  title: heading,
-  idea,
-  heading: font,
-  still,
-  onLost,
-}: Setting) {
+export async function build({ canvas, layer, paper, still, onLost }: Setting) {
   const C = palette()
-  art.use(C)
   const k = kit()
   const touch = window.matchMedia("(pointer: coarse)").matches
+  // A phone is drawn at its own sharpness, up to twice, where the edges need no
+  // smoothing; that costs less memory than smoothing a softer picture.
+  const dense = touch && window.devicePixelRatio >= 1.9
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: !dense,
     stencil: false,
   })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, touch ? 1.35 : 1.75))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, touch ? 2 : 1.75))
   renderer.shadowMap.enabled = true
   // The room stands still, so its shadows are drawn while it rises and kept.
   renderer.shadowMap.autoUpdate = false
@@ -102,35 +89,6 @@ export async function build({
     p.receiveShadow = true
     scene.add(p)
   }
-  const hinge = new THREE.Group()
-  hinge.position.set(-8.7, 0.02, -0.4)
-  let paint = () => {}
-  let printed: THREE.CanvasTexture | null = null
-  let title: THREE.Mesh | null = null
-  const board = document.createElement("canvas")
-  if (field) {
-    const lid = k.box(hinge, COURT.deep, 17.4, 0.12, 11.8, 8.7, 0, 0)
-    // As many pixels as the board covers on screen. It is only held until the
-    // file is opened.
-    board.width = touch ? 1024 : 2048
-    board.height = touch ? 692 : 1384
-    paint = () => art.cover(board, field, heading, idea, font)
-    paint()
-    printed = tex(board)
-    // Repainted as the letters move: no smaller copies to rebuild each time,
-    // and none to soften the type.
-    printed.generateMipmaps = false
-    printed.minFilter = THREE.LinearFilter
-    title = new THREE.Mesh(
-      new THREE.PlaneGeometry(17.2, 11.6),
-      new THREE.MeshBasicMaterial({ map: printed, fog: false })
-    )
-    title.rotation.x = -Math.PI / 2
-    title.position.y = 0.07
-    lid.add(title)
-    scene.add(hinge)
-  }
-
   // Everything that rises out of the pages.
   const pops: { holder: THREE.Group; node: THREE.Object3D; delay: number }[] =
     []
@@ -152,41 +110,28 @@ export async function build({
   }
   const { balance } = room(C, k, scene, pop)
 
-  // The cast.
-  const [pro, judge, ...jurors] = await Promise.all([
-    person("prosecutor", C, k, { still: "f_idle_neutral_01", inked: true }),
-    person("judge", C, k, {
-      shade: "#4a4450",
-      still: "m_sit_chair_idle_neutral_01",
-      inked: true,
-    }),
-    person("juror1", C, k, { still: "m_sit_chair_idle_neutral_01" }),
-    person("juror2", C, k, { still: "f_sit_chair_idle_neutral_01" }),
-    person("juror3", C, k, { still: "m_sit_chair_idle_look_around" }),
-    person("juror4", C, k, { still: "f_sit_chair_idle_waiting_01" }),
-  ])
-  const counsel = pop(pro!.holder, 1.3, -0.9, 0, -0.35)
-  pop(judge!.holder, 1.2, 0, 1.0, -3.45)
-  jurors.forEach((juror, i) => {
-    const [x, y, z] = SEATS[i]!
+  // The cast. Their places are kept for them: the room opens without waiting,
+  // and each takes theirs as they arrive.
+  const place = (delay: number, x: number, y: number, z: number, turn = 0) => {
+    const node = new THREE.Group()
+    return { node, holder: pop(node, delay, x, y, z, turn) }
+  }
+  const stand = place(1.3, -0.9, 0, -0.35)
+  const counsel = stand.holder
+  const bench = place(1.2, 0, 1.0, -3.45)
+  const box = SEATS.map(([x, y, z], i) => {
     const at = new THREE.Vector3(x, y, z).applyAxisAngle(
       new THREE.Vector3(0, 1, 0),
       JURY.turn
     )
-    pop(
-      juror.holder,
-      1.35 + i * 0.1,
-      JURY.x + at.x,
-      y,
-      JURY.z + at.z,
-      JURY.turn
-    )
+    return place(1.35 + i * 0.1, JURY.x + at.x, y, JURY.z + at.z, JURY.turn)
   })
-  const cast = [pro!, judge!, ...jurors]
+  let pro: Person | undefined
+  let judge: Person | undefined
+  const jurors: (Person | undefined)[] = box.map(() => undefined)
 
-  // A wig for the judge: rows of curls pinned to the head.
-  {
-    scene.updateMatrixWorld(true)
+  /** Judge's wig: rows of curls pinned to the head. */
+  function crown(head: THREE.Object3D) {
     const wig = new THREE.Group()
     const curl = new THREE.SphereGeometry(0.052, 10, 8)
     const hair = k.toon(COURT.wig)
@@ -206,11 +151,11 @@ export async function build({
       for (let i = 0; i < 5; i++) add(side * 0.19, 0.1 - i * 0.075, -0.03)
     for (let a = -0.9; a <= 0.9; a += 0.3)
       for (let i = 0; i < 3; i++) add(Math.sin(a) * 0.17, 0.08 - i * 0.1, -0.16)
-    const at = judge!.head.getWorldPosition(new THREE.Vector3())
+    const at = head.getWorldPosition(new THREE.Vector3())
     wig.position.set(at.x, at.y + 0.02, at.z)
     k.bake(wig)
     scene.add(wig)
-    judge!.head.attach(wig)
+    head.attach(wig)
   }
 
   // A small gavel and its block, by the judge's right hand. Measured from the
@@ -398,10 +343,6 @@ export async function build({
   canvas.addEventListener("webglcontextlost", lost)
   canvas.addEventListener("webglcontextrestored", onLost)
 
-  // While the file is shut, the cursor on the board is passed to the letter
-  // field behind it, so the letters answer as they do on the landing page.
-  const ray = new THREE.Raycaster()
-  const host = field?.parentElement
   const move = (e: PointerEvent) => {
     const rect = canvas.getBoundingClientRect()
     pointer
@@ -419,7 +360,7 @@ export async function build({
         -0.75,
         0.75
       )
-      // A finger moving up or down is scrolling the page, not tipping the view.
+      // A finger moving up or down is scrolling a card, not tipping the view.
       if (e.pointerType !== "touch")
         turned.pitch = THREE.MathUtils.clamp(
           turned.pitch + (e.clientY - drag.y) * 0.003,
@@ -428,24 +369,6 @@ export async function build({
         )
       drag = { x: e.clientX, y: e.clientY }
     }
-    if (opened !== null || e.target !== canvas || !host || !title) return
-    ray.setFromCamera(
-      new THREE.Vector2(
-        ((e.clientX - rect.left) / rect.width) * 2 - 1,
-        1 - ((e.clientY - rect.top) / rect.height) * 2
-      ),
-      camera
-    )
-    const uv = ray.intersectObject(title)[0]?.uv
-    if (!uv) return
-    const box = host.getBoundingClientRect()
-    host.dispatchEvent(
-      new PointerEvent(e.type, {
-        pointerType: e.pointerType,
-        clientX: box.left + uv.x * box.width,
-        clientY: box.top + (1 - uv.y) * box.height,
-      })
-    )
   }
   const events = [
     "pointermove",
@@ -461,8 +384,6 @@ export async function build({
   const face = new THREE.Vector3()
   const ear = new THREE.Vector3()
   let onHead: (x: number, y: number, r: number) => void = () => {}
-  let onCover: (x: number, y: number) => void = () => {}
-  const mark = new THREE.Vector3()
 
   // Send everything to the graphics card before the button lights up, so
   // nothing stalls the unfolding the first time it is seen.
@@ -480,11 +401,14 @@ export async function build({
 
   let drawn = 0
   let resting = false
-  let covered = true
+  let gone = false
+  // Shadows are drawn again until a newcomer has risen.
+  let shading = 0
   let settled = false
 
   renderer.setAnimationLoop((stamp) => {
-    if (!seen || resting) return
+    // Nothing to draw while the shut file hides the room.
+    if (!seen || resting || opened === null) return
     // Thirty frames a second is enough when nothing but breathing moves.
     const busy =
       moved < 1 || drag !== null || wanted > 0 || Math.abs(tiltSpeed) > 0.02
@@ -495,41 +419,32 @@ export async function build({
     const real = Math.min(clock.getDelta(), 1)
     now += real
     const dt = Math.min(real, 0.1)
-    const since = opened === null ? -1 : now - opened
+    const since = now - opened
 
-    hinge.rotation.z =
-      Math.PI * 0.995 * smooth(Math.min(1, Math.max(0, since / 1.5)))
-    hinge.visible = since < 1.6
-    if (printed && hinge.visible) {
-      paint()
-      printed.needsUpdate = true
-    } else if (printed && covered) {
-      // The board is gone for good: give its memory back.
-      covered = false
-      printed.dispose()
-      board.width = board.height = 1
-    }
     // Shadows follow the room as it rises, with one last pass once it stands.
     if (since > 0 && !settled) {
       renderer.shadowMap.needsUpdate = true
       settled = since > 4
     }
     for (const p of pops) {
-      const t = Math.min(1, Math.max(0, (since - 0.8 - p.delay) / 0.85))
+      // Whoever arrives late rises from the floor when they do.
+      const start = Math.max(opened + 0.8 + p.delay, p.node.userData.from ?? 0)
+      const t = Math.min(1, Math.max(0, (now - start) / 0.85))
       p.node.visible = t > 0
       p.node.scale.set(1, t === 0 ? 0.01 : Math.max(0.01, back(t)), 1)
     }
     gavel.visible = since > 2.4
-    for (const p of cast) p.mixer.update(real)
+    for (const p of [pro, judge, ...jurors]) p?.mixer.update(real)
+    if (now < shading) renderer.shadowMap.needsUpdate = true
     desk.stand.visible = since > 2.6 && desk.laid()
 
     // Mouths: the speaker's follows the words, the jury mutter among themselves.
     lips += (wanted - lips) * Math.min(1, dt * 22)
-    pro!.mouth(speaker === "counsel" ? lips : 0)
-    judge!.mouth(speaker === "bench" ? lips : 0)
+    pro?.mouth(speaker === "counsel" ? lips : 0)
+    judge?.mouth(speaker === "bench" ? lips : 0)
     murmur = Math.max(0, murmur - real)
     jurors.forEach((juror, i) =>
-      juror.mouth(
+      juror?.mouth(
         speaker === "jury" && i === seat
           ? lips
           : murmur > 0 && i % 3 === 0
@@ -596,20 +511,13 @@ export async function build({
     renderer.render(scene, camera)
     camera.updateMatrixWorld()
     if (since > 2.6 && desk.laid()) desk.render(camera)
-    // Where on screen the board's button belongs: under the idea, inside the
-    // frame.
-    if (opened === null) {
-      mark.set(0, 0.1, 2.4).project(camera)
-      onCover((mark.x + 1) / 2, (1 - mark.y) / 2)
-      return
-    }
     const talker =
       speaker === "bench"
-        ? judge!
+        ? judge
         : speaker === "counsel"
-          ? pro!
+          ? pro
           : speaker === "jury"
-            ? jurors[seat]!
+            ? jurors[seat]
             : null
     if (!talker) return onHead(-1, -1, 0)
     talker.head.getWorldPosition(face)
@@ -624,6 +532,49 @@ export async function build({
     ear.project(camera)
     onHead((face.x + 1) / 2, (1 - face.y) / 2, Math.abs(ear.x - face.x) / 2)
   })
+
+  async function join(
+    seatOf: { node: THREE.Group },
+    ...who: Parameters<typeof person>
+  ) {
+    const one = await person(...who)
+    if (gone) return
+    // Sent to the graphics card first, so taking their place does not stall.
+    await renderer.compileAsync(one.holder, camera, scene)
+    if (gone) return
+    const { node } = seatOf
+    const scale = node.scale.y
+    node.add(one.holder)
+    node.scale.y = 1
+    scene.updateMatrixWorld(true)
+    if (who[0] === "judge") crown(one.head)
+    node.scale.y = scale
+    node.userData.from = now
+    shading = now + 2.5
+    return one
+  }
+  const late = (error: unknown) => console.error(error)
+  // The two who speak are asked for first.
+  join(stand, "prosecutor", C, k, { still: "f_idle_neutral_01", inked: true })
+    .then((one) => (pro = one))
+    .catch(late)
+  join(bench, "judge", C, k, {
+    shade: "#4a4450",
+    still: "m_sit_chair_idle_neutral_01",
+    inked: true,
+  })
+    .then((one) => (judge = one))
+    .catch(late)
+  ;[
+    "m_sit_chair_idle_neutral_01",
+    "f_sit_chair_idle_neutral_01",
+    "m_sit_chair_idle_look_around",
+    "f_sit_chair_idle_waiting_01",
+  ].forEach((still, i) =>
+    join(box[i]!, `juror${i + 1}`, C, k, { still })
+      .then((one) => (jurors[i] = one))
+      .catch(late)
+  )
 
   function cut(next: Shot) {
     if (next === shot) return
@@ -651,7 +602,7 @@ export async function build({
     speak(who: Speaker, juror = 0) {
       if (who !== speaker || juror !== seat) wanted = 0
       speaker = who
-      seat = juror % jurors.length
+      seat = juror % box.length
     },
     mouth(open: number) {
       wanted = open
@@ -661,8 +612,8 @@ export async function build({
     },
     talk(on: boolean) {
       // The clip opens quietly; the arms come up a few seconds in.
-      if (on) pro!.play("f_gestic_talk_angry_01", 0.4, 3.6)
-      else pro!.play("f_idle_neutral_01", 0.8)
+      if (on) pro?.play("f_gestic_talk_angry_01", 0.4, 3.6)
+      else pro?.play("f_idle_neutral_01", 0.8)
     },
     // Positive tips toward you, negative toward the charge.
     weigh(score: number) {
@@ -684,8 +635,8 @@ export async function build({
       settle()
     },
     onHead: (fn: (x: number, y: number, r: number) => void) => (onHead = fn),
-    onCover: (fn: (x: number, y: number) => void) => (onCover = fn),
     dispose() {
+      gone = true
       renderer.setAnimationLoop(null)
       watch.disconnect()
       grown.disconnect()

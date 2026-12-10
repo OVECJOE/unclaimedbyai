@@ -27,11 +27,12 @@ async function texture(url: string) {
     for (let x = 0; x < width; x++) {
       const i = from + x * 4
       const nudge = DITHER[(y % 4) * 4 + (x % 4)]! / 2
-      const [r, gr, b] = [0, 1, 2].map((c) =>
-        Math.min(31, (rgba[i + c]! + nudge) >> 3)
-      )
+      // Written out longhand: this runs millions of times on a phone.
+      const r = Math.min(31, (rgba[i]! + nudge) >> 3)
+      const gr = Math.min(31, (rgba[i + 1]! + nudge) >> 3)
+      const b = Math.min(31, (rgba[i + 2]! + nudge) >> 3)
       data[y * width + x] =
-        (r! << 11) | (gr! << 6) | (b! << 1) | (rgba[i + 3]! > 127 ? 1 : 0)
+        (r << 11) | (gr << 6) | (b << 1) | (rgba[i + 3]! > 127 ? 1 : 0)
     }
   }
   const map = new THREE.DataTexture(
@@ -88,9 +89,7 @@ export async function person(
   async function dress(source: THREE.Material) {
     const part = source.name.split("_").pop()!
     const cut = part === "opacity"
-    const map = await picture(
-      `${ROOT}/${name}_${cut ? "opacity.png" : `${part}.jpg`}`
-    )
+    const map = await picture(`${ROOT}/${name}_${part}.webp`)
     const robe = part === "body" ? shade : "#ffffff"
     const mat = new THREE.MeshToonMaterial({
       map,

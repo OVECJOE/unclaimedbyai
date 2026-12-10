@@ -4,6 +4,7 @@ import { redirect } from "next/navigation"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import CaseList from "@/components/court/case-list"
+import CourtMonth from "@/components/court/month"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -33,14 +34,6 @@ const FILTERS = [
   { value: "hearing", label: "At the hearing" },
   { value: "closed", label: "Closed" },
 ]
-
-const STANDING: Record<string, string> = {
-  hearing: "at the hearing",
-  in_trial: "in trial",
-  awaiting_evidence: "awaiting evidence",
-  at_deliberation: "at deliberation",
-  adjourned: "adjourned",
-}
 
 function monthName(month: string) {
   return new Date(`${month}-01T00:00:00Z`).toLocaleDateString(undefined, {
@@ -94,9 +87,6 @@ export default async function DashboardCourtPage({
     throw error
   }
 
-  const standing = Object.entries(stats.standing).filter(
-    ([, count]) => count > 0
-  )
   const pages = Math.max(Math.ceil(list.total / 20), 1)
 
   return (
@@ -158,86 +148,7 @@ export default async function DashboardCourtPage({
             </Button>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="border bg-card p-5">
-              <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-                Cases
-              </p>
-              <p className="mt-2 font-heading text-3xl">{stats.opened}</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {stats.dismissed} dismissed, {stats.indicted} indicted
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Verdicts: {stats.verdicts.guilty} guilty,{" "}
-                {stats.verdicts.not_proven} not proven,{" "}
-                {stats.verdicts.dismissed} dismissed
-              </p>
-            </div>
-            <div className="border bg-card p-5">
-              <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-                Trials
-              </p>
-              <p className="mt-2 font-heading text-3xl">
-                {stats.max_trials > 0
-                  ? `${stats.trials_used} of ${stats.max_trials}`
-                  : stats.trials}
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {stats.max_trials > 0
-                  ? `${stats.trials_left} left in the plan this month`
-                  : "bought with credits this month"}
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {stats.visiting_trials} with a visiting judge
-              </p>
-            </div>
-            <div className="border bg-card p-5">
-              <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-                What the court has cost
-              </p>
-              <p className="mt-2 font-heading text-3xl">
-                {stats.spent_credits} credits
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {stats.visiting_cost} of them on visiting judges. The hearing is
-                always free.
-              </p>
-            </div>
-            <div className="border bg-card p-5">
-              <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-                Where cases stand
-              </p>
-              {standing.length === 0 ? (
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Nothing is open.
-                </p>
-              ) : (
-                <ul className="mt-2 space-y-1">
-                  {standing.map(([key, count]) => (
-                    <li
-                      key={key}
-                      className="flex items-baseline justify-between gap-3 text-sm"
-                    >
-                      <span className="text-muted-foreground">
-                        {STANDING[key] ?? key}
-                      </span>
-                      <span className="font-semibold">{count}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <p className="mt-2 text-sm text-muted-foreground">
-                {stats.published} on{" "}
-                <Link
-                  href="/court/docket"
-                  className="underline underline-offset-4"
-                >
-                  the public docket
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
+          <CourtMonth stats={stats} />
         </div>
 
         <div className="space-y-4">

@@ -21,7 +21,6 @@ import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 import { Button } from "@/components/ui/button"
-import LetterField from "@/components/fields/letter-field"
 import { playSound } from "@/lib/sound/engine"
 import type { CourtCase, Speaking } from "@/lib/court"
 import { cn } from "@/lib/utils"
@@ -29,6 +28,7 @@ import { LABELS, nowSpeaking, seatOf, type Seat } from "../bench"
 import { OVERALL_WORDS, STEPS, stepOf, VERDICT_WORDS } from "../labels"
 import { balloon } from "./balloon"
 import { Block } from "./block"
+import Cover from "./cover"
 import Dossier from "./dossier"
 import Said, { clip, words } from "./said"
 import { Staged } from "./staged"
@@ -155,10 +155,8 @@ export default function CourtStage({
   const canvas = useRef<HTMLCanvasElement>(null)
   const layer = useRef<HTMLDivElement>(null)
   const side = useRef<HTMLDivElement>(null)
-  const field = useRef<HTMLDivElement>(null)
   const bubble = useRef<HTMLDivElement>(null)
   const outline = useRef<SVGGElement>(null)
-  const opener = useRef<HTMLDivElement>(null)
   const world = useRef<World | null>(null)
   // The card's own element: it moves between the side and the lectern without
   // being rebuilt, so nothing typed into it is lost.
@@ -173,6 +171,8 @@ export default function CourtStage({
   )
   const [round, setRound] = useState(0)
   const [ready, setReady] = useState(false)
+  const [wanted, setWanted] = useState(false)
+  const [uncovered, setUncovered] = useState(skip)
   const [phase, setPhase] = useState<"shut" | "rising" | "sitting">(
     skip ? "sitting" : "shut"
   )
@@ -192,11 +192,6 @@ export default function CourtStage({
   const sitting = phase === "sitting" && ready
 
   // ---- Building the room ---------------------------------------------------
-  const first = useRef({
-    title: readOnly ? "A Dismissed Idea" : "Your Idea Trial",
-    idea: courtCase.brief,
-    still: false,
-  })
   const unavailable = useRef(onUnavailable)
   const standing = useRef(skip)
   useEffect(() => {
@@ -204,23 +199,13 @@ export default function CourtStage({
   }, [onUnavailable])
   useEffect(() => {
     let gone = false
-    const { title, idea } = first.current
-    const heading =
-      getComputedStyle(document.body).getPropertyValue("--font-heading") ||
-      "serif"
-    void Promise.all([import("./world"), document.fonts.ready])
-      .then(async ([{ build }]) => {
+    void import("./world")
+      .then(async ({ build }) => {
         if (gone || !canvas.current) return
         const built = await build({
           canvas: canvas.current,
           layer: layer.current!,
           paper,
-          field: standing.current
-            ? null
-            : (field.current?.querySelector("canvas") ?? null),
-          title,
-          idea,
-          heading,
           still: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
           onLost: () => {
             standing.current = true
@@ -317,11 +302,6 @@ export default function CourtStage({
           }
       for (const path of outline.current.children)
         path.setAttribute("d", balloon(width, height, tip))
-    })
-    w.onCover((x, y) => {
-      if (!opener.current) return
-      opener.current.style.left = `${x * 100}%`
-      opener.current.style.top = `${y * 100}%`
     })
   }, [ready])
 
@@ -529,6 +509,12 @@ export default function CourtStage({
     setPhase("rising")
     timers.current.push(window.setTimeout(() => setPhase("sitting"), 5200))
   }, [seenKey])
+  // Asked to open before the court had arrived: open the moment it has.
+  useEffect(() => {
+    if (!wanted || !ready || phase !== "shut") return
+    const id = window.setTimeout(open)
+    return () => clearTimeout(id)
+  }, [wanted, ready, phase, open])
 
   function bringUp() {
     setOpenedFor(cardKey)
@@ -558,20 +544,6 @@ export default function CourtStage({
         number {courtCase.id}
       </h1>
       <div ref={room} className="absolute inset-0">
-        {/* Drawn out of sight and printed onto the board of the case file. */}
-        {!skip && phase !== "sitting" ? (
-          <div
-            ref={field}
-            aria-hidden
-            className="pointer-events-none absolute top-0 left-0 isolate -z-10 h-[400px] w-[592px] sm:h-[800px] sm:w-[1184px]"
-          >
-            <LetterField />
-            <div
-              data-field-avoid
-              className="absolute top-[30%] left-[18%] h-[50%] w-[64%]"
-            />
-          </div>
-        ) : null}
         <canvas
           key={round}
           ref={canvas}
@@ -585,15 +557,6 @@ export default function CourtStage({
           <p className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
             Setting the room
           </p>
-        ) : null}
-
-        {ready && phase === "shut" ? (
-          <div
-            ref={opener}
-            className="absolute top-[68%] left-1/2 -translate-1/2 whitespace-nowrap"
-          >
-            <Block onClick={open}>Open the case</Block>
-          </div>
         ) : null}
 
         {/* The balloon repeats what the card and the record already hold, so
@@ -661,6 +624,18 @@ export default function CourtStage({
           </p>
         ) : null}
       </div>
+
+      {!uncovered ? (
+        <Cover
+          title={readOnly ? "A Dismissed Idea" : "Your Idea Trial"}
+          idea={courtCase.brief}
+          caseId={courtCase.id}
+          opening={phase !== "shut"}
+          waiting={wanted && !ready ? "Setting the room" : null}
+          onOpen={() => (ready ? open() : setWanted(true))}
+          onGone={() => setUncovered(true)}
+        />
+      ) : null}
 
       {/* The heading of the case: the way out, where it stands, and the file. */}
       <div

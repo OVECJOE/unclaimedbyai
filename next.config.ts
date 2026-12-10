@@ -11,6 +11,21 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
   allowedDevOrigins: ["127.0.0.1"],
+  // Idea Court's characters are fetched once and kept, not asked after on every
+  // visit. A changed character needs a new file name.
+  async headers() {
+    return [
+      {
+        source: "/court/people/:file*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+        ],
+      },
+    ]
+  },
   // The playground is gone. Its addresses still arrive from old emails,
   // bookmarks and search engines.
   async redirects() {

@@ -1,12 +1,5 @@
-// What is printed on paper: the open pages and the board of the case file.
-import { COURT, type Palette } from "./palette"
-
-let C: Palette
-
-/** Set before anything is drawn. */
-export function use(p: Palette) {
-  C = p
-}
+// What is printed on paper: the open pages the court stands on.
+import { COURT } from "./palette"
 
 function canvas(w: number, h: number) {
   const c = document.createElement("canvas")
@@ -57,41 +50,4 @@ export function page(side: "left" | "right") {
   runner(0, 110, COURT.runner)
   runner(82, 10, COURT.gold)
   return c
-}
-
-// The board of the case file, repainted while it lies shut: paper, then the
-// landing page's letter field, then the title.
-export function cover(
-  c: HTMLCanvasElement,
-  field: HTMLCanvasElement,
-  title: string,
-  idea: string,
-  heading: string
-) {
-  const g = c.getContext("2d")!
-  g.setTransform(c.width / 1480, 0, 0, c.height / 1000, 0, 0)
-  g.fillStyle = C.paper
-  g.fillRect(0, 0, 1480, 1000)
-  g.drawImage(field, 0, 0, 1480, 1000)
-  g.strokeStyle = C.accent
-  g.lineWidth = 3
-  g.strokeRect(46, 46, 1388, 908)
-  g.textAlign = "center"
-  g.fillStyle = C.ink
-  g.font = `400 156px ${heading}`
-  g.fillText(title, 740, 460)
-  // The idea on trial, in the founder's words, on as many as three lines.
-  g.fillStyle = C.ink
-  g.font = `400 60px ${heading}`
-  const lines = [""]
-  for (const word of idea.split(/\s+/)) {
-    const next = lines.at(-1) ? `${lines.at(-1)} ${word}` : word
-    if (lines.at(-1) && g.measureText(next).width > 860) lines.push(word)
-    else lines[lines.length - 1] = next
-  }
-  if (lines.length > 3) {
-    lines.length = 3
-    lines[2] += "…"
-  }
-  lines.forEach((line, i) => g.fillText(line, 740, 560 + i * 68))
 }
