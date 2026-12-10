@@ -7,6 +7,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
 import type { CourtCase, CourtEvent, CourtExhibit } from "@/lib/court"
 import { EXHIBITS, ROLE_TONE, ROLES } from "./labels"
+import Portrait, { faceOf } from "./portraits"
 import RivalList, { rivalsOf } from "./rivals"
 import Spoken from "./spoken"
 
@@ -196,27 +197,39 @@ export function Record({
         return (
           <li
             key={events.length - shown.length + index}
-            className={`space-y-1.5 p-3 ${
+            className={`flex items-start gap-3 p-3 ${
               event.role === "defendant" ? "bg-primary/5" : ""
             }`}
           >
-            <p
-              className={`text-[0.6875rem] font-semibold tracking-widest uppercase ${
-                ROLE_TONE[event.role] ?? "text-muted-foreground"
-              }`}
+            <span
+              aria-hidden
+              className="flex size-10 shrink-0 items-end justify-center overflow-hidden border bg-secondary"
             >
-              {speaker.label}
-            </p>
-            <Spoken
-              text={speaker.text}
-              className={
-                event.role === "judge"
-                  ? "font-heading text-lg leading-snug"
-                  : event.role === "stenographer" || event.role === "bailiff"
-                    ? "text-sm text-muted-foreground"
-                    : ""
-              }
-            />
+              <Portrait
+                who={faceOf(event.role, event.text)}
+                speaking={false}
+                className="w-9"
+              />
+            </span>
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <p
+                className={`text-[0.6875rem] font-semibold tracking-widest uppercase ${
+                  ROLE_TONE[event.role] ?? "text-muted-foreground"
+                }`}
+              >
+                {speaker.label}
+              </p>
+              <Spoken
+                text={speaker.text}
+                className={
+                  event.role === "judge"
+                    ? "font-heading text-lg leading-snug"
+                    : event.role === "stenographer" || event.role === "bailiff"
+                      ? "text-sm text-muted-foreground"
+                      : ""
+                }
+              />
+            </div>
           </li>
         )
       })}

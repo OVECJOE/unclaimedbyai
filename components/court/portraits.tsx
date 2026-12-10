@@ -10,6 +10,9 @@ export type Who =
   | "prosecutor"
   | "you"
   | "clerk"
+  | "bailiff"
+  | "stenographer"
+  | "grand jury"
   | "Tired Operator"
   | "Angel Investor"
   | "Would-Be User"
@@ -25,6 +28,37 @@ const PAPER = `${INK} fill-card`
 /** What each person wears over the shared shoulders and head. */
 function Outfit({ who }: { who: Who }) {
   switch (who) {
+    case "bailiff":
+      return (
+        <>
+          <path
+            d="M6 130 C8 98 32 90 60 90 C88 90 112 98 114 130Z"
+            className={DARK}
+          />
+          <path d="M80 104 l10 4 v8 l-10 8 l-10 -8 v-8Z" className={ACCENT} />
+        </>
+      )
+    case "stenographer":
+      return (
+        <>
+          <path
+            d="M6 130 C8 98 32 90 60 90 C88 90 112 98 114 130Z"
+            className={`${INK} fill-secondary`}
+          />
+          <rect x="38" y="112" width="44" height="18" className={DARK} />
+          <path d="M45 120 H75" className={`fill-none stroke-card`} />
+        </>
+      )
+    case "grand jury":
+      return (
+        <>
+          <path
+            d="M6 130 C8 98 32 90 60 90 C88 90 112 98 114 130Z"
+            className={`${INK} fill-foreground/60`}
+          />
+          <path d="M50 92 L60 112 L70 92Z" className={PAPER} />
+        </>
+      )
     case "judge":
       return (
         <>
@@ -120,6 +154,31 @@ function Outfit({ who }: { who: Who }) {
 /** Hair, hats and glasses, drawn over the head. */
 function Head({ who }: { who: Who }) {
   switch (who) {
+    case "bailiff":
+      return (
+        <>
+          <path d="M33 38 C34 14 86 14 87 38Z" className={DARK} />
+          <path d="M28 38 H92" className={LINE} strokeWidth="5" />
+          <circle cx="60" cy="27" r="4" className={ACCENT} />
+        </>
+      )
+    case "stenographer":
+      return (
+        <>
+          <circle cx="60" cy="18" r="11" className={DARK} />
+          <path
+            d="M33 52 C28 18 92 18 87 52 C78 34 42 34 33 52Z"
+            className={DARK}
+          />
+        </>
+      )
+    case "grand jury":
+      return (
+        <path
+          d="M34 46 C38 20 82 20 86 46 C70 40 58 30 34 46Z"
+          className={DARK}
+        />
+      )
     case "judge":
       return (
         <path
@@ -242,6 +301,29 @@ function Brows({ who }: { who: Who }) {
       strokeLinecap="round"
     />
   )
+}
+
+const ROLE_FACE: Record<string, Who> = {
+  judge: "judge",
+  prosecutor: "prosecutor",
+  defendant: "you",
+  bailiff: "bailiff",
+  stenographer: "stenographer",
+  grand_jury: "grand jury",
+}
+
+const JURY: Who[] = [
+  "Tired Operator",
+  "Angel Investor",
+  "Would-Be User",
+  "Sceptical Engineer",
+]
+
+/** The face that goes beside a line of the record. A juror who is not one of
+ *  the court's own is someone from the gallery: you. */
+export function faceOf(role: string, text: string): Who {
+  if (role !== "jury") return ROLE_FACE[role] ?? "clerk"
+  return JURY.find((name) => text.startsWith(`The ${name}:`)) ?? "you"
 }
 
 export default function Portrait({

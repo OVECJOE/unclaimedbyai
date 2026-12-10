@@ -19,7 +19,6 @@ import {
   publishCase,
   resumeCourt,
   serveEvidence,
-  sitAsJuror,
   unpublishCase,
   type CourtCase,
   type Speaking,
@@ -28,7 +27,6 @@ import CaseMenu from "./delete-case"
 import { stepOf } from "./labels"
 import { EvidenceTray } from "./files"
 import {
-  JuryCard,
   ListeningCard,
   ReplyCard,
   ResumeCard,
@@ -209,7 +207,9 @@ export default function Courtroom({
     !finished &&
     (courtCase.state === "adjourned"
       ? !!openOrder
-      : courtCase.state === "trial" && !!courtCase.question)
+      : courtCase.state === "trial" &&
+        (!!courtCase.question ||
+          (courtCase.phase === "deliberation" && !courtCase.deliberating)))
 
   function move() {
     if (verdict) {
@@ -256,7 +256,7 @@ export default function Courtroom({
           detail={
             lost
               ? "This is taking longer than usual. Refresh the page to check again."
-              : "Five jurors are voting, then the judge reads their votes and gives the verdict. About a minute."
+              : "The jurors are voting, then the judge rules on each count. About a minute."
           }
           stalled={courtCase.stalled}
           retryLabel="Ask for the verdict again"
@@ -338,14 +338,23 @@ export default function Courtroom({
       )
     }
     if (courtCase.phase === "deliberation") {
+      const speech = courtCase.events.findLast(
+        (one) => one.role === "prosecutor"
+      )
       return (
-        <JuryCard
-          busy={busy}
-          onSend={() =>
-            void act("Sending the jury out.", () => askForVerdict(id))
+        <ReplyCard
+          eyebrow="The prosecutor has closed. Now you"
+          question={
+            speech?.text ??
+            "The prosecution has closed. The last word is yours."
           }
-          onSit={(juror) =>
-            act("Adding your vote.", () => sitAsJuror(id, juror))
+          placeholder="Tell the jury why the charges do not stand. You can also rest without a speech."
+          submit="Rest my case"
+          busyText="The jury is taking its seats."
+          busy={busy}
+          allowEmpty
+          onSend={(text) =>
+            act("Resting your case.", () => askForVerdict(id, text))
           }
         />
       )
@@ -453,14 +462,14 @@ export default function Courtroom({
     : readOnly || working || courtCase.thinking || courtCase.stalled
       ? null
       : kind === "reply"
-        ? courtCase.question && courtCase.state === "trial"
-          ? "Answer"
-          : "Bring evidence"
+        ? courtCase.phase === "deliberation"
+          ? "Your closing speech"
+          : courtCase.question && courtCase.state === "trial"
+            ? "Answer"
+            : "Bring evidence"
         : courtCase.phase === "hearing" && courtCase.ruling?.indict
           ? "Read the charges"
-          : courtCase.phase === "deliberation"
-            ? "To the jury"
-            : null
+          : null
   const refresh =
     lost && !readOnly && waiting ? (
       <Button variant="outline" onClick={() => window.location.reload()}>

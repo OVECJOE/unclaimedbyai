@@ -30,6 +30,7 @@ import { balloon } from "./balloon"
 import { Block } from "./block"
 import Cover from "./cover"
 import Dossier from "./dossier"
+import { JURORS, useEnding } from "./ending"
 import Said, { clip, words } from "./said"
 import { Staged } from "./staged"
 import type { Shot, Speaker, World } from "./world"
@@ -43,13 +44,6 @@ export const FRAME = {
   public: "fixed inset-x-0 top-[65px] bottom-0 z-20 overflow-hidden bg-card",
 }
 
-const JURORS = [
-  "Tired Operator",
-  "Angel Investor",
-  "Would-Be User",
-  "Sceptical Engineer",
-]
-
 const VOICES: Record<Seat, Speaker> = {
   judge: "bench",
   prosecutor: "counsel",
@@ -58,9 +52,10 @@ const VOICES: Record<Seat, Speaker> = {
   you: "none",
 }
 
-// A small hop every few seconds, to say the court is waiting on you.
+// A small hop every few seconds, to say the court is waiting on you, and a
+// stamp coming down on a count.
 const HOP =
-  "@keyframes court-hop { 0%, 72%, 88%, 100% { translate: 0 0 } 80% { translate: 0 -10px } }"
+  "@keyframes court-hop { 0%, 72%, 88%, 100% { translate: 0 0 } 80% { translate: 0 -10px } } @keyframes court-stamp { from { opacity: 0; scale: 2.4 } to { opacity: 1; scale: 1 } }"
 
 // How far each letter opens the mouth: wide on vowels, shut on the lips.
 const shape = (letter: string) =>
@@ -117,6 +112,11 @@ function lineOf(courtCase: CourtCase, speaking: Speaking | null): Line | null {
     return say("judge", `Case dismissed. ${courtCase.ruling?.note ?? ""}`)
   const order = courtCase.orders?.find((one) => one.state === "open")
   if (courtCase.state === "adjourned" && order) return say("judge", order.ask)
+  // Both sides close before the jury goes out: the prosecution goes first.
+  if (courtCase.phase === "deliberation" && !courtCase.deliberating) {
+    const speech = courtCase.events.findLast((one) => one.role === "prosecutor")
+    if (speech) return say("prosecutor", speech.text)
+  }
   if (courtCase.question && courtCase.state === "trial")
     return say(
       courtCase.phase === "defense" ? "judge" : "prosecutor",
@@ -181,9 +181,13 @@ export default function CourtStage({
 
   // The judge closing a count is heard before the next question takes over.
   const [closing, setClosing] = useState<string | null>(null)
-  const line = closing
-    ? { seat: "judge" as const, name: LABELS.judge, text: closing, juror: 0 }
-    : lineOf(courtCase, speaking)
+  const ending = useEnding(courtCase, phase === "sitting" && ready)
+  const beat = ending.beat
+  const line =
+    beat ??
+    (closing
+      ? { seat: "judge" as const, name: LABELS.judge, text: closing, juror: 0 }
+      : lineOf(courtCase, speaking))
   const verdict = courtCase.ruling?.verdict
   const [openedFor, setOpenedFor] = useState<string | null>(null)
   const cardKey = `${courtCase.state} ${courtCase.phase} ${cta} ${
@@ -313,9 +317,14 @@ export default function CourtStage({
   // A question waits behind a button so it is first seen being asked; on a
   // phone every card with something to do does, so the room is seen first.
   // Replies being written are spoken, not carded.
-  const behindButton = cta !== null && !broughtUp && (!wide || kind === "reply")
+  const behindButton =
+    !beat && cta !== null && !broughtUp && (!wide || kind === "reply")
   const cardShown =
-    !!card && phase === "sitting" && !behindButton && kind !== "listening"
+    !beat &&
+    !!card &&
+    phase === "sitting" &&
+    !behindButton &&
+    kind !== "listening"
   const drawer = cardShown && !wide
 
   // ---- Saying the line, a letter at a time ---------------------------------
@@ -420,30 +429,31 @@ export default function CourtStage({
     target,
   ])
 
-  const shot: Shot = onLectern
-    ? "answer"
-    : !seat
-      ? "court"
-      : VOICES[seat] === "bench"
-        ? "bench"
-        : VOICES[seat] === "counsel"
-          ? "ask"
-          : VOICES[seat] === "jury" || courtCase.deliberating
-            ? "jury"
-            : "court"
-  const weighing = useRef(false)
+  const shot: Shot = beat
+    ? beat.shot
+    : onLectern
+      ? "answer"
+      : !seat
+        ? "court"
+        : VOICES[seat] === "bench"
+          ? "bench"
+          : VOICES[seat] === "counsel"
+            ? "ask"
+            : VOICES[seat] === "jury" || courtCase.deliberating
+              ? "jury"
+              : "court"
   useEffect(() => {
     const w = world.current
     if (!w || phase === "shut") return
     if (phase === "rising") return w.cut("wide")
-    if (weighing.current) return
     w.cut(shot)
     w.ask(shot === "ask")
   }, [ready, phase, shot])
 
   // The gavel falls each time the judge speaks a new line.
   const judgeLines = courtCase.events.filter(
-    (one) => one.role === "judge"
+    // The ending strikes the gavel itself.
+    (one) => one.role === "judge" && one.phase !== "verdict"
   ).length
   const heard = useRef(judgeLines)
   const [knock, setKnock] = useState(0)
@@ -468,33 +478,25 @@ export default function CourtStage({
     : courtCase.state === "closed"
       ? 1
       : 0
-  const weighed = useRef(score)
+  const settled = !beat || !!beat.scales
   useEffect(() => {
-    const w = world.current
-    if (!w || !ready) return
-    // A verdict that arrives while you watch is weighed before your eyes.
-    if (score !== weighed.current && !still) {
-      weighed.current = score
-      weighing.current = true
-      w.cut("scales")
-      const swing = window.setTimeout(() => {
-        w.strike()
-        w.weigh(score)
-        w.murmur()
-      }, 1600)
-      const back = window.setTimeout(() => {
-        weighing.current = false
-        w.cut("bench")
-      }, 4400)
-      return () => {
-        clearTimeout(swing)
-        clearTimeout(back)
-        weighing.current = false
-      }
-    }
-    weighed.current = score
-    w.weigh(score)
-  }, [score, ready, still])
+    if (ready) world.current?.weigh(settled ? score : 0)
+  }, [score, settled, ready])
+
+  const standingUp = !!beat?.standing
+  useEffect(() => {
+    if (ready) world.current?.rise(standingUp)
+  }, [standingUp, ready])
+
+  // The gavel falls on each ruling, and on the sentence.
+  const gavel = beat?.gavel ? ending.key : ""
+  useEffect(() => {
+    if (!gavel) return
+    world.current?.strike()
+    playSound("gavel", gavel)
+    const id = window.setTimeout(() => setKnock((n) => n + 1), 420)
+    return () => clearTimeout(id)
+  }, [gavel])
 
   const timers = useRef<number[]>([])
   useEffect(() => {
@@ -552,7 +554,8 @@ export default function CourtStage({
   }
 
   const ballooning = !!target && !!said
-  const step = stepOf(courtCase)
+  // While the counts are still being read, the case is not yet over.
+  const step = beat && verdict ? STEPS.length - 1 : stepOf(courtCase)
   const counts = courtCase.ruling?.counts ?? []
 
   return (
@@ -620,7 +623,7 @@ export default function CourtStage({
           </div>
         </div>
 
-        {knock > 0 && seat === "judge" ? (
+        {knock > 0 && seat === "judge" && !beat?.stamp ? (
           <span
             key={knock}
             aria-hidden
@@ -635,6 +638,47 @@ export default function CourtStage({
             <Block loud onClick={bringUp}>
               {cta}
             </Block>
+          </div>
+        ) : null}
+
+        {sitting && beat?.stamp ? (
+          <p
+            key={ending.key}
+            role="status"
+            className={cn(
+              "pointer-events-none absolute inset-x-0 bottom-28 mx-auto w-fit -rotate-6 border-4 bg-card px-5 py-2 text-center font-heading text-3xl font-semibold tracking-wide uppercase motion-safe:animate-[court-stamp_0.35s_cubic-bezier(0.6,0,1,1)_both] sm:text-5xl",
+              beat.stamp.verdict === "guilty"
+                ? "border-destructive text-destructive"
+                : beat.stamp.verdict === "dismissed"
+                  ? "border-primary text-primary"
+                  : "border-foreground text-foreground"
+            )}
+          >
+            <span className="block text-xs tracking-widest">
+              Count {beat.stamp.count}
+            </span>
+            {VERDICT_WORDS[beat.stamp.verdict] ?? beat.stamp.verdict}
+          </p>
+        ) : null}
+
+        {sitting && beat?.note ? (
+          <p
+            role="status"
+            className="absolute inset-x-4 bottom-24 mx-auto w-fit border bg-card px-4 py-2 text-center text-sm"
+          >
+            {beat.note}
+          </p>
+        ) : null}
+
+        {sitting && beat && ending.skip ? (
+          <div className="absolute inset-x-4 bottom-6 flex justify-center">
+            <Button
+              variant="outline"
+              className="bg-card max-sm:w-full"
+              onClick={ending.skip}
+            >
+              Skip to the verdict
+            </Button>
           </div>
         ) : null}
 
@@ -684,7 +728,7 @@ export default function CourtStage({
           <div className="mx-auto w-full max-w-md space-y-1.5 border bg-card p-2">
             {step !== null &&
             step < STEPS.length &&
-            courtCase.state !== "closed" ? (
+            (courtCase.state !== "closed" || beat) ? (
               <>
                 <p className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
                   Step {step + 1} of {STEPS.length}:{" "}
@@ -710,7 +754,7 @@ export default function CourtStage({
             {counts.length > 0 ? (
               <ol className="grid grid-cols-3 gap-1">
                 {counts.map((one) => {
-                  const ruled = verdict?.counts.find(
+                  const ruled = (beat ? ending.ruled : verdict?.counts)?.find(
                     (v) => v.count === one.count
                   )
                   const now =

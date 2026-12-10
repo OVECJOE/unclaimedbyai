@@ -44,25 +44,29 @@ function Actions({
 }) {
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 *:grow in-data-court-stage:*:grow sm:*:grow-0">
         {blocked ? (
           <Button
             size="lg"
-            className="max-sm:w-full"
+            className="in-data-court-stage:w-full max-sm:w-full"
             disabled
             aria-describedby="name-blocked"
           >
             Now give it a name
           </Button>
         ) : (
-          <Button size="lg" className="max-sm:w-full" asChild>
+          <Button
+            size="lg"
+            className="in-data-court-stage:w-full max-sm:w-full"
+            asChild
+          >
             <Link href={handoff(brief)}>Now give it a name</Link>
           </Button>
         )}
         <Button
           variant={blocked ? "default" : "outline"}
           size="lg"
-          className="max-sm:w-full"
+          className="in-data-court-stage:w-full max-sm:w-full"
           asChild
         >
           <Link href={nextCase}>Put another idea on trial</Link>
@@ -176,7 +180,11 @@ export function VerdictCard({
       ) : null}
 
       {readOnly ? (
-        <Button size="lg" className="max-sm:w-full" asChild>
+        <Button
+          size="lg"
+          className="in-data-court-stage:w-full max-sm:w-full"
+          asChild
+        >
           <Link href="/dashboard/court/new">Put your own idea on trial</Link>
         </Button>
       ) : (
@@ -217,7 +225,11 @@ export function DismissedCard({
         walks free, and no trial is needed.
       </p>
       {readOnly ? (
-        <Button size="lg" className="max-sm:w-full" asChild>
+        <Button
+          size="lg"
+          className="in-data-court-stage:w-full max-sm:w-full"
+          asChild
+        >
           <Link href="/dashboard/court/new">Put your own idea on trial</Link>
         </Button>
       ) : (
@@ -251,13 +263,17 @@ export function PublishPanel({
           Anyone with the link can read the record and the verdict. Your name is
           not on it.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <Button variant="outline" className="max-sm:w-full" asChild>
+        <div className="flex flex-wrap gap-3 *:grow in-data-court-stage:*:grow sm:*:grow-0">
+          <Button
+            variant="outline"
+            className="in-data-court-stage:w-full max-sm:w-full"
+            asChild
+          >
             <Link href={path}>Read it there</Link>
           </Button>
           <Button
             variant="outline"
-            className="max-sm:w-full"
+            className="in-data-court-stage:w-full max-sm:w-full"
             onClick={async () => {
               await navigator.clipboard.writeText(
                 `${window.location.origin}${path}`
@@ -270,7 +286,7 @@ export function PublishPanel({
           </Button>
           <Button
             variant="ghost"
-            className="max-sm:w-full"
+            className="in-data-court-stage:w-full max-sm:w-full"
             disabled={busy !== null}
             onClick={onUnpublish}
           >
@@ -290,7 +306,7 @@ export function PublishPanel({
       </p>
       <Button
         variant="outline"
-        className="max-sm:w-full"
+        className="in-data-court-stage:w-full max-sm:w-full"
         disabled={busy !== null}
         onClick={onPublish}
       >

@@ -29,6 +29,7 @@ import {
   splitParts,
   VERDICT_WORDS,
 } from "../labels"
+import Portrait, { faceOf } from "../portraits"
 import { whoSpeaks } from "../record"
 import { rivalsOf } from "../rivals"
 import Spoken from "../spoken"
@@ -508,40 +509,42 @@ function Transcript({ courtCase }: { courtCase: CourtCase }) {
                 <Part>{STAGES[event.phase] ?? event.phase}</Part>
               </li>
             ) : null}
-            {aside ? (
-              <li className="text-center text-sm text-muted-foreground italic">
-                <Spoken text={speaker.text} />
-              </li>
-            ) : (
-              <li
+            <li
+              className={cn(
+                "flex items-start gap-3",
+                yours && "flex-row-reverse"
+              )}
+            >
+              <span
                 className={cn(
-                  "flex items-start gap-3",
-                  yours && "flex-row-reverse"
+                  "flex size-11 shrink-0 items-end justify-center overflow-hidden border",
+                  yours && "border-primary"
+                )}
+                style={{ background: BOARD }}
+                aria-hidden
+              >
+                <Portrait
+                  who={faceOf(event.role, event.text)}
+                  speaking={false}
+                  className="w-10"
+                />
+              </span>
+              <div
+                className={cn(
+                  "min-w-0 flex-1 space-y-1 border p-3 sm:p-4",
+                  yours && "border-primary bg-primary/5",
+                  aside && "border-dashed"
                 )}
               >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "flex size-10 shrink-0 items-center justify-center border font-heading text-xl",
-                    yours && "border-primary bg-primary text-primary-foreground"
-                  )}
-                  style={yours ? undefined : { background: BOARD }}
-                >
-                  {speaker.label.slice(0, 1)}
-                </span>
-                <div
-                  className={cn(
-                    "min-w-0 flex-1 space-y-1 border p-3 sm:p-4",
-                    yours && "border-primary bg-primary/5"
-                  )}
-                >
-                  <p className={cn(EYEBROW, yours && "text-primary")}>
-                    {speaker.label}
-                  </p>
-                  <Spoken text={speaker.text} />
-                </div>
-              </li>
-            )}
+                <p className={cn(EYEBROW, yours && "text-primary")}>
+                  {speaker.label}
+                </p>
+                <Spoken
+                  text={speaker.text}
+                  className={aside ? "text-sm text-muted-foreground" : ""}
+                />
+              </div>
+            </li>
           </Fragment>
         )
       })}

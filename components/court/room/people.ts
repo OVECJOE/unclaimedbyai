@@ -58,11 +58,11 @@ export async function person(
   name: string,
   C: Palette,
   k: Kit,
-  { shade = "#ffffff", still = "", inked = false } = {}
+  { shade = "#ffffff", still = "", inked = false, model: file = "" } = {}
 ) {
   const gltf = await new GLTFLoader()
     .setMeshoptDecoder(MeshoptDecoder)
-    .loadAsync(`${ROOT}/${name}.glb`)
+    .loadAsync(`${ROOT}/${file || name}.glb`)
   const model = gltf.scene
   const meshes: THREE.SkinnedMesh[] = []
   model.traverse((o) => {

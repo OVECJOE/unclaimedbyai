@@ -225,24 +225,12 @@ export function answerCase(id: string, text: string) {
   )
 }
 
-export function sitAsJuror(
-  id: string,
-  juror: { name: string; statement: string; votes: Record<string, string> }
-) {
-  return apiRequest<CourtCase>(
-    `/api/v1/courts/${encodeURIComponent(id)}/jurors`,
-    {
-      method: "POST",
-      body: juror,
-    }
-  )
-}
-
-export function askForVerdict(id: string) {
+export function askForVerdict(id: string, closing = "") {
   return apiRequest<CourtCase>(
     `/api/v1/courts/${encodeURIComponent(id)}/verdict`,
     {
       method: "POST",
+      body: { closing },
     }
   )
 }

@@ -571,7 +571,11 @@ export async function build({ canvas, layer, paper, still, onLost }: Setting) {
     "m_sit_chair_idle_look_around",
     "f_sit_chair_idle_waiting_01",
   ].forEach((still, i) =>
-    join(box[i]!, `juror${i + 1}`, C, k, { still })
+    join(box[i]!, `juror${i + 1}`, C, k, {
+      still,
+      // The foreperson also has a standing motion, in a file of their own.
+      model: i === 3 ? "foreperson" : "",
+    })
       .then((one) => (jurors[i] = one))
       .catch(late)
   )
@@ -609,6 +613,14 @@ export async function build({ canvas, layer, paper, still, onLost }: Setting) {
     },
     murmur() {
       murmur = 2.2
+    },
+    /** The foreperson gets up to read the verdict, or sits again. */
+    rise(on: boolean) {
+      jurors[3]?.play(
+        on ? "f_idle_neutral_01" : "f_sit_chair_idle_waiting_01",
+        0.9
+      )
+      shading = now + 2
     },
     talk(on: boolean) {
       // The clip opens quietly; the arms come up a few seconds in.

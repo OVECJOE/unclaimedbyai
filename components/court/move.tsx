@@ -6,11 +6,10 @@ import { PauseIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import type { CourtCase, Speaking } from "@/lib/court"
 import { cn } from "@/lib/utils"
-import { COUNT_TITLES, VERDICT_WORDS } from "./labels"
+import { COUNT_TITLES } from "./labels"
 import RivalList, { rivalsOf } from "./rivals"
 import { Staged } from "./room/staged"
 import Spoken from "./spoken"
@@ -138,7 +137,11 @@ export function ReplyCard({
           <Button
             type="submit"
             size="lg"
-            className="min-w-0 flex-1 max-sm:h-12 sm:flex-none"
+            className={cn(
+              "min-w-0 flex-1 max-sm:h-12",
+              // Alone in its row it fills it.
+              (onRest || onAdjourn) && "sm:flex-none"
+            )}
             disabled={text.trim().length === 0 && !allowEmpty}
           >
             {submit}
@@ -268,7 +271,7 @@ export function WorkingCard({
         </p>
         <Button
           size="lg"
-          className="max-sm:w-full"
+          className="in-data-court-stage:w-full max-sm:w-full"
           disabled={busy !== null}
           onClick={onRetry}
         >
@@ -358,7 +361,7 @@ export function StartTrialCard({
         </p>
         <Button
           size="lg"
-          className="max-sm:w-full"
+          className="in-data-court-stage:w-full max-sm:w-full"
           disabled={busy !== null}
           onClick={onStart}
         >
@@ -387,170 +390,12 @@ export function ResumeCard({
       <p className="text-muted-foreground">{detail}</p>
       <Button
         size="lg"
-        className="max-sm:w-full"
+        className="in-data-court-stage:w-full max-sm:w-full"
         disabled={busy !== null}
         onClick={onResume}
       >
         {busy ?? "Pick up where you left off"}
       </Button>
-    </div>
-  )
-}
-
-const CHOICES = ["guilty", "not_proven", "dismissed"] as const
-
-/** The jury is ready: send it out, and optionally add your own vote. */
-export function JuryCard({
-  busy,
-  onSend,
-  onSit,
-}: {
-  busy: string | null
-  onSend: () => void
-  onSit: (juror: {
-    name: string
-    statement: string
-    votes: Record<string, string>
-  }) => Promise<boolean>
-}) {
-  const [open, setOpen] = useState(false)
-  const [name, setName] = useState("")
-  const [statement, setStatement] = useState("")
-  const [votes, setVotes] = useState<Record<string, string>>({
-    "1": "not_proven",
-    "2": "not_proven",
-    "3": "not_proven",
-  })
-  const [seated, setSeated] = useState(false)
-  return (
-    <div className="space-y-5 border-2 border-primary bg-card p-5 sm:p-6">
-      <p className={EYEBROW}>The record is complete</p>
-      <h2 className="font-heading text-3xl text-balance sm:text-4xl">
-        The jury is ready to decide.
-      </h2>
-      <p className="text-muted-foreground">
-        Five jurors read everything said so far and vote on each count. Then the
-        judge reads their votes and gives the verdict.
-      </p>
-      {seated ? (
-        <p className="border bg-secondary/40 p-3 text-sm">
-          Your vote is in. It counts beside the jury&apos;s.
-        </p>
-      ) : open ? (
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault()
-            if (
-              await onSit({
-                name: name.trim(),
-                statement: statement.trim(),
-                votes,
-              })
-            ) {
-              setSeated(true)
-              setOpen(false)
-              setStatement("")
-            }
-          }}
-          className="space-y-4 border p-4"
-        >
-          <p className="font-heading text-xl">Add your own vote</p>
-          {([1, 2, 3] as const).map((count) => (
-            <fieldset key={count} className="space-y-2">
-              <legend className="text-sm font-medium">
-                Count {count}: {COUNT_TITLES[count]}
-              </legend>
-              <div className="grid grid-cols-3 gap-2">
-                {CHOICES.map((choice) => (
-                  <label
-                    key={choice}
-                    className={`cursor-pointer border px-2 py-2 text-center text-sm ${
-                      votes[String(count)] === choice
-                        ? "border-primary bg-primary/5 font-semibold"
-                        : ""
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name={`vote-${count}`}
-                      value={choice}
-                      checked={votes[String(count)] === choice}
-                      onChange={() =>
-                        setVotes({ ...votes, [String(count)]: choice })
-                      }
-                      className="sr-only"
-                    />
-                    {VERDICT_WORDS[choice]}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ))}
-          <div className="space-y-1">
-            <label
-              htmlFor="juror-statement"
-              className="block text-sm font-medium"
-            >
-              What you say to the court
-            </label>
-            <Textarea
-              id="juror-statement"
-              value={statement}
-              onChange={(e) => setStatement(e.target.value)}
-              rows={2}
-              maxLength={600}
-              required
-              placeholder="What the record shows you, from where you sit."
-            />
-          </div>
-          <div className="space-y-1">
-            <label htmlFor="juror-name" className="block text-sm font-medium">
-              Your name, if you want it on the record
-            </label>
-            <Input
-              id="juror-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={60}
-            />
-          </div>
-          <div className="flex gap-3 *:flex-1 sm:*:flex-none">
-            <Button
-              type="submit"
-              disabled={busy !== null || statement.trim().length === 0}
-            >
-              {busy ? "Adding your vote" : "Add my vote"}
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => setOpen(false)}
-            >
-              Cancel
-            </Button>
-          </div>
-        </form>
-      ) : null}
-      <div className="flex flex-wrap items-center gap-3">
-        <Button
-          size="lg"
-          className="max-sm:w-full"
-          disabled={busy !== null}
-          onClick={onSend}
-        >
-          {busy ?? "Send the jury out"}
-        </Button>
-        {!seated && !open ? (
-          <Button
-            variant="outline"
-            size="lg"
-            className="max-sm:w-full"
-            onClick={() => setOpen(true)}
-          >
-            Add my own vote first
-          </Button>
-        ) : null}
-      </div>
     </div>
   )
 }
