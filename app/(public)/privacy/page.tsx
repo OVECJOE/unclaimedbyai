@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 })
 
-const UPDATED = "December 4, 2026"
+const UPDATED = "December 10, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
@@ -55,6 +55,13 @@ const sections: LegalSection[] = [
           Google, also the basic profile details Google shares, such as your
           name and picture. When you finish setting up, your display name, how
           you heard about us and what you want to use us for.
+        </li>
+        <li>
+          <strong>Apps you connect.</strong> If you use Continue with
+          UnclaimedbyAI to sign in to another app, we give that app your email
+          address, your name if we have it and an account number, and keep a
+          note that you connected it. You can disconnect it in your account
+          settings.
         </li>
         <li>
           <strong>Name ideas without an account.</strong> The idea you type and

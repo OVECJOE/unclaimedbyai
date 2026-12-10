@@ -6,12 +6,14 @@ import {
   DeleteAccount,
 } from "@/components/dashboard/account"
 import ApiKeysSection from "@/components/dashboard/account/api-keys-section"
+import ConnectedAppsSection from "@/components/dashboard/account/connected-apps"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { getMeServer, apiServer, isLoggedOut } from "@/lib/api-server"
 import type { Preferences } from "@/lib/api"
+import type { ConnectedApps } from "@/lib/oauth"
 
 export const dynamic = "force-dynamic"
 
@@ -19,16 +21,20 @@ const TABS = [
   { value: "profile", label: "Profile" },
   { value: "notifications", label: "Notifications" },
   { value: "api", label: "API" },
+  { value: "apps", label: "Apps" },
 ] as const
+
+const APPS_PER_PAGE = 10
 
 type TabValue = (typeof TABS)[number]["value"]
 
 export default async function AccountPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string }>
+  searchParams: Promise<{ tab?: string; page?: string }>
 }) {
-  const { tab } = await searchParams
+  const { tab, page: pageParam } = await searchParams
+  const page = Math.max(1, Math.floor(Number(pageParam)) || 1)
   const active: TabValue = TABS.some((entry) => entry.value === tab)
     ? (tab as TabValue)
     : "profile"
@@ -44,6 +50,21 @@ export default async function AccountPage({
       throw error
     }
   )
+
+  // Only the open tab asks, and a failure leaves the rest of the page working.
+  const apps =
+    active === "apps"
+      ? await apiServer<ConnectedApps>(
+          `/api/v1/oauth/apps?limit=${APPS_PER_PAGE}&offset=${(page - 1) * APPS_PER_PAGE}`
+        ).catch((error: unknown) => {
+          if (isLoggedOut(error)) redirect("/auth")
+          return null
+        })
+      : null
+  const appPages = Math.max(1, Math.ceil((apps?.total ?? 0) / APPS_PER_PAGE))
+  // Disconnecting can empty the last page.
+  if (apps && page > appPages)
+    redirect(`/dashboard/account?tab=apps&page=${appPages}`)
 
   return (
     <>
@@ -90,6 +111,20 @@ export default async function AccountPage({
               </TabsContent>
               <TabsContent value="api">
                 <ApiKeysSection />
+              </TabsContent>
+              <TabsContent value="apps">
+                {apps ? (
+                  <ConnectedAppsSection
+                    apps={apps.apps}
+                    page={page}
+                    pageCount={appPages}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    Your connected apps could not be loaded. Reload to try
+                    again.
+                  </p>
+                )}
               </TabsContent>
             </div>
           </Tabs>
