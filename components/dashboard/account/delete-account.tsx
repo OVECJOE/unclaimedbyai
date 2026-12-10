@@ -50,6 +50,7 @@ export default function DeleteAccount() {
       <Button
         type="button"
         variant="destructive"
+        className="max-sm:w-full"
         disabled={pending}
         onClick={() => setOpen(true)}
       >

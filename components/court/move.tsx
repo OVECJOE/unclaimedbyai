@@ -2,11 +2,14 @@
 
 // "Your move": the one thing the court needs from the defendant right now.
 // Each card says what is happening in a sentence and gives one main button.
+import { PauseIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import type { CourtCase, Speaking } from "@/lib/court"
+import { cn } from "@/lib/utils"
 import { COUNT_TITLES, VERDICT_WORDS } from "./labels"
 import RivalList, { rivalsOf } from "./rivals"
 import { Staged } from "./room/staged"
@@ -115,18 +118,27 @@ export function ReplyCard({
           </span>
         </p>
       </div>
-      <div className="max-sm:order-last">{extra}</div>
+      {extra}
       {busy ? (
         <div className="space-y-2" role="status">
           <Working />
           <p className="text-sm text-muted-foreground">{busyText}</p>
         </div>
       ) : (
-        <div className="flex flex-wrap items-center gap-3">
+        // One row on every screen: the answer takes the room, and the two
+        // ways out sit beside it.
+        <div
+          className={cn(
+            "flex items-center gap-2",
+            // In the courtroom the box scrolls; the actions stay in reach.
+            staged &&
+              "sticky bottom-0 z-10 -mx-4 -mb-4 border-t bg-card px-4 py-3 sm:-mx-6 sm:-mb-6 sm:px-6"
+          )}
+        >
           <Button
             type="submit"
             size="lg"
-            className="max-sm:h-12 max-sm:w-full"
+            className="min-w-0 flex-1 max-sm:h-12 sm:flex-none"
             disabled={text.trim().length === 0 && !allowEmpty}
           >
             {submit}
@@ -136,10 +148,10 @@ export function ReplyCard({
               type="button"
               variant="outline"
               size="lg"
-              className="max-sm:w-full"
+              className="max-sm:h-12 max-sm:px-3"
               onClick={onRest}
             >
-              Rest this count
+              Rest<span className="max-sm:sr-only"> this</span> count
             </Button>
           ) : null}
           {onAdjourn ? (
@@ -147,10 +159,11 @@ export function ReplyCard({
               type="button"
               variant="ghost"
               size="lg"
-              className="max-sm:w-full"
+              className="max-sm:size-12 max-sm:px-0 sm:ml-auto"
               onClick={onAdjourn}
             >
-              Pause the trial
+              <HugeiconsIcon icon={PauseIcon} className="size-4 sm:hidden" />
+              <span className="max-sm:sr-only">Pause the trial</span>
             </Button>
           ) : null}
         </div>
@@ -253,7 +266,12 @@ export function WorkingCard({
           Nothing you did caused this, and nothing is lost. Start this step
           again.
         </p>
-        <Button size="lg" disabled={busy !== null} onClick={onRetry}>
+        <Button
+          size="lg"
+          className="max-sm:w-full"
+          disabled={busy !== null}
+          onClick={onRetry}
+        >
           {busy ?? retryLabel}
         </Button>
       </div>
@@ -338,7 +356,12 @@ export function StartTrialCard({
           uses one trial from your plan, or credits. You can pause it and come
           back.
         </p>
-        <Button size="lg" disabled={busy !== null} onClick={onStart}>
+        <Button
+          size="lg"
+          className="max-sm:w-full"
+          disabled={busy !== null}
+          onClick={onStart}
+        >
           {busy ?? "Start the trial"}
         </Button>
       </div>
@@ -362,7 +385,12 @@ export function ResumeCard({
       <p className={EYEBROW}>Paused</p>
       <p className="font-heading text-2xl leading-snug">{heading}</p>
       <p className="text-muted-foreground">{detail}</p>
-      <Button size="lg" disabled={busy !== null} onClick={onResume}>
+      <Button
+        size="lg"
+        className="max-sm:w-full"
+        disabled={busy !== null}
+        onClick={onResume}
+      >
         {busy ?? "Pick up where you left off"}
       </Button>
     </div>
@@ -486,7 +514,7 @@ export function JuryCard({
               maxLength={60}
             />
           </div>
-          <div className="flex gap-3">
+          <div className="flex gap-3 *:flex-1 sm:*:flex-none">
             <Button
               type="submit"
               disabled={busy !== null || statement.trim().length === 0}
@@ -504,11 +532,21 @@ export function JuryCard({
         </form>
       ) : null}
       <div className="flex flex-wrap items-center gap-3">
-        <Button size="lg" disabled={busy !== null} onClick={onSend}>
+        <Button
+          size="lg"
+          className="max-sm:w-full"
+          disabled={busy !== null}
+          onClick={onSend}
+        >
           {busy ?? "Send the jury out"}
         </Button>
         {!seated && !open ? (
-          <Button variant="outline" size="lg" onClick={() => setOpen(true)}>
+          <Button
+            variant="outline"
+            size="lg"
+            className="max-sm:w-full"
+            onClick={() => setOpen(true)}
+          >
             Add my own vote first
           </Button>
         ) : null}

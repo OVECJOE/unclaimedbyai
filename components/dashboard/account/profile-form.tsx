@@ -11,7 +11,7 @@ import { updateProfile } from "@/app/dashboard/account/actions"
 function SaveButton() {
   const { pending } = useFormStatus()
   return (
-    <Button type="submit" disabled={pending}>
+    <Button type="submit" className="max-sm:w-full" disabled={pending}>
       {pending ? "Saving…" : "Save changes"}
     </Button>
   )

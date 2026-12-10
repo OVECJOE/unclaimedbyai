@@ -163,7 +163,12 @@ export default function OpenCourt({
             {error}
           </p>
         ) : null}
-        <Button type="submit" size="lg" disabled={busy || !ready}>
+        <Button
+          type="submit"
+          size="lg"
+          className="max-sm:w-full"
+          disabled={busy || !ready}
+        >
           {busy ? "Opening the court" : "Open the court"}
         </Button>
       </form>

@@ -60,7 +60,7 @@ export default async function DocketPage() {
             ))}
           </ul>
         )}
-        <Button size="lg" asChild>
+        <Button size="lg" className="max-sm:w-full" asChild>
           <Link href="/dashboard/court/new">Put your idea on trial</Link>
         </Button>
       </div>

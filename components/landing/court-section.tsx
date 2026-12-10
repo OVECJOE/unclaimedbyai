@@ -56,10 +56,15 @@ export default function CourtSection({
               lede="Before you spend a week on the name, find out if the idea survives. The clerk looks up who already builds it, free. Then a prosecutor asks you the hard questions, and a jury gives a verdict, with what to do next."
             />
             <div className="flex flex-wrap gap-3">
-              <Button size="lg" asChild>
+              <Button size="lg" className="max-sm:w-full" asChild>
                 <Link href="/dashboard/court/new">Put your idea on trial</Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
+              <Button
+                size="lg"
+                variant="outline"
+                className="max-sm:w-full"
+                asChild
+              >
                 <Link href="/court/docket">Read dismissed cases</Link>
               </Button>
             </div>

@@ -25,6 +25,7 @@ export default function CopySummaryButton({ text }: { text: string }) {
       type="button"
       variant="outline"
       size="sm"
+      className="max-sm:w-full"
       onClick={() => void copy()}
     >
       <HugeiconsIcon

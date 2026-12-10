@@ -751,6 +751,8 @@ export default function CourtStage({
       <div
         className={cn(
           "pointer-events-none absolute inset-x-0 bottom-0 flex max-h-[68%] flex-col lg:top-14 lg:bottom-0 lg:left-auto lg:max-h-none lg:w-[28rem] lg:justify-center",
+          // Answering needs the height: the box, the files and the actions.
+          answering && "max-h-[84%]",
           !cardShown && "invisible"
         )}
       >
@@ -768,7 +770,7 @@ export default function CourtStage({
         <div
           ref={side}
           className={cn(
-            "min-h-0 overflow-y-auto overscroll-contain px-3 pb-3 lg:p-4",
+            "min-h-0 overflow-y-auto overscroll-contain px-3 *:mb-3 lg:px-4 lg:*:my-4",
             !onLectern && "pointer-events-auto"
           )}
         />

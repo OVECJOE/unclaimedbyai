@@ -46,15 +46,25 @@ function Actions({
     <div className="space-y-3">
       <div className="flex flex-wrap gap-3">
         {blocked ? (
-          <Button size="lg" disabled aria-describedby="name-blocked">
+          <Button
+            size="lg"
+            className="max-sm:w-full"
+            disabled
+            aria-describedby="name-blocked"
+          >
             Now give it a name
           </Button>
         ) : (
-          <Button size="lg" asChild>
+          <Button size="lg" className="max-sm:w-full" asChild>
             <Link href={handoff(brief)}>Now give it a name</Link>
           </Button>
         )}
-        <Button variant={blocked ? "default" : "outline"} size="lg" asChild>
+        <Button
+          variant={blocked ? "default" : "outline"}
+          size="lg"
+          className="max-sm:w-full"
+          asChild
+        >
           <Link href={nextCase}>Put another idea on trial</Link>
         </Button>
       </div>
@@ -166,7 +176,7 @@ export function VerdictCard({
       ) : null}
 
       {readOnly ? (
-        <Button size="lg" asChild>
+        <Button size="lg" className="max-sm:w-full" asChild>
           <Link href="/dashboard/court/new">Put your own idea on trial</Link>
         </Button>
       ) : (
@@ -207,7 +217,7 @@ export function DismissedCard({
         walks free, and no trial is needed.
       </p>
       {readOnly ? (
-        <Button size="lg" asChild>
+        <Button size="lg" className="max-sm:w-full" asChild>
           <Link href="/dashboard/court/new">Put your own idea on trial</Link>
         </Button>
       ) : (
@@ -242,11 +252,12 @@ export function PublishPanel({
           not on it.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Button variant="outline" asChild>
+          <Button variant="outline" className="max-sm:w-full" asChild>
             <Link href={path}>Read it there</Link>
           </Button>
           <Button
             variant="outline"
+            className="max-sm:w-full"
             onClick={async () => {
               await navigator.clipboard.writeText(
                 `${window.location.origin}${path}`
@@ -259,6 +270,7 @@ export function PublishPanel({
           </Button>
           <Button
             variant="ghost"
+            className="max-sm:w-full"
             disabled={busy !== null}
             onClick={onUnpublish}
           >
@@ -276,7 +288,12 @@ export function PublishPanel({
         with an idea can read how it went. It stays private until you do, and
         you can take it down at any time.
       </p>
-      <Button variant="outline" disabled={busy !== null} onClick={onPublish}>
+      <Button
+        variant="outline"
+        className="max-sm:w-full"
+        disabled={busy !== null}
+        onClick={onPublish}
+      >
         {busy ?? "Publish to the docket"}
       </Button>
     </div>

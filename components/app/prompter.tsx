@@ -303,7 +303,7 @@ export default function Prompter({
             type="submit"
             disabled={!value.trim() || pending}
             data-sound="none"
-            className="gap-2"
+            className="gap-2 max-sm:w-full"
           >
             {court
               ? pending
