@@ -28,7 +28,7 @@ export default function HandleList({
 
   return (
     <>
-      <ul className="grid gap-px border bg-border sm:grid-cols-2">
+      <ul className="grid gap-px bg-border sm:grid-cols-2">
         {sorted.map((social) => {
           const free = social.status === "available"
           const taken = social.status === "taken"
@@ -37,7 +37,7 @@ export default function HandleList({
           return (
             <li
               key={social.platform}
-              className="flex items-center gap-3 bg-card p-3 last:odd:sm:col-span-2"
+              className="flex items-center gap-3 bg-card px-4 py-3 sm:px-5 last:odd:sm:col-span-2"
             >
               <span
                 className={cn(
@@ -96,7 +96,7 @@ export default function HandleList({
         })}
       </ul>
       {socials.some(botUrl) ? (
-        <p className="pt-3 text-xs text-muted-foreground">
+        <p className="border-t px-4 py-3 text-xs text-muted-foreground sm:px-5">
           Telegram tells you whether the bot username is free when you create
           it.
         </p>
@@ -104,7 +104,7 @@ export default function HandleList({
       {socials.some(
         (s) => SEEN_ONLY.has(s.platform) && s.status === "available"
       ) ? (
-        <p className="pt-3 text-xs text-muted-foreground">
+        <p className="border-t px-4 py-3 text-xs text-muted-foreground sm:px-5">
           &ldquo;No account found&rdquo; is not a promise that the handle can be
           registered.
         </p>

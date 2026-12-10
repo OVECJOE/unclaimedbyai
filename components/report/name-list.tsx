@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
@@ -8,7 +10,15 @@ export type ListedName = {
   href: string
 }
 
-/** The other names on this search, best first, so comparing is one click. */
+// A long list opens with the current name in view, without moving the page.
+function reveal(row: HTMLLIElement | null) {
+  const list = row?.parentElement
+  if (!row || !list) return
+  const below = row.offsetTop + row.offsetHeight - list.clientHeight
+  if (below > list.scrollTop) list.scrollTop = below + row.offsetHeight * 2
+}
+
+/** Every name on this search, best first, so comparing is one click. */
 export default function NameList({
   names,
   current,
@@ -17,23 +27,29 @@ export default function NameList({
   current: number
 }) {
   return (
-    <ul className="max-h-80 divide-y overflow-y-auto border-t">
+    <ul className="relative max-h-80 min-h-0 divide-y overflow-y-auto border-t lg:max-h-none">
       {names.map((item) => (
-        <li key={item.id}>
+        <li key={item.id} ref={item.id === current ? reveal : undefined}>
           <Link
             href={item.href}
             aria-current={item.id === current ? "page" : undefined}
             className={cn(
               "flex min-h-11 items-center justify-between gap-3 px-4 py-2 transition-colors hover:bg-muted",
-              item.id === current && "bg-primary/10 text-primary"
+              item.id === current &&
+                "bg-primary text-primary-foreground hover:bg-primary"
             )}
           >
             <span className="truncate font-heading text-lg font-semibold">
               {item.name}
             </span>
-            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-              {item.score === null ? "Not checked" : `${item.score} of 100`}
-            </span>
+            {item.score === null ? (
+              <span className="shrink-0 text-xs opacity-70">Not checked</span>
+            ) : (
+              <span className="shrink-0 text-sm tabular-nums opacity-70">
+                {item.score}
+                <span className="sr-only"> out of 100</span>
+              </span>
+            )}
           </Link>
         </li>
       ))}

@@ -2,9 +2,8 @@
 
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
-import { Loading03Icon } from "@hugeicons/core-free-icons"
-import { HugeiconsIcon } from "@hugeicons/react"
 import { getLookups, startLookups, type NameLookup } from "@/lib/api"
+import type { ReportTab } from "@/lib/report-tiles"
 
 const LABEL: Record<NameLookup["kind"], string> = {
   play: "Google Play",
@@ -15,19 +14,28 @@ const LABEL: Record<NameLookup["kind"], string> = {
 const names = (items: NameLookup[]) =>
   new Intl.ListFormat("en").format(items.map((item) => LABEL[item.kind]))
 
-/** Opening a name asks the slower sites. Says which are still out, and
- *  reloads the report as each answer lands in it. */
-export default function LiveLookups({ nameId }: { nameId: number }) {
+const TAB: Record<NameLookup["kind"], ReportTab> = {
+  play: "apps",
+  instagram: "handles",
+  tiktok: "handles",
+}
+
+/** Opening a name asks the slower sites. Says, for each tab of the report,
+ *  which are still out or failed, and reloads the report as each answer
+ *  lands in it. */
+export function useLookups(nameId: number | null) {
   const router = useRouter()
   const [items, setItems] = useState<NameLookup[]>([])
 
   useEffect(() => {
+    if (nameId === null) return
+    const id = nameId
     let stopped = false
     let timer: ReturnType<typeof setTimeout>
     let landed = 0
     async function follow(ask: typeof getLookups) {
       try {
-        const next = (await ask(nameId)).items
+        const next = (await ask(id)).items
         if (stopped) return
         setItems(next)
         const done = next.filter((item) => item.status === "done").length
@@ -48,34 +56,18 @@ export default function LiveLookups({ nameId }: { nameId: number }) {
     }
   }, [nameId, router])
 
-  const pending = items.filter((item) => item.status === "pending")
-  const failed = items.filter((item) => item.status === "failed")
-  if (!pending.length && !failed.length) return null
-
-  return (
-    <div
-      role="status"
-      className="space-y-1 border bg-card px-4 py-3 text-sm text-muted-foreground"
-    >
-      {pending.length ? (
-        <p className="flex items-center gap-2">
-          <HugeiconsIcon
-            icon={Loading03Icon}
-            aria-hidden="true"
-            className="size-4 shrink-0 animate-spin"
-          />
-          Checking {names(pending)}.
-          {pending.some((item) => item.kind === "tiktok")
-            ? " TikTok can take a minute or two."
-            : ""}
-        </p>
-      ) : null}
-      {failed.length ? (
-        <p>
-          We couldn’t check {names(failed)} this time. Reload the page to try
-          again.
-        </p>
-      ) : null}
-    </div>
-  )
+  const on = (tab: ReportTab, status: NameLookup["status"]) =>
+    names(
+      items.filter((item) => TAB[item.kind] === tab && item.status === status)
+    )
+  const state = (tab: ReportTab) => ({
+    pending: on(tab, "pending"),
+    failed: on(tab, "failed"),
+  })
+  return {
+    domains: state("domains"),
+    handles: state("handles"),
+    apps: state("apps"),
+    chatbots: state("chatbots"),
+  }
 }
