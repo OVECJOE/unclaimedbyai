@@ -35,6 +35,7 @@ export function ReplyCard({
   busy,
   onSend,
   onAdjourn,
+  onRest,
   extra,
   allowEmpty = false,
 }: {
@@ -46,6 +47,8 @@ export function ReplyCard({
   busy: string | null
   onSend: (text: string) => Promise<boolean>
   onAdjourn?: () => void
+  /** Give up the floor on this count. */
+  onRest?: () => void
   /** Room under the box, for files. */
   extra?: React.ReactNode
   /** Files alone are enough to send. */
@@ -128,6 +131,17 @@ export function ReplyCard({
           >
             {submit}
           </Button>
+          {onRest ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="max-sm:w-full"
+              onClick={onRest}
+            >
+              Rest this count
+            </Button>
+          ) : null}
           {onAdjourn ? (
             <Button
               type="button"
@@ -319,9 +333,10 @@ export function StartTrialCard({
         }`}
       >
         <p className="text-sm text-muted-foreground">
-          The trial is a short question-and-answer. The prosecutor asks about
-          each count, and you answer in your own words. It uses one trial from
-          your plan, or credits. You can pause it and come back.
+          The prosecutor presses each count and you answer in your own words,
+          until the charge is met, you rest, or the judge has heard enough. It
+          uses one trial from your plan, or credits. You can pause it and come
+          back.
         </p>
         <Button size="lg" disabled={busy !== null} onClick={onStart}>
           {busy ?? "Start the trial"}

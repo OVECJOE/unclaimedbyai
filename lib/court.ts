@@ -247,6 +247,16 @@ export function askForVerdict(id: string) {
   )
 }
 
+/** Say nothing more on the count being argued; it goes to the jury as is. */
+export function restCount(id: string) {
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/rest`,
+    {
+      method: "POST",
+    }
+  )
+}
+
 export function adjournCourt(id: string) {
   return apiRequest<CourtCase>(
     `/api/v1/courts/${encodeURIComponent(id)}/adjourn`,

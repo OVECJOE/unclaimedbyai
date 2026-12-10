@@ -179,7 +179,11 @@ export default function CourtStage({
   const stageBox = useRef<HTMLDivElement>(null)
   const hud = useRef<HTMLDivElement>(null)
 
-  const line = lineOf(courtCase, speaking)
+  // The judge closing a count is heard before the next question takes over.
+  const [closing, setClosing] = useState<string | null>(null)
+  const line = closing
+    ? { seat: "judge" as const, name: LABELS.judge, text: closing, juror: 0 }
+    : lineOf(courtCase, speaking)
   const verdict = courtCase.ruling?.verdict
   const [openedFor, setOpenedFor] = useState<string | null>(null)
   const cardKey = `${courtCase.state} ${courtCase.phase} ${cta} ${
@@ -492,15 +496,34 @@ export default function CourtStage({
     w.weigh(score)
   }, [score, ready, still])
 
-  useEffect(() => {
-    if (courtCase.deliberating) world.current?.murmur()
-  }, [courtCase.deliberating, courtCase.events.length])
-
   const timers = useRef<number[]>([])
   useEffect(() => {
     const queue = timers.current
     return () => queue.forEach(clearTimeout)
   }, [])
+
+  const closed = courtCase.events.filter(
+    (one) =>
+      one.role === "judge" &&
+      one.text.endsWith("goes to the jury as it stands.")
+  )
+  const closedSeen = useRef(closed.length)
+  const lastClosed = closed.at(-1)?.text ?? ""
+  useEffect(() => {
+    if (closed.length <= closedSeen.current) return
+    closedSeen.current = closed.length
+    const show = window.setTimeout(() => setClosing(lastClosed))
+    const hide = window.setTimeout(
+      () => setClosing(null),
+      // Long enough to be typed out and read.
+      lastClosed.length * 50 + 2500
+    )
+    timers.current.push(show, hide)
+  }, [closed.length, lastClosed])
+
+  useEffect(() => {
+    if (courtCase.deliberating) world.current?.murmur()
+  }, [courtCase.deliberating, courtCase.events.length])
 
   const open = useCallback(() => {
     sessionStorage.setItem(seenKey, "1")

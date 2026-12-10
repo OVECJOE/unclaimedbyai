@@ -10,6 +10,7 @@ import { toastApiError } from "@/lib/api-errors"
 import { useEventStream } from "@/lib/use-event-stream"
 import {
   adjournCourt,
+  restCount,
   answerCase,
   askForVerdict,
   bringToOrder,
@@ -377,6 +378,11 @@ export default function Courtroom({
           }
           onAdjourn={() =>
             void act("Pausing the trial.", () => adjournCourt(id))
+          }
+          onRest={
+            defense
+              ? undefined
+              : () => void act("Resting the count.", () => restCount(id))
           }
         />
       )
