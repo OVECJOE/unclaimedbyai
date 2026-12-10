@@ -3,6 +3,7 @@
 // One case, on one screen: where it stands, the one thing the court needs
 // from you, and the verdict first once there is one. The hearing and the
 // jury run in the background at the API; the trial is turn by turn.
+import dynamic from "next/dynamic"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { toastApiError } from "@/lib/api-errors"
@@ -35,10 +36,22 @@ import {
 } from "./move"
 import CourtProgress from "./progress"
 import CourtBench from "./bench"
+import type { CardKind } from "./room/stage"
 import { rivalsOf } from "./rivals"
 import { RivalsProvider } from "./spoken"
 import { Exhibits, Record } from "./record"
 import { DismissedCard, PublishPanel, VerdictCard } from "./verdict"
+
+// The room is three-dimensional and heavy, so it is fetched only here and only
+// in the browser.
+const CourtStage = dynamic(() => import("./room/stage"), {
+  ssr: false,
+  loading: () => (
+    <p className="py-24 text-center text-sm text-muted-foreground">
+      Setting the room
+    </p>
+  ),
+})
 
 const EYEBROW =
   "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
@@ -96,6 +109,8 @@ export default function Courtroom({
   const [courtCase, setCourtCase] = useState(initial)
   const [busy, setBusy] = useState<string | null>(null)
   const [lost, setLost] = useState(false)
+  // A browser that cannot draw the room gets the page as a drawing and cards.
+  const [flat, setFlat] = useState(false)
 
   /** Run one court action. True when the court took it, so a form can
    *  clear itself only then. */
@@ -171,10 +186,10 @@ export default function Courtroom({
   // replying, take the page back up to it so the reply is seen being given.
   const replying = courtCase.thinking && !readOnly
   useEffect(() => {
-    if (!replying) return
+    if (!replying || !flat) return
     if (window.matchMedia("(min-width: 768px)").matches) return
     window.scrollTo({ top: 0, behavior: "smooth" })
-  }, [replying])
+  }, [replying, flat])
 
   const verdict = courtCase.ruling?.verdict
   const dismissedAtHearing = courtCase.state === "closed" && !verdict
@@ -387,6 +402,92 @@ export default function Courtroom({
     courtCase.exhibits.find((one) => one.kind === "competitors")?.payload ?? {}
   )
 
+  // What sort of card move() is holding out, for the room to place it.
+  const card = move()
+  const kind: CardKind =
+    !finished &&
+    !readOnly &&
+    !working &&
+    courtCase.thinking &&
+    !courtCase.question &&
+    !courtCase.stalled
+      ? "listening"
+      : pinned && !courtCase.deliberating
+        ? "reply"
+        : "other"
+
+  const menu =
+    !readOnly && courtCase.deletable ? (
+      <CaseMenu
+        id={courtCase.id}
+        brief={courtCase.brief}
+        goTo="/dashboard/court"
+      />
+    ) : null
+  const brief = <Brief text={courtCase.brief} menu={menu} />
+  const progress =
+    step !== null && !finished ? <CourtProgress step={step} /> : null
+  const publish =
+    !readOnly && dismissed && finished ? (
+      <PublishPanel
+        courtCase={courtCase}
+        busy={busy}
+        onPublish={() =>
+          void act("Publishing the case.", () => publishCase(id))
+        }
+        onUnpublish={() => void act("Taking it down.", () => unpublishCase(id))}
+      />
+    ) : null
+  // The button that brings the card up in the room. Cards that only report
+  // have none and are simply shown.
+  const cta = finished
+    ? verdict
+      ? "See the verdict"
+      : "See the ruling"
+    : readOnly || working || courtCase.thinking || courtCase.stalled
+      ? null
+      : kind === "reply"
+        ? courtCase.question && courtCase.state === "trial"
+          ? "Answer"
+          : "Bring evidence"
+        : courtCase.phase === "hearing" && courtCase.ruling?.indict
+          ? "Read the charges"
+          : courtCase.phase === "deliberation"
+            ? "To the jury"
+            : null
+  const refresh =
+    lost && !readOnly && waiting ? (
+      <Button variant="outline" onClick={() => window.location.reload()}>
+        Refresh the case
+      </Button>
+    ) : null
+
+  if (!flat) {
+    return (
+      <RivalsProvider rivals={rivals}>
+        <CourtStage
+          courtCase={courtCase}
+          speaking={speaking}
+          card={
+            card || publish || refresh ? (
+              <div className="space-y-3">
+                {card}
+                {publish}
+                {refresh}
+              </div>
+            ) : null
+          }
+          kind={kind}
+          cta={cta}
+          menu={menu}
+          readOnly={readOnly}
+          onUnavailable={() => setFlat(true)}
+        />
+      </RivalsProvider>
+    )
+  }
+
+  // Without 3D: the drawn bench, and the cards down the page.
   return (
     <RivalsProvider rivals={rivals}>
       <section className="px-4 py-5 md:py-12">
@@ -407,42 +508,16 @@ export default function Courtroom({
 
           <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:grid-rows-[auto_1fr]">
             <div className="max-lg:order-2 lg:col-start-2 lg:row-start-1">
-              <Brief
-                text={courtCase.brief}
-                menu={
-                  !readOnly && courtCase.deletable ? (
-                    <CaseMenu
-                      id={courtCase.id}
-                      brief={courtCase.brief}
-                      goTo="/dashboard/court"
-                    />
-                  ) : null
-                }
-              />
+              {brief}
             </div>
             <div
               className={`space-y-4 max-lg:order-1 md:space-y-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 ${
                 pinned ? "lg:sticky lg:top-6" : ""
               }`}
             >
-              {step !== null && !finished ? (
-                <CourtProgress step={step} />
-              ) : null}
-
-              {move()}
-
-              {!readOnly && dismissed && finished ? (
-                <PublishPanel
-                  courtCase={courtCase}
-                  busy={busy}
-                  onPublish={() =>
-                    void act("Publishing the case.", () => publishCase(id))
-                  }
-                  onUnpublish={() =>
-                    void act("Taking it down.", () => unpublishCase(id))
-                  }
-                />
-              ) : null}
+              {progress}
+              {card}
+              {publish}
             </div>
             <div className="space-y-6 max-lg:order-3 lg:col-start-2 lg:row-start-2">
               <Exhibits courtCase={courtCase} />
@@ -458,11 +533,7 @@ export default function Courtroom({
             </div>
           ) : null}
 
-          {lost && !readOnly && waiting ? (
-            <Button variant="outline" onClick={() => window.location.reload()}>
-              Refresh the case
-            </Button>
-          ) : null}
+          {refresh}
         </div>
       </section>
     </RivalsProvider>

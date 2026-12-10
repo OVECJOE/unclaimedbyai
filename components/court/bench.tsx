@@ -11,14 +11,14 @@
 import { useEffect, useRef, useState } from "react"
 import { playSound } from "@/lib/sound/engine"
 import type { CourtCase, CourtEvent, Speaking } from "@/lib/court"
-import { COUNT_TITLES, VERDICT_WORDS } from "./labels"
+import CourtCounts, { TAG } from "./counts"
 import CourtPlan from "./plan"
 import Portrait, { type Who } from "./portraits"
 import { cn } from "@/lib/utils"
 
-type Seat = "judge" | "prosecutor" | "you" | "clerk" | "jury"
+export type Seat = "judge" | "prosecutor" | "you" | "clerk" | "jury"
 
-const LABELS: Record<Seat, string> = {
+export const LABELS: Record<Seat, string> = {
   judge: "Judge",
   prosecutor: "Prosecutor",
   you: "You",
@@ -28,7 +28,7 @@ const LABELS: Record<Seat, string> = {
 
 /** Which seat a voice in the record speaks from. The bailiff has no seat:
  *  the stage keeps whoever spoke last. */
-function seatOf(role: string): Seat | null {
+export function seatOf(role: string): Seat | null {
   switch (role) {
     case "judge":
       return "judge"
@@ -64,17 +64,8 @@ const CAPTION: Record<Seat | "none", (juror: string | null) => string> = {
   none: () => "The court is in session",
 }
 
-const TAG =
-  "border px-1.5 py-0.5 text-[0.625rem] font-semibold tracking-widest uppercase"
-
-const VERDICT_TONE: Record<string, string> = {
-  guilty: "border-destructive text-destructive",
-  not_proven: "border-foreground/30 text-muted-foreground",
-  dismissed: "border-primary text-primary",
-}
-
 /** The record is markdown; the stage speaks it as plain words. */
-function plain(text: string): string {
+export function plain(text: string): string {
   return text
     .replace(/\*\*|__|`/g, "")
     .replace(/^\s*(?:[-*]|\d+\.)\s+/gm, "")
@@ -84,10 +75,17 @@ function plain(text: string): string {
 
 /** Who is speaking, and what they are saying right now. The live reply is
  *  shown as it is written; otherwise the last line on the record. */
-function nowSpeaking(
+export function nowSpeaking(
   courtCase: CourtCase,
   speaking: Speaking | null
-): { seat: Seat; text: string; typing: boolean; juror: string | null } | null {
+): {
+  seat: Seat
+  text: string
+  /** The same words with their formatting. */
+  markdown: string
+  typing: boolean
+  juror: string | null
+} | null {
   const typed = speaking
     ? [speaking.react, speaking.question].filter(Boolean).join(" ")
     : ""
@@ -95,6 +93,7 @@ function nowSpeaking(
     return {
       seat: seatOf(speaking.role) ?? "prosecutor",
       text: plain(typed),
+      markdown: typed,
       typing: true,
       juror: null,
     }
@@ -104,23 +103,14 @@ function nowSpeaking(
     .find((event: CourtEvent) => seatOf(event.role) !== null)
   if (!spoken) return null
   const named = /^The ([A-Z][A-Za-z' -]{2,40}): ([\s\S]+)$/.exec(spoken.text)
+  const markdown = spoken.role === "jury" && named ? named[2] : spoken.text
   return {
     seat: seatOf(spoken.role) as Seat,
-    text: plain(spoken.role === "jury" && named ? named[2] : spoken.text),
+    text: plain(markdown),
+    markdown,
     typing: false,
     juror: spoken.role === "jury" && named ? named[1] : null,
   }
-}
-
-/** The counts whose charge an answer has rewritten, read off the record. */
-function amendedCounts(events: CourtEvent[]): Set<number> {
-  const amended = new Set<number>()
-  for (const event of events) {
-    if (!event.text.startsWith("The charges are amended")) continue
-    for (const match of event.text.matchAll(/\*\*Count (\d):\*\*/g))
-      amended.add(Number(match[1]))
-  }
-  return amended
 }
 
 export default function CourtBench({
@@ -132,12 +122,9 @@ export default function CourtBench({
 }) {
   const now = nowSpeaking(courtCase, speaking)
   const verdict = courtCase.ruling?.verdict
-  const counts = courtCase.ruling?.counts ?? []
   const yourTurn =
     !!courtCase.question && !courtCase.thinking && courtCase.state === "trial"
   const active: Seat | null = yourTurn ? "you" : (now?.seat ?? null)
-  const amended = amendedCounts(courtCase.events)
-  const onCount = courtCase.state === "trial" ? courtCase.count : null
 
   // The gavel falls each time the judge speaks a new line.
   const judgeLines = courtCase.events.filter(
@@ -297,87 +284,7 @@ export default function CourtBench({
           </div>
         </div>
 
-        {counts.length > 0 ? (
-          <ol className="grid grid-cols-3 divide-x border-t">
-            {counts.map((count) => {
-              const ruled = verdict?.counts.find(
-                (one) => one.count === count.count
-              )
-              const standing = ruled
-                ? null
-                : onCount === count.count
-                  ? "Being questioned"
-                  : onCount !== null && count.count < onCount
-                    ? "Heard"
-                    : null
-              return (
-                <li
-                  key={count.count}
-                  className="min-w-0 space-y-1 p-2.5 sm:p-4"
-                >
-                  <div className="flex flex-col items-start gap-1 sm:min-h-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
-                    <p className="text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">
-                      Count {count.count}
-                    </p>
-                    <span className="flex items-center gap-1.5">
-                      {amended.has(count.count) ? (
-                        <span
-                          key={`amended-${count.count}`}
-                          className={cn(
-                            TAG,
-                            "court-pop border-primary text-primary"
-                          )}
-                        >
-                          Amended
-                        </span>
-                      ) : null}
-                      {ruled ? (
-                        <span
-                          className={cn(
-                            TAG,
-                            "court-pop",
-                            VERDICT_TONE[ruled.verdict] ?? ""
-                          )}
-                        >
-                          {VERDICT_WORDS[ruled.verdict] ?? ruled.verdict}
-                        </span>
-                      ) : standing ? (
-                        <span
-                          className={cn(
-                            TAG,
-                            standing === "Being questioned"
-                              ? "border-primary text-primary"
-                              : "border-foreground/30 text-muted-foreground"
-                          )}
-                        >
-                          {standing === "Being questioned" ? (
-                            <>
-                              <span className="sm:hidden">Now</span>
-                              <span className="hidden sm:inline">
-                                {standing}
-                              </span>
-                            </>
-                          ) : (
-                            standing
-                          )}
-                        </span>
-                      ) : null}
-                    </span>
-                  </div>
-                  <p className="font-heading text-sm leading-tight font-semibold sm:text-lg">
-                    {COUNT_TITLES[count.count] ?? "The charge"}
-                  </p>
-                  <p
-                    key={count.charge}
-                    className="court-line line-clamp-2 hidden text-sm text-muted-foreground sm:block"
-                  >
-                    {count.charge}
-                  </p>
-                </li>
-              )
-            })}
-          </ol>
-        ) : null}
+        <CourtCounts courtCase={courtCase} className="border-t" />
       </section>
     </>
   )

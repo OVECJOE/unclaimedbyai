@@ -101,8 +101,9 @@ function Words({ text, pattern }: { text: string; pattern: Pattern | null }) {
   return <>{parts}</>
 }
 
-const INLINE =
-  /(\*\*[^*]+\*\*|\[[^\]\n]+\]\([^)\s]+\)|`[^`\n]+`|\*[^*\s][^*\n]*\*|_[^_\s][^_\n]*_)/
+// A link's address may itself hold a pair of brackets, as many wiki pages do.
+export const INLINE =
+  /(\*\*[^*]+\*\*|\[[^\]\n]+\]\((?:[^()\s]|\([^()\s]*\))+\)|`[^`\n]+`|\*[^*\s][^*\n]*\*|_[^_\s][^_\n]*_)/
 
 function Inline({
   text,

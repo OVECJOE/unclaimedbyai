@@ -2,13 +2,14 @@
 
 // "Your move": the one thing the court needs from the defendant right now.
 // Each card says what is happening in a sentence and gives one main button.
-import { useEffect, useRef, useState } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import type { CourtCase, Speaking } from "@/lib/court"
 import { COUNT_TITLES, VERDICT_WORDS } from "./labels"
 import RivalList, { rivalsOf } from "./rivals"
+import { Staged } from "./room/staged"
 import Spoken from "./spoken"
 
 const EYEBROW =
@@ -53,9 +54,11 @@ export function ReplyCard({
   const [text, setText] = useState("")
   const box = useRef<HTMLTextAreaElement>(null)
   const card = useRef<HTMLFormElement>(null)
+  const staged = useContext(Staged)
 
   // A new question is the new thing to do: bring it into view and focus it.
   useEffect(() => {
+    if (staged) return
     // On a phone the question goes to the top of the screen; the keyboard
     // stays down until the person taps the box.
     const phone = !window.matchMedia("(min-width: 768px)").matches
@@ -64,7 +67,7 @@ export function ReplyCard({
       block: phone ? "start" : "nearest",
     })
     if (!phone) box.current?.focus({ preventScroll: true })
-  }, [question])
+  }, [question, staged])
 
   async function send() {
     if (busy !== null || (text.trim().length === 0 && !allowEmpty)) return
@@ -263,6 +266,7 @@ export function StartTrialCard({
   onStart: () => void
 }) {
   const ruling = courtCase.ruling
+  const staged = useContext(Staged)
   if (!ruling) return null
   const rivals = rivalsOf(
     courtCase.exhibits.find((one) => one.kind === "competitors")?.payload ?? {}
@@ -279,7 +283,7 @@ export function StartTrialCard({
       {rivals.length > 0 ? (
         <div className="space-y-2">
           <p className={EYEBROW}>Who you would be up against</p>
-          <RivalList rivals={rivals} limit={2} wide />
+          <RivalList rivals={rivals} limit={2} wide={!staged} />
           {rivals.length > 2 ? (
             <p className="text-xs text-muted-foreground">
               {rivals.length - 2} more are listed under what the clerk found.
@@ -306,7 +310,14 @@ export function StartTrialCard({
           </li>
         ))}
       </ol>
-      <div className="space-y-2">
+      {/* In the room the card scrolls, so the way forward stays in view. */}
+      <div
+        className={`space-y-2 ${
+          staged
+            ? "lg:sticky lg:-bottom-4 lg:-mx-6 lg:border-t lg:bg-card lg:px-6 lg:py-4"
+            : ""
+        }`}
+      >
         <p className="text-sm text-muted-foreground">
           The trial is a short question-and-answer. The prosecutor asks about
           each count, and you answer in your own words. It uses one trial from

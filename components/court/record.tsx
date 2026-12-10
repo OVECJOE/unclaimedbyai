@@ -140,7 +140,7 @@ export function Exhibits({ courtCase }: { courtCase: CourtCase }) {
 
 /** A juror speaks as "The Tired Operator: ..."; the name belongs in the
  *  label, so the four jurors are told apart before a word is read. */
-function whoSpeaks(event: CourtEvent): { label: string; text: string } {
+export function whoSpeaks(event: CourtEvent): { label: string; text: string } {
   const label = ROLES[event.role] ?? event.role
   if (event.role !== "jury") return { label, text: event.text }
   const named = /^(The [A-Z][A-Za-z' -]{2,40}): ([\s\S]+)$/.exec(event.text)
