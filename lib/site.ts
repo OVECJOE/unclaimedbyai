@@ -40,9 +40,10 @@ export const CREDIT_COSTS = {
   visitingJudge: 4,
 } as const
 
-/** Pro's court trials a month and watch slots, mirroring the Pro plan row
- *  and WATCH_SLOTS_PRO in the API. */
-export const PRO_TRIALS = 2
+/** Court trials a month on each plan, and Pro's watch slots, mirroring the
+ *  plan rows and WATCH_SLOTS_PRO in the API. */
+export const FREE_TRIALS = 3
+export const PRO_TRIALS = 10
 export const PRO_WATCH_SLOTS = 25
 
 /** What the free plan gives, in the words a founder would use. */
@@ -51,6 +52,7 @@ export const FREE_BENEFITS = [
   "Free account adds what ChatGPT, Claude and Perplexity already say about it",
   `${FREE_SEARCHES} searches a month: describe your idea, get a checked shortlist`,
   "Idea Court hearing, free: who already builds your idea",
+  `${FREE_TRIALS} Idea Court trials a month with a free account`,
   "Telegram bot and browser extension: check a name from a chat or any web page",
 ]
 
@@ -113,7 +115,7 @@ const planSummary = PLANS.map(
   (plan) => `${plan.credits} for ${formatPrice(plan.amount)}`
 )
 
-export const PRICING_DESCRIPTION = `Start free with ${FREE_SEARCHES} searches a month and a free first check on every name. Buy credits for extra searches, re-checks, new rounds and Idea Court trials: ${planSummary
+export const PRICING_DESCRIPTION = `Start free with ${FREE_SEARCHES} searches and ${FREE_TRIALS} Idea Court trials a month, and a free first check on every name. Buy credits for extra searches, re-checks, new rounds and Idea Court trials: ${planSummary
   .slice(0, -1)
   .join(", ")}, or ${planSummary[planSummary.length - 1]}.`
 

@@ -9,6 +9,7 @@ import {
   CREDIT_COSTS,
   CURRENCY_SYMBOL,
   PRO_PRICE,
+  FREE_TRIALS,
   PRO_TRIALS,
 } from "@/lib/site"
 
@@ -46,7 +47,7 @@ const ACTIONS = [
   },
   {
     key: "trials",
-    label: "Ideas to put on trial in Idea Court",
+    label: `Idea Court trials past your free ${FREE_TRIALS}`,
     hint: `${CREDIT_COSTS.trial} credits each. The hearing is always free.`,
     cost: CREDIT_COSTS.trial,
     max: 10,
@@ -105,10 +106,10 @@ export default function CreditCalculator({
   const cheapestRate = packs.length
     ? Math.min(...packs.map((pack) => pack.amount / pack.credits))
     : 0
-  // What Pro would cover: the searches, and the first trials of the month.
+  // What Pro would cover: the searches, and the trials it adds to the free ones.
   const proCovers =
     (values.searches * CREDIT_COSTS.search +
-      Math.min(values.trials, PRO_TRIALS) * CREDIT_COSTS.trial) *
+      Math.min(values.trials, PRO_TRIALS - FREE_TRIALS) * CREDIT_COSTS.trial) *
     cheapestRate
   const suggestPro = proCovers > PRO_PRICE
 

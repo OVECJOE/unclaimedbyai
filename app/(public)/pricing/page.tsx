@@ -21,6 +21,7 @@ import {
   PRICING_DESCRIPTION,
   CREDIT_COSTS,
   FREE_BENEFITS,
+  FREE_TRIALS,
   PRO_TRIALS,
   creditPackBenefits,
   packPitch,
@@ -144,7 +145,7 @@ const COSTS = [
   {
     action: "Idea Court trial",
     credits: String(CREDIT_COSTS.trial),
-    note: `Live cross-examination, your files and recordings as evidence, a jury and a verdict. Pro includes ${PRO_TRIALS} a month`,
+    note: `Live cross-examination, your files and recordings as evidence, a jury and a verdict. Free accounts include ${FREE_TRIALS} a month and Pro ${PRO_TRIALS}`,
   },
   {
     action: "Visiting judge at your trial",

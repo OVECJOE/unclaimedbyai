@@ -11,6 +11,7 @@ import {
 } from "@/components/court/labels"
 import type { DocketEntry } from "@/lib/court"
 import { cn } from "@/lib/utils"
+import { FREE_TRIALS } from "@/lib/site"
 
 /** The three charges every idea answers, as the question a founder asks. */
 const CHARGES = [
@@ -63,8 +64,8 @@ export default function CourtSection({
               </Button>
             </div>
             <p className="max-w-md text-sm text-muted-foreground">
-              The hearing is always free. A full trial uses a trial from your
-              plan, or credits.
+              The hearing is always free. A free account includes {FREE_TRIALS}{" "}
+              full trials a month.
             </p>
           </div>
 

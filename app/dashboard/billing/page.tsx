@@ -132,11 +132,19 @@ export default async function BillingPage({
                     max={plan.max_searches}
                   />
                   {plan.max_trials > 0 ? (
-                    <UsageBar
-                      label="Idea Court trials"
-                      used={plan.used_trials}
-                      max={plan.max_trials}
-                    />
+                    <>
+                      <UsageBar
+                        label="Idea Court trials"
+                        used={plan.used_trials}
+                        max={plan.max_trials}
+                      />
+                      {isPro ? null : (
+                        <p className="text-sm text-muted-foreground">
+                          More cost {CREDIT_COSTS.trial} credits each. Pro
+                          includes {PRO_TRIALS} a month.
+                        </p>
+                      )}
+                    </>
                   ) : (
                     <p className="text-sm text-muted-foreground">
                       Idea Court trials cost {CREDIT_COSTS.trial} credits each.

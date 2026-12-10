@@ -3,6 +3,7 @@ import {
   BASE_RATE,
   CREDIT_COSTS,
   PRO_PRICE,
+  FREE_TRIALS,
   PRO_TRIALS,
   PRO_WATCH_SLOTS,
 } from "@/lib/site"
@@ -502,7 +503,7 @@ export const FAQS: {
   {
     id: "is-unclaimedbyai-free-to-use",
     question: "Is UnclaimedbyAI free to use?",
-    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches, re-checks, new rounds and Idea Court trials without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, ${PRO_TRIALS} Idea Court trials a month, and a watchlist of ${PRO_WATCH_SLOTS} names. Without an account you can check a name, or confirm your email to get one set of name ideas with one new round. Chatbot answers need a free account.`,
+    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches and ${FREE_TRIALS} Idea Court trials a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches, re-checks, new rounds and Idea Court trials without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, ${PRO_TRIALS} Idea Court trials a month, and a watchlist of ${PRO_WATCH_SLOTS} names. Without an account you can check a name, or confirm your email to get one set of name ideas with one new round. Chatbot answers need a free account.`,
     body: (
       <FaqAnswer lead="Yes, and the free tier is a real product, not a demo that ends at the good part.">
         <p className="text-base leading-7">
