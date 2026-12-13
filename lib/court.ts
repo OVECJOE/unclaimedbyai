@@ -25,6 +25,16 @@ export type CourtCount = {
 export type VerdictCount = {
   count: number
   title?: string
+  /** How sure the court is, what would change it, and what it rests on. */
+  confidence?: "low" | "medium" | "high"
+  would_change?: string
+  sources?: string[]
+  /** True when the count rests on the judge's opinion alone. */
+  opinion?: boolean
+  /** Set when the judge ruled against the jury's majority. */
+  moved?: { from: string; why: string }
+  /** A problem the court's own check found in this count. */
+  caveat?: string
   verdict: "guilty" | "not_proven" | "dismissed"
   why: string
 }
@@ -38,7 +48,14 @@ export type CourtVerdict = {
   sentence: string[]
   split: JurySplit
   /** Each juror's own votes, by count. Cases heard before this was kept have none. */
-  jurors?: { name: string; votes: Record<string, string> }[]
+  jurors?: {
+    name: string
+    votes: Record<string, string>
+    reasons?: Record<string, string>
+  }[]
+  /** The court's own checks before it delivered the verdict. */
+  checks?: { check: string; ok: boolean; note: string }[]
+  disclaimer?: string
 }
 
 /** Where the case stands, judged from what exists and not from the pitch. */

@@ -58,9 +58,10 @@ export const VERDICT_WORDS: Record<string, string> = {
 
 /** What each verdict means for the idea, said without court talk. */
 export const VERDICT_MEANING: Record<string, string> = {
-  guilty: "The charge stands. The evidence backs it.",
-  not_proven: "Neither side proved it. The idea is not cleared.",
-  dismissed: "The charge fails. The evidence does not back it.",
+  guilty: "Proven. The evidence shows the charge is true.",
+  not_proven:
+    "Not proven. The evidence does not settle it, and no evidence is not a failure.",
+  dismissed: "Disproven. The evidence shows the charge does not hold.",
 }
 
 export const OVERALL_WORDS: Record<string, string> = {

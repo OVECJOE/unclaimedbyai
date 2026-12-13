@@ -5,8 +5,13 @@
 import { useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import Spoken from "./spoken"
-import type { CourtCase, CourtVerdict } from "@/lib/court"
+import type { CourtCase, CourtVerdict, VerdictCount } from "@/lib/court"
 import {
   countTitle,
   OVERALL_WORDS,
@@ -113,6 +118,119 @@ function Split({ verdict, count }: { verdict: CourtVerdict; count: number }) {
   )
 }
 
+const CONFIDENCE: Record<string, string> = {
+  low: "Low confidence",
+  medium: "Medium confidence",
+  high: "High confidence",
+}
+
+/** How sure the court is of a count, what it rests on and what would move it. */
+function Weight({ count }: { count: VerdictCount }) {
+  if (!count.confidence) return null
+  return (
+    <div className="space-y-1 text-sm text-muted-foreground">
+      <p>
+        <span className="font-semibold text-foreground">
+          {CONFIDENCE[count.confidence]}.
+        </span>{" "}
+        {count.opinion || !count.sources?.length
+          ? "This rests on the judge's opinion."
+          : `Rests on: ${count.sources.join("; ")}.`}
+      </p>
+      {count.would_change ? (
+        <p>
+          <span className="font-semibold text-foreground">
+            What would change it:
+          </span>{" "}
+          {count.would_change}
+        </p>
+      ) : null}
+      {count.moved ? (
+        <p>
+          <span className="font-semibold text-foreground">
+            The judge ruled against the jury&apos;s majority (
+            {(
+              VERDICT_WORDS[count.moved.from] ?? count.moved.from
+            ).toLowerCase()}
+            ).
+          </span>{" "}
+          {count.moved.why}
+        </p>
+      ) : null}
+      {count.caveat ? (
+        <p>
+          <span className="font-semibold text-foreground">
+            The court&apos;s own check:
+          </span>{" "}
+          {count.caveat}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/** When the jury was not of one mind, say who voted how and why. */
+function Dissent({ verdict, count }: { verdict: CourtVerdict; count: number }) {
+  const jurors = verdict.jurors ?? []
+  const votes = jurors.map((one) => one.votes[String(count)])
+  if (jurors.length === 0 || new Set(votes).size < 2) return null
+  return (
+    <Collapsible className="text-sm">
+      <CollapsibleTrigger className="cursor-pointer font-semibold underline underline-offset-4">
+        Why the jury disagreed
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <ul className="mt-2 space-y-1">
+          {jurors.map((one) => {
+            const vote = one.votes[String(count)]
+            return (
+              <li key={one.name}>
+                <span className="font-semibold">{one.name}:</span>{" "}
+                {VERDICT_WORDS[vote] ?? vote}
+                {one.reasons?.[String(count)]
+                  ? `, ${one.reasons[String(count)]}`
+                  : ""}
+              </li>
+            )
+          })}
+        </ul>
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
+
+/** What the court checked in its own verdict, and the plain limit of it. */
+function Checks({ verdict }: { verdict: CourtVerdict }) {
+  const checks = verdict.checks ?? []
+  if (checks.length === 0 && !verdict.disclaimer) return null
+  return (
+    <div className="space-y-2 text-sm">
+      {checks.length > 0 ? (
+        <Collapsible>
+          <CollapsibleTrigger className="cursor-pointer font-semibold underline underline-offset-4">
+            What the court checked before it ruled
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <ul className="mt-2 space-y-1">
+              {checks.map((one) => (
+                <li key={one.check}>
+                  <span className="font-semibold">
+                    {one.ok ? "Passed" : "Not met"}: {one.check}.
+                  </span>{" "}
+                  {one.note}
+                </li>
+              ))}
+            </ul>
+          </CollapsibleContent>
+        </Collapsible>
+      ) : null}
+      {verdict.disclaimer ? (
+        <p className="text-muted-foreground">{verdict.disclaimer}</p>
+      ) : null}
+    </div>
+  )
+}
+
 export function VerdictCard({
   verdict,
   brief,
@@ -158,7 +276,9 @@ export function VerdictCard({
               text={count.why || VERDICT_MEANING[count.verdict]}
               className="text-sm"
             />
+            <Weight count={count} />
             <Split verdict={verdict} count={count.count} />
+            <Dissent verdict={verdict} count={count.count} />
           </li>
         ))}
       </ol>
@@ -179,6 +299,8 @@ export function VerdictCard({
         </div>
       ) : null}
 
+      <Checks verdict={verdict} />
+
       {readOnly ? (
         <Button
           size="lg"
@@ -198,7 +320,6 @@ export function VerdictCard({
   )
 }
 
-/** The grand jury found nothing to answer: the idea walks free. */
 /** A case the court could not yet charge: what it needs, never a guess. */
 export function ClarifyCard({
   courtCase,
@@ -269,6 +390,7 @@ export function ClarifyCard({
   )
 }
 
+/** The grand jury found nothing to answer: the idea walks free. */
 export function DismissedCard({
   courtCase,
   nextCase,
