@@ -274,6 +274,8 @@ export async function build({ canvas, layer, paper, still, onLost }: Setting) {
   let wanted = 0
   let lips = 0
   let murmur = 0
+  // Standing, the foreperson steps out of the chair, so no leg is left in it.
+  let stepOut = 0
   let drag: { x: number; y: number } | null = null
 
   // Room kept clear for what lies over the scene, in pixels.
@@ -443,6 +445,8 @@ export async function build({ canvas, layer, paper, still, onLost }: Setting) {
     pro?.mouth(speaker === "counsel" ? lips : 0)
     judge?.mouth(speaker === "bench" ? lips : 0)
     murmur = Math.max(0, murmur - real)
+    const step = box[3]!.node.position
+    step.z += (stepOut - step.z) * Math.min(1, dt * 3.5)
     jurors.forEach((juror, i) =>
       juror?.mouth(
         speaker === "jury" && i === seat
@@ -620,7 +624,8 @@ export async function build({ canvas, layer, paper, still, onLost }: Setting) {
         on ? "f_idle_neutral_01" : "f_sit_chair_idle_waiting_01",
         0.9
       )
-      shading = now + 2
+      stepOut = on ? 0.62 : 0
+      shading = now + 2.5
     },
     talk(on: boolean) {
       // The clip opens quietly; the arms come up a few seconds in.

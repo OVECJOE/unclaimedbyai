@@ -375,11 +375,13 @@ export function StartTrialCard({
 export function ResumeCard({
   heading,
   detail,
+  label = "Pick up where you left off",
   busy,
   onResume,
 }: {
   heading: string
   detail: string
+  label?: string
   busy: string | null
   onResume: () => void
 }) {
@@ -394,7 +396,7 @@ export function ResumeCard({
         disabled={busy !== null}
         onClick={onResume}
       >
-        {busy ?? "Pick up where you left off"}
+        {busy ?? label}
       </Button>
     </div>
   )

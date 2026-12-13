@@ -202,6 +202,11 @@ export default function Courtroom({
   const id = courtCase.id
   // A short reply card stays on screen while the long record scrolls beside
   // it. Tall cards (the charges, the jury form) scroll with the page instead.
+  // The jury was sent out and came back with nothing: the closing speeches are
+  // done, so what is left is to send it out again.
+  const directed = courtCase.events.some(
+    (one) => one.role === "judge" && one.text.startsWith("Members of the jury")
+  )
   const pinned =
     !readOnly &&
     !finished &&
@@ -209,7 +214,9 @@ export default function Courtroom({
       ? !!openOrder
       : courtCase.state === "trial" &&
         (!!courtCase.question ||
-          (courtCase.phase === "deliberation" && !courtCase.deliberating)))
+          (courtCase.phase === "deliberation" &&
+            !courtCase.deliberating &&
+            !directed)))
 
   function move() {
     if (verdict) {
@@ -337,6 +344,19 @@ export default function Courtroom({
         />
       )
     }
+    if (courtCase.phase === "deliberation" && directed) {
+      return (
+        <ResumeCard
+          heading="The jury has not reached a verdict."
+          detail="Both sides have spoken. Nothing is lost: send the jury out again."
+          label="Send the jury out again"
+          busy={busy}
+          onResume={() =>
+            void act("Sending the jury out.", () => askForVerdict(id))
+          }
+        />
+      )
+    }
     if (courtCase.phase === "deliberation") {
       const speech = courtCase.events.findLast(
         (one) => one.role === "prosecutor"
@@ -419,12 +439,14 @@ export default function Courtroom({
 
   // What sort of card move() is holding out, for the room to place it.
   const card = move()
+  // The court is still finishing its turn: whatever it has asked waits behind
+  // the listening card until the turn is over, so a question is never shown
+  // and then taken back behind its button.
   const kind: CardKind =
     !finished &&
     !readOnly &&
     !working &&
     courtCase.thinking &&
-    !courtCase.question &&
     !courtCase.stalled
       ? "listening"
       : pinned && !courtCase.deliberating
