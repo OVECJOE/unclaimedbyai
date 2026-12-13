@@ -108,7 +108,7 @@ export type DocketEntry = {
 export type CourtFile = {
   id: number
   name: string
-  kind: "document" | "audio"
+  kind: "document" | "audio" | "image"
   size: number
   state: "uploading" | "processing" | "ready" | "failed"
   note: string | null

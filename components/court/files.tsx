@@ -4,12 +4,13 @@
 // watch the clerk read them. Files travel from the browser straight to
 // storage in parts (lib/upload.ts); what shows here after that is the
 // court's own account of each file: reading, read, or unreadable.
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   AttachmentIcon,
   Cancel01Icon,
   File01Icon,
+  Image01Icon,
   Mic01Icon,
 } from "@hugeicons/core-free-icons"
 import { toast } from "sonner"
@@ -27,6 +28,7 @@ import { uploadEvidence, type Upload } from "@/lib/upload"
 import { cn } from "@/lib/utils"
 
 const DOCUMENTS = ["pdf", "docx", "txt", "md", "csv"]
+const IMAGES = ["png", "jpg", "jpeg", "webp"]
 const RECORDINGS = [
   "mp3",
   "wav",
@@ -38,16 +40,19 @@ const RECORDINGS = [
   "flac",
   "aac",
 ]
-const ACCEPT = [...DOCUMENTS, ...RECORDINGS].map((one) => `.${one}`).join(",")
+const ACCEPT = [...DOCUMENTS, ...IMAGES, ...RECORDINGS]
+  .map((one) => `.${one}`)
+  .join(",")
 const MAX_DOCUMENT = 20 * 1024 * 1024
 const MAX_AUDIO = 25 * 1024 * 1024
+const MAX_IMAGE = 10 * 1024 * 1024
 const MAX_FILES = 8
 
 type Local = {
   key: string
   name: string
   size: number
-  kind: "document" | "audio"
+  kind: Kind
   progress: number
   error: string | null
   upload: Upload | null
@@ -59,8 +64,11 @@ function extension(name: string) {
   return dot < 0 ? "" : name.slice(dot + 1).toLowerCase()
 }
 
-function kindOf(file: File): "document" | "audio" | null {
+type Kind = "document" | "audio" | "image"
+
+function kindOf(file: File): Kind | null {
   const ext = extension(file.name)
+  if (IMAGES.includes(ext)) return "image"
   if (DOCUMENTS.includes(ext)) return "document"
   if (RECORDINGS.includes(ext) || file.type.startsWith("audio/")) return "audio"
   return null
@@ -86,10 +94,16 @@ function Bar({ value }: { value: number | null }) {
   )
 }
 
-function KindIcon({ kind }: { kind: "document" | "audio" }) {
+function KindIcon({ kind }: { kind: Kind }) {
   return (
     <HugeiconsIcon
-      icon={kind === "audio" ? Mic01Icon : File01Icon}
+      icon={
+        kind === "audio"
+          ? Mic01Icon
+          : kind === "image"
+            ? Image01Icon
+            : File01Icon
+      }
       className="mt-0.5 size-5 shrink-0 text-muted-foreground"
     />
   )
@@ -163,19 +177,39 @@ export function EvidenceTray({
     )
   }
 
+  // A screenshot pasted anywhere on the page, such as into the answer box,
+  // is brought to court; pasted words are left alone.
+  const bringer = useRef<(files: File[]) => void>(() => {})
+  useEffect(() => {
+    const onPaste = (event: ClipboardEvent) => {
+      const pasted = Array.from(event.clipboardData?.files ?? [])
+      if (disabled || pasted.length === 0) return
+      event.preventDefault()
+      bringer.current(pasted)
+    }
+    document.addEventListener("paste", onPaste)
+    return () => document.removeEventListener("paste", onPaste)
+  }, [disabled])
+
   function bring(chosen: FileList | File[]) {
     let room = MAX_FILES - held
     for (const file of Array.from(chosen)) {
       const kind = kindOf(file)
       if (kind === null) {
         toast.error(
-          `${file.name}: the court takes PDF, Word, text and CSV files, and recordings. Video is not accepted yet.`
+          `${file.name}: the court takes PDF, Word, text and CSV files, screenshots and recordings. Video is not accepted yet.`
         )
         continue
       }
-      if (file.size > (kind === "audio" ? MAX_AUDIO : MAX_DOCUMENT)) {
+      const most =
+        kind === "audio"
+          ? MAX_AUDIO
+          : kind === "image"
+            ? MAX_IMAGE
+            : MAX_DOCUMENT
+      if (file.size > most) {
         toast.error(
-          `${file.name} is over ${kind === "audio" ? 25 : 20} MB. Cut it down and try again.`
+          `${file.name} is over ${most / (1024 * 1024)} MB. Cut it down and try again.`
         )
         continue
       }
@@ -223,6 +257,10 @@ export function EvidenceTray({
     }
   }
 
+  useEffect(() => {
+    bringer.current = bring
+  })
+
   const rows = files.length + local.length
 
   return (
@@ -266,10 +304,13 @@ export function EvidenceTray({
           Bring a file
         </Button>
         <p className="min-w-0 flex-1 text-xs text-muted-foreground">
-          <span className="sm:hidden">PDF, Word, text, CSV or audio.</span>
+          <span className="sm:hidden">
+            PDF, Word, text, CSV, screenshots or audio.
+          </span>
           <span className="max-sm:hidden">
-            Drop a document or a recording here. PDF, Word, text, CSV, mp3, wav
-            or m4a. The court reads it and quotes it back.
+            Drop a document, a screenshot or a recording here, or paste a
+            screenshot. PDF, Word, text, CSV, png, jpg, mp3 or wav. The court
+            reads it and quotes it back.
           </span>
         </p>
       </div>
@@ -287,7 +328,9 @@ export function EvidenceTray({
                     <p className="text-xs text-muted-foreground">
                       {file.kind === "audio"
                         ? "The clerk is listening to it."
-                        : "The clerk is reading it."}
+                        : file.kind === "image"
+                          ? "The clerk is looking at it."
+                          : "The clerk is reading it."}
                     </p>
                   </div>
                 ) : null}
@@ -307,7 +350,7 @@ export function EvidenceTray({
                 ) : null}
               </div>
               <div className="flex shrink-0 items-start gap-1">
-                {file.state === "ready" && file.kind === "document" ? (
+                {file.state === "ready" && file.kind !== "audio" ? (
                   <Open caseId={caseId} file={file} />
                 ) : null}
                 <Button
