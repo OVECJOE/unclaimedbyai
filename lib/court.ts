@@ -56,6 +56,12 @@ export type CourtVerdict = {
   /** The court's own checks before it delivered the verdict. */
   checks?: { check: string; ok: boolean; note: string }[]
   disclaimer?: string
+  /** What to do, one thing each, with a time and what counts as success. */
+  orders?: { order: string; time: string; success: string }[]
+  /** Which order matters most, and why the others can wait. */
+  first_why?: string
+  /** Risks in health, finance, children or legal that need a professional. */
+  professional?: string[]
   /** What the defendant's rebuttal changed, when they made one. */
   rebuttal?: {
     text: string

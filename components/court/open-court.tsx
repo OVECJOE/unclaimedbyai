@@ -103,6 +103,12 @@ export default function OpenCourt({
             required
             placeholder="A marketplace where farms sell the next harvest to restaurants before it is picked."
           />
+          <p className="text-xs text-muted-foreground">
+            Add a link to a live site or repository and the court reads it as
+            evidence. It is kept in your case until you delete it, read by AI
+            models to judge it, and shown to nobody unless you publish a
+            dismissed case.
+          </p>
           <p className="flex justify-between text-xs text-muted-foreground">
             <span>
               {ready

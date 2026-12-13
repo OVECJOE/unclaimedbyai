@@ -322,7 +322,39 @@ export function VerdictCard({
         ))}
       </ol>
 
-      {verdict.sentence.length > 0 ? (
+      {verdict.orders && verdict.orders.length > 0 ? (
+        <div className="space-y-2">
+          <p className={EYEBROW}>What to do next</p>
+          <ol className="divide-y border">
+            {verdict.orders.map((one, index) => (
+              <li key={one.order} className="flex gap-3 p-4">
+                <span className="font-heading text-xl leading-none text-primary">
+                  {index + 1}
+                </span>
+                <div className="min-w-0 space-y-1">
+                  <p className="font-semibold">
+                    {index === 0 ? "Do this first: " : ""}
+                    {one.order}
+                  </p>
+                  {one.time ? (
+                    <p className="text-sm text-muted-foreground">
+                      Takes about {one.time}.
+                    </p>
+                  ) : null}
+                  {one.success ? (
+                    <p className="text-sm text-muted-foreground">
+                      It worked if: {one.success}
+                    </p>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {verdict.first_why ? (
+            <p className="text-sm text-muted-foreground">{verdict.first_why}</p>
+          ) : null}
+        </div>
+      ) : verdict.sentence.length > 0 ? (
         <div className="space-y-2">
           <p className={EYEBROW}>What to do next</p>
           <ol className="divide-y border">
@@ -335,6 +367,20 @@ export function VerdictCard({
               </li>
             ))}
           </ol>
+        </div>
+      ) : null}
+
+      {verdict.professional && verdict.professional.length > 0 ? (
+        <div className="space-y-1 border p-4 text-sm">
+          <p className={EYEBROW}>Ask a professional</p>
+          <ul className="space-y-1">
+            {verdict.professional.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <p className="text-muted-foreground">
+            The court gives an opinion on the idea, never professional advice.
+          </p>
         </div>
       ) : null}
 
@@ -535,7 +581,9 @@ export function PublishPanel({
       <p className="text-sm text-muted-foreground">
         Put the record and the verdict on the public docket, so the next person
         with an idea can read how it went. It stays private until you do, and
-        you can take it down at any time.
+        you can take it down at any time. The docket shows the idea, the record
+        of the trial and the verdict. Your files, and what the clerk read in
+        them, are never shown.
       </p>
       <Button
         variant="outline"

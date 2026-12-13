@@ -340,6 +340,9 @@ export function EvidenceTray({
                     className="text-sm text-muted-foreground"
                   />
                 ) : null}
+                {file.state === "ready" && file.note ? (
+                  <p className="text-xs text-muted-foreground">{file.note}</p>
+                ) : null}
                 {file.state === "failed" ? (
                   <p className="text-sm text-destructive" role="alert">
                     {file.note ?? "The court could not read this file."}
