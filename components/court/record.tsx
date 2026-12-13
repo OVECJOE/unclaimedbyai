@@ -5,7 +5,13 @@
 import { useEffect, useRef, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
-import type { CourtCase, CourtEvent, CourtExhibit } from "@/lib/court"
+import type {
+  CourtCase,
+  CourtEvent,
+  CourtExhibit,
+  CourtStage,
+} from "@/lib/court"
+import { PagesBody, StageBody } from "./stage-note"
 import { EXHIBITS, ROLE_TONE, ROLES } from "./labels"
 import Portrait, { faceOf } from "./portraits"
 import RivalList, { rivalsOf } from "./rivals"
@@ -98,6 +104,10 @@ function Exhibit({
           ) : null}
         </>
       ) : null}
+      {exhibit.kind === "stage" ? (
+        <StageBody stage={payload as unknown as CourtStage} />
+      ) : null}
+      {exhibit.kind === "pages" ? <PagesBody payload={payload} /> : null}
       {exhibit.kind === "ai_knowledge"
         ? models.map((one) => (
             <p key={one.model} className="text-sm">

@@ -109,7 +109,12 @@ function lineOf(courtCase: CourtCase, speaking: Speaking | null): Line | null {
       `${OVERALL_WORDS[verdict.overall] ?? "The verdict is in"}. ${verdict.note}`
     )
   if (courtCase.state === "closed")
-    return say("judge", `Case dismissed. ${courtCase.ruling?.note ?? ""}`)
+    return say(
+      "judge",
+      courtCase.ruling?.clarify
+        ? (courtCase.ruling.note ?? "")
+        : `Case dismissed. ${courtCase.ruling?.note ?? ""}`
+    )
   const order = courtCase.orders?.find((one) => one.state === "open")
   if (courtCase.state === "adjourned" && order) return say("judge", order.ask)
   // Both sides close before the jury goes out: the prosecution goes first.
@@ -475,7 +480,7 @@ export default function CourtStage({
       : verdict.overall === "guilty"
         ? -1
         : 0
-    : courtCase.state === "closed"
+    : courtCase.state === "closed" && !courtCase.ruling?.clarify
       ? 1
       : 0
   const settled = !beat || !!beat.scales

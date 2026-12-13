@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import type { CourtCase, Speaking } from "@/lib/court"
 import { cn } from "@/lib/utils"
-import { COUNT_TITLES } from "./labels"
+import { countTitle } from "./labels"
 import RivalList, { rivalsOf } from "./rivals"
 import { Staged } from "./room/staged"
 import Spoken from "./spoken"
@@ -315,6 +315,15 @@ export function StartTrialCard({
       {ruling.note ? (
         <Spoken text={ruling.note} className="text-muted-foreground" />
       ) : null}
+      {ruling.stage ? (
+        <div className="space-y-1 border bg-secondary/40 p-3">
+          <p className={EYEBROW}>The court judges this as</p>
+          <p className="font-heading text-lg leading-snug">
+            {ruling.stage.label}
+          </p>
+          <p className="text-sm text-muted-foreground">{ruling.stage.why}</p>
+        </div>
+      ) : null}
       {rivals.length > 0 ? (
         <div className="space-y-2">
           <p className={EYEBROW}>Who you would be up against</p>
@@ -330,7 +339,7 @@ export function StartTrialCard({
         {ruling.counts.map((count) => (
           <li key={count.count} className="space-y-1 p-4">
             <p className={EYEBROW}>
-              Count {count.count}: {COUNT_TITLES[count.count] ?? "The charge"}
+              Count {count.count}: {countTitle(count)}
             </p>
             <Spoken
               text={count.charge}

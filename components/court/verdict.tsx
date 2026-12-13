@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import Spoken from "./spoken"
 import type { CourtCase, CourtVerdict } from "@/lib/court"
 import {
-  COUNT_TITLES,
+  countTitle,
   OVERALL_WORDS,
   VERDICT_MEANING,
   VERDICT_WORDS,
@@ -144,7 +144,7 @@ export function VerdictCard({
           <li key={count.count} className="space-y-2 p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <p className="font-heading text-lg leading-snug">
-                Count {count.count}: {COUNT_TITLES[count.count] ?? "The charge"}
+                Count {count.count}: {countTitle(count)}
               </p>
               <span
                 className={`border px-2 py-0.5 text-[0.6875rem] font-semibold tracking-widest uppercase ${
@@ -199,6 +199,76 @@ export function VerdictCard({
 }
 
 /** The grand jury found nothing to answer: the idea walks free. */
+/** A case the court could not yet charge: what it needs, never a guess. */
+export function ClarifyCard({
+  courtCase,
+  readOnly,
+}: {
+  courtCase: CourtCase
+  readOnly: boolean
+}) {
+  const clarify = courtCase.ruling?.clarify
+  if (!clarify) return null
+  const heading =
+    clarify.reason === "several"
+      ? "Pick one idea."
+      : clarify.reason === "nonsense"
+        ? "This is not an idea yet."
+        : "The court needs more."
+  const href = `/dashboard/court/new?brief=${encodeURIComponent(courtCase.brief)}`
+  return (
+    <div className="space-y-5 border-2 border-primary bg-card p-5 sm:p-8">
+      <p className={EYEBROW}>The hearing is over</p>
+      <h2 className="font-heading text-4xl text-balance sm:text-6xl">
+        {heading}
+      </h2>
+      {courtCase.ruling?.note ? (
+        <Spoken
+          text={courtCase.ruling.note}
+          className="font-heading text-xl leading-snug text-muted-foreground"
+        />
+      ) : null}
+      {clarify.ideas.length > 0 ? (
+        <div className="space-y-2">
+          <p className={EYEBROW}>The ideas the court found</p>
+          <ul className="space-y-2">
+            {clarify.ideas.map((one) => (
+              <li key={one} className="border p-3">
+                {one}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {clarify.questions.length > 0 ? (
+        <div className="space-y-2">
+          <p className={EYEBROW}>Answer these, then try again</p>
+          <ul className="space-y-2">
+            {clarify.questions.map((one) => (
+              <li key={one} className="border p-3">
+                {one}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <p className="text-sm text-muted-foreground">
+        No trial was started and nothing was charged. Nothing from this case is
+        shown to anyone else.
+      </p>
+      {readOnly ? null : (
+        <Button
+          size="lg"
+          className="in-data-court-stage:w-full max-sm:w-full"
+          asChild
+        >
+          <Link href={href}>Rewrite the idea and try again</Link>
+        </Button>
+      )}
+    </div>
+  )
+}
+
 export function DismissedCard({
   courtCase,
   nextCase,

@@ -28,6 +28,8 @@ export const ROLE_TONE: Record<string, string> = {
 export const EXHIBITS: Record<string, string> = {
   competitors: "Who already builds it",
   ai_knowledge: "What AI already knows",
+  stage: "The stage of the case",
+  pages: "What the pages say",
   complaints: "What buyers complain about",
   money: "Money on the table",
 }
@@ -37,6 +39,15 @@ export const COUNT_TITLES: Record<number, string> = {
   1: "Already built",
   2: "No proven demand",
   3: "No money on the table",
+}
+
+/** What a count is called: its own title at this case's stage, or the
+ *  original three for a case heard before stages. */
+export function countTitle(
+  one: { count: number; title?: string },
+  fallback = "The charge"
+) {
+  return one.title ?? COUNT_TITLES[one.count] ?? fallback
 }
 
 export const VERDICT_WORDS: Record<string, string> = {

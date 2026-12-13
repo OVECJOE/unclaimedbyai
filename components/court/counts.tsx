@@ -2,7 +2,7 @@
 // have reshaped it.
 import type { CourtCase, CourtEvent } from "@/lib/court"
 import { cn } from "@/lib/utils"
-import { COUNT_TITLES, VERDICT_WORDS } from "./labels"
+import { countTitle, VERDICT_WORDS } from "./labels"
 
 export const TAG =
   "border px-1.5 py-0.5 text-[0.625rem] font-semibold tracking-widest uppercase"
@@ -94,7 +94,7 @@ export default function CourtCounts({
               </span>
             </div>
             <p className="font-heading text-sm leading-tight font-semibold sm:text-lg">
-              {COUNT_TITLES[count.count] ?? "The charge"}
+              {countTitle(count)}
             </p>
             <p
               key={count.charge}

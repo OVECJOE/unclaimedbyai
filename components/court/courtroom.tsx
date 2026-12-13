@@ -39,7 +39,12 @@ import type { CardKind } from "./room/stage"
 import { rivalsOf } from "./rivals"
 import { RivalsProvider } from "./spoken"
 import { Exhibits, Record } from "./record"
-import { DismissedCard, PublishPanel, VerdictCard } from "./verdict"
+import {
+  ClarifyCard,
+  DismissedCard,
+  PublishPanel,
+  VerdictCard,
+} from "./verdict"
 
 // The room is three-dimensional and heavy, so it is fetched only here and only
 // in the browser.
@@ -228,6 +233,9 @@ export default function Courtroom({
           readOnly={readOnly}
         />
       )
+    }
+    if (dismissedAtHearing && courtCase.ruling?.clarify) {
+      return <ClarifyCard courtCase={courtCase} readOnly={readOnly} />
     }
     if (dismissedAtHearing) {
       return (

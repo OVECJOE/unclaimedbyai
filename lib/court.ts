@@ -16,12 +16,15 @@ export type CourtExhibit = {
 
 export type CourtCount = {
   count: number
+  /** What this count is called at the case's stage. Old cases have none. */
+  title?: string
   charge: string
   evidence: string[]
 }
 
 export type VerdictCount = {
   count: number
+  title?: string
   verdict: "guilty" | "not_proven" | "dismissed"
   why: string
 }
@@ -38,10 +41,32 @@ export type CourtVerdict = {
   jurors?: { name: string; votes: Record<string, string> }[]
 }
 
+/** Where the case stands, judged from what exists and not from the pitch. */
+export type CourtStage = {
+  key: string
+  label: string
+  why: string
+  goal: string
+  success: string
+  exists: string[]
+  checked: string[]
+  unchecked: string[]
+  sensitive: string[]
+}
+
+/** A case the court could not yet charge, and what it needs to know. */
+export type CourtClarify = {
+  reason: "vague" | "nonsense" | "several"
+  questions: string[]
+  ideas: string[]
+}
+
 export type CourtRuling = {
   indict: boolean
   note: string
   counts: CourtCount[]
+  stage?: CourtStage
+  clarify?: CourtClarify
   verdict?: CourtVerdict
 }
 
@@ -61,6 +86,8 @@ export type CaseBrief = {
   phase: string
   verdict: string | null
   needs_you: boolean
+  /** The court could not charge the case and asked for more. */
+  needs_more: boolean
   /** False while a trial is under way. */
   deletable: boolean
   created_at: string

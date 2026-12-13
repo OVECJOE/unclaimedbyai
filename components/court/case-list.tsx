@@ -25,7 +25,8 @@ const STATES: Record<string, string> = {
 
 function status(one: CaseBrief): string {
   if (one.verdict) return OVERALL_WORDS[one.verdict] ?? one.verdict
-  if (one.state === "closed") return "Case dismissed"
+  if (one.state === "closed")
+    return one.needs_more ? "Needs more detail" : "Case dismissed"
   return STATES[one.state] ?? one.state
 }
 

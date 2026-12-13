@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react"
 import type { CourtCase } from "@/lib/court"
 import { LABELS, type Seat } from "../bench"
-import { COUNT_TITLES, OVERALL_WORDS, VERDICT_WORDS } from "../labels"
+import { countTitle, OVERALL_WORDS, VERDICT_WORDS } from "../labels"
 import { whoSpeaks } from "../record"
 import { clip, words } from "./said"
 import type { Shot } from "./world"
@@ -96,7 +96,7 @@ function beatsOf(courtCase: CourtCase): Beat[] {
     if (found)
       beats.push(
         foreperson(
-          `Count ${one.count}, ${COUNT_TITLES[one.count] ?? "the charge"}. ${found.text}`
+          `Count ${one.count}, ${countTitle(one, "the charge")}. ${found.text}`
         )
       )
     beats.push(

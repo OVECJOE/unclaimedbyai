@@ -19,11 +19,12 @@ import {
   SCALES,
   type CourtCase,
   type CourtExhibit,
+  type CourtStage,
   type VerdictCount,
 } from "@/lib/court"
 import { cn } from "@/lib/utils"
 import {
-  COUNT_TITLES,
+  countTitle,
   EXHIBITS,
   OVERALL_WORDS,
   splitParts,
@@ -32,6 +33,7 @@ import {
 import Portrait, { faceOf } from "../portraits"
 import { whoSpeaks } from "../record"
 import { rivalsOf } from "../rivals"
+import { PagesBody, StageBody } from "../stage-note"
 import Spoken from "../spoken"
 import { COURT } from "./palette"
 
@@ -192,7 +194,7 @@ function Charges({
                   <div className="min-w-0 flex-1">
                     <p className={EYEBROW}>Count {one.count}</p>
                     <p className="font-heading text-2xl leading-tight">
-                      {COUNT_TITLES[one.count] ?? "The charge"}
+                      {countTitle(one)}
                     </p>
                   </div>
                   {/* Stamped in the corner, where a clerk would put it. */}
@@ -410,6 +412,9 @@ function Found({ exhibit }: { exhibit: CourtExhibit }) {
       </>
     )
   }
+  if (exhibit.kind === "stage")
+    return <StageBody stage={payload as unknown as CourtStage} />
+  if (exhibit.kind === "pages") return <PagesBody payload={payload} />
   const models = Array.isArray(payload.models)
     ? (payload.models as { model: string; tools: string[] }[])
     : []

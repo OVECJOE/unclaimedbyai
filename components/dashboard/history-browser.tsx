@@ -68,7 +68,9 @@ function CaseRow({ item, isNew }: { item: CaseBrief; isNew: boolean }) {
   const status = item.verdict
     ? (OVERALL_WORDS[item.verdict] ?? item.verdict)
     : item.state === "closed"
-      ? "Case dismissed"
+      ? item.needs_more
+        ? "Needs more detail"
+        : "Case dismissed"
       : (CASE_STATE[item.state] ?? item.state)
   const link = (
     <Link
