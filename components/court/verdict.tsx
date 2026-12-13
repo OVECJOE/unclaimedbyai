@@ -231,16 +231,53 @@ function Checks({ verdict }: { verdict: CourtVerdict }) {
   )
 }
 
+/** What the defendant's rebuttal changed, and why. */
+function Rebuttal({ verdict }: { verdict: CourtVerdict }) {
+  const one = verdict.rebuttal
+  if (!one) return null
+  return (
+    <div className="space-y-2 border border-primary p-4 text-sm">
+      <p className={EYEBROW}>After your rebuttal</p>
+      {one.affected.length === 0 ? (
+        <p>No count changes.</p>
+      ) : one.changes.length === 0 ? (
+        <p>
+          The court tried count {one.affected.join(", ")} again. The verdict on
+          it stands.
+        </p>
+      ) : (
+        <ul className="space-y-1">
+          {one.changes.map((change) => (
+            <li key={change.count}>
+              <span className="font-semibold">
+                Count {change.count}:{" "}
+                {VERDICT_WORDS[change.from] ?? change.from} became{" "}
+                {(VERDICT_WORDS[change.to] ?? change.to).toLowerCase()}.
+              </span>{" "}
+              {change.why}
+            </li>
+          ))}
+        </ul>
+      )}
+      {one.accepted ? <p>Accepted: {one.accepted}</p> : null}
+      {one.rejected ? <p>Not accepted: {one.rejected}</p> : null}
+    </div>
+  )
+}
+
 export function VerdictCard({
   verdict,
   brief,
   nextCase,
   readOnly,
+  after,
 }: {
   verdict: CourtVerdict
   brief: string
   nextCase: string
   readOnly: boolean
+  /** What can be done about the verdict, shown above the next steps. */
+  after?: React.ReactNode
 }) {
   return (
     <div className="space-y-6 border-2 border-primary bg-card p-5 sm:p-8">
@@ -256,6 +293,8 @@ export function VerdictCard({
           />
         ) : null}
       </div>
+
+      <Rebuttal verdict={verdict} />
 
       <ol className="divide-y border">
         {verdict.counts.map((count) => (
@@ -300,6 +339,8 @@ export function VerdictCard({
       ) : null}
 
       <Checks verdict={verdict} />
+
+      {readOnly ? null : after}
 
       {readOnly ? (
         <Button

@@ -23,6 +23,7 @@ import {
   type CourtCase,
   type Speaking,
 } from "@/lib/court"
+import Answerback, { CaseHistory } from "./answerback"
 import CaseMenu from "./delete-case"
 import { stepOf } from "./labels"
 import { EvidenceTray } from "./files"
@@ -134,10 +135,12 @@ export default function Courtroom({
     }
   }
 
-  const working = courtCase.state === "hearing" || courtCase.deliberating
+  const rebutting = !!courtCase.rebutting
+  const working =
+    courtCase.state === "hearing" || courtCase.deliberating || rebutting
   const waiting = working || courtCase.thinking
   const over = courtCase.state === "closed"
-  const live = !readOnly && !(over && !courtCase.thinking)
+  const live = !readOnly && !(over && !courtCase.thinking && !rebutting)
 
   // The court talks to this page over one open connection: the case
   // whenever it changes, and the prosecutor's reply as it is written.
@@ -171,6 +174,7 @@ export default function Courtroom({
           if (
             fresh.state !== "hearing" &&
             !fresh.deliberating &&
+            !fresh.rebutting &&
             !fresh.thinking
           )
             return
@@ -224,6 +228,19 @@ export default function Courtroom({
             !directed)))
 
   function move() {
+    // A rebuttal that stalls falls back to the verdict, where it can be made again.
+    if (rebutting && !courtCase.stalled) {
+      return (
+        <WorkingCard
+          title="The judge is weighing your rebuttal."
+          detail="Only the counts it touches are tried again. About a minute."
+          stalled={false}
+          retryLabel=""
+          busy={busy}
+          onRetry={() => {}}
+        />
+      )
+    }
     if (verdict) {
       return (
         <VerdictCard
@@ -231,6 +248,12 @@ export default function Courtroom({
           brief={courtCase.brief}
           nextCase={nextCase}
           readOnly={readOnly}
+          after={
+            <>
+              <CaseHistory history={courtCase.history ?? []} />
+              <Answerback courtCase={courtCase} onCase={setCourtCase} />
+            </>
+          }
         />
       )
     }
@@ -485,21 +508,24 @@ export default function Courtroom({
     ) : null
   // The button that brings the card up in the room. Cards that only report
   // have none and are simply shown.
-  const cta = finished
-    ? verdict
-      ? "See the verdict"
-      : "See the ruling"
-    : readOnly || working || courtCase.thinking || courtCase.stalled
+  const cta =
+    rebutting && !courtCase.stalled
       ? null
-      : kind === "reply"
-        ? courtCase.phase === "deliberation"
-          ? "Your closing speech"
-          : courtCase.question && courtCase.state === "trial"
-            ? "Answer"
-            : "Bring evidence"
-        : courtCase.phase === "hearing" && courtCase.ruling?.indict
-          ? "Read the charges"
-          : null
+      : finished
+        ? verdict
+          ? "See the verdict"
+          : "See the ruling"
+        : readOnly || working || courtCase.thinking || courtCase.stalled
+          ? null
+          : kind === "reply"
+            ? courtCase.phase === "deliberation"
+              ? "Your closing speech"
+              : courtCase.question && courtCase.state === "trial"
+                ? "Answer"
+                : "Bring evidence"
+            : courtCase.phase === "hearing" && courtCase.ruling?.indict
+              ? "Read the charges"
+              : null
   const refresh =
     lost && !readOnly && waiting ? (
       <Button variant="outline" onClick={() => window.location.reload()}>

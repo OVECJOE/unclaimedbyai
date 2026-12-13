@@ -56,6 +56,14 @@ export type CourtVerdict = {
   /** The court's own checks before it delivered the verdict. */
   checks?: { check: string; ok: boolean; note: string }[]
   disclaimer?: string
+  /** What the defendant's rebuttal changed, when they made one. */
+  rebuttal?: {
+    text: string
+    affected: number[]
+    accepted: string
+    rejected: string
+    changes: { count: number; from: string; to: string; why: string }[]
+  }
 }
 
 /** Where the case stands, judged from what exists and not from the pitch. */
@@ -76,6 +84,19 @@ export type CourtClarify = {
   reason: "vague" | "nonsense" | "several"
   questions: string[]
   ideas: string[]
+}
+
+/** One trial of an idea, in the order they happened. */
+export type CourtHistory = {
+  id: string
+  created_at: string
+  appeal: boolean
+  current: boolean
+  overall: string | null
+  state: string
+  needs_more: boolean
+  /** Earlier verdicts of this same case, replaced by a rebuttal. */
+  versions: { version: number; overall: string }[]
 }
 
 export type CourtRuling = {
@@ -200,6 +221,10 @@ export type CourtCase = {
   events: CourtEvent[]
   exhibits: CourtExhibit[]
   files: CourtFile[]
+  /** The judge is weighing a rebuttal. */
+  rebutting?: boolean
+  can_rebut?: boolean
+  history?: CourtHistory[]
 }
 
 /** The address of a case's live stream. */
@@ -276,6 +301,22 @@ export function askForVerdict(id: string, closing = "") {
       method: "POST",
       body: { closing },
     }
+  )
+}
+
+/** Answer the verdict once, free: only the counts it touches are retried. */
+export function makeRebuttal(id: string, text: string) {
+  return apiRequest<CourtCase>(
+    `/api/v1/courts/${encodeURIComponent(id)}/rebuttal`,
+    { method: "POST", body: { text } }
+  )
+}
+
+/** Bring new evidence to a tried idea: a new case, linked to this one. */
+export function appealCase(id: string, newEvidence: string) {
+  return apiRequest<{ id: string; state: CourtState }>(
+    `/api/v1/courts/${encodeURIComponent(id)}/appeal`,
+    { method: "POST", body: { new_evidence: newEvidence } }
   )
 }
 
