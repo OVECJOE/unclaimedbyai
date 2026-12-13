@@ -9,13 +9,7 @@
 // your own lectern and other cards stand to the right; on a phone each card
 // rises from the bottom of the room when you ask for it. Everything else about
 // the case is in the case file, a folder opened inside the room.
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -23,6 +17,7 @@ import { ArrowDown01Icon, ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 import { Button } from "@/components/ui/button"
 import { playSound } from "@/lib/sound/engine"
 import type { CourtCase, Speaking } from "@/lib/court"
+import { useMedia } from "@/lib/use-media"
 import { cn } from "@/lib/utils"
 import { LABELS, nowSpeaking, seatOf, type Seat } from "../bench"
 import { OVERALL_WORDS, STEPS, stepOf, VERDICT_WORDS } from "../labels"
@@ -70,17 +65,6 @@ const shape = (letter: string) =>
           : 0.05
 
 /** As much of a long line as a balloon holds; the card and record have it all. */
-function useMedia(query: string) {
-  return useSyncExternalStore(
-    (change) => {
-      const list = window.matchMedia(query)
-      list.addEventListener("change", change)
-      return () => list.removeEventListener("change", change)
-    },
-    () => window.matchMedia(query).matches,
-    () => false
-  )
-}
 
 type Line = {
   seat: Seat
@@ -138,6 +122,7 @@ export default function CourtStage({
   card,
   kind,
   cta,
+  sheet = false,
   menu,
   readOnly,
   onUnavailable,
@@ -148,6 +133,8 @@ export default function CourtStage({
   kind: CardKind
   /** The button that brings the card up, or null for a card that just shows. */
   cta: string | null
+  /** The card is a bottom sheet that sizes and scrolls itself on a phone. */
+  sheet?: boolean
   /** What can be done to the case itself, filed with it. */
   menu: React.ReactNode
   readOnly: boolean
@@ -331,6 +318,7 @@ export default function CourtStage({
     !behindButton &&
     kind !== "listening"
   const drawer = cardShown && !wide
+  const sheeted = drawer && sheet
 
   // ---- Saying the line, a letter at a time ---------------------------------
   // With the question on your sheet, nobody repeats it.
@@ -802,10 +790,11 @@ export default function CourtStage({
           "pointer-events-none absolute inset-x-0 bottom-0 flex max-h-[68%] flex-col lg:top-14 lg:bottom-0 lg:left-auto lg:max-h-none lg:w-[28rem] lg:justify-center",
           // Answering needs the height: the box, the files and the actions.
           answering && "max-h-[84%]",
+          sheeted && "inset-y-0 max-h-none",
           !cardShown && "invisible"
         )}
       >
-        {drawer && cta !== null ? (
+        {drawer && cta !== null && !sheeted ? (
           <Button
             size="sm"
             variant="outline"
@@ -820,6 +809,7 @@ export default function CourtStage({
           ref={side}
           className={cn(
             "min-h-0 overflow-y-auto overscroll-contain px-3 *:mb-3 lg:px-4 lg:*:my-4",
+            sheeted && "overflow-visible px-0 *:mb-0",
             !onLectern && "pointer-events-auto"
           )}
         />

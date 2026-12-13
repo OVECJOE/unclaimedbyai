@@ -8,6 +8,7 @@ import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { toastApiError } from "@/lib/api-errors"
 import { useEventStream } from "@/lib/use-event-stream"
+import { useMedia } from "@/lib/use-media"
 import {
   adjournCourt,
   restCount,
@@ -36,6 +37,7 @@ import {
 } from "./move"
 import CourtProgress from "./progress"
 import CourtBench from "./bench"
+import VerdictSheet from "./verdict-sheet"
 import type { CardKind } from "./room/stage"
 import { rivalsOf } from "./rivals"
 import { RivalsProvider } from "./spoken"
@@ -116,6 +118,7 @@ export default function Courtroom({
   const [lost, setLost] = useState(false)
   // A browser that cannot draw the room gets the page as a drawing and cards.
   const [flat, setFlat] = useState(false)
+  const wide = useMedia("(min-width: 1024px)")
 
   /** Run one court action. True when the court took it, so a form can
    *  clear itself only then. */
@@ -238,6 +241,19 @@ export default function Courtroom({
           retryLabel=""
           busy={busy}
           onRetry={() => {}}
+        />
+      )
+    }
+    if (verdict && !flat && !wide) {
+      return (
+        <VerdictSheet
+          courtCase={courtCase}
+          verdict={verdict}
+          brief={courtCase.brief}
+          nextCase={nextCase}
+          readOnly={readOnly}
+          onCase={setCourtCase}
+          extra={publish}
         />
       )
     }
@@ -468,6 +484,20 @@ export default function Courtroom({
     courtCase.exhibits.find((one) => one.kind === "competitors")?.payload ?? {}
   )
 
+  const publish =
+    !readOnly && dismissed && finished ? (
+      <PublishPanel
+        courtCase={courtCase}
+        busy={busy}
+        onPublish={() =>
+          void act("Publishing the case.", () => publishCase(id))
+        }
+        onUnpublish={() => void act("Taking it down.", () => unpublishCase(id))}
+      />
+    ) : null
+
+  // On a phone the verdict is a bottom sheet that carries its own publish panel.
+  const inSheet = !!verdict && !flat && !wide && !rebutting
   // What sort of card move() is holding out, for the room to place it.
   const card = move()
   // The court is still finishing its turn: whatever it has asked waits behind
@@ -495,17 +525,6 @@ export default function Courtroom({
   const brief = <Brief text={courtCase.brief} menu={menu} />
   const progress =
     step !== null && !finished ? <CourtProgress step={step} /> : null
-  const publish =
-    !readOnly && dismissed && finished ? (
-      <PublishPanel
-        courtCase={courtCase}
-        busy={busy}
-        onPublish={() =>
-          void act("Publishing the case.", () => publishCase(id))
-        }
-        onUnpublish={() => void act("Taking it down.", () => unpublishCase(id))}
-      />
-    ) : null
   // The button that brings the card up in the room. Cards that only report
   // have none and are simply shown.
   const cta =
@@ -543,13 +562,14 @@ export default function Courtroom({
             card || publish || refresh ? (
               <div className="space-y-3">
                 {card}
-                {publish}
+                {inSheet ? null : publish}
                 {refresh}
               </div>
             ) : null
           }
           kind={kind}
           cta={cta}
+          sheet={!!verdict && !rebutting}
           menu={menu}
           readOnly={readOnly}
           onUnavailable={() => setFlat(true)}

@@ -24,19 +24,19 @@ import {
 const EYEBROW =
   "text-[0.6875rem] font-semibold tracking-widest text-primary uppercase"
 
-const TONE: Record<string, string> = {
+export const TONE: Record<string, string> = {
   guilty: "border-destructive text-destructive",
   not_proven: "border-foreground/30 text-muted-foreground",
   dismissed: "border-primary text-primary",
 }
 
-const SEGMENT: Record<string, string> = {
+export const SEGMENT: Record<string, string> = {
   guilty: "bg-destructive",
   not_proven: "bg-foreground/30",
   dismissed: "bg-primary",
 }
 
-function Actions({
+export function Actions({
   brief,
   nextCase,
   blocked = false,
@@ -87,7 +87,13 @@ function Actions({
   )
 }
 
-function Split({ verdict, count }: { verdict: CourtVerdict; count: number }) {
+export function Split({
+  verdict,
+  count,
+}: {
+  verdict: CourtVerdict
+  count: number
+}) {
   const parts = splitParts(verdict.split, count)
   if (!parts || parts.length === 0) return null
   const total = parts.reduce((sum, one) => sum + one.votes, 0)
@@ -125,7 +131,7 @@ const CONFIDENCE: Record<string, string> = {
 }
 
 /** How sure the court is of a count, what it rests on and what would move it. */
-function Weight({ count }: { count: VerdictCount }) {
+export function Weight({ count }: { count: VerdictCount }) {
   if (!count.confidence) return null
   return (
     <div className="space-y-1 text-sm text-muted-foreground">
@@ -170,7 +176,13 @@ function Weight({ count }: { count: VerdictCount }) {
 }
 
 /** When the jury was not of one mind, say who voted how and why. */
-function Dissent({ verdict, count }: { verdict: CourtVerdict; count: number }) {
+export function Dissent({
+  verdict,
+  count,
+}: {
+  verdict: CourtVerdict
+  count: number
+}) {
   const jurors = verdict.jurors ?? []
   const votes = jurors.map((one) => one.votes[String(count)])
   if (jurors.length === 0 || new Set(votes).size < 2) return null
@@ -200,7 +212,7 @@ function Dissent({ verdict, count }: { verdict: CourtVerdict; count: number }) {
 }
 
 /** What the court checked in its own verdict, and the plain limit of it. */
-function Checks({ verdict }: { verdict: CourtVerdict }) {
+export function Checks({ verdict }: { verdict: CourtVerdict }) {
   const checks = verdict.checks ?? []
   if (checks.length === 0 && !verdict.disclaimer) return null
   return (
@@ -232,7 +244,7 @@ function Checks({ verdict }: { verdict: CourtVerdict }) {
 }
 
 /** What the defendant's rebuttal changed, and why. */
-function Rebuttal({ verdict }: { verdict: CourtVerdict }) {
+export function Rebuttal({ verdict }: { verdict: CourtVerdict }) {
   const one = verdict.rebuttal
   if (!one) return null
   return (
