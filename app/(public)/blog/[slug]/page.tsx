@@ -15,7 +15,9 @@ import {
 import { markdownToPlainText } from "@/lib/blog/markdown"
 import { SITE_URL, pageMetadata } from "@/lib/site"
 
-export const revalidate = 3600
+// Saving, deleting or commenting already refreshes these pages by hand,
+// so the timer is only a weekly safety net. Every refresh is a billed write.
+export const revalidate = 604800
 
 type PageProps = { params: Promise<{ slug: string }> }
 

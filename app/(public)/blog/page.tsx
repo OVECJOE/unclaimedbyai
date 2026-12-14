@@ -4,7 +4,9 @@ import { BLOG_SUBHEADING, BLOG_TITLE } from "@/lib/blog/config"
 import { JsonLd } from "@/components/app/json-ld"
 import { pageMetadata, SITE_URL } from "@/lib/site"
 
-export const revalidate = 3600
+// Saving, deleting or commenting already refreshes these pages by hand,
+// so the timer is only a weekly safety net. Every refresh is a billed write.
+export const revalidate = 604800
 
 export const metadata: Metadata = pageMetadata({
   title: BLOG_TITLE,

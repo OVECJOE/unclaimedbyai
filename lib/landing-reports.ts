@@ -162,7 +162,7 @@ type PublicSearch = { top_name: string }
 async function getJson<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${API_ORIGIN}${path}`, {
-      next: { revalidate: 600 },
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(4000),
     })
     if (!res.ok) return null

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next"
 import { listPublishedForSitemap, listPublishedTags } from "@/lib/blog/store"
-import { challengeIsOpen } from "@/lib/challenge-config"
 import { SITE_URL } from "@/lib/site"
 import { nameToSlug } from "@/lib/utils"
 
@@ -10,7 +9,7 @@ async function publicReportUrls(): Promise<MetadataRoute.Sitemap> {
   try {
     const base = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8007"
     const res = await fetch(`${base}/api/v1/searches/public-top?limit=100`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 86400 },
     })
     if (!res.ok) return []
     const data = (await res.json()) as {
@@ -40,7 +39,7 @@ async function docketUrls(): Promise<MetadataRoute.Sitemap> {
   try {
     const base = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8007"
     const res = await fetch(`${base}/api/v1/courts/docket`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 86400 },
     })
     if (!res.ok) return []
     const entries = (await res.json()) as {
@@ -74,16 +73,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.5,
     },
-    ...(challengeIsOpen()
-      ? [
-          {
-            url: `${SITE_URL}/challenge`,
-            lastModified,
-            changeFrequency: "weekly" as const,
-            priority: 0.6,
-          },
-        ]
-      : []),
     ...docket,
     {
       url: `${SITE_URL}/`,

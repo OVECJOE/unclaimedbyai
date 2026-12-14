@@ -11,7 +11,7 @@ import { nameToSlug } from "@/lib/utils"
  * request time. Regenerated hourly, like the sitemap.
  */
 export const dynamic = "force-static"
-export const revalidate = 3600
+export const revalidate = 86400
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8007"
 
@@ -20,7 +20,7 @@ async function reportExamples(): Promise<string[]> {
   // artifact it is being asked about rather than only its name.
   try {
     const res = await fetch(`${API_BASE}/api/v1/searches/public-top?limit=3`, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 86400 },
     })
     if (!res.ok) return []
     const data = (await res.json()) as { items: { top_name: string }[] }

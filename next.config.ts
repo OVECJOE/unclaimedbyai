@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
   // bookmarks and search engines.
   async redirects() {
     return [
+      // The 4-Letter Challenge has ended; its page is gone.
+      { source: "/challenge", destination: "/", permanent: true },
       {
         source: "/dashboard/playground/watchlist",
         destination: "/dashboard/watchlist",

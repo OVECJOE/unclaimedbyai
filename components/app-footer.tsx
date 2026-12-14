@@ -9,7 +9,6 @@ import NewsletterForm from "@/components/public/newsletter-form"
 import { REDITAB_URL } from "@/lib/reditab"
 import Logo from "@/components/app/logo"
 import { EXTENSION_URL, TELEGRAM_BOT_URL } from "@/lib/apps"
-import { challengeIsOpen } from "@/lib/challenge-config"
 
 const COLUMNS = [
   {
@@ -20,9 +19,6 @@ const COLUMNS = [
       { href: TELEGRAM_BOT_URL, label: "Telegram bot" },
       { href: "/product", label: "How checks work" },
       { href: "/court/docket", label: "Idea Court docket" },
-      ...(challengeIsOpen()
-        ? [{ href: "/challenge", label: "4-Letter Challenge" }]
-        : []),
       { href: "/pricing", label: "Pricing" },
       { href: "/product#faq", label: "FAQ" },
     ],
