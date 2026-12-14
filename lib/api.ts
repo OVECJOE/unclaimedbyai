@@ -441,6 +441,24 @@ export function drawLogo(
   })
 }
 
+export type LaunchOffer = { code?: string; credits?: number; until?: string }
+
+/** The running launch bonus, or an empty object when there is none. */
+export function getLaunchOffer(): Promise<LaunchOffer> {
+  return apiRequest("/api/v1/launch")
+}
+
+/** Asks for the launch bonus once signed in. `granted` is 0 when it was
+ *  already paid, the code is wrong or the campaign is over. */
+export function claimLaunchBonus(
+  code: string
+): Promise<{ granted: number; credits: number }> {
+  return apiRequest("/api/v1/me/launch-bonus", {
+    method: "POST",
+    body: { code },
+  })
+}
+
 /** Starts the lookups with small allowances, or reuses fresh answers. */
 export function startLookups(nameId: number): Promise<{ items: NameLookup[] }> {
   return apiRequest(`/api/v1/names/${nameId}/lookups`, { method: "POST" })

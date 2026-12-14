@@ -1,5 +1,6 @@
 import AppHeader from "@/components/app-header"
 import AppFooter from "@/components/app-footer"
+import LaunchBanner from "@/components/app/launch-banner"
 import ReditabCard from "@/components/app/reditab-card"
 
 export default function PublicLayout({
@@ -15,6 +16,7 @@ export default function PublicLayout({
       >
         Skip to content
       </a>
+      <LaunchBanner />
       <AppHeader />
       <main id="main-content" className="flex-1 overflow-x-clip">
         {children}

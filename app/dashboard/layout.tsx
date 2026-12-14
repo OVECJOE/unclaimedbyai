@@ -4,6 +4,7 @@ import DashboardSidebar from "@/components/dashboard/sidebar"
 import MobileHeader from "@/components/dashboard/mobile-header"
 import MobileNav from "@/components/dashboard/mobile-nav"
 import DashboardTour from "@/components/dashboard/tour"
+import LaunchClaim from "@/components/dashboard/launch-claim"
 import CommandMenuHost from "@/components/dashboard/command-menu-host"
 import { headers } from "next/headers"
 import { getMeServer } from "@/lib/api-server"
@@ -49,6 +50,7 @@ export default async function DashboardLayout({
         <MobileHeader user={user} />
         {/* Renders nothing; drives the spotlight tour while active. */}
         <DashboardTour />
+        <LaunchClaim />
         <CommandMenuHost />
         <div className="mb-5 flex-1">{children}</div>
         <DashboardFooter />
