@@ -128,7 +128,7 @@ export default function VerdictSpecimen({
                 className={cn(
                   "relative flex min-w-36 flex-1 items-center justify-between gap-3 px-4 py-3 text-start transition-colors md:min-w-0 md:flex-none md:py-4",
                   selected
-                    ? "bg-primary/5 text-foreground"
+                    ? "bg-tint text-foreground"
                     : "bg-background text-muted-foreground hover:bg-muted/50"
                 )}
               >

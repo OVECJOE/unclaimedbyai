@@ -1210,3 +1210,9 @@ div[data-sonner-toast] [data-button][data-cancel] {
     transform: translateX(calc(-50% - 0.375rem));
   }
 }
+
+/* A light violet that is solid, so it looks the same on any background. A
+   see-through tint picks up the grey of whatever sits behind it. */
+@utility bg-tint {
+  background-color: color-mix(in oklab, var(--primary) 7%, var(--background));
+}

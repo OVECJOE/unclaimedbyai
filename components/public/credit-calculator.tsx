@@ -151,7 +151,7 @@ export default function CreditCalculator({
 
       <div
         aria-live="polite"
-        className="flex flex-col gap-6 bg-primary/5 p-6 sm:p-8"
+        className="flex flex-col gap-6 bg-tint p-6 sm:p-8"
       >
         <div>
           <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-primary uppercase">

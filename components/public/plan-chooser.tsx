@@ -66,7 +66,7 @@ export default function PlanChooser() {
             className={cn(
               "min-h-16 px-4 py-3 text-start font-heading text-lg leading-tight transition-colors",
               picked === one.id
-                ? "bg-primary/5 text-primary"
+                ? "bg-tint text-primary"
                 : "bg-background hover:bg-secondary/40"
             )}
           >

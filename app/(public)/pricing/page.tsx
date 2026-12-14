@@ -246,7 +246,7 @@ export default async function PricingPage() {
                 id={`plan-${tier.title.toLowerCase()}`}
                 className={cn(
                   "relative flex scroll-mt-24 flex-col gap-6 p-6 transition-shadow data-[picked=true]:ring-2 data-[picked=true]:ring-primary data-[picked=true]:ring-inset sm:p-10",
-                  tier.featured ? "bg-primary/5" : "bg-background"
+                  tier.featured ? "bg-tint" : "bg-background"
                 )}
               >
                 {tier.featured ? (
