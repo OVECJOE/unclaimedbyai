@@ -1,5 +1,6 @@
 "use client"
 
+import LetterField from "@/components/fields/letter-field"
 import { useState } from "react"
 import type { PrompterMode } from "@/components/app/prompter"
 import PrompterCta from "@/components/public/prompter-cta"
@@ -85,9 +86,15 @@ function Tracks({ track }: { track: PrompterTrack }) {
 }
 
 /**
- * The landing hero: the promise and the box.
+ * The landing hero: the promise and the box, over a field of letters that
+ * hides real names and answers the cursor (see LetterField).
  */
-export default function Hero() {
+export default function Hero({
+  names,
+}: {
+  /** Names to hide in the field: real names we have checked. */
+  names: string[]
+}) {
   const [mode, setMode] = useState<PrompterMode>("idea")
   const [court, setCourt] = useState(false)
   const copy = court ? COURT_COPY : COPY[mode]
@@ -95,6 +102,7 @@ export default function Hero() {
 
   return (
     <section className="relative isolate overflow-hidden border-b">
+      <LetterField names={names} />
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-16 sm:pt-24 md:pb-24">
         {/* Both wordings are two short lines, and the floor on each
             height keeps the box still when the mode changes. */}

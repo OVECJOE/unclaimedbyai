@@ -48,7 +48,7 @@ export default async function Page() {
       <JsonLd data={faqJsonLdData} />
 
       {/* The result first (logos), then what is checked, the idea test, the other places to use it, price, questions. */}
-      <Hero />
+      <Hero names={row.map((sheet) => sheet.name)} />
       <BrandBoard sheets={row} />
       <CourtSection cases={docket} className="bg-sidebar" />
       <Also />
