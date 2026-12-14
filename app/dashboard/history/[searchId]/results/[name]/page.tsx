@@ -16,6 +16,7 @@ import { WatchButton } from "@/components/dashboard/watch-button"
 import ChatbotAnswers from "@/components/report/chatbot-answers"
 import DomainBoard, { Domains } from "@/components/report/domain-board"
 import HandleList from "@/components/report/handle-list"
+import LogoPanel from "@/components/report/logo-panel"
 import NameList, { type ListedName } from "@/components/report/name-list"
 import NameStepper from "@/components/report/name-stepper"
 import RunCheck from "@/components/report/run-check"
@@ -357,6 +358,8 @@ export default async function SearchResultNamePage({
                   </section>
                 ) : null}
               </div>
+
+              <LogoPanel name={nameItem.name} />
 
               {report && view ? (
                 <>

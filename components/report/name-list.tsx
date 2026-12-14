@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Wordmark, { useVariant } from "@/components/report/wordmark"
 import { cn } from "@/lib/utils"
 
 export type ListedName = {
@@ -16,6 +17,23 @@ function reveal(row: HTMLLIElement | null) {
   if (!row || !list) return
   const below = row.offsetTop + row.offsetHeight - list.clientHeight
   if (below > list.scrollTop) list.scrollTop = below + row.offsetHeight * 2
+}
+
+function Mark({ name }: { name: string }) {
+  const [variant] = useVariant(name)
+  return (
+    <span className="flex min-w-0 flex-1 items-center gap-2">
+      <Wordmark
+        name={name}
+        variant={variant}
+        share={0.9}
+        className="h-9 w-24 shrink-0 border"
+      />
+      <span className="truncate font-heading text-lg font-semibold">
+        {name}
+      </span>
+    </span>
+  )
 }
 
 /** Every name on this search, best first, so comparing is one click. */
@@ -39,9 +57,7 @@ export default function NameList({
                 "bg-primary text-primary-foreground hover:bg-primary"
             )}
           >
-            <span className="truncate font-heading text-lg font-semibold">
-              {item.name}
-            </span>
+            <Mark name={item.name} />
             {item.score === null ? (
               <span className="shrink-0 text-xs opacity-70">Not checked</span>
             ) : (
