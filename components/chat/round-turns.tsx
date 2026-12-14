@@ -1,9 +1,9 @@
 "use client"
 
+import NameIcon from "@/components/app/name-icon"
 import { useCallback, useState } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
   Table,
@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/table"
 import type { RunTrace, SearchRound, TraceIdea } from "@/lib/api"
 import { SCALES } from "@/lib/court"
-import { diceLogo } from "@/lib/result-mappers"
 import { cn } from "@/lib/utils"
 import { DROPPED, FIRST_STUDIOS, STUDIOS, plural } from "./copy"
 import { Typed, useWriter, words } from "./stream"
@@ -390,10 +389,7 @@ function Ranking({
               >
                 <TableCell className="align-top">
                   <span className="flex items-center gap-3 font-medium">
-                    <Avatar size="sm">
-                      <AvatarImage src={diceLogo(idea.name)} alt="" />
-                      <AvatarFallback>{idea.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
+                    <NameIcon name={idea.name} />
                     {idea.name}
                     {idea.outcome === "alt_tld" ? (
                       <span className="border px-1.5 py-0.5 text-[0.625rem] font-semibold tracking-widest text-muted-foreground uppercase">

@@ -7,7 +7,7 @@ import type {
   SearchSummaryPayload,
 } from "./api"
 import type { SearchResultCardProps } from "@/components/dashboard/search-result-card"
-import { diceLogo, toTier } from "./result-mappers"
+import { toTier } from "./result-mappers"
 
 export const getCachedSearchHeader = cache(
   (searchId: number, anonSessionId?: string): Promise<SearchHeader> => {
@@ -48,12 +48,9 @@ export const getCachedSearchResultsPage = cache(
 export function toCardProps(item: SearchItem): SearchResultCardProps {
   const preview = item.preview_names.map((name) => ({
     name,
-    logo: diceLogo(name),
   }))
   // Only a checked name can be the best one.
-  const topPick = item.top
-    ? { name: item.top.name, logo: diceLogo(item.top.name) }
-    : null
+  const topPick = item.top ? { name: item.top.name } : null
   return {
     id: String(item.id),
     query: item.query,

@@ -202,10 +202,12 @@ export default async function CheckNamePage({
   }
 
   // Phase two: someone already checked this name, show them the report.
+  // Who is signed in is asked while the report loads, not after it.
+  const signedIn = getMeServer().catch(() => null)
   const found = await loadCheck(decoded)
   if (found) {
     const { search, checked, star, report, uncheckedNames } = found
-    const user = await getMeServer().catch(() => null)
+    const user = await signedIn
     const others = checked.filter((candidate) => candidate.id !== star.id)
     const tier = toTier(star.check.overall_risk_level)
     // Only a name worth keeping is worth watching.

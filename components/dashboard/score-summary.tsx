@@ -1,17 +1,14 @@
+import NameIcon from "@/components/app/name-icon"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { BrandfetchIcon } from "@hugeicons/core-free-icons"
 import type { NameResult } from "@/lib/constants"
 import type { SearchSummaryPayload } from "@/lib/api"
 import { summarizeResults, tierForScore } from "@/lib/name-results"
 import { TierBadge } from "@/components/tier-badge"
-import { diceLogo } from "@/lib/result-mappers"
 import { cn } from "@/lib/utils"
 
 type ScoreSummaryProps = {
   results?: NameResult[]
-  topPick?: { name: string; logo: string }
+  topPick?: { name: string }
   summary?: SearchSummaryPayload
 }
 
@@ -28,7 +25,6 @@ export default function ScoreSummary({
   const summaryTopPick = summary?.top_pick
     ? {
         name: summary.top_pick.name,
-        logo: diceLogo(summary.top_pick.name),
       }
     : undefined
   const effectiveTopPick = summaryTopPick ?? topPick
@@ -101,15 +97,7 @@ export default function ScoreSummary({
 
         {effectiveTopPick && (
           <div className="flex items-center gap-3 border border-border bg-muted/50 p-3">
-            <Avatar size="sm">
-              <AvatarImage
-                src={effectiveTopPick.logo}
-                alt={effectiveTopPick.name}
-              />
-              <AvatarFallback>
-                <HugeiconsIcon icon={BrandfetchIcon} className="size-4" />
-              </AvatarFallback>
-            </Avatar>
+            <NameIcon name={effectiveTopPick.name} />
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">
                 {effectiveTopPick.name}

@@ -1,5 +1,6 @@
 "use client"
 
+import NameIcon from "@/components/app/name-icon"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { toast } from "sonner"
@@ -9,9 +10,7 @@ import {
   ArrowDown01Icon,
   ArrowRight01Icon,
   ArrowUp01Icon,
-  BrandfetchIcon,
 } from "@hugeicons/core-free-icons"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import {
   Table,
@@ -260,12 +259,7 @@ function NameRow({
         <span
           className={`flex items-center gap-3 font-medium transition-colors ${clickable ? "group-hover:text-primary" : ""}`}
         >
-          <Avatar size="sm">
-            <AvatarImage src={result.logo} alt={result.name} />
-            <AvatarFallback>
-              <HugeiconsIcon icon={BrandfetchIcon} className="size-4" />
-            </AvatarFallback>
-          </Avatar>
+          <NameIcon name={result.name} />
           <span className="truncate">{result.name}</span>
           {showWatch ? (
             <WatchButton
@@ -385,15 +379,7 @@ function PendingRow({
             onCheckedChange={(value) => onSelect(item.id, value === true)}
             aria-label={`Select ${item.name} for checking`}
           />
-          <Avatar size="sm">
-            <AvatarImage
-              src={`https://api.dicebear.com/10.x/shapes/svg?seed=${encodeURIComponent(item.name)}`}
-              alt={item.name}
-            />
-            <AvatarFallback>
-              <HugeiconsIcon icon={BrandfetchIcon} className="size-4" />
-            </AvatarFallback>
-          </Avatar>
+          <NameIcon name={item.name} />
           <PendingNameLabel name={item.name} onOpen={onOpen} />
           {showWatch ? (
             <WatchButton
@@ -579,12 +565,7 @@ function MobileNameCard({
         <span
           className={`flex min-w-0 items-center gap-3 font-medium ${clickable ? "group-hover:text-primary" : ""}`}
         >
-          <Avatar size="sm">
-            <AvatarImage src={result.logo} alt={result.name} />
-            <AvatarFallback>
-              <HugeiconsIcon icon={BrandfetchIcon} className="size-4" />
-            </AvatarFallback>
-          </Avatar>
+          <NameIcon name={result.name} />
           <span className="truncate">{result.name}</span>
           {showWatch ? (
             <WatchButton

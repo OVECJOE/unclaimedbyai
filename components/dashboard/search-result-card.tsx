@@ -1,23 +1,14 @@
 "use client"
 
+import NameIcon from "@/components/app/name-icon"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import Link from "next/link"
 import { toast } from "sonner"
 import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  BrandfetchIcon,
-  Delete02Icon,
-  PencilEdit01Icon,
-} from "@hugeicons/core-free-icons"
+import { Delete02Icon, PencilEdit01Icon } from "@hugeicons/core-free-icons"
 import { formatDateTime } from "@/lib/utils"
-import {
-  Avatar,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarImage,
-  AvatarFallback,
-} from "@/components/ui/avatar"
+import { AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -47,8 +38,8 @@ export type SearchResultCardProps = {
   id: string
   query: string
   nameCount: number
-  topPick: { name: string; logo: string } | null
-  namesPreview: { name: string; logo: string }[]
+  topPick: { name: string } | null
+  namesPreview: { name: string }[]
   createdAt: string
   tier?: GradeTier
   /** The best name's score out of 100, once any name is checked. */
@@ -168,15 +159,7 @@ export function SearchResultCard({
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 {topPick ? (
                   <>
-                    <Avatar size="sm">
-                      <AvatarImage src={topPick.logo} alt={topPick.name} />
-                      <AvatarFallback>
-                        <HugeiconsIcon
-                          icon={BrandfetchIcon}
-                          className="size-4"
-                        />
-                      </AvatarFallback>
-                    </Avatar>
+                    <NameIcon name={topPick.name} />
                     <p className="text-sm font-medium italic">
                       <span className="text-primary">{topPick.name}</span> is
                       the top pick
@@ -213,12 +196,11 @@ export function SearchResultCard({
 
             <AvatarGroup className="max-sm:hidden">
               {namesPreview.map((name, index) => (
-                <Avatar key={index}>
-                  <AvatarImage src={name.logo} alt={name.name} />
-                  <AvatarFallback>
-                    <HugeiconsIcon icon={BrandfetchIcon} className="size-4" />
-                  </AvatarFallback>
-                </Avatar>
+                <NameIcon
+                  key={index}
+                  name={name.name}
+                  className="size-8 rounded-lg ring-2 ring-background"
+                />
               ))}
               {nameCount > namesPreview.length ? (
                 <AvatarGroupCount>

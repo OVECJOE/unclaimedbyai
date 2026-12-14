@@ -2,10 +2,6 @@ import type { CheckReport, NameItem, SearchResultsPayload } from "./api"
 import type { NameResult } from "./constants"
 import type { GradeTier } from "./name-results"
 
-export function diceLogo(name: string): string {
-  return `https://api.dicebear.com/10.x/shapes/svg?seed=${encodeURIComponent(name)}`
-}
-
 export function toTier(level: string): GradeTier {
   const tier = level.charAt(0).toUpperCase() + level.slice(1)
   return (["Excellent", "Good", "Okay", "Poor"] as const).includes(
@@ -61,7 +57,6 @@ export function toNameResult(
   if (!report) return null
   return {
     name: name.name,
-    logo: diceLogo(name.name),
     rationale: name.about,
     score: report.overall_score,
     tier: toTier(report.overall_risk_level),
@@ -92,7 +87,6 @@ export function toNameResultFromPayload(
 ): NameResult {
   return {
     name: item.name,
-    logo: diceLogo(item.name),
     rationale: item.about,
     score: item.score,
     tier: toTier(item.tier),
