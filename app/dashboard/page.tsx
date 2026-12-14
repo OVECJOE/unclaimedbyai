@@ -49,7 +49,9 @@ export default async function DashboardHomePage() {
 
   const isPro = plan?.tier === "pro"
   const hasActivity = Boolean(
-    stats?.activity.some((day) => day.searches || day.checks)
+    stats?.activity.some(
+      (day) => day.searches || day.checks || day.trials || day.logos
+    )
   )
   return (
     <section className="px-4 py-10">
@@ -124,7 +126,11 @@ export default async function DashboardHomePage() {
                   <span className="inline-block size-2 bg-primary align-middle" />{" "}
                   Searches{"  "}
                   <span className="inline-block size-2 bg-[var(--chart-2)] align-middle" />{" "}
-                  Checks
+                  Checks{"  "}
+                  <span className="inline-block size-2 bg-[oklch(0.72_0.15_80)] align-middle" />{" "}
+                  Trials{"  "}
+                  <span className="inline-block size-2 bg-[oklch(0.65_0.15_160)] align-middle" />{" "}
+                  Logos
                 </p>
               ) : null}
             </div>
@@ -137,7 +143,7 @@ export default async function DashboardHomePage() {
                 <ActivityChart days={stats.activity} />
               ) : (
                 <p className="text-sm text-muted-foreground">
-                  Your searches and checks will be charted here.
+                  Your searches, checks, trials and logos will be charted here.
                 </p>
               )}
             </div>

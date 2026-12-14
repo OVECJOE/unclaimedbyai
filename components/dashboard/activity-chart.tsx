@@ -12,6 +12,8 @@ import type { ActivityDay } from "@/lib/api"
 const config = {
   searches: { label: "Searches", color: "var(--primary)" },
   checks: { label: "Checks", color: "var(--chart-2)" },
+  trials: { label: "Trials", color: "oklch(0.72 0.15 80)" },
+  logos: { label: "Logos", color: "oklch(0.65 0.15 160)" },
 } satisfies ChartConfig
 
 function shortDay(value: string): string {
@@ -21,7 +23,7 @@ function shortDay(value: string): string {
 
 /**
  * The last 30 days of account activity, one flat line each for
- * searches and checks. Recharts renders SVG here, so the chart is the
+ * searches, checks, Idea Court trials and logos drawn. Recharts renders SVG here, so the chart is the
  * only thing on the home page that needs the client.
  */
 export default function ActivityChart({ days }: { days: ActivityDay[] }) {
@@ -67,6 +69,22 @@ export default function ActivityChart({ days }: { days: ActivityDay[] }) {
           stroke="var(--color-checks)"
           strokeWidth={2}
           fill="var(--color-checks)"
+          fillOpacity={0.12}
+        />
+        <Area
+          type="monotone"
+          dataKey="trials"
+          stroke="var(--color-trials)"
+          strokeWidth={2}
+          fill="var(--color-trials)"
+          fillOpacity={0.12}
+        />
+        <Area
+          type="monotone"
+          dataKey="logos"
+          stroke="var(--color-logos)"
+          strokeWidth={2}
+          fill="var(--color-logos)"
           fillOpacity={0.12}
         />
       </AreaChart>

@@ -806,6 +806,8 @@ export type ActivityDay = {
   date: string
   searches: number
   checks: number
+  trials: number
+  logos: number
 }
 
 export type MeStats = {

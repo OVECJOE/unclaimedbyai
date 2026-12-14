@@ -29,7 +29,7 @@ export default function ReportSummary({
   return (
     <TabsList
       aria-label="Check results"
-      className="grid w-full grid-cols-2 gap-px border border-b-0 bg-border p-0 group-data-horizontal/tabs:h-auto md:grid-cols-4"
+      className="grid w-full grid-cols-2 gap-px border border-b-0 bg-border p-0 group-data-horizontal/tabs:h-auto xl:grid-cols-4"
     >
       {reportTiles(view).map((tile) => {
         const { pending, failed } = waiting[tile.tab]
@@ -44,7 +44,7 @@ export default function ReportSummary({
             </span>
             <span
               className={cn(
-                "mt-1 font-heading text-2xl leading-none font-semibold sm:mt-2 sm:text-4xl",
+                "mt-1 font-heading text-2xl leading-none font-semibold sm:mt-2 sm:text-3xl 2xl:text-4xl",
                 WORD[tile.tone]
               )}
             >

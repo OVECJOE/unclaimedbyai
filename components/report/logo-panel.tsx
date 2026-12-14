@@ -91,15 +91,15 @@ export default function LogoPanel({
         <p className="text-sm text-muted-foreground">
           A first idea of how {name} could look.
         </p>
-        <div className="flex w-full gap-2 sm:w-auto">
-          <Button variant="outline" className="flex-1" onClick={next}>
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          <Button variant="outline" className="min-w-fit flex-1" onClick={next}>
             <HugeiconsIcon icon={ShuffleIcon} data-icon="inline-start" />
             Try another look
           </Button>
           {canDraw && nameId ? (
             <Button
               variant="outline"
-              className="flex-1"
+              className="min-w-fit flex-1"
               disabled={drawing}
               title="Free drawings each month, then 1 credit each. A failed drawing costs nothing."
               onClick={() => void draw()}
@@ -119,7 +119,7 @@ export default function LogoPanel({
           {canDraw && nameId ? (
             <Button
               variant="outline"
-              className="flex-1"
+              className="min-w-fit flex-1"
               onClick={() => void share()}
             >
               <HugeiconsIcon icon={Share08Icon} data-icon="inline-start" />
@@ -128,7 +128,7 @@ export default function LogoPanel({
           ) : null}
           <Button
             variant="outline"
-            className="flex-1"
+            className="min-w-fit flex-1"
             onClick={() => save(name, variant, design)}
           >
             <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
