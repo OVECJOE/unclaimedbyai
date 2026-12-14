@@ -528,6 +528,7 @@ export default function PostForm({ post }: { post: Post | null }) {
                   {isUsableCoverSrc(coverImageUrl) ? (
                     <Image
                       src={coverImageUrl}
+                      unoptimized={!coverImageUrl.startsWith("/")}
                       alt="Cover preview"
                       fill
                       sizes="(max-width: 1024px) 100vw, 640px"

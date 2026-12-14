@@ -7,14 +7,28 @@ if (!process.env.NEXT_PUBLIC_API_URL && process.env.NODE_ENV === "production") {
 }
 
 const nextConfig: NextConfig = {
+  // No remote hosts: with a wildcard here, anyone could use /_next/image as
+  // a proxy and spend the free image-optimisation quota. Pictures from other
+  // sites (blog covers, company logos) are shown with `unoptimized`.
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "**" }],
+    remotePatterns: [],
   },
   allowedDevOrigins: ["127.0.0.1"],
   // Idea Court's characters are fetched once and kept, not asked after on every
   // visit. A changed character needs a new file name.
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Only the site itself may frame its pages (the editor previews); this also keeps the sign-in consent
+          // and Connect pages from being clicked through.
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+        ],
+      },
       {
         source: "/court/people/:file*",
         headers: [

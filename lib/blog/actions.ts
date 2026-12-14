@@ -3,8 +3,9 @@
 import { randomBytes } from "node:crypto"
 import { revalidatePath, updateTag } from "next/cache"
 import { redirect } from "next/navigation"
-import { cookies } from "next/headers"
+import { cookies, headers } from "next/headers"
 import { SITE_URL } from "@/lib/site"
+import { cleanCookie, whoFrom, type Who } from "./fingerprint"
 import { sendLoginEmail } from "./email"
 import { createSession, destroySession, requireEditor } from "./session"
 import {
@@ -193,7 +194,6 @@ export async function saveSocials(
   }
 
   updateTag("blog")
-  revalidatePath("/blog", "layout")
   return {
     ok: true,
     message: "Saved. These links now appear on every post you have written.",
@@ -250,18 +250,22 @@ const BOOST_LIMIT_MAX = 20
 const BOOST_COOKIE = "bid"
 const TWO_YEARS_SECONDS = 60 * 60 * 24 * 365 * 2
 
-async function fingerprintFrom(jar: Awaited<ReturnType<typeof cookies>>) {
-  const existing = jar.get(BOOST_COOKIE)?.value ?? ""
-  if (existing) return existing
-  const fresh = randomBytes(16).toString("hex")
-  jar.set(BOOST_COOKIE, fresh, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: TWO_YEARS_SECONDS,
-    path: "/",
-  })
-  return fresh
+async function whoFromRequest(
+  jar: Awaited<ReturnType<typeof cookies>>
+): Promise<Who> {
+  const existing = cleanCookie(jar.get(BOOST_COOKIE)?.value)
+  let cookie = existing
+  if (!cookie) {
+    cookie = randomBytes(16).toString("hex")
+    jar.set(BOOST_COOKIE, cookie, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: TWO_YEARS_SECONDS,
+      path: "/",
+    })
+  }
+  return whoFrom(await headers(), cookie)
 }
 
 export async function submitComment(
@@ -313,11 +317,8 @@ export async function submitComment(
   }
 
   const jar = await cookies()
-  const fingerprint = await fingerprintFrom(jar)
-  const recentComments = await commentRateCount(
-    fingerprint,
-    COMMENT_LIMIT_WINDOW_MS
-  )
+  const who = await whoFromRequest(jar)
+  const recentComments = await commentRateCount(who, COMMENT_LIMIT_WINDOW_MS)
   if (recentComments >= COMMENT_LIMIT_MAX) {
     return {
       ok: false,
@@ -331,7 +332,7 @@ export async function submitComment(
     parentId: parentId !== null && Number.isInteger(parentId) ? parentId : null,
     authorName,
     body,
-    fingerprint,
+    fingerprint: who.id,
   })
   if (!created) {
     return {
@@ -340,7 +341,8 @@ export async function submitComment(
     }
   }
 
-  revalidatePath(`/blog/${created.postSlug}`)
+  // The comment is pending, so the post page does not change yet;
+  // approving it is what revalidates the page.
   return {
     ok: true,
     message: "Thanks! Your comment will appear once we've read it.",
@@ -407,8 +409,8 @@ export async function boostSignal(
   }
 
   const jar = await cookies()
-  const fingerprint = await fingerprintFrom(jar)
-  const recentBoosts = await boostRateCount(fingerprint, BOOST_LIMIT_WINDOW_MS)
+  const who = await whoFromRequest(jar)
+  const recentBoosts = await boostRateCount(who, BOOST_LIMIT_WINDOW_MS)
   if (recentBoosts >= BOOST_LIMIT_MAX) {
     return {
       ok: false,
@@ -418,7 +420,7 @@ export async function boostSignal(
     }
   }
 
-  const result = await addBoost({ postId, commentId, fingerprint })
+  const result = await addBoost({ postId, commentId, who })
   if (!result) {
     return {
       ok: false,
@@ -427,7 +429,8 @@ export async function boostSignal(
     }
   }
 
-  if (result.inserted) revalidatePath(`/blog/${result.postSlug}`)
+  // Counts are read live from /api/blog/boost-state, so a boost does not
+  // need the page rebuilt. Revalidating here let anyone spend ISR writes.
   return result.inserted
     ? {
         ok: true,

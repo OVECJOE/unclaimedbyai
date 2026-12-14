@@ -190,6 +190,7 @@ export default function CompanyCard({
           {logo ? (
             <Image
               src={logo}
+              unoptimized
               alt=""
               aria-hidden="true"
               loading="lazy"

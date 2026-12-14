@@ -99,6 +99,7 @@ export default function PostArticle({ post }: { post: Post }) {
               {post.coverImageWidth && post.coverImageHeight ? (
                 <Image
                   src={post.coverImageUrl}
+                  unoptimized={!post.coverImageUrl.startsWith("/")}
                   alt=""
                   width={post.coverImageWidth}
                   height={post.coverImageHeight}

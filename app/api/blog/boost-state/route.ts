@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { cookies } from "next/headers"
+import { cleanCookie, whoFrom } from "@/lib/blog/fingerprint"
 import {
   getCommentBoostCounts,
   getPostBoostCount,
@@ -16,12 +17,13 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Invalid post" }, { status: 400 })
   }
 
-  const fingerprint = (await cookies()).get("bid")?.value ?? null
+  const cookie = cleanCookie((await cookies()).get("bid")?.value)
+  const who = cookie ? whoFrom(request.headers, cookie) : null
   const [count, counts, postBoosted, boostedList] = await Promise.all([
     getPostBoostCount(postId),
     getCommentBoostCounts(postId),
-    hasBoosted(postId, null, fingerprint),
-    listMyBoostedCommentIds(postId, fingerprint),
+    hasBoosted(postId, null, who),
+    listMyBoostedCommentIds(postId, who),
   ])
 
   return NextResponse.json({

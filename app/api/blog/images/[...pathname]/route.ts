@@ -2,7 +2,9 @@ import { get } from "@vercel/blob"
 import { NextResponse } from "next/server"
 import { blobAuth } from "@/lib/blog/blob"
 
-export const revalidate = 86400
+// Cached by the CDN through Cache-Control below; a `revalidate` export would
+// add an ISR entry for every image path.
+export const dynamic = "force-dynamic"
 
 type Params = { params: Promise<{ pathname: string[] }> }
 

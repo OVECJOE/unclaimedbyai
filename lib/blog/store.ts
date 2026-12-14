@@ -3,6 +3,7 @@ import { createHash } from "node:crypto"
 import { cache } from "react"
 import { getSql } from "./db"
 import { tagToSlug } from "./tags"
+import type { Who } from "./fingerprint"
 import type {
   AdminCommentRow,
   AdminPostFilter,
@@ -719,22 +720,24 @@ export async function getCommentBoostCounts(
 export async function hasBoosted(
   postId: number,
   commentId: number | null,
-  fingerprint: string | null
+  who: Who | null
 ): Promise<boolean> {
-  if (!configured() || !fingerprint) return false
+  if (!configured() || !who) return false
 
   const sql = getSql()
+  const mine = `${escapeLike(who.prefix)}%`
   const rows =
     commentId === null
       ? ((await sql`
           select 1 as one from blog_signals
           where post_id = ${postId} and comment_id is null
-            and fingerprint = ${fingerprint}
+            and (fingerprint like ${mine} or fingerprint = ${who.legacy})
           limit 1
         `) as { one: number }[])
       : ((await sql`
           select 1 as one from blog_signals
-          where comment_id = ${commentId} and fingerprint = ${fingerprint}
+          where comment_id = ${commentId}
+            and (fingerprint like ${mine} or fingerprint = ${who.legacy})
           limit 1
         `) as { one: number }[])
   return rows.length > 0
@@ -743,7 +746,7 @@ export async function hasBoosted(
 export async function addBoost(input: {
   postId: number
   commentId: number | null
-  fingerprint: string
+  who: Who
 }): Promise<{ inserted: boolean; postSlug: string } | null> {
   if (!configured()) return null
 
@@ -762,9 +765,14 @@ export async function addBoost(input: {
     if (!comments[0]) return null
   }
 
+  // One boost per address, however many cookies it brings.
+  if (await hasBoosted(input.postId, input.commentId, input.who)) {
+    return { inserted: false, postSlug: posts[0].slug }
+  }
+
   const rows = (await sql`
     insert into blog_signals (post_id, comment_id, fingerprint)
-    values (${input.postId}, ${input.commentId}, ${input.fingerprint})
+    values (${input.postId}, ${input.commentId}, ${input.who.id})
     on conflict do nothing
     returning id::int as id
   `) as { id: number }[]
@@ -774,50 +782,59 @@ export async function addBoost(input: {
 
 export async function listMyBoostedCommentIds(
   postId: number,
-  fingerprint: string | null
+  who: Who | null
 ): Promise<number[]> {
-  if (!configured() || !fingerprint) return []
+  if (!configured() || !who) return []
 
   const sql = getSql()
+  const mine = `${escapeLike(who.prefix)}%`
   const rows = (await sql`
     select comment_id::int as comment_id from blog_signals
     where post_id = ${postId} and comment_id is not null
-      and fingerprint = ${fingerprint}
+      and (fingerprint like ${mine} or fingerprint = ${who.legacy})
   `) as { comment_id: number }[]
   return rows.map((row) => row.comment_id)
 }
 
+/** Escapes LIKE wildcards so a prefix matches literally. */
+function escapeLike(value: string): string {
+  return value.replace(/[\\%_]/g, "\\$&")
+}
+
 /**
  * A window count, not a stopwatch: rate limits live in the database so
- * they survive across serverless invocations and cannot be sidestepped
- * by clearing a cookie the way an in-memory or cookie-stamped cooldown
- * could. The same shape as the login-token cap in storeLoginToken.
+ * they survive across serverless invocations. They count by the caller's
+ * address (the start of the stored fingerprint), so clearing or inventing
+ * the cookie does not reset them. The same shape as the login-token cap in
+ * storeLoginToken.
  */
 export async function commentRateCount(
-  fingerprint: string,
+  who: Who,
   windowMs: number
 ): Promise<number> {
-  if (!configured() || !fingerprint) return 0
+  if (!configured()) return 0
 
   const sql = getSql()
+  const mine = `${escapeLike(who.prefix)}%`
   const rows = (await sql`
     select count(*)::int as total from blog_comments
-    where fingerprint = ${fingerprint}
+    where (fingerprint like ${mine} or fingerprint = ${who.legacy})
       and created_at > now() - make_interval(secs => ${windowMs / 1000})
   `) as { total: number }[]
   return rows[0]?.total ?? 0
 }
 
 export async function boostRateCount(
-  fingerprint: string,
+  who: Who,
   windowMs: number
 ): Promise<number> {
-  if (!configured() || !fingerprint) return 0
+  if (!configured()) return 0
 
   const sql = getSql()
+  const mine = `${escapeLike(who.prefix)}%`
   const rows = (await sql`
     select count(*)::int as total from blog_signals
-    where fingerprint = ${fingerprint}
+    where (fingerprint like ${mine} or fingerprint = ${who.legacy})
       and created_at > now() - make_interval(secs => ${windowMs / 1000})
   `) as { total: number }[]
   return rows[0]?.total ?? 0

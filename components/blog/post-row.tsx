@@ -45,6 +45,7 @@ export default function PostRow({
           {hasCover ? (
             <Image
               src={post.coverImageUrl!}
+              unoptimized={!post.coverImageUrl!.startsWith("/")}
               alt=""
               fill
               sizes="(max-width: 640px) 100vw, 176px"

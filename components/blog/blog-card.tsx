@@ -66,6 +66,7 @@ function Cover({
         {hasCover ? (
           <Image
             src={post.coverImageUrl!}
+            unoptimized={!post.coverImageUrl!.startsWith("/")}
             alt=""
             fill
             priority={priority}

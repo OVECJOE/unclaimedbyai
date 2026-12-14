@@ -23,7 +23,7 @@ export default async function DashboardLayout({
   if (!user) {
     // The guest keeps their place: they come back to the page they asked
     // for once they have signed up.
-    const path = (await headers()).get("x-pathname") ?? "/dashboard"
+    const path = (await headers()).get("x-path-query") ?? "/dashboard"
     redirect(`/auth?next=${encodeURIComponent(path)}`)
   }
   if (!user.onboarded) redirect("/welcome")

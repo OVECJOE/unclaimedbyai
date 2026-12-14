@@ -40,7 +40,7 @@ function readCookie(): string | null {
 
 function writeCookie(value: string): void {
   try {
-    document.cookie = `${ANON_COOKIE}=${encodeURIComponent(value)}; path=/; max-age=31536000; samesite=lax`
+    document.cookie = `${ANON_COOKIE}=${encodeURIComponent(value)}; path=/; max-age=31536000; samesite=lax${location.protocol === "https:" ? "; secure" : ""}`
   } catch {
     // Cookies unavailable; the in-memory value still holds for this load.
   }

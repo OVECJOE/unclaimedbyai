@@ -1,7 +1,9 @@
 import { lookup } from "node:dns/promises"
 import { NextResponse } from "next/server"
 
-export const revalidate = 86400
+// No ISR or data-cache entries here: every domain a visitor types would add
+// one. The CDN keeps each answer through the Cache-Control header instead.
+export const dynamic = "force-dynamic"
 
 const HOSTNAME_RE =
   /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/i
@@ -35,6 +37,8 @@ function isBlockedIp(ip: string): boolean {
     const v = firstHextet === "" ? Number.NaN : Number.parseInt(firstHextet, 16)
     return (
       normalized === "::1" ||
+      normalized === "::" ||
+      normalized.startsWith("::ffff:") ||
       (!Number.isNaN(v) &&
         ((v & 0xfe00) === 0xfc00 ||
           (v & 0xffc0) === 0xfe80 ||
@@ -83,7 +87,7 @@ function tagAttr(
   pick: string
 ): string | null {
   const el = html.match(
-    new RegExp(`<${tag}[^>]+${key}=["']${value}["'][^>]*>`, "i")
+    new RegExp(`<${tag}[^>]{1,600}${key}=["']${value}["'][^>]{0,600}>`, "i")
   )?.[0]
   return (
     el?.match(new RegExp(`${pick}=["']([^"']*)["']`, "i"))?.[1]?.trim() || null
@@ -115,7 +119,7 @@ async function fetchRenderedMeta(target: string): Promise<RenderedMeta | null> {
       `https://api.microlink.io?url=${encodeURIComponent(target)}`,
       {
         signal: controller.signal,
-        next: { revalidate: 86400 },
+        cache: "no-store",
       }
     )
     if (!res.ok) return null
@@ -153,6 +157,10 @@ async function fetchPublicPage(
     const host = url.hostname
     if (
       (url.protocol !== "https:" && url.protocol !== "http:") ||
+      // Default ports only: a redirect must not probe other services.
+      url.port !== "" ||
+      url.username !== "" ||
+      url.password !== "" ||
       !HOSTNAME_RE.test(host) ||
       isIpLiteral(host) ||
       !(await assertResolvedAddressesAllowed(host))
@@ -166,7 +174,7 @@ async function fetchPublicPage(
         "User-Agent": "UnclaimedbyAI-blogbot/1.0",
         Accept: "text/html",
       },
-      next: { revalidate: 86400 },
+      cache: "no-store",
     })
     const location = res.headers.get("location")
     if (res.status < 300 || res.status >= 400 || !location) {
