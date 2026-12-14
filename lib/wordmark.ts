@@ -469,6 +469,8 @@ export type Logo = {
   glyph: Placed
   /** The shape of the app icon's tile. */
   tile: Frame
+  /** The same logo laid out in one line, for wide small spaces. */
+  flat?: Logo
   box: [number, number, number, number]
 }
 
@@ -531,6 +533,17 @@ const WEIGHT_CASE: Case[] = ["lower", "lower", "lower", "upper", "title"]
 /** The logo for a name. Variant 0 is the first pick; each higher one changes
  *  the typeface, layout, letter case and colours. */
 export function logo(name: string, variant = 0, given?: Design | null): Logo {
+  const main = build(name, variant, given)
+  if (main.stacked) main.flat = build(name, variant, given, "inline")
+  return main
+}
+
+function build(
+  name: string,
+  variant: number,
+  given?: Design | null,
+  force?: Layout
+): Logo & { stacked?: boolean } {
   const text = name.toLowerCase().replace(/[^a-z]/g, "")
   const seed = hash(text)
   const step = Math.abs(variant)
@@ -575,6 +588,7 @@ export function logo(name: string, variant = 0, given?: Design | null): Logo {
     letterCase = WEIGHT_CASE[((seed >>> 13) + step) % WEIGHT_CASE.length]
     frame = FRAMES[((seed >>> 3) + step) % FRAMES.length]
   }
+  if (force) layout = force
   if (layout === "letter" && !canRebuild) layout = "inline"
   if (layout === "letter") letterCase = "lower"
   if (font === "pacifico" && letterCase === "upper") letterCase = "title"
@@ -671,8 +685,11 @@ export function logo(name: string, variant = 0, given?: Design | null): Logo {
     const padY = base * 0.75
     const padX = base * 1.1
     const h = wordHeight + padY * 2
-    const w = wordWidth + padX * 2
+    const m = Math.min(wordHeight * 1.3, h * 0.82)
+    const lead = m + base * 0.5
+    const w = wordWidth + padX * 2 + lead
     const round = (seed >>> 5) % 2 ? h / 2 : h * 0.24
+    const my = cy - m / 2
     letters = [
       {
         tag: "rect",
@@ -683,7 +700,8 @@ export function logo(name: string, variant = 0, given?: Design | null): Logo {
         rx: round,
         fill: "accent",
       },
-      ...word.map((el) => shift(el, padX)),
+      ...mount(idea.els, padX, my, m, true),
+      ...word.map((el) => shift(el, padX + lead)),
     ]
     box = [0, top - padY, w, bottom + padY]
   } else {
@@ -711,6 +729,7 @@ export function logo(name: string, variant = 0, given?: Design | null): Logo {
     letters,
     glyph,
     tile: frame === "none" ? "squircle" : frame,
+    stacked: layout === "stacked",
     box,
   }
 }
@@ -733,7 +752,9 @@ export type Composed = {
 export type Kind = "wide" | "reversed" | "icon"
 
 /** One drawing of the logo: the wide lockup, its reverse, or the app icon. */
-export function compose(mark: Logo, kind: Kind, aspect = 3): Composed {
+export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
+  const mark =
+    aspect > 2 && full.flat ? { ...full.flat, flat: undefined } : full
   const base = kind === "reversed" ? reverse(mark.palette) : mark.palette
   const palette = { ...base, glyph: onTile(base) }
   if (kind === "icon") {
