@@ -1,18 +1,16 @@
 import type { Metadata } from "next"
 import Hero from "@/components/landing/hero"
-import VerdictSpecimen from "@/components/landing/verdict-specimen"
-import LandGrabs from "@/components/landing/land-grabs"
-import Suite from "@/components/landing/suite"
+import Gallery from "@/components/landing/gallery"
+import Answers from "@/components/landing/answers"
+import Also from "@/components/landing/also"
+import LogoRow from "@/components/landing/logo-row"
 import CourtSection from "@/components/landing/court-section"
-import ReditabBanner from "@/components/landing/reditab-banner"
 import PricingTeaser from "@/components/landing/pricing-teaser"
 import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
-import { SectionHeader } from "@/components/public/section-header"
-import GsapReveal from "@/components/about/gsap-reveal"
 import { JsonLd } from "@/components/app/json-ld"
 import { homeJsonLd, pageMetadata, SITE_URL } from "@/lib/site"
 import { getMeServer } from "@/lib/api-server"
-import { loadRealSpecimens } from "@/lib/landing-reports"
+import { loadFeatured } from "@/lib/landing-sheets"
 import { loadDocket } from "@/lib/landing-court"
 
 // The schema mirrors what the page shows: the six landing questions,
@@ -39,48 +37,25 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default async function Page() {
-  const [user, specimens, docket] = await Promise.all([
+  const [user, featured, docket] = await Promise.all([
     getMeServer().catch(() => null),
-    loadRealSpecimens(4),
+    loadFeatured(),
     loadDocket(3),
   ])
   const signedIn = Boolean(user)
-
-  // Real names from recent checks, hidden in the letter fields.
-  const fieldNames = specimens.map((specimen) => specimen.name)
 
   return (
     <>
       <JsonLd data={homeJsonLd} />
       <JsonLd data={faqJsonLdData} />
 
-      {/* Order follows the visitor's questions, not a template: what
-          is this (hero, with a real result), why does it matter, what
-          exactly do I get, what else is there, is it real, what does it
-          cost. The comparison with other tools lives in the questions. */}
-      <ReditabBanner />
-      <Hero names={fieldNames} />
-      <LandGrabs />
-
-      {specimens.length > 0 ? (
-        <section className="border-b px-4 py-20 md:py-28">
-          <div className="mx-auto max-w-7xl space-y-12">
-            <SectionHeader
-              eyebrow="One name, four answers"
-              title="Four answers for every name."
-              lede="Is the website address free? Are the usernames free? What do AI chatbots already say the name means? Is there already an app called that? These are names people checked here recently."
-            />
-            <GsapReveal y={32}>
-              <VerdictSpecimen specimens={specimens} />
-            </GsapReveal>
-          </div>
-        </section>
-      ) : null}
-
+      {/* The result first (logos), then a gallery of real sheets, what is
+          checked, the idea test, the other places to use it, price, questions. */}
+      <Hero logos={<LogoRow featured={featured} />} />
+      <Gallery sheets={featured} />
+      <Answers />
       <CourtSection cases={docket} className="bg-sidebar" />
-
-      <Suite />
-
+      <Also />
       <PricingTeaser signedIn={signedIn} />
       <FaqTeaser />
     </>

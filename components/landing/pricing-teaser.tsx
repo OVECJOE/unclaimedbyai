@@ -14,6 +14,9 @@ import {
   PRO_LIMITS,
   PRO_PRICE,
   formatPrice,
+  SIGNUP_CREDITS,
+  FREE_LOGOS,
+  PRO_LOGOS,
 } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -32,6 +35,7 @@ const TIERS = [
       "Hear who already builds your idea, free",
       `${FREE_SEARCHES} searches a month`,
       `${FREE_TRIALS} Idea Court trials a month, with a free account`,
+      `${FREE_LOGOS} original logos drawn a month`,
       "What AI chatbots say about it, with a free account",
     ],
     cta: "Start free",
@@ -47,6 +51,7 @@ const TIERS = [
       `Watch ${PRO_WATCH_SLOTS} names and hear the moment one is taken`,
       `${PRO_LIMITS.max_searches} searches a month`,
       `${PRO_TRIALS} Idea Court trials a month`,
+      `${PRO_LOGOS} original logos drawn a month`,
       `${PRO_LIMITS.max_checks_per_name} checks per name`,
     ],
     cta: "Go Pro",
@@ -62,6 +67,7 @@ const TIERS = [
       `Extra search: ${CREDIT_COSTS.search} credits`,
       `Re-check a name: ${CREDIT_COSTS.recheck} credit`,
       `Idea Court trial past your plan: ${CREDIT_COSTS.trial} credits`,
+      "Original logo past your plan: 1 credit",
       "Spend them on the site, in Telegram or in the extension",
     ],
     cta: "See packs",
@@ -77,9 +83,8 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
       <div className="mx-auto max-w-7xl space-y-12">
         <SectionHeader
           eyebrow="What it costs"
-          title="Free where it matters."
-          accent="Cheap where it goes deep."
-          lede="Checking a name the first time never costs anything, and neither does hearing who already builds your idea. You only pay for more searches, re-checks, a watch on your favourites, or putting your idea on trial."
+          title="Free to start."
+          lede={`${SIGNUP_CREDITS} credits when you sign up. The first check on every name is free.`}
         />
 
         <GsapReveal

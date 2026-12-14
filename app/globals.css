@@ -1204,3 +1204,9 @@ div[data-sonner-toast] [data-button][data-cancel] {
     transform: translateY(3.25rem) rotate(10deg);
   }
 }
+
+@keyframes logorow {
+  to {
+    transform: translateX(calc(-50% - 0.375rem));
+  }
+}

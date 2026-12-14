@@ -51,6 +51,14 @@ function paletteOf(sheet: BrandSheet): Palette {
   return PALETTES[typeof picked === "number" && PALETTES[picked] ? picked : 0]
 }
 
+/** Black or white, whichever reads on a colour. */
+function readable(hex: string): string {
+  const n = parseInt(hex.slice(1), 16)
+  const light =
+    (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255
+  return light > 0.55 ? "#1a1a1a" : "#ffffff"
+}
+
 function typeface(sheet: BrandSheet): string | null {
   const font = sheet.mark?.font
   if (!font) return null
@@ -76,7 +84,7 @@ function Answer({
       <p
         className={cn(
           "mt-2 font-heading text-3xl leading-none",
-          good === true && "text-success",
+          good === true && "text-green-700 dark:text-green-400",
           good === false && "text-destructive"
         )}
       >
@@ -106,7 +114,7 @@ export default async function BrandSheetPage({
   ]
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:py-16">
       <p className={label}>Brand sheet</p>
       <h1 className="mt-3 font-heading text-5xl leading-none sm:text-7xl">
         {sheet.name}
@@ -144,36 +152,39 @@ export default async function BrandSheetPage({
         </div>
       </section>
 
-      <section
-        aria-label="Colours and type"
-        className="mt-10 grid gap-8 sm:grid-cols-[2fr_1fr]"
-      >
-        <div>
-          <h2 className={label}>Colours</h2>
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {swatches.map((swatch) => (
-              <div key={swatch.name}>
-                <div
-                  className="aspect-[4/3] rounded-xl border"
-                  style={{ backgroundColor: swatch.hex }}
-                />
-                <p className="mt-2 text-sm font-medium">{swatch.name}</p>
-                <p className="font-mono text-xs text-muted-foreground uppercase">
-                  {swatch.hex}
-                </p>
-              </div>
-            ))}
-          </div>
+      <section aria-label="Colours and type" className="mt-10">
+        <h2 className={label}>Colours and type</h2>
+        {/* One row of equal tiles, so nothing is left with empty space. */}
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {swatches.map((swatch) => (
+            <div
+              key={swatch.name}
+              className="flex aspect-[4/3] flex-col justify-end rounded-xl border p-4"
+              style={{ backgroundColor: swatch.hex }}
+            >
+              <p
+                className="text-sm font-medium"
+                style={{ color: readable(swatch.hex) }}
+              >
+                {swatch.name}
+              </p>
+              <p
+                className="font-mono text-xs uppercase"
+                style={{ color: readable(swatch.hex) }}
+              >
+                {swatch.hex}
+              </p>
+            </div>
+          ))}
+          {font ? (
+            <div className="flex aspect-[4/3] flex-col justify-between rounded-xl border bg-card p-4">
+              <p className={label}>Typeface</p>
+              <p className="font-heading text-3xl leading-none break-words">
+                {font}
+              </p>
+            </div>
+          ) : null}
         </div>
-        {font ? (
-          <div>
-            <h2 className={label}>Typeface</h2>
-            <p className="mt-3 font-heading text-3xl leading-none">{font}</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              The name is set in {font}, drawn as outlines in the logo files.
-            </p>
-          </div>
-        ) : null}
       </section>
 
       {sheet.checked_at ? (

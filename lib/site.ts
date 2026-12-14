@@ -43,6 +43,11 @@ export const CREDIT_COSTS = {
 /** Court trials a month on each plan, and Pro's watch slots, mirroring the
  *  plan rows and WATCH_SLOTS_PRO in the API. */
 export const FREE_TRIALS = 3
+/** Credits a new account starts with (the API's SIGNUP_CREDIT_GRANT). */
+export const SIGNUP_CREDITS = 15
+/** Original logos drawn a month before each costs a credit, by plan. */
+export const FREE_LOGOS = 3
+export const PRO_LOGOS = 30
 export const PRO_TRIALS = 10
 export const PRO_WATCH_SLOTS = 25
 

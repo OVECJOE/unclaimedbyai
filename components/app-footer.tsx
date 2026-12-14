@@ -5,6 +5,7 @@ import {
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
+import { REDITAB_URL } from "@/lib/reditab"
 import Logo from "@/components/app/logo"
 import { EXTENSION_URL, TELEGRAM_BOT_URL } from "@/lib/apps"
 import { challengeIsOpen } from "@/lib/challenge-config"
@@ -127,7 +128,17 @@ export default function AppFooter() {
             &copy; {new Date().getFullYear()} UnclaimedbyAI. All rights
             reserved.
           </span>
-          <span>Live checks. Honest labels. Your name, your registrar.</span>
+          <span>
+            Also from us:{" "}
+            <a
+              href={REDITAB_URL}
+              target="_blank"
+              rel="noopener"
+              className="underline underline-offset-4 hover:text-primary"
+            >
+              Reditab, your page as AI crawlers see it
+            </a>
+          </span>
         </div>
       </div>
     </footer>

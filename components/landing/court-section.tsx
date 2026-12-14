@@ -4,14 +4,9 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import GsapReveal from "@/components/about/gsap-reveal"
 import { SectionHeader } from "@/components/public/section-header"
 import { Button } from "@/components/ui/button"
-import {
-  COUNT_TITLES,
-  VERDICT_MEANING,
-  VERDICT_WORDS,
-} from "@/components/court/labels"
+import { COUNT_TITLES } from "@/components/court/labels"
 import type { DocketEntry } from "@/lib/court"
 import { cn } from "@/lib/utils"
-import { FREE_TRIALS } from "@/lib/site"
 
 /** The three charges every idea answers, as the question a founder asks. */
 const CHARGES = [
@@ -19,12 +14,6 @@ const CHARGES = [
   { count: 2, ask: "Has anyone asked for it, or paid for something close?" },
   { count: 3, ask: "Is there a buyer with a budget?" },
 ]
-
-const TONE: Record<string, string> = {
-  guilty: "border-destructive text-destructive",
-  not_proven: "border-foreground/30 text-muted-foreground",
-  dismissed: "border-primary text-primary",
-}
 
 /**
  * Idea Court on the public pages: the idea gets cross-examined before it
@@ -46,14 +35,14 @@ export default function CourtSection({
       className={cn("scroll-mt-32 border-b px-4 py-20 md:py-28", className)}
     >
       <div className="mx-auto max-w-7xl space-y-14">
-        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div className="space-y-8">
             <SectionHeader
               align="start"
               eyebrow="Idea Court"
-              title="A great name can't save"
-              accent="a weak idea."
-              lede="Before you spend a week on the name, find out if the idea survives. The clerk looks up who already builds it, free. Then a prosecutor asks you the hard questions, and a jury gives a verdict, with what to do next."
+              title="Test the idea"
+              accent="too."
+              lede="Put it on trial before you spend a week on the name."
             />
             <div className="flex flex-wrap gap-3">
               <Button size="lg" className="max-sm:w-full" asChild>
@@ -68,10 +57,6 @@ export default function CourtSection({
                 <Link href="/court/docket">Read dismissed cases</Link>
               </Button>
             </div>
-            <p className="max-w-md text-sm text-muted-foreground">
-              The hearing is always free. A free account includes {FREE_TRIALS}{" "}
-              full trials a month.
-            </p>
           </div>
 
           <GsapReveal stagger={0.08} className="space-y-6">
@@ -96,26 +81,6 @@ export default function CourtSection({
                 </li>
               ))}
             </ol>
-            <ul
-              data-reveal
-              className="grid gap-px border bg-border sm:grid-cols-3"
-            >
-              {(["guilty", "not_proven", "dismissed"] as const).map((kind) => (
-                <li key={kind} className="space-y-2 bg-background p-4">
-                  <span
-                    className={cn(
-                      "inline-block border px-2 py-0.5 font-mono text-[0.625rem] font-semibold tracking-widest uppercase",
-                      TONE[kind]
-                    )}
-                  >
-                    {VERDICT_WORDS[kind]}
-                  </span>
-                  <p className="text-sm text-muted-foreground">
-                    {VERDICT_MEANING[kind]}
-                  </p>
-                </li>
-              ))}
-            </ul>
           </GsapReveal>
         </div>
 
