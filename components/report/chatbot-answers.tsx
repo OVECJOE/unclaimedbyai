@@ -87,7 +87,7 @@ export default function ChatbotAnswers({
         <p className="text-sm text-muted-foreground">
           {stated
             ? VERDICTS[verdict].text
-            : "No chatbot answered, so this says nothing about the name. Check again later."}
+            : "No chatbot answered, so this says nothing about the name. Try again later."}
         </p>
       </div>
       <ul className="divide-y border-y">

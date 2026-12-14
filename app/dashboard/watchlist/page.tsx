@@ -56,14 +56,14 @@ export default async function WatchlistPage({
         </Breadcrumb>
         <DashboardPageHeader
           title="Watchlist"
-          description="Pick the names you are considering, then let us guard them. We recheck their domains and handles every few hours and email you the moment something changes, so you hear it here before you read it anywhere else."
+          description="Watch the names you are considering. We recheck them every few hours and email you the moment one is taken."
         />
         {plan && plan.tier !== "pro" ? (
           <div className="flex flex-col gap-3 border border-primary/40 bg-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm">
               <span className="font-semibold">Watching names needs Pro.</span>{" "}
               <span className="text-muted-foreground">
-                You can browse the names you have checked on any plan.
+                You can browse your checked names on any plan.
               </span>
             </p>
             <UpgradeButton size="default" className="shrink-0" />

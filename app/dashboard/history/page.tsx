@@ -182,7 +182,7 @@ async function HistoryList({
             <p className="max-w-prose text-sm text-muted-foreground">
               {filtered
                 ? "Try removing a filter, or start a new search."
-                : "Describe what you're building and we'll suggest names with a free .com. "}
+                : "Describe what you're building and we suggest names with a free .com. "}
               {filtered ? null : (
                 <>
                   Names you checked one at a time are under{" "}
@@ -271,7 +271,7 @@ export default async function SearchHistoryPage({
           </Breadcrumb>
           <DashboardPageHeader
             title="Search history"
-            description="Every idea you've searched, newest first. Open one to see its names again."
+            description="Your searches, newest first."
             actions={
               total !== null ? (
                 <span className="text-sm font-semibold text-muted-foreground">

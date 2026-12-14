@@ -28,7 +28,7 @@ function Store({
           ? silent
           : matches.length === 0
             ? none
-            : "Apps going by this name or close to it. One doing a similar job counts as a collision."}
+            : "Apps with this name or a close one. An app doing a similar job counts against it."}
       </p>
       {matches?.length ? (
         <ul className="divide-y divide-border border-y">
@@ -89,10 +89,10 @@ export default function AppStoreMatches({
         matches={apps?.status === "ok" ? apps.matches : null}
         silent={
           apps?.status === "skipped"
-            ? "Skipped: app stores don’t matter much for this idea. Turn them on under What gets checked."
+            ? "Skipped, because app stores matter little for this idea. Turn them on under What gets checked."
             : apps
               ? "We couldn’t reach the App Store, so this says nothing about the name."
-              : "This check ran before we looked at app stores. Run a fresh check to include them."
+              : "This check ran before we searched app stores. Run a new check to include them."
         }
       />
       <Store

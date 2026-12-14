@@ -150,8 +150,7 @@ export default async function HistoryPage({
               </p>
             </div>
             <p className="text-sm text-muted-foreground">
-              Every grant and spend, newest first — the balance always has a
-              reason here.
+              Every credit you received or spent, newest first.
             </p>
             <Table>
               <TableHeader>

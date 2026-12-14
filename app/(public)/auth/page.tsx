@@ -137,7 +137,8 @@ export default async function AuthPage({
               data-field-avoid
               className="font-heading text-5xl leading-[1.02] tracking-tight text-balance md:text-6xl"
             >
-              Sign in or <span className="text-primary">create an account.</span>
+              Sign in or{" "}
+              <span className="text-primary">create an account.</span>
             </h1>
             <p
               data-field-avoid
@@ -168,8 +169,8 @@ export default async function AuthPage({
           <p className="font-heading text-3xl">Continue</p>
           {picked ? (
             <p className="border border-primary/30 bg-primary/5 px-4 py-3 text-sm text-primary">
-              You picked the {picked} pack. It will be on the billing page
-              after you sign in.
+              You picked the {picked} pack. It will be on the billing page after
+              you sign in.
             </p>
           ) : null}
 

@@ -8,8 +8,7 @@ export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "The docket",
-  description:
-    "Ideas the court dismissed, with the record and the verdict.",
+  description: "Ideas the court dismissed, with the record and the verdict.",
 }
 
 export default async function DocketPage() {

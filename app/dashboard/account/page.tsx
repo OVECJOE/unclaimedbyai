@@ -72,7 +72,7 @@ export default async function AccountPage({
         <div className="mx-auto max-w-7xl space-y-5">
           <DashboardPageHeader
             title="Account"
-            description="Manage your account settings and preferences."
+            description="Your profile, preferences and API keys."
           />
           <Tabs defaultValue={active} className="w-full min-w-0">
             {/* The tab row scrolls sideways on narrow screens instead of

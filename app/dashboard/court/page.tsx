@@ -107,7 +107,7 @@ export default async function DashboardCourtPage({
         </Breadcrumb>
         <DashboardPageHeader
           title="Idea Court"
-          description="Every case keeps its number and its record: the hearing, the trial, the jury and the verdict."
+          description="Your cases, with the hearing, trial and verdict for each."
           actions={
             <Button asChild size="lg">
               <Link href="/dashboard/court/new">Start a new case</Link>
@@ -174,12 +174,12 @@ export default async function DashboardCourtPage({
           {list.cases.length === 0 ? (
             <div className="border bg-card p-5">
               <p className="font-heading text-xl">
-                {state ? "No case here." : "The court has heard nothing yet."}
+                {state ? "No cases here." : "No cases yet."}
               </p>
               <p className="mt-2 text-muted-foreground">
                 {state
                   ? "Nothing matches this filter. Try All."
-                  : "Bring an idea and the clerk will look up who already builds it. The hearing is free."}
+                  : "Describe an idea and we will find who already builds it. The hearing is free."}
               </p>
             </div>
           ) : (

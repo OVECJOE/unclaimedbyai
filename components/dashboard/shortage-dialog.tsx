@@ -84,8 +84,8 @@ export default function ShortageDialog({
           </DialogTitle>
           <DialogDescription>
             {kind === "credits"
-              ? "Re-checks cost one credit each, which is how availability stays fresh as names get claimed while you decide."
-              : "Searches are what turn a brief into fresh name candidates, and every account starts with a few."}
+              ? "A re-check costs one credit. Names get taken while you decide."
+              : "A search turns your brief into new names. Every account starts with a few."}
             {pack && perCredit !== null
               ? ` The ${pack.title} brings every credit to ${CURRENCY_SYMBOL}${perCredit.toFixed(
                   2

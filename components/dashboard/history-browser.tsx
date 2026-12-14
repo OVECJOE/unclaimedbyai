@@ -359,7 +359,7 @@ export default function HistoryBrowser({
             </AlertDialogTitle>
             <AlertDialogDescription>
               {searchIds.length
-                ? "Each search's slot comes back, and Undo sits in the toast for a few seconds. "
+                ? "Each search slot comes back. You can undo for a few seconds. "
                 : ""}
               {caseIds.length
                 ? "A deleted case goes for good, with its record, files and docket entry. "

@@ -157,7 +157,7 @@ export default async function CompareSearchesPage({
         </Breadcrumb>
         <DashboardPageHeader
           title="Compare searches"
-          description="The same questions asked of each: which one found a name worth keeping."
+          description="See which search found the best names."
         />
         <div className="w-full overflow-x-auto border">
           <table className="w-full min-w-[40rem] text-left">

@@ -179,10 +179,7 @@ export default function AboutPage() {
       <section className="border-b px-4 py-20 md:py-28">
         <GsapReveal className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeader
-              align="start"
-              title="Why we built it."
-            />
+            <SectionHeader align="start" title="Why we built it." />
           </div>
           <div className="space-y-6 text-lg leading-8 sm:text-xl sm:leading-9">
             <p className="first-letter:float-left first-letter:me-3 first-letter:font-heading first-letter:text-7xl first-letter:leading-[0.85] first-letter:text-primary">
@@ -238,19 +235,17 @@ export default function AboutPage() {
         chart={<ChatGptGrowthChart />}
       >
         <p>
-          <strong>900 million people</strong> use ChatGPT every week, four
-          times as many as two years ago. Whatever it already links to your
-          name, it tells all of them. A domain search can&apos;t show that, so
-          we ask three chatbots the same question and show their answers.
+          <strong>900 million people</strong> use ChatGPT every week, four times
+          as many as two years ago. Whatever it already links to your name, it
+          tells all of them. A domain search can&apos;t show that, so we ask
+          three chatbots the same question and show their answers.
         </p>
       </Chapter>
 
       {/* Principles */}
       <section className="border-b px-4 py-20 md:py-28">
         <div className="mx-auto max-w-7xl space-y-12">
-          <SectionHeader
-            title="How we work."
-          />
+          <SectionHeader title="How we work." />
           <GsapReveal
             stagger={0.08}
             className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2"

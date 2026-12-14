@@ -73,7 +73,7 @@ function briefBody(trace: RunTrace): Body {
   return {
     title: "I read your idea",
     text: rows.length
-      ? "This decides who the name has to work for. If I got it wrong, say so below once I finish."
+      ? "This is who the name has to work for. If I got it wrong, tell me below."
       : "I could not summarise it, so the names come from your words as written.",
     ...facts(rows),
   }
@@ -532,7 +532,7 @@ export default function RoundTurns({
     market: () => marketBody(trace),
     reuse: () => ({
       title: "I reused what I learned",
-      text: "Your brief and the market study still apply. I will not suggest names I have already tried.",
+      text: "Your brief and the market study still apply. I will not repeat names I already tried.",
       cost: 0,
     }),
     studios: () => studiosBody(trace, studiosDone, onName),

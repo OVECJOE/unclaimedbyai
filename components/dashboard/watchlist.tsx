@@ -210,8 +210,8 @@ export default function Watchlist({ onChanged }: { onChanged?: () => void }) {
           </p>
           <p className="mx-auto mt-2 max-w-prose text-sm text-muted-foreground">
             {filtering
-              ? "Try a different search or clear the filters to see everything you are watching."
-              : "Head to the Pick a name tab and star anything you want guarded. We recheck its domains and handles every few hours and email you the moment something changes."}
+              ? "Try a different search or clear the filters."
+              : "Open the Pick a name tab and star a name. We recheck it every few hours and email you when it is taken."}
           </p>
         </div>
       </div>

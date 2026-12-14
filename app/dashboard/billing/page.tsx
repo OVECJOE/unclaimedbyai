@@ -207,8 +207,7 @@ export default async function BillingPage({
                     </span>
                   </p>
                   <p className="max-w-prose text-sm text-muted-foreground">
-                    Keep watch while you build. Know the moment a name you love
-                    is taken, and put your idea on trial.
+                    Watch your names and get more searches and trials.
                   </p>
                 </div>
                 <div className="space-y-4">

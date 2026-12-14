@@ -253,9 +253,7 @@ export default function ContactPage() {
 
       {/* Socials + closing */}
       <section className="space-y-8 px-4 py-20 sm:text-center md:py-28">
-        <SectionHeader
-          title="Find us on social media."
-        />
+        <SectionHeader title="Find us on social media." />
         <div className="flex gap-3 sm:justify-center">
           {SOCIALS.map((social) => (
             <a

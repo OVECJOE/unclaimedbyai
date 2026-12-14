@@ -46,7 +46,7 @@ export default async function NewCasePage({
         </Breadcrumb>
         <DashboardPageHeader
           title="Put your idea on trial"
-          description="Say what the idea is and who it is for. The hearing is free and names what the market already holds; the trial is where you answer for it."
+          description="Say what the idea is and who it is for. The hearing is free. It shows who already builds it."
         />
         <OpenCourt initialBrief={brief} initialJudge={judge} />
       </div>
