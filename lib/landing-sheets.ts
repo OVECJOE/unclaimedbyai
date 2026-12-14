@@ -8,14 +8,26 @@ export type FeaturedSheet = BrandSheet & { slug: string }
 const SAMPLE_PREFIX = "example-"
 
 /** Six brands drawn once with the image model, kept in the repo. They fill
- *  the home page until real sheets are featured. They are examples: no
- *  availability is claimed for them, and their pages say so. */
+ *  the home page until real sheets are featured. Their .com, .ai and
+ *  username results come from real checks, dated on the sheet. */
+/** Platforms found taken in the real checks, by the same sample name. */
+export const SAMPLE_TAKEN: Record<string, string[]> = Object.fromEntries(
+  (samples as { name: string; taken: string[] }[]).map((one) => [
+    one.name,
+    one.taken,
+  ])
+)
+
 export const SAMPLE_SHEETS: FeaturedSheet[] = (
   samples as {
     name: string
     about: string
     design: Design
     art: NonNullable<Design["art"]>
+    checked_at: string
+    domains: { tld: string; free: boolean }[]
+    handles: { free: number; of: number }
+    taken: string[]
   }[]
 ).map((one) => ({
   slug: `${SAMPLE_PREFIX}${one.name.toLowerCase()}`,
@@ -23,11 +35,11 @@ export const SAMPLE_SHEETS: FeaturedSheet[] = (
   about: one.about.charAt(0).toUpperCase() + one.about.slice(1) + ".",
   mark: { ...one.design, art: one.art },
   variant: 0,
-  shared_at: "",
-  checked_at: null,
+  shared_at: one.checked_at,
+  checked_at: one.checked_at,
   score: null,
-  domains: [],
-  handles: null,
+  domains: one.domains,
+  handles: one.handles,
   app_store: null,
 }))
 

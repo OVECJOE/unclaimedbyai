@@ -106,9 +106,7 @@ export default async function BrandSheetPage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:py-16">
-      <p className={label}>
-        {sheet.checked_at ? "Brand sheet" : "Example brand sheet"}
-      </p>
+      <p className={label}>Brand sheet</p>
       <h1 className="mt-3 font-heading text-5xl leading-none sm:text-7xl">
         {sheet.name}
       </h1>
