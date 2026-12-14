@@ -638,7 +638,9 @@ function build(
   const canRebuild = !!symbol && REBUILDABLE.has(font)
 
   // The idea the icon shows.
-  const drawn = design?.art ?? null
+  // A drawn mark stays whichever look is shown: other looks change the
+  // typeface, colours and layout around it.
+  const drawn = usable(given)?.art ?? null
   const idea = drawn
     ? { id: "drawn", els: artEls(drawn) }
     : design
