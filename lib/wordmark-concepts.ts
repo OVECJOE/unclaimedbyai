@@ -2,8 +2,7 @@ import type { El } from "@/lib/wordmark"
 
 /**
  * Small symbols a name can carry, each drawn in a 100 by 100 box in flat
- * colour. A name gets one when its words, or its one-line description,
- * mention the idea: a leash gives a loop, a bill gives a coin, a nest gives a
+ * colour. A name gets one when its own words mention the idea: a leash gives a loop, a bill gives a coin, a nest gives a
  * house. A name that mentions nothing gets a plain shape instead.
  */
 
@@ -520,9 +519,10 @@ export const CONCEPTS: Record<string, Concept> = {
 
 const PLAIN = ["stack", "halves", "triangle", "petal"]
 
-/** Every idea the name mentions, in the order it appears: first in the name
- *  itself, then in its description. */
-export function mentioned(name: string, about = ""): string[] {
+/** Every idea the name itself mentions, in the order it appears. The
+ *  description is never read: it is full of ordinary words that say nothing
+ *  about the name. */
+export function mentioned(name: string): string[] {
   const text = name.toLowerCase().replace(/[^a-z]/g, "")
   const found: { id: string; at: number }[] = []
   for (const [id, concept] of Object.entries(CONCEPTS)) {
@@ -532,24 +532,17 @@ export function mentioned(name: string, about = ""): string[] {
       if (at >= 0 && !found.some((hit) => hit.id === id)) found.push({ id, at })
     }
   }
-  const ordered = found.sort((a, b) => a.at - b.at).map((hit) => hit.id)
-  const said = new Set(about.toLowerCase().match(/[a-z]+/g) ?? [])
-  for (const [id, concept] of Object.entries(CONCEPTS)) {
-    if (!ordered.includes(id) && concept.words.some((word) => said.has(word)))
-      ordered.push(id)
-  }
-  return ordered
+  return found.sort((a, b) => a.at - b.at).map((hit) => hit.id)
 }
 
-/** The symbol for a name: one of the ideas it mentions, a different one on
- *  each look, or a plain shape when it mentions none. */
+/** The symbol for a name: one of the ideas in it, a different one on each
+ *  look, or a plain shape when it mentions none. */
 export function conceptFor(
   name: string,
-  about: string,
   seed: number,
   step: number
 ): { id: string; els: El[] } {
-  const ideas = mentioned(name, about)
+  const ideas = mentioned(name)
   const id = ideas.length
     ? ideas[step % ideas.length]
     : PLAIN[(seed + step) % PLAIN.length]

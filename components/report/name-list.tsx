@@ -8,7 +8,6 @@ export type ListedName = {
   id: number
   name: string
   score: number | null
-  about: string | null
   href: string
 }
 
@@ -20,14 +19,13 @@ function reveal(row: HTMLLIElement | null) {
   if (below > list.scrollTop) list.scrollTop = below + row.offsetHeight * 2
 }
 
-function Mark({ name, about }: { name: string; about: string | null }) {
+function Mark({ name }: { name: string }) {
   const [variant] = useVariant(name)
   return (
     <span className="flex min-w-0 flex-1 items-center gap-2">
       <Wordmark
         name={name}
         variant={variant}
-        about={about}
         className="w-24 shrink-0 rounded-md border"
       />
       <span className="truncate font-heading text-lg font-semibold">
@@ -58,7 +56,7 @@ export default function NameList({
                 "bg-primary text-primary-foreground hover:bg-primary"
             )}
           >
-            <Mark name={item.name} about={item.about} />
+            <Mark name={item.name} />
             {item.score === null ? (
               <span className="shrink-0 text-xs opacity-70">Not checked</span>
             ) : (

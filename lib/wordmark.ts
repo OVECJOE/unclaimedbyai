@@ -193,27 +193,6 @@ const SYMBOLS: Record<string, Symbol[]> = {
         }
       },
     },
-    {
-      id: "spark",
-      extra: 0.2,
-      draw: (f, l, x) => {
-        const s = f.stem
-        const cx = x + (f.bounds[l][0] + f.bounds[l][2]) / 2
-        return {
-          els: [
-            capsule(cx, -f.xHeight, 0, s, "ink"),
-            {
-              tag: "circle",
-              cx,
-              cy: -(f.xHeight + s * 1.05),
-              r: s * 0.62,
-              fill: "accent",
-            },
-          ],
-          box: [cx - s / 2, -(f.xHeight + s * 1.7), cx + s / 2, 0],
-        }
-      },
-    },
   ],
   o: [
     {
@@ -273,20 +252,6 @@ const SYMBOLS: Record<string, Symbol[]> = {
       },
     },
   ],
-  l: [
-    {
-      id: "pill",
-      extra: 0,
-      draw: (f, l, x) => {
-        const s = f.stem
-        const cx = x + (f.bounds[l][0] + f.bounds[l][2]) / 2
-        return {
-          els: [capsule(cx, -f.ascender, 0, s, "accent")],
-          box: [cx - s / 2, -f.ascender, cx + s / 2, 0],
-        }
-      },
-    },
-  ],
   u: [
     {
       // An open shape, like a padlock's shackle.
@@ -337,48 +302,6 @@ const SYMBOLS: Record<string, Symbol[]> = {
       },
     },
   ],
-}
-
-for (const [letter, side] of [
-  ["d", "right"],
-  ["b", "left"],
-  ["p", "left"],
-  ["q", "right"],
-] as const) {
-  SYMBOLS[letter] = [
-    {
-      // A ring joined to a straight stem.
-      id: "ring",
-      extra: 0,
-      draw: (f, l, x) => {
-        const s = f.stem
-        const [bx0, , bx1] = f.bounds[l]
-        const stemX = side === "right" ? x + bx1 - s / 2 : x + bx0 + s / 2
-        const { outer } = bowl(f)
-        const rc = outer - s * 0.45
-        const cx =
-          side === "right" ? stemX + s / 2 - outer : stemX - s / 2 + outer
-        const cy = -f.xHeight / 2
-        const top = l === "d" || l === "b" ? -f.ascender : -f.xHeight
-        const bottom = l === "p" || l === "q" ? -f.bounds[l][1] : 0
-        return {
-          els: [
-            capsule(stemX, top, bottom, s, "ink"),
-            {
-              tag: "circle",
-              cx,
-              cy,
-              r: rc,
-              fill: "none",
-              stroke: "accent",
-              sw: s * 0.9,
-            },
-          ],
-          box: [x + bx0, top, x + bx1, bottom],
-        }
-      },
-    },
-  ]
 }
 
 function arch(f: FontData, l: string, x: number, kind: "u" | "n"): Placed {
@@ -450,7 +373,7 @@ const DESCENDERS = "gjpqy"
 
 /** The logo for a name. Variant 0 is the first pick; each higher one changes
  *  the typeface, the letter that becomes the symbol, and the colours. */
-export function logo(name: string, variant = 0, about = ""): Logo {
+export function logo(name: string, variant = 0): Logo {
   const text = name.toLowerCase().replace(/[^a-z]/g, "")
   const seed = hash(text)
   const step = Math.abs(variant)
@@ -470,10 +393,10 @@ export function logo(name: string, variant = 0, about = ""): Logo {
 
   // The icon's idea. A look either rebuilds one letter as a symbol, or sets
   // the same idea as a mark before a plain word.
-  const idea = conceptFor(text, about, seed, step)
+  const idea = conceptFor(text, seed, step)
   const lockup = !symbol || step % 2 === 1
   const letters: El[] = []
-  const glyph: Placed = { els: idea.els, box: [0, 0, 100, 100] }
+  let glyph: Placed = { els: idea.els, box: [0, 0, 100, 100] }
   let x = 0
   let top = -f.xHeight
   let bottom = 0
@@ -498,6 +421,8 @@ export function logo(name: string, variant = 0, about = ""): Logo {
     if (i === at && symbol && !lockup) {
       const placed = symbol.draw(f, c, x)
       letters.push(...placed.els)
+      // The icon is this same symbol, on its own.
+      glyph = placed
       top = Math.min(top, placed.box[1])
       bottom = Math.max(bottom, placed.box[3])
       x += g.w + symbol.extra * f.stem + gap
@@ -517,7 +442,7 @@ export function logo(name: string, variant = 0, about = ""): Logo {
     font,
     palette,
     symbol: lockup ? null : (symbol?.id ?? null),
-    concept: idea.id,
+    concept: lockup ? idea.id : (symbol?.id ?? idea.id),
     mark: idea.els,
     letters,
     glyph,

@@ -6,8 +6,8 @@ import Wordmark, { useVariant } from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
 import { compose, logo, toSvg } from "@/lib/wordmark"
 
-function save(name: string, variant: number, about: string | null) {
-  const svg = toSvg(compose(logo(name, variant, about ?? ""), "wide"))
+function save(name: string, variant: number) {
+  const svg = toSvg(compose(logo(name, variant), "wide"))
   const link = document.createElement("a")
   link.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }))
   link.download = `${name.toLowerCase()}-logo.svg`
@@ -17,13 +17,7 @@ function save(name: string, variant: number, about: string | null) {
 
 /** The name as a logo: the main lockup, the same on the other background,
  *  and as an app icon. One button tries another look. */
-export default function LogoPanel({
-  name,
-  about,
-}: {
-  name: string
-  about: string | null
-}) {
+export default function LogoPanel({ name }: { name: string }) {
   const [variant, next] = useVariant(name)
   return (
     <section aria-label="Logo" className="space-y-3 border bg-card p-3 sm:p-6">
@@ -39,7 +33,7 @@ export default function LogoPanel({
           <Button
             variant="outline"
             className="flex-1"
-            onClick={() => save(name, variant, about)}
+            onClick={() => save(name, variant)}
           >
             <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
             Download
@@ -50,14 +44,12 @@ export default function LogoPanel({
         <Wordmark
           name={name}
           variant={variant}
-          about={about}
           aspect={4 / 3}
           className="rounded-2xl"
         />
         <Wordmark
           name={name}
           variant={variant}
-          about={about}
           kind="reversed"
           aspect={4 / 3}
           className="rounded-2xl border"
@@ -66,7 +58,6 @@ export default function LogoPanel({
           <Wordmark
             name={name}
             variant={variant}
-            about={about}
             kind="icon"
             className="w-1/3"
           />
