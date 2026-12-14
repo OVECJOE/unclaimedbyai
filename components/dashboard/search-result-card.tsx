@@ -1,6 +1,7 @@
 "use client"
 
 import NameIcon from "@/components/app/name-icon"
+import type { Design } from "@/lib/wordmark"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import Link from "next/link"
@@ -38,8 +39,8 @@ export type SearchResultCardProps = {
   id: string
   query: string
   nameCount: number
-  topPick: { name: string } | null
-  namesPreview: { name: string }[]
+  topPick: { name: string; mark: Design | null } | null
+  namesPreview: { name: string; mark: Design | null }[]
   createdAt: string
   tier?: GradeTier
   /** The best name's score out of 100, once any name is checked. */
@@ -159,7 +160,7 @@ export function SearchResultCard({
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 {topPick ? (
                   <>
-                    <NameIcon name={topPick.name} />
+                    <NameIcon name={topPick.name} design={topPick.mark} />
                     <p className="text-sm font-medium italic">
                       <span className="text-primary">{topPick.name}</span> is
                       the top pick
@@ -199,6 +200,7 @@ export function SearchResultCard({
                 <NameIcon
                   key={index}
                   name={name.name}
+                  design={name.mark}
                   className="size-8 rounded-lg ring-2 ring-background"
                 />
               ))}

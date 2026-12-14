@@ -259,7 +259,7 @@ function NameRow({
         <span
           className={`flex items-center gap-3 font-medium transition-colors ${clickable ? "group-hover:text-primary" : ""}`}
         >
-          <NameIcon name={result.name} />
+          <NameIcon name={result.name} design={result.mark} />
           <span className="truncate">{result.name}</span>
           {showWatch ? (
             <WatchButton
@@ -379,7 +379,7 @@ function PendingRow({
             onCheckedChange={(value) => onSelect(item.id, value === true)}
             aria-label={`Select ${item.name} for checking`}
           />
-          <NameIcon name={item.name} />
+          <NameIcon name={item.name} design={item.mark} />
           <PendingNameLabel name={item.name} onOpen={onOpen} />
           {showWatch ? (
             <WatchButton
@@ -565,7 +565,7 @@ function MobileNameCard({
         <span
           className={`flex min-w-0 items-center gap-3 font-medium ${clickable ? "group-hover:text-primary" : ""}`}
         >
-          <NameIcon name={result.name} />
+          <NameIcon name={result.name} design={result.mark} />
           <span className="truncate">{result.name}</span>
           {showWatch ? (
             <WatchButton

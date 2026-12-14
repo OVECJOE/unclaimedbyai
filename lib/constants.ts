@@ -1,5 +1,8 @@
+import type { Design } from "@/lib/wordmark"
+
 export interface NameResult {
   name: string
+  mark?: Design | null
   rationale?: string | null
   score: number
   tier: "Excellent" | "Good" | "Okay" | "Poor"

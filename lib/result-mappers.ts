@@ -57,6 +57,7 @@ export function toNameResult(
   if (!report) return null
   return {
     name: name.name,
+    mark: name.mark,
     rationale: name.about,
     score: report.overall_score,
     tier: toTier(report.overall_risk_level),
@@ -87,6 +88,7 @@ export function toNameResultFromPayload(
 ): NameResult {
   return {
     name: item.name,
+    mark: item.mark,
     rationale: item.about,
     score: item.score,
     tier: toTier(item.tier),

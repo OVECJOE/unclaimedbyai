@@ -46,11 +46,14 @@ export const getCachedSearchResultsPage = cache(
 )
 
 export function toCardProps(item: SearchItem): SearchResultCardProps {
-  const preview = item.preview_names.map((name) => ({
+  const preview = item.preview_names.map((name, index) => ({
     name,
+    mark: item.preview_marks?.[index] ?? null,
   }))
   // Only a checked name can be the best one.
-  const topPick = item.top ? { name: item.top.name } : null
+  const topPick = item.top
+    ? { name: item.top.name, mark: item.top.mark ?? null }
+    : null
   return {
     id: String(item.id),
     query: item.query,

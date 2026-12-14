@@ -1,4 +1,5 @@
 import NameIcon from "@/components/app/name-icon"
+import type { Design } from "@/lib/wordmark"
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import type { NameResult } from "@/lib/constants"
 import type { SearchSummaryPayload } from "@/lib/api"
@@ -8,7 +9,7 @@ import { cn } from "@/lib/utils"
 
 type ScoreSummaryProps = {
   results?: NameResult[]
-  topPick?: { name: string }
+  topPick?: { name: string; mark?: Design | null }
   summary?: SearchSummaryPayload
 }
 
@@ -25,6 +26,7 @@ export default function ScoreSummary({
   const summaryTopPick = summary?.top_pick
     ? {
         name: summary.top_pick.name,
+        mark: summary.top_pick.mark,
       }
     : undefined
   const effectiveTopPick = summaryTopPick ?? topPick
@@ -97,7 +99,10 @@ export default function ScoreSummary({
 
         {effectiveTopPick && (
           <div className="flex items-center gap-3 border border-border bg-muted/50 p-3">
-            <NameIcon name={effectiveTopPick.name} />
+            <NameIcon
+              name={effectiveTopPick.name}
+              design={effectiveTopPick.mark}
+            />
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">
                 {effectiveTopPick.name}

@@ -7,6 +7,7 @@ import {
   compose,
   logo,
   type Composed,
+  type Design,
   type El,
   type Kind,
 } from "@/lib/wordmark"
@@ -111,19 +112,22 @@ export default function Wordmark({
   name,
   variant,
   kind = "wide",
+  design,
   aspect,
   className,
 }: {
   name: string
   variant: number
   kind?: Kind
+  /** How a model designed this name's logo, when it has been. */
+  design?: Design | null
   /** Width over height of the tile; the logo is centred in it. */
   aspect?: number
   className?: string
 }) {
   return (
     <Drawing
-      drawing={compose(logo(name, variant), kind, aspect)}
+      drawing={compose(logo(name, variant, design), kind, aspect)}
       label={`${name} as a logo`}
       className={className}
     />

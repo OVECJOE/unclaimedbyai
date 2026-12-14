@@ -1,3 +1,4 @@
+import type { Design } from "@/lib/wordmark"
 const CONFIGURED_API_ORIGIN = process.env.NEXT_PUBLIC_API_URL
 
 if (!CONFIGURED_API_ORIGIN && process.env.NODE_ENV === "production") {
@@ -164,8 +165,11 @@ export type SearchItem = {
     tier: string
     /** Whether its .com is free; null when not answered. */
     com_free?: boolean | null
+    mark?: Design | null
   } | null
   preview_names: string[]
+  /** Each preview name's logo design, in the same order. */
+  preview_marks?: (Design | null)[]
 }
 
 export type SearchList = {
@@ -178,6 +182,7 @@ export type SearchList = {
 export type NameItem = {
   id: number
   name: string
+  mark?: Design | null
   about: string | null
   latest_check: {
     public_id: string
@@ -532,7 +537,12 @@ export type SearchSummaryPayload = {
   pass_rate: number
   overall: number
   grading: Record<"Excellent" | "Good" | "Okay" | "Poor", number>
-  top_pick: { name: string; score: number; tier: string } | null
+  top_pick: {
+    name: string
+    score: number
+    tier: string
+    mark?: Design | null
+  } | null
 }
 
 export function getSearchSummary(
@@ -550,6 +560,7 @@ export function getSearchSummary(
 export type PendingName = {
   id: number
   name: string
+  mark?: Design | null
   job: {
     status: "queued" | "running" | "succeeded" | "failed" | "canceled"
     progress: number
@@ -570,6 +581,7 @@ export type SearchResultsPayload = {
   items: {
     id: number
     name: string
+    mark?: Design | null
     about: string | null
     score: number
     tier: string

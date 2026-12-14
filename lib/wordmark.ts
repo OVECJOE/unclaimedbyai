@@ -7,7 +7,7 @@
  */
 
 import raw from "@/lib/wordmark-glyphs.json"
-import { conceptFor } from "@/lib/wordmark-concepts"
+import { conceptFor, drawConcept } from "@/lib/wordmark-concepts"
 
 export type FontKey =
   | "outfit"
@@ -43,7 +43,7 @@ const TRACKING: Record<FontKey, number> = {
   unbounded: -0.02,
 }
 
-export type Tone = "ink" | "accent" | "bg"
+export type Tone = "ink" | "accent" | "bg" | "glyph"
 
 export type El =
   | {
@@ -76,50 +76,93 @@ export type El =
       fill: Tone
     }
 
-export type Palette = { bg: string; ink: string; accent: string }
+export type Palette = {
+  bg: string
+  ink: string
+  accent: string
+  /** The symbol's colour on an icon tile, when it is not the ink. */
+  glyph?: string
+}
 
-/** Brand violet with its light tint, deep violet, and champagne gold. */
+/**
+ * Sixteen palettes of different moods, so a logo can suit its business and
+ * not only our own colours. Each is checked for contrast: the name reads on
+ * its background at 6 to 1 or better, and the accent stands out from it.
+ * A model picks one by number (see app/services/marks.py in the API).
+ */
 export const PALETTES: Palette[] = [
-  {
-    bg: "oklch(0.24 0.08 293)",
-    ink: "oklch(0.97 0.012 293)",
-    accent: "oklch(0.83 0.13 85)",
-  },
-  {
-    bg: "oklch(0.965 0.025 293)",
-    ink: "oklch(0.27 0.11 293)",
-    accent: "oklch(0.52 0.26 293)",
-  },
-  {
-    bg: "oklch(0.955 0.05 90)",
-    ink: "oklch(0.25 0.09 293)",
-    accent: "oklch(0.49 0.27 293)",
-  },
-  {
-    bg: "oklch(0.491 0.27 292.6)",
-    ink: "oklch(0.99 0.008 293)",
-    accent: "oklch(0.87 0.15 90)",
-  },
-  {
-    bg: "oklch(0.22 0.02 293)",
-    ink: "oklch(0.98 0.004 293)",
-    accent: "oklch(0.72 0.17 293)",
-  },
+  { bg: "#1B1530", ink: "#F6F3FF", accent: "#F2B84B" }, // midnight and gold
+  { bg: "#F1EDFF", ink: "#231552", accent: "#6D3BE8" }, // lilac and violet
+  { bg: "#FFF1E0", ink: "#2B1B14", accent: "#E8542F" }, // cream and coral
+  { bg: "#0F2E24", ink: "#F1F7EC", accent: "#B6E04F" }, // forest and lime
+  { bg: "#E6F2FF", ink: "#0B2250", accent: "#1769E0" }, // sky and navy
+  { bg: "#FFE8EF", ink: "#3A0F26", accent: "#D81F6B" }, // blush and berry
+  { bg: "#1D2024", ink: "#F4F6F7", accent: "#3DDBA0" }, // charcoal and mint
+  { bg: "#FFD83B", ink: "#16130A", accent: "#D8361A" }, // sun yellow and red
+  { bg: "#0E6B6B", ink: "#F5FFFD", accent: "#FFD36B" }, // teal and gold
+  { bg: "#F3F7EE", ink: "#17341F", accent: "#2E9E4F" }, // paper and green
+  { bg: "#10223F", ink: "#F4F7FC", accent: "#FF8A3D" }, // navy and orange
+  { bg: "#FFE3D6", ink: "#3B1245", accent: "#B8349E" }, // peach and plum
+  { bg: "#FAFAF7", ink: "#15151A", accent: "#E5262B" }, // paper and red
+  { bg: "#0B4F6C", ink: "#FDF6E3", accent: "#F4B942" }, // ocean and sand
+  { bg: "#F2F4F7", ink: "#1C2430", accent: "#0E9AA7" }, // graphite and teal
+  { bg: "#6A1FE8", ink: "#FFFFFF", accent: "#FFD84D" }, // our violet and yellow
 ]
 
-const lightness = (colour: string) =>
-  Number(/oklch\(([\d.]+)/.exec(colour)?.[1])
+const channel = (hex: string, at: number) =>
+  parseInt(hex.slice(at, at + 2), 16) / 255
 
-/** The same logo the other way round: dark on white, or light on deep violet. */
+function luminance(hex: string): number {
+  const f = (c: number) =>
+    c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  return (
+    0.2126 * f(channel(hex, 1)) +
+    0.7152 * f(channel(hex, 3)) +
+    0.0722 * f(channel(hex, 5))
+  )
+}
+
+/** WCAG contrast ratio between two colours, 1 to 21. */
+export function contrast(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+function mix(a: string, b: string, share: number): string {
+  const part = (at: number) =>
+    Math.round(
+      parseInt(a.slice(at, at + 2), 16) * (1 - share) +
+        parseInt(b.slice(at, at + 2), 16) * share
+    )
+      .toString(16)
+      .padStart(2, "0")
+  return `#${part(1)}${part(3)}${part(5)}`
+}
+
+/** The same logo the other way round: dark on white, or light on its own
+ *  dark ink. The accent is deepened until it still shows on white. */
 function reverse(p: Palette): Palette {
-  if (lightness(p.bg) < 0.6) {
-    return {
-      bg: "oklch(0.995 0.002 293)",
-      ink: "oklch(0.2 0.03 293)",
-      accent: lightness(p.accent) < 0.65 ? p.accent : "oklch(0.52 0.26 293)",
+  if (luminance(p.bg) < 0.25) {
+    let accent = p.accent
+    for (let n = 0; n < 8 && contrast(accent, "#FFFFFF") < 3; n += 1) {
+      accent = mix(accent, p.bg, 0.2)
     }
+    return { bg: "#FFFFFF", ink: p.bg, accent }
   }
-  return PALETTES[0]
+  return { bg: p.ink, ink: p.bg, accent: p.accent }
+}
+
+/** The colour an icon's symbol takes on its accent tile: whichever of the
+ *  palette's own colours is clearest there, or plain black or white if none
+ *  is clear enough. */
+function onTile(p: Palette): string {
+  const best = [p.bg, p.ink].sort(
+    (a, b) => contrast(b, p.accent) - contrast(a, p.accent)
+  )[0]
+  if (contrast(best, p.accent) >= 3.5) return best
+  return contrast("#000000", p.accent) >= contrast("#FFFFFF", p.accent)
+    ? "#000000"
+    : "#FFFFFF"
 }
 
 export type Placed = {
@@ -344,6 +387,26 @@ function arch(f: FontData, l: string, x: number, kind: "u" | "n"): Placed {
   }
 }
 
+/** How a model designed a name's logo, from the menu the web app can draw. */
+export type Design = {
+  symbol: string
+  font: string
+  palette: number
+}
+
+/** A design read from the server, or null when it is missing or is not
+ *  something we can draw. */
+function usable(design: Design | null | undefined): Design | null {
+  if (!design) return null
+  const ok =
+    design.font in FONTS &&
+    drawConcept(design.symbol) !== null &&
+    Number.isInteger(design.palette) &&
+    design.palette >= 0 &&
+    design.palette < PALETTES.length
+  return ok ? design : null
+}
+
 export type Logo = {
   name: string
   font: FontKey
@@ -373,14 +436,21 @@ const DESCENDERS = "gjpqy"
 
 /** The logo for a name. Variant 0 is the first pick; each higher one changes
  *  the typeface, the letter that becomes the symbol, and the colours. */
-export function logo(name: string, variant = 0): Logo {
+export function logo(name: string, variant = 0, given?: Design | null): Logo {
   const text = name.toLowerCase().replace(/[^a-z]/g, "")
   const seed = hash(text)
   const step = Math.abs(variant)
-  const font = KEYS[(seed + step * 3) % KEYS.length]
+  // A designed name opens with its design, and its next look flips between
+  // the two looks. After that, every look comes from the rules.
+  const design = step < 2 ? usable(given) : null
+  const font = design
+    ? (design.font as FontKey)
+    : KEYS[(seed + step * 3) % KEYS.length]
   const f = FONTS[font]
   const gap = TRACKING[font] * f.upem
-  const palette = PALETTES[((seed >>> 4) + step) % PALETTES.length]
+  const palette = design
+    ? PALETTES[design.palette]
+    : PALETTES[((seed >>> 4) + step) % PALETTES.length]
 
   // Which letter becomes the symbol: any that has one, never the same twice
   // in a row as people try another look.
@@ -393,8 +463,13 @@ export function logo(name: string, variant = 0): Logo {
 
   // The icon's idea. A look either rebuilds one letter as a symbol, or sets
   // the same idea as a mark before a plain word.
-  const idea = conceptFor(text, seed, step)
-  const lockup = !symbol || step % 2 === 1
+  const idea = design
+    ? { id: design.symbol, els: drawConcept(design.symbol)! }
+    : conceptFor(text, seed, step)
+  // A designed name opens as its symbol before the word; its next look
+  // rebuilds a letter of the word instead.
+  const asMark = design ? step === 0 : step % 2 === 1
+  const lockup = !symbol || asMark
   const letters: El[] = []
   let glyph: Placed = { els: idea.els, box: [0, 0, 100, 100] }
   let x = 0
@@ -466,21 +541,15 @@ export function compose(mark: Logo, kind: Kind, aspect = 3): Composed {
     const side = Math.max(gx1 - gx0, gy1 - gy0) / 0.5
     const cx = (gx0 + gx1) / 2
     const cy = (gy0 + gy1) / 2
-    // The symbol sits on a tile in the accent, in whichever of the two other
-    // colours stands out more from it.
-    const accent = lightness(palette.accent)
-    const glyphOn =
-      Math.abs(lightness(palette.bg) - accent) >
-      Math.abs(lightness(palette.ink) - accent)
-        ? "bg"
-        : "ink"
+    // The symbol sits on a tile in the accent, in the clearest colour.
+    const glyphColour = onTile(palette)
     const recolour = (el: El): El =>
       el.tag === "rect"
         ? el
         : {
             ...el,
-            ...(el.fill && el.fill !== "none" ? { fill: glyphOn } : {}),
-            ...(el.stroke ? { stroke: glyphOn } : {}),
+            ...(el.fill && el.fill !== "none" ? { fill: "glyph" } : {}),
+            ...(el.stroke ? { stroke: "glyph" } : {}),
           }
     return {
       viewBox: [cx - side / 2, cy - side / 2, side, side],
@@ -496,7 +565,7 @@ export function compose(mark: Logo, kind: Kind, aspect = 3): Composed {
         },
         ...mark.glyph.els.map(recolour),
       ],
-      palette,
+      palette: { ...palette, glyph: glyphColour },
     }
   }
   const [x0, y0, x1, y1] = mark.box
@@ -526,7 +595,13 @@ export function compose(mark: Logo, kind: Kind, aspect = 3): Composed {
 }
 
 const colour = (tone: Tone, p: Palette) =>
-  tone === "ink" ? p.ink : tone === "accent" ? p.accent : p.bg
+  tone === "ink"
+    ? p.ink
+    : tone === "accent"
+      ? p.accent
+      : tone === "glyph"
+        ? (p.glyph ?? p.ink)
+        : p.bg
 
 const n = (value: number) => Math.round(value * 10) / 10
 

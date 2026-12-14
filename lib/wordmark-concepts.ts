@@ -548,3 +548,8 @@ export function conceptFor(
     : PLAIN[(seed + step) % PLAIN.length]
   return { id, els: CONCEPTS[id].draw() }
 }
+
+/** Draw a named symbol, or null if there is no such symbol. */
+export function drawConcept(id: string): El[] | null {
+  return CONCEPTS[id]?.draw() ?? null
+}
