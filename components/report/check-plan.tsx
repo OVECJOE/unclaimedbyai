@@ -76,7 +76,9 @@ export default function CheckPlanEditor({ searchId }: { searchId: number }) {
         <AccordionTrigger className="items-center py-2 text-sm font-medium">
           What gets checked
         </AccordionTrigger>
-        <AccordionContent>
+        {/* The plan arrives after the panel opens: size to the content, not to the
+            height measured while it was loading. */}
+        <AccordionContent className="h-auto">
           {plan ? (
             <div className="space-y-4 pt-2">
               <p className="text-sm text-muted-foreground">
