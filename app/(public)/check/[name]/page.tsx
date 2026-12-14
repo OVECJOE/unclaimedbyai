@@ -208,6 +208,8 @@ export default async function CheckNamePage({
     const user = await getMeServer().catch(() => null)
     const others = checked.filter((candidate) => candidate.id !== star.id)
     const tier = toTier(star.check.overall_risk_level)
+    // Only a name worth keeping is worth watching.
+    const worthWatching = tier === "Excellent" || tier === "Good"
     const answer = report
       ? answerLine(report)
       : `It scored ${star.check.overall_score} out of 100 across domains and social usernames.`
@@ -338,23 +340,25 @@ export default async function CheckNamePage({
 
         <section className="px-4 pb-12 md:pb-16">
           <div className="mx-auto max-w-7xl space-y-10">
-            <div className="flex flex-wrap items-center justify-between gap-4 border bg-card p-5">
-              <div className="max-w-xl space-y-1">
-                <p className="font-heading text-xl">
-                  Want to know if {star.name} gets taken?
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {user
-                    ? `Add it to your watchlist. We recheck its domains and handles every few hours and email you the moment something changes. The watchlist comes with Pro.`
-                    : `Sign in to watch it. We recheck its domains and handles every few hours and email you the moment something changes. The watchlist comes with Pro.`}
-                </p>
+            {worthWatching ? (
+              <div className="flex flex-wrap items-center justify-between gap-4 border bg-card p-5">
+                <div className="max-w-xl space-y-1">
+                  <p className="font-heading text-xl">
+                    Want to know if {star.name} gets taken?
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {user
+                      ? `Add it to your watchlist. We recheck its domains and handles every few hours and email you the moment something changes. The watchlist comes with Pro.`
+                      : `Sign in to watch it. We recheck its domains and handles every few hours and email you the moment something changes. The watchlist comes with Pro.`}
+                  </p>
+                </div>
+                <Button variant="outline" asChild>
+                  <Link href={user ? "/dashboard/watchlist" : "/auth"}>
+                    {user ? "Open your watchlist" : "Sign in to watch it"}
+                  </Link>
+                </Button>
               </div>
-              <Button variant="outline" asChild>
-                <Link href={user ? "/dashboard/watchlist" : "/auth"}>
-                  {user ? "Open your watchlist" : "Sign in to watch it"}
-                </Link>
-              </Button>
-            </div>
+            ) : null}
 
             {others.length > 0 ? (
               <div className="space-y-4">
