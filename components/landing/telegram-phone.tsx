@@ -70,7 +70,10 @@ export default function TelegramPhone({ className }: { className?: string }) {
 
         {/* the chat, on Telegram's pale wallpaper */}
         <div
-          className="space-y-2 px-2.5 py-3"
+          tabIndex={0}
+          role="region"
+          aria-label="The bot's reply, scrollable"
+          className="h-[25rem] [scrollbar-width:none] space-y-2 overflow-y-auto overscroll-contain px-2.5 py-3 [&::-webkit-scrollbar]:hidden"
           style={{
             backgroundColor: "#a5cf9a",
             backgroundImage:

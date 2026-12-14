@@ -26,7 +26,7 @@ function Cta({ href, children }: { href: string; children: string }) {
 export default function Also() {
   return (
     <section className="border-b px-4 py-16 md:py-24">
-      <div className="mx-auto grid max-w-7xl gap-3 lg:grid-cols-[1.35fr_1fr]">
+      <div className="mx-auto grid max-w-7xl gap-3 lg:grid-cols-2">
         <div id="extension" className={`${CARD} scroll-mt-24`}>
           <div className="space-y-3">
             <h2 className="font-heading text-4xl leading-tight sm:text-5xl">
