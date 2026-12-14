@@ -14,7 +14,8 @@ import PaymentFlag from "@/components/dashboard/payment-flag"
 import ClearPlanCookie from "@/components/dashboard/clear-plan-cookie"
 import { PENDING_PLAN_COOKIE } from "@/components/public/plan-cookie"
 import { getMeServer, apiServer, isLoggedOut } from "@/lib/api-server"
-import { ApiError, type Pack, type PlanInfo } from "@/lib/api"
+import InviteCard from "@/components/dashboard/invite-card"
+import { ApiError, type Invite, type Pack, type PlanInfo } from "@/lib/api"
 import {
   CURRENCY_SYMBOL,
   PRO_LIMITS,
@@ -77,10 +78,12 @@ export default async function BillingPage({
   const pendingPlan = (await cookies()).get(PENDING_PLAN_COOKIE)?.value ?? null
   let packs: Pack[] = []
   let plan: PlanInfo | null = null
+  let invite: Invite | null = null
   try {
-    ;[packs, plan] = await Promise.all([
+    ;[packs, plan, invite] = await Promise.all([
       apiServer<Pack[]>("/api/v1/packs"),
       apiServer<PlanInfo>("/api/v1/plan"),
+      apiServer<Invite>("/api/v1/me/invite").catch(() => null),
     ])
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) redirect("/auth")
@@ -174,6 +177,8 @@ export default async function BillingPage({
                   : "A re-check or a new round costs 1 credit and an extra search 2."}
             </p>
           </div>
+
+          {invite ? <InviteCard invite={invite} /> : null}
 
           {!isPro && plan && !plan.payment_due ? (
             /* The one place billing gets the boiling aura: the upsell

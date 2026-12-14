@@ -39,9 +39,7 @@ export default function CourtSection({
           <div className="space-y-8">
             <SectionHeader
               align="start"
-              eyebrow="Idea Court"
-              title="Test the idea"
-              accent="too."
+              title="Test your idea before you build it."
               lede="Idea Court finds who already sells it, questions you like a prosecutor, and a jury gives a verdict."
             />
             <div className="flex flex-wrap gap-3">

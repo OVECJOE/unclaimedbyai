@@ -50,7 +50,6 @@ export default function FaqTeaser() {
         <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
           <SectionHeader
             align="start"
-            eyebrow="Questions"
             title="Quick answers"
             lede="What people ask first, in a line each."
           />

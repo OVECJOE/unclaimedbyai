@@ -441,7 +441,13 @@ export function drawLogo(
   })
 }
 
-export type LaunchOffer = { code?: string; credits?: number; until?: string }
+export type LaunchOffer = {
+  code?: string
+  credits?: number
+  until?: string
+  /** What a friend's invite is worth, for each of them. */
+  invite_credits?: number
+}
 
 /** The running launch bonus, or an empty object when there is none. */
 export function getLaunchOffer(): Promise<LaunchOffer> {
@@ -468,6 +474,25 @@ export function subscribeNewsletter(
   return apiRequest("/api/v1/newsletter", {
     method: "POST",
     body: { email, source },
+  })
+}
+
+export type Invite = {
+  code: string
+  link: string
+  credits_each: number
+  friends: number
+  earned: number
+  cap: number
+}
+
+/** Asks for the invite bonus once signed in, with the code from the link. */
+export function claimInvite(
+  code: string
+): Promise<{ granted: number; credits: number }> {
+  return apiRequest("/api/v1/me/invite-claim", {
+    method: "POST",
+    body: { code },
   })
 }
 

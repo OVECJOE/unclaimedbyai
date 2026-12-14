@@ -82,7 +82,6 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
     <section className="border-b px-4 py-20 md:py-28">
       <div className="mx-auto max-w-7xl space-y-12">
         <SectionHeader
-          eyebrow="What it costs"
           title="Free to start."
           lede={`${SIGNUP_CREDITS} credits when you sign up. The first check on every name is free.`}
         />

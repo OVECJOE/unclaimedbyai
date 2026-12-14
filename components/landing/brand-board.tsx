@@ -52,9 +52,8 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
     <section className="border-b px-4 py-16 md:py-24">
       <div className="mx-auto max-w-7xl space-y-10">
         <SectionHeader
-          eyebrow="Logo and brand identity"
-          title="Drawn for you, not picked from a template."
-          lede="Every idea gets an original logo with its own colours, typeface and app icon, ready to download. Tap any logo to see its whole brand."
+          title="Get an original logo and brand kit."
+          lede="Colours, a typeface and an app icon, all ready to download. Click any logo to see its brand."
         />
 
         <div

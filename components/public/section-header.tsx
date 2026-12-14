@@ -2,12 +2,11 @@ import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * The one way a public section introduces itself: a short label, a
- * serif title, and an optional lede. Every marketing page uses it, so the rhythm of
+ * The one way a public section introduces itself: a serif title and an
+ * optional lede. Every marketing page uses it, so the rhythm of
  * the site stays the same from the landing to the legal pages.
  */
 export function SectionHeader({
-  eyebrow,
   title,
   accent,
   lede,
@@ -16,7 +15,8 @@ export function SectionHeader({
   className,
   children,
 }: {
-  eyebrow: string
+  /** No longer shown: sections start with their title. */
+  eyebrow?: string
   title: ReactNode
   accent?: ReactNode
   lede?: ReactNode
@@ -28,15 +28,6 @@ export function SectionHeader({
   const centered = align === "center"
   return (
     <div className={cn("space-y-4", centered && "sm:text-center", className)}>
-      <p
-        data-field-avoid
-        className={cn(
-          "flex items-center gap-3 font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-primary uppercase",
-          centered && "sm:justify-center"
-        )}
-      >
-        {eyebrow}
-      </p>
       <Heading
         data-field-avoid
         className={cn(
