@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "logos:audit": "node --import ./scripts/logo-audit/register.mjs scripts/logo-audit/audit.mjs",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit && tsc -p extension/tsconfig.json --noEmit",
     "extension:build": "vite build extension",

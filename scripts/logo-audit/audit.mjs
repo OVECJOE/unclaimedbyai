@@ -1,0 +1,152 @@
+/**
+ * Sweeps the logo engine over thousands of names and every kind of design,
+ * and fails when any logo breaks a rule. Run it after any change to
+ * lib/wordmark*.ts:
+ *
+ *   npm run logos:audit
+ */
+import {
+  CASES,
+  FONT_KEYS,
+  FRAMES,
+  LAYOUTS,
+  PALETTES,
+  compose,
+  contrast,
+  logo,
+} from "@/lib/wordmark.ts"
+import { CONCEPTS, MADE_IDS } from "@/lib/wordmark-concepts.ts"
+
+const symbols = [...Object.keys(CONCEPTS), ...MADE_IDS]
+const syll = [
+  "ba",
+  "ko",
+  "lu",
+  "mi",
+  "ra",
+  "ten",
+  "vo",
+  "qui",
+  "zen",
+  "dis",
+  "pro",
+  "wag",
+  "find",
+  "hope",
+  "leash",
+  "stack",
+  "crum",
+  "bly",
+  "lex",
+  "mere",
+  "tide",
+  "camp",
+  "x",
+  "go",
+  "ly",
+]
+
+let seedState = 7
+const rnd = (n) => {
+  seedState =
+    (Math.imul(seedState ^ (seedState >>> 15), 2246822519) + 1013904223) >>> 0
+  return seedState % n
+}
+const word = () =>
+  Array.from({ length: 2 + rnd(2) }, () => syll[rnd(syll.length)])
+    .join("")
+    .slice(0, 14)
+
+const failures = new Map()
+const fail = (rule, detail) => {
+  const list = failures.get(rule) ?? []
+  if (list.length < 4) list.push(detail)
+  failures.set(rule, list)
+  failures.set(rule + ":count", (failures.get(rule + ":count") ?? 0) + 1)
+}
+
+const rulesCount = 6000
+let checked = 0
+
+function inspect(name, variant, design) {
+  const l = logo(name, variant, design)
+  const tag = `${name} v${variant} ${design ? JSON.stringify(design) : "(rules)"}`
+  checked += 1
+
+  // 1. Every logo has letters and a mark that exists.
+  if (!l.letters.length) fail("empty-logo", tag)
+  if (!l.glyph.els.length) fail("empty-icon", tag)
+
+  for (const kind of ["wide", "reversed"]) {
+    for (const aspect of [3.4, 1.5]) {
+      const d = compose(l, kind, aspect)
+      const [, , vw, vh] = d.viewBox
+      const p = d.palette
+      // 2. Contrast: the name must read on its ground.
+      const readsOn = l.letters.some(
+        (el) => el.tag === "rect" && el.fill === "accent"
+      )
+        ? contrast(p.glyph ?? p.ink, p.accent)
+        : contrast(p.ink, p.bg)
+      if (readsOn < 4.5)
+        fail("name-contrast", `${tag} ${kind} ${readsOn.toFixed(1)}`)
+      // 3. The accent must show against the ground.
+      if (contrast(p.accent, p.bg) < 1.8)
+        fail(
+          "accent-contrast",
+          `${tag} ${kind} ${contrast(p.accent, p.bg).toFixed(1)}`
+        )
+      // 4. Legible size: in a tile this wide, the name's height must be
+      //    a fair share of the tile, so it never shrinks to a speck.
+      const wordHeight = l.box[3] - l.box[1]
+      const share = wordHeight / vh
+      const min = aspect > 2 ? 0.15 : 0.06
+      if (l.letters.length && share < min)
+        fail("too-small", `${tag} ${kind} @${aspect} share ${share.toFixed(2)}`)
+      if (!(vw > 0 && vh > 0)) fail("bad-viewbox", tag)
+    }
+  }
+  // 5. The icon's symbol must read on its tile.
+  const icon = compose(l, "icon", 1)
+  if (contrast(icon.palette.glyph ?? icon.palette.ink, icon.palette.accent) < 3)
+    fail(
+      "icon-contrast",
+      `${tag} ${contrast(icon.palette.glyph ?? icon.palette.ink, icon.palette.accent).toFixed(1)}`
+    )
+  // 6. Any NaN in the drawing is a bug.
+  const text = JSON.stringify([l.letters, l.glyph, l.box, icon.viewBox])
+  if (text.includes("NaN") || text.includes("null")) fail("nan", tag)
+}
+
+// A: names with no design, across many variants.
+for (let i = 0; i < rulesCount; i += 1) inspect(word(), rnd(8), null)
+
+// B: designed names over every typeface, layout, case, frame and palette.
+for (const font of FONT_KEYS)
+  for (const layout of LAYOUTS)
+    for (const letterCase of CASES)
+      for (const frame of FRAMES)
+        for (let k = 0; k < 6; k += 1)
+          inspect(word(), rnd(2), {
+            symbol: symbols[rnd(symbols.length)],
+            font,
+            palette: rnd(PALETTES.length),
+            layout,
+            case: letterCase,
+            frame,
+          })
+
+// C: every palette on its own, because contrast is a property of a palette.
+PALETTES.forEach((p, i) => {
+  if (contrast(p.ink, p.bg) < 6)
+    fail("palette-ink", `${i} ${contrast(p.ink, p.bg).toFixed(1)}`)
+})
+
+const rules = [...failures.keys()].filter((k) => !k.endsWith(":count"))
+console.log(`checked ${checked} logos`)
+for (const rule of rules) {
+  console.log(`FAIL ${rule}: ${failures.get(rule + ":count")} logos, e.g.`)
+  for (const d of failures.get(rule)) console.log("   ", d)
+}
+if (rules.length) process.exit(1)
+console.log("all rules hold")

@@ -114,19 +114,19 @@ export type Palette = {
 export const PALETTES: Palette[] = [
   { bg: "#1B1530", ink: "#F6F3FF", accent: "#F2B84B" }, // midnight and gold
   { bg: "#F1EDFF", ink: "#231552", accent: "#6D3BE8" }, // lilac and violet
-  { bg: "#FFF1E0", ink: "#2B1B14", accent: "#E8542F" }, // cream and coral
+  { bg: "#FFF1E0", ink: "#2B1B14", accent: "#EA6240" }, // cream and coral
   { bg: "#0F2E24", ink: "#F1F7EC", accent: "#B6E04F" }, // forest and lime
-  { bg: "#E6F2FF", ink: "#0B2250", accent: "#1769E0" }, // sky and navy
-  { bg: "#FFE8EF", ink: "#3A0F26", accent: "#D81F6B" }, // blush and berry
+  { bg: "#E6F2FF", ink: "#0B2250", accent: "#1561CE" }, // sky and navy
+  { bg: "#FFE8EF", ink: "#3A0F26", accent: "#BE1B5E" }, // blush and berry
   { bg: "#1D2024", ink: "#F4F6F7", accent: "#3DDBA0" }, // charcoal and mint
-  { bg: "#FFD83B", ink: "#16130A", accent: "#D8361A" }, // sun yellow and red
-  { bg: "#0E6B6B", ink: "#F5FFFD", accent: "#FFD36B" }, // teal and gold
-  { bg: "#F3F7EE", ink: "#17341F", accent: "#2E9E4F" }, // paper and green
+  { bg: "#FFD83B", ink: "#16130A", accent: "#DE563F" }, // sun yellow and red
+  { bg: "#0E6B6B", ink: "#F5FFFD", accent: "#FFE699" }, // teal and gold
+  { bg: "#F3F7EE", ink: "#17341F", accent: "#4FAE6B" }, // paper and green
   { bg: "#10223F", ink: "#F4F7FC", accent: "#FF8A3D" }, // navy and orange
-  { bg: "#FFE3D6", ink: "#3B1245", accent: "#B8349E" }, // peach and plum
-  { bg: "#FAFAF7", ink: "#15151A", accent: "#E5262B" }, // paper and red
+  { bg: "#FFE3D6", ink: "#3B1245", accent: "#A93091" }, // peach and plum
+  { bg: "#FAFAF7", ink: "#15151A", accent: "#D32328" }, // paper and red
   { bg: "#0B4F6C", ink: "#FDF6E3", accent: "#F4B942" }, // ocean and sand
-  { bg: "#F2F4F7", ink: "#1C2430", accent: "#0E9AA7" }, // graphite and teal
+  { bg: "#F2F4F7", ink: "#1C2430", accent: "#189EAB" }, // graphite and teal
   { bg: "#6A1FE8", ink: "#FFFFFF", accent: "#FFD84D" }, // our violet and yellow
 ]
 
