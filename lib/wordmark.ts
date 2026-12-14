@@ -9,18 +9,14 @@
 import raw from "@/lib/wordmark-glyphs.json"
 import { conceptFor, drawConcept } from "@/lib/wordmark-concepts"
 
-export type FontKey =
-  | "outfit"
-  | "sora"
-  | "figtree"
-  | "manrope"
-  | "bricolage"
-  | "spaceGrotesk"
-  | "unbounded"
+const FONTS = raw as unknown as Record<string, FontData>
+export type FontKey = string
+export const FONT_KEYS = Object.keys(FONTS)
 
 type FontData = {
   upem: number
   xHeight: number
+  capHeight: number
   ascender: number
   descender: number
   stem: number
@@ -29,19 +25,44 @@ type FontData = {
   glyphs: Record<string, { d: string; w: number }>
 }
 
-const FONTS = raw as unknown as Record<FontKey, FontData>
-const KEYS = Object.keys(FONTS) as FontKey[]
-
 /** em of letter-spacing: tight, so the name reads as one shape. */
-const TRACKING: Record<FontKey, number> = {
+const TRACKING: Record<string, number> = {
   outfit: -0.02,
+  outfitLight: -0.01,
   sora: -0.025,
   figtree: -0.025,
   manrope: -0.025,
   bricolage: -0.03,
   spaceGrotesk: -0.03,
   unbounded: -0.02,
+  nunito: -0.02,
+  fredoka: -0.015,
+  oswald: 0.005,
+  bebas: 0.02,
+  playfair: -0.01,
+  fraunces: -0.015,
+  dmSerif: -0.01,
+  cormorant: 0,
+  instrument: -0.005,
+  youngSerif: -0.01,
+  robotoSlab: -0.01,
+  jetbrains: -0.01,
+  pacifico: -0.01,
 }
+
+/** Typefaces whose letters can be rebuilt as a symbol (plain, even stems). */
+const REBUILDABLE = new Set([
+  "outfit",
+  "outfitLight",
+  "sora",
+  "figtree",
+  "manrope",
+  "bricolage",
+  "spaceGrotesk",
+  "unbounded",
+  "nunito",
+  "fredoka",
+])
 
 export type Tone = "ink" | "accent" | "bg" | "glyph"
 
@@ -387,24 +408,51 @@ function arch(f: FontData, l: string, x: number, kind: "u" | "n"): Placed {
   }
 }
 
+export const LAYOUTS = [
+  "inline",
+  "stacked",
+  "end",
+  "badge",
+  "plain",
+  "letter",
+] as const
+export const CASES = ["lower", "upper", "title"] as const
+export const FRAMES = ["none", "circle", "squircle", "hex", "diamond"] as const
+export type Layout = (typeof LAYOUTS)[number]
+export type Case = (typeof CASES)[number]
+export type Frame = (typeof FRAMES)[number]
+
 /** How a model designed a name's logo, from the menu the web app can draw. */
 export type Design = {
   symbol: string
   font: string
   palette: number
+  layout?: Layout
+  case?: Case
+  frame?: Frame
 }
 
 /** A design read from the server, or null when it is missing or is not
- *  something we can draw. */
+ *  something we can draw. The optional parts are dropped when unknown. */
 function usable(design: Design | null | undefined): Design | null {
   if (!design) return null
   const ok =
     design.font in FONTS &&
-    drawConcept(design.symbol) !== null &&
+    drawConcept(design.symbol, 1) !== null &&
     Number.isInteger(design.palette) &&
     design.palette >= 0 &&
     design.palette < PALETTES.length
-  return ok ? design : null
+  if (!ok) return null
+  return {
+    symbol: design.symbol,
+    font: design.font,
+    palette: design.palette,
+    layout: LAYOUTS.includes(design.layout as Layout)
+      ? design.layout
+      : undefined,
+    case: CASES.includes(design.case as Case) ? design.case : undefined,
+    frame: FRAMES.includes(design.frame as Frame) ? design.frame : undefined,
+  }
 }
 
 export type Logo = {
@@ -419,6 +467,8 @@ export type Logo = {
   letters: El[]
   /** The symbol alone, or the first letter when the name has none. */
   glyph: Placed
+  /** The shape of the app icon's tile. */
+  tile: Frame
   box: [number, number, number, number]
 }
 
@@ -431,23 +481,66 @@ function hash(text: string): number {
   return value >>> 0
 }
 
-const ASCENDERS = "bdfhklt"
-const DESCENDERS = "gjpqy"
+/** The outline of a frame, in a box starting at x, y and s wide. */
+function frameShape(
+  frame: Frame,
+  x: number,
+  y: number,
+  s: number,
+  tone: Tone
+): El {
+  const p = (u: number, v: number) => `${n(x + u * s)} ${n(y + v * s)}`
+  const d =
+    frame === "diamond"
+      ? `M${p(0.5, 0)}L${p(1, 0.5)}L${p(0.5, 1)}L${p(0, 0.5)}Z`
+      : frame === "hex"
+        ? `M${p(0.5, 0)}L${p(0.933, 0.25)}L${p(0.933, 0.75)}L${p(0.5, 1)}L${p(0.067, 0.75)}L${p(0.067, 0.25)}Z`
+        : frame === "circle"
+          ? `M${p(0.5, 0)}A${n(s / 2)} ${n(s / 2)} 0 1 1 ${p(0.5, 1)}A${n(s / 2)} ${n(s / 2)} 0 1 1 ${p(0.5, 0)}Z`
+          : `M${p(0.26, 0)}L${p(0.74, 0)}Q${p(1, 0)} ${p(1, 0.26)}L${p(1, 0.74)}Q${p(1, 1)} ${p(0.74, 1)}L${p(0.26, 1)}Q${p(0, 1)} ${p(0, 0.74)}L${p(0, 0.26)}Q${p(0, 0)} ${p(0.26, 0)}Z`
+  return { tag: "path", d, fill: tone }
+}
+
+/** Places a 100-unit drawing at x, y and size, keeping any turn it has. */
+function mount(
+  els: El[],
+  x: number,
+  y: number,
+  size: number,
+  one = false
+): El[] {
+  const k = size / 100
+  return els.flatMap((el): El[] => {
+    if (el.tag === "rect") return []
+    const placed = `translate(${n(x)} ${n(y)}) scale(${n(k * 1000) / 1000})${el.transform ? ` ${el.transform}` : ""}`
+    return [
+      {
+        ...el,
+        transform: placed,
+        ...(one && el.fill && el.fill !== "none"
+          ? { fill: "glyph" as Tone }
+          : {}),
+        ...(one && el.stroke ? { stroke: "glyph" as Tone } : {}),
+      },
+    ]
+  })
+}
+
+const WEIGHT_CASE: Case[] = ["lower", "lower", "lower", "upper", "title"]
 
 /** The logo for a name. Variant 0 is the first pick; each higher one changes
- *  the typeface, the letter that becomes the symbol, and the colours. */
+ *  the typeface, layout, letter case and colours. */
 export function logo(name: string, variant = 0, given?: Design | null): Logo {
   const text = name.toLowerCase().replace(/[^a-z]/g, "")
   const seed = hash(text)
   const step = Math.abs(variant)
-  // A designed name opens with its design, and its next look flips between
-  // the two looks. After that, every look comes from the rules.
+  // A designed name opens with its design; its next look rebuilds a letter.
+  // After that, every look comes from the rules.
   const design = step < 2 ? usable(given) : null
   const font = design
-    ? (design.font as FontKey)
-    : KEYS[(seed + step * 3) % KEYS.length]
+    ? design.font
+    : FONT_KEYS[(seed + step * 5) % FONT_KEYS.length]
   const f = FONTS[font]
-  const gap = TRACKING[font] * f.upem
   const palette = design
     ? PALETTES[design.palette]
     : PALETTES[((seed >>> 4) + step) % PALETTES.length]
@@ -460,68 +553,174 @@ export function logo(name: string, variant = 0, given?: Design | null): Logo {
   const symbol = choices.length
     ? choices[((seed >>> 11) + Math.floor(step / 2)) % choices.length]
     : null
+  const canRebuild = !!symbol && REBUILDABLE.has(font)
 
-  // The icon's idea. A look either rebuilds one letter as a symbol, or sets
-  // the same idea as a mark before a plain word.
+  // The idea the icon shows.
   const idea = design
-    ? { id: design.symbol, els: drawConcept(design.symbol)! }
-    : conceptFor(text, seed, step)
-  // A designed name opens as its symbol before the word; its next look
-  // rebuilds a letter of the word instead.
-  const asMark = design ? step === 0 : step % 2 === 1
-  const lockup = !symbol || asMark
-  const letters: El[] = []
-  let glyph: Placed = { els: idea.els, box: [0, 0, 100, 100] }
-  let x = 0
-  let top = -f.xHeight
-  let bottom = 0
-  if (lockup) {
-    const height = f.xHeight * 2.2
-    const scale = height / 100
-    const y0 = -f.xHeight / 2 - height / 2
-    for (const el of idea.els) {
-      if (el.tag === "rect") continue
-      letters.push({ ...el, transform: `translate(0 ${y0}) scale(${scale})` })
-    }
-    top = Math.min(top, y0)
-    bottom = Math.max(bottom, y0 + height)
-    x = height + f.xHeight * 0.55
+    ? { id: design.symbol, els: drawConcept(design.symbol, seed)! }
+    : (() => {
+        const found = conceptFor(text, seed, step)
+        return { id: found.id, els: drawConcept(found.id, seed) ?? found.els }
+      })()
+
+  let layout: Layout
+  let letterCase: Case
+  let frame: Frame
+  if (design) {
+    layout = step === 1 ? "letter" : (design.layout ?? "inline")
+    letterCase = design.case ?? "lower"
+    frame = design.frame ?? "none"
+  } else {
+    layout = LAYOUTS[((seed >>> 9) + step) % LAYOUTS.length]
+    letterCase = WEIGHT_CASE[((seed >>> 13) + step) % WEIGHT_CASE.length]
+    frame = FRAMES[((seed >>> 3) + step) % FRAMES.length]
   }
-  for (let i = 0; i < text.length; i += 1) {
-    const c = text[i]
+  if (layout === "letter" && !canRebuild) layout = "inline"
+  if (layout === "letter") letterCase = "lower"
+  if (font === "pacifico" && letterCase === "upper") letterCase = "title"
+
+  const shown = [...text].map((c, i) =>
+    letterCase === "upper" || (letterCase === "title" && i === 0)
+      ? c.toUpperCase()
+      : c
+  )
+  const upper = letterCase === "upper"
+  const gap = (TRACKING[font] ?? -0.02) * f.upem + (upper ? 0.07 * f.upem : 0)
+  const base = upper ? f.capHeight : f.xHeight
+  const onAccent = layout === "badge"
+
+  // Set the word.
+  const word: El[] = []
+  let x = 0
+  let top = -base
+  let bottom = 0
+  let glyph: Placed = { els: idea.els, box: [0, 0, 100, 100] }
+  let symbolId: string | null = null
+  for (let i = 0; i < shown.length; i += 1) {
+    const c = shown[i]
     const g = f.glyphs[c]
     const b = f.bounds[c]
-    if (ASCENDERS.includes(c)) top = Math.min(top, -b[3])
-    if (DESCENDERS.includes(c)) bottom = Math.max(bottom, -b[1])
-    if (i === at && symbol && !lockup) {
+    top = Math.min(top, -b[3])
+    bottom = Math.max(bottom, -b[1])
+    if (layout === "letter" && i === at && symbol) {
       const placed = symbol.draw(f, c, x)
-      letters.push(...placed.els)
-      // The icon is this same symbol, on its own.
+      word.push(...placed.els)
       glyph = placed
+      symbolId = symbol.id
       top = Math.min(top, placed.box[1])
       bottom = Math.max(bottom, placed.box[3])
       x += g.w + symbol.extra * f.stem + gap
     } else {
-      letters.push({
+      word.push({
         tag: "path",
         d: g.d,
-        fill: "ink",
+        fill: onAccent ? "glyph" : "ink",
         transform: `translate(${x} 0)`,
       })
       x += g.w + gap
     }
   }
-  x -= gap
+  const wordWidth = x - gap
+  const wordHeight = bottom - top
+  const size = Math.max(base * 2.2, wordHeight * 1.05)
+  const framed = (px: number, py: number, s: number): El[] =>
+    frame === "none"
+      ? mount(idea.els, px, py, s)
+      : [
+          frameShape(frame, px, py, s, "accent"),
+          ...mount(
+            idea.els,
+            px + s * (frame === "diamond" ? 0.28 : 0.23),
+            py + s * (frame === "diamond" ? 0.28 : 0.23),
+            s * (frame === "diamond" ? 0.44 : 0.54),
+            true
+          ),
+        ]
+  const cy = (top + bottom) / 2
+  let letters: El[] = []
+  let box: [number, number, number, number] = [0, top, wordWidth, bottom]
+
+  if (layout === "inline" || layout === "end") {
+    const room = f.xHeight * 0.6
+    const my = cy - size / 2
+    if (layout === "inline") {
+      letters = [
+        ...framed(0, my, size),
+        ...word.map((el) => shift(el, size + room)),
+      ]
+    } else {
+      letters = [...word, ...framed(wordWidth + room, my, size)]
+    }
+    box = [
+      0,
+      Math.min(top, my),
+      wordWidth + room + size,
+      Math.max(bottom, my + size),
+    ]
+  } else if (layout === "stacked") {
+    const s = Math.max(base * 3.4, wordHeight * 2)
+    const room = base * 0.8
+    const width = Math.max(wordWidth, s)
+    const my = top - room - s
+    letters = [
+      ...framed((width - s) / 2, my, s),
+      ...word.map((el) => shift(el, (width - wordWidth) / 2)),
+    ]
+    box = [0, my, width, bottom]
+  } else if (layout === "badge") {
+    const padY = base * 0.75
+    const padX = base * 1.1
+    const h = wordHeight + padY * 2
+    const w = wordWidth + padX * 2
+    const round = (seed >>> 5) % 2 ? h / 2 : h * 0.24
+    letters = [
+      {
+        tag: "rect",
+        x: 0,
+        y: top - padY,
+        width: w,
+        height: h,
+        rx: round,
+        fill: "accent",
+      },
+      ...word.map((el) => shift(el, padX)),
+    ]
+    box = [0, top - padY, w, bottom + padY]
+  } else {
+    letters = [...word]
+    if (layout === "plain") {
+      const r = Math.max(f.stem * 0.32, 40)
+      letters.push({
+        tag: "circle",
+        cx: wordWidth + r * 1.3 + gap,
+        cy: -r,
+        r,
+        fill: "accent",
+      })
+      box = [0, top, wordWidth + r * 2.6 + gap, bottom]
+    }
+  }
+
   return {
     name: text,
     font,
     palette,
-    symbol: lockup ? null : (symbol?.id ?? null),
-    concept: lockup ? idea.id : (symbol?.id ?? idea.id),
+    symbol: symbolId,
+    concept: symbolId ?? idea.id,
     mark: idea.els,
     letters,
     glyph,
-    box: [0, top, x, bottom],
+    tile: frame === "none" ? "squircle" : frame,
+    box,
+  }
+}
+
+function shift(el: El, dx: number): El {
+  if (el.tag === "rect") return { ...el, x: el.x + dx }
+  if (el.tag === "circle") return { ...el, cx: el.cx + dx }
+  return {
+    ...el,
+    transform: `translate(${dx} 0)${el.transform ? ` ${el.transform}` : ""}`,
   }
 }
 
@@ -535,14 +734,16 @@ export type Kind = "wide" | "reversed" | "icon"
 
 /** One drawing of the logo: the wide lockup, its reverse, or the app icon. */
 export function compose(mark: Logo, kind: Kind, aspect = 3): Composed {
-  const palette = kind === "reversed" ? reverse(mark.palette) : mark.palette
+  const base = kind === "reversed" ? reverse(mark.palette) : mark.palette
+  const palette = { ...base, glyph: onTile(base) }
   if (kind === "icon") {
     const [gx0, gy0, gx1, gy1] = mark.glyph.box
-    const side = Math.max(gx1 - gx0, gy1 - gy0) / 0.5
+    const share =
+      mark.tile === "diamond" ? 0.44 : mark.tile === "hex" ? 0.54 : 0.5
+    const side = Math.max(gx1 - gx0, gy1 - gy0) / share
     const cx = (gx0 + gx1) / 2
     const cy = (gy0 + gy1) / 2
     // The symbol sits on a tile in the accent, in the clearest colour.
-    const glyphColour = onTile(palette)
     const recolour = (el: El): El =>
       el.tag === "rect"
         ? el
@@ -554,18 +755,10 @@ export function compose(mark: Logo, kind: Kind, aspect = 3): Composed {
     return {
       viewBox: [cx - side / 2, cy - side / 2, side, side],
       els: [
-        {
-          tag: "rect",
-          x: cx - side / 2,
-          y: cy - side / 2,
-          width: side,
-          height: side,
-          rx: side * 0.23,
-          fill: "accent",
-        },
+        frameShape(mark.tile, cx - side / 2, cy - side / 2, side, "accent"),
         ...mark.glyph.els.map(recolour),
       ],
-      palette: { ...palette, glyph: glyphColour },
+      palette,
     }
   }
   const [x0, y0, x1, y1] = mark.box
