@@ -30,8 +30,12 @@ export default function Also() {
         <div id="extension" className={`${CARD} scroll-mt-24`}>
           <div className="space-y-3">
             <h2 className="font-heading text-4xl leading-tight sm:text-5xl">
-              In your browser
+              Check names as you browse
             </h2>
+            <p className="max-w-md text-muted-foreground">
+              The free Chrome extension. Highlight a name on any page,
+              right-click, and see if it is free.
+            </p>
             <Cta href={EXTENSION_URL}>Add to Chrome</Cta>
           </div>
           <div className="flex flex-1 items-start justify-center gap-4 sm:gap-6">
@@ -54,8 +58,12 @@ export default function Also() {
         <div id="telegram" className={`${CARD} scroll-mt-24`}>
           <div className="space-y-3">
             <h2 className="font-heading text-4xl leading-tight sm:text-5xl">
-              On Telegram
+              Check names in Telegram
             </h2>
+            <p className="max-w-md text-muted-foreground">
+              Send our bot a name and the answers come back in the chat. No
+              account needed to start.
+            </p>
             <Cta href={TELEGRAM_BOT_URL}>Open the bot</Cta>
           </div>
           <TelegramPhone />

@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
 import Hero from "@/components/landing/hero"
-import Answers from "@/components/landing/answers"
+import BrandBoard from "@/components/landing/brand-board"
 import Also from "@/components/landing/also"
-import LogoRow from "@/components/landing/logo-row"
 import CourtSection from "@/components/landing/court-section"
 import PricingTeaser from "@/components/landing/pricing-teaser"
 import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
@@ -49,8 +48,8 @@ export default async function Page() {
       <JsonLd data={faqJsonLdData} />
 
       {/* The result first (logos), then what is checked, the idea test, the other places to use it, price, questions. */}
-      <Hero logos={<LogoRow featured={row} />} />
-      <Answers />
+      <Hero />
+      <BrandBoard sheets={row} />
       <CourtSection cases={docket} className="bg-sidebar" />
       <Also />
       <PricingTeaser signedIn={signedIn} />

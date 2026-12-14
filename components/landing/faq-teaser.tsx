@@ -52,6 +52,7 @@ export default function FaqTeaser() {
             align="start"
             eyebrow="Questions"
             title="Quick answers"
+            lede="What people ask first, in a line each."
           />
           <Link
             href="/product#faq"

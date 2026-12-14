@@ -42,7 +42,7 @@ export default function CourtSection({
               eyebrow="Idea Court"
               title="Test the idea"
               accent="too."
-              lede="Put it on trial before you spend a week on the name."
+              lede="Idea Court finds who already sells it, questions you like a prosecutor, and a jury gives a verdict."
             />
             <div className="flex flex-wrap gap-3">
               <Button size="lg" className="max-sm:w-full" asChild>

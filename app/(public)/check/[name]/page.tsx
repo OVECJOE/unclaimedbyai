@@ -5,6 +5,7 @@ import LiveSearch from "@/components/dashboard/live-search"
 import { TableSkeleton } from "@/components/skeletons/shared"
 import DirectCheckKickoff from "@/components/public/direct-check-kickoff"
 import CopyPermalink from "@/components/public/copy-permalink"
+import NewsletterStrip from "@/components/public/newsletter-strip"
 import PrompterCta from "@/components/public/prompter-cta"
 import CheckDetails from "@/components/public/check-details"
 import CheckFaq from "@/components/public/check-faq"
@@ -393,6 +394,7 @@ export default async function CheckNamePage({
             <PrompterCta />
           </div>
         </section>
+        <NewsletterStrip source="result" />
       </>
     )
   }

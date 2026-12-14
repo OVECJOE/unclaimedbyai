@@ -459,6 +459,18 @@ export function claimLaunchBonus(
   })
 }
 
+/** Asks for the weekly email. A link goes to the address; nobody is on the
+ *  list until it is clicked. */
+export function subscribeNewsletter(
+  email: string,
+  source: string
+): Promise<{ sent: boolean }> {
+  return apiRequest("/api/v1/newsletter", {
+    method: "POST",
+    body: { email, source },
+  })
+}
+
 /** Starts the lookups with small allowances, or reuses fresh answers. */
 export function startLookups(nameId: number): Promise<{ items: NameLookup[] }> {
   return apiRequest(`/api/v1/names/${nameId}/lookups`, { method: "POST" })

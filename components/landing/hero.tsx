@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useState } from "react"
 import type { PrompterMode } from "@/components/app/prompter"
 import PrompterCta from "@/components/public/prompter-cta"
 import {
@@ -85,10 +85,9 @@ function Tracks({ track }: { track: PrompterTrack }) {
 }
 
 /**
- * The landing hero: the promise and the box, then a row of real logos so
- * the result is on screen before anyone types.
+ * The landing hero: the promise and the box.
  */
-export default function Hero({ logos }: { logos: ReactNode }) {
+export default function Hero() {
   const [mode, setMode] = useState<PrompterMode>("idea")
   const [court, setCourt] = useState(false)
   const copy = court ? COURT_COPY : COPY[mode]
@@ -96,7 +95,7 @@ export default function Hero({ logos }: { logos: ReactNode }) {
 
   return (
     <section className="relative isolate overflow-hidden border-b">
-      <div className="mx-auto max-w-7xl px-4 pt-16 pb-12 sm:pt-24 md:pb-16">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-16 sm:pt-24 md:pb-24">
         {/* Both wordings are two short lines, and the floor on each
             height keeps the box still when the mode changes. */}
         <div className="space-y-6 sm:text-center">
@@ -135,7 +134,6 @@ export default function Hero({ logos }: { logos: ReactNode }) {
           </div>
         </div>
       </div>
-      <div className="pb-16 md:pb-24">{logos}</div>
     </section>
   )
 }

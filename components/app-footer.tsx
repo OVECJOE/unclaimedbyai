@@ -5,6 +5,7 @@ import {
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
+import NewsletterForm from "@/components/public/newsletter-form"
 import { REDITAB_URL } from "@/lib/reditab"
 import Logo from "@/components/app/logo"
 import { EXTENSION_URL, TELEGRAM_BOT_URL } from "@/lib/apps"
@@ -86,6 +87,12 @@ export default function AppFooter() {
                   <HugeiconsIcon icon={social.icon} size="1.25rem" />
                 </Link>
               ))}
+            </div>
+            <div className="max-w-sm space-y-2 pt-2">
+              <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-primary uppercase">
+                One email a week
+              </p>
+              <NewsletterForm source="footer" stack />
             </div>
           </div>
 
