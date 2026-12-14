@@ -351,8 +351,8 @@ export default async function CheckNamePage({
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {user
-                      ? `Add it to your watchlist. We recheck its domains and handles every few hours and email you the moment something changes. The watchlist comes with Pro.`
-                      : `Sign in to watch it. We recheck its domains and handles every few hours and email you the moment something changes. The watchlist comes with Pro.`}
+                      ? `Add it to your watchlist and we email you the moment it is taken. Watching comes with Pro.`
+                      : `Sign in to watch it and we email you the moment it is taken. Watching comes with Pro.`}
                   </p>
                 </div>
                 <Button variant="outline" asChild>
@@ -381,15 +381,11 @@ export default async function CheckNamePage({
         >
           <LetterField mode="claim" quiet fade="both" />
           <div className="mx-auto max-w-7xl space-y-5 sm:text-center">
-            <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-              Your turn
-            </p>
             <h2 className="font-heading text-4xl text-balance sm:text-5xl">
               Check a name of your own.
             </h2>
             <p className="text-muted-foreground">
-              Type a name and we&apos;ll run the same checks right here. No
-              account needed. Chatbot answers open with a free account.
+              No account needed. Chatbot answers need a free account.
             </p>
             <PrompterCta />
           </div>

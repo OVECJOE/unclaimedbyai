@@ -34,18 +34,18 @@ async function planTitle(slug: string): Promise<string | null> {
 const PERKS = [
   {
     index: "01",
-    title: "Your history, saved",
-    body: "Every check and shortlist you run, newest first, ready to re-check.",
+    title: "Your history",
+    body: "Every check and shortlist, saved.",
   },
   {
     index: "02",
-    title: "Names from your brief",
-    body: "We suggest names, and every one listed has a free .com.",
+    title: "Name ideas",
+    body: "Names with a free .com.",
   },
   {
     index: "03",
-    title: "A watchlist for the names you love",
-    body: "Pro rechecks them every few hours and emails you when something changes.",
+    title: "A watchlist",
+    body: "Pro emails you when a name is taken.",
   },
 ]
 
@@ -133,24 +133,17 @@ export default async function AuthPage({
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-20">
         <div className="space-y-8">
           <div className="space-y-4">
-            <p
-              data-field-avoid
-              className="w-fit font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-primary uppercase"
-            >
-              Sign in or sign up
-            </p>
             <h1
               data-field-avoid
               className="font-heading text-5xl leading-[1.02] tracking-tight text-balance md:text-6xl"
             >
-              Your names are <span className="text-primary">waiting.</span>
+              Sign in or <span className="text-primary">create an account.</span>
             </h1>
             <p
               data-field-avoid
               className="max-w-md text-lg text-muted-foreground"
             >
-              One account for everything. Signing in and creating an account are
-              the same step.
+              It is one step. Use Google or get a link by email. No password.
             </p>
           </div>
           <ul data-field-avoid className="hidden divide-y border-y lg:block">
@@ -172,11 +165,11 @@ export default async function AuthPage({
           data-field-avoid
           className="space-y-5 border bg-background p-6 sm:p-8"
         >
-          <p className="font-heading text-3xl">Continue to your dashboard</p>
+          <p className="font-heading text-3xl">Continue</p>
           {picked ? (
             <p className="border border-primary/30 bg-primary/5 px-4 py-3 text-sm text-primary">
-              You picked the {picked} pack. Sign in and it will be waiting on
-              the billing page.
+              You picked the {picked} pack. It will be on the billing page
+              after you sign in.
             </p>
           ) : null}
 

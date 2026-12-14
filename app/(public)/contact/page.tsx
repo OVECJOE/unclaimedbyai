@@ -23,7 +23,7 @@ import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site"
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Talk to a human. Support, billing, press, privacy requests, one inbox, read by the people who build the product. We aim to reply within a few business days.",
+    "Contact UnclaimedbyAI for support, billing, press or privacy requests. We reply within a few business days.",
   path: "/contact",
 })
 
@@ -48,25 +48,25 @@ const CHANNELS = [
   {
     icon: Mail01Icon,
     title: "Support",
-    body: "Something broke, a check looks wrong, a name won't generate. Tell us what you were doing and what you expected: specifics get faster answers.",
+    body: "Something broke or a result looks wrong? Tell us what you did and what you expected.",
     meta: "Typically 1-2 business days",
   },
   {
     icon: CreditCardIcon,
     title: "Billing",
-    body: "Credits missing after a purchase, a receipt you need again, or a refund question. Include the email you checked out with and we'll find the order.",
+    body: "Missing credits, a receipt or a refund? Send the email you paid with.",
     meta: "Typically 1-2 business days",
   },
   {
     icon: Megaphone01Icon,
     title: "Press & partnerships",
-    body: "Writing about name-collision in the age of AI, or have a partnership idea? We read every pitch and reply to the interesting ones.",
+    body: "Writing about us or have a partnership idea? Send it over.",
     meta: "We aim to reply within a few business days",
   },
   {
     icon: Shield01Icon,
     title: "Privacy requests",
-    body: "Access, export, or deletion of your data, email us and we'll handle it. The full mechanics live in our privacy policy.",
+    body: "Ask to see, export or delete your data and we will do it.",
     meta: "Fulfilled within 30 days",
     link: { href: "/privacy#your-rights", label: "Read your rights" },
   },
@@ -75,17 +75,16 @@ const CHANNELS = [
 const QUICK_ANSWERS = [
   {
     icon: Message01Icon,
-    question: "How does the checker actually work?",
-    answer:
-      "No black box: the whole pipeline is documented, receipts included.",
+    question: "How does the checker work?",
+    answer: "What we check for a name, and how.",
     href: "/product",
-    cta: "See the product",
+    cta: "How checks work",
   },
   {
     icon: Clock01Icon,
     question: "Where are my checks?",
     answer:
-      "Your searches are under History. Names you checked one at a time are on your dashboard.",
+      "Searches are under History. Names you checked one by one are on your dashboard.",
     href: "/dashboard/history",
     cta: "Open history",
   },
@@ -93,15 +92,14 @@ const QUICK_ANSWERS = [
     icon: CreditCardIcon,
     question: "How do credits work?",
     answer:
-      "A search past your allowance costs 2, a re-check 1. Pro raises both allowances.",
+      "A search past your allowance costs 2 credits and a re-check costs 1.",
     href: "/pricing",
     cta: "See pricing",
   },
   {
     icon: HandshakeIcon,
-    question: "What happens to the names I check?",
-    answer:
-      "Including what AI providers see: it's all in the privacy policy, written to be read.",
+    question: "What happens to my data?",
+    answer: "What we store, and what AI providers see.",
     href: "/privacy",
     cta: "Read privacy policy",
   },
@@ -132,10 +130,8 @@ export default function ContactPage() {
         <SectionHeader
           as="h1"
           className="mx-auto max-w-7xl"
-          eyebrow="Contact"
-          title="Talk to"
-          accent="a human."
-          lede="One inbox, read by the people who build the product. No ticket numbers, no phone tree, no bot asking if you've tried turning it off and on again."
+          title="Contact us."
+          lede="One inbox, read by the people who build the product."
         >
           <a
             href="mailto:hello@unclaimedbyai.com"
@@ -194,16 +190,14 @@ export default function ContactPage() {
           <GsapReveal className="space-y-5">
             <SectionHeader
               align="start"
-              eyebrow="The form"
-              title="Or write to us"
-              accent="right here."
-              lede="Same inbox as the email above, minus the mail app. We'll reply to the address you leave, and we'll never add you to a mailing list for it."
+              title="Send a message."
+              lede="It goes to the same inbox. We reply to the address you leave and never add it to a mailing list."
             />
             <ul className="space-y-2 pt-2">
               {[
-                "Include the name you checked. It makes diagnosis ten minutes instead of ten emails.",
-                "Screenshots of a wrong result are gold. Redact anything private.",
-                "Billing questions: the email you checked out with is enough to find your order.",
+                "Include the name you checked.",
+                "For a wrong result, attach a screenshot. Hide anything private.",
+                "For billing, send the email you paid with.",
               ].map((tip) => (
                 <li key={tip} className="flex items-start gap-2 text-sm">
                   <span
@@ -225,10 +219,8 @@ export default function ContactPage() {
       <section className="border-b bg-sidebar px-4 py-20 md:py-28">
         <GsapReveal className="mx-auto max-w-7xl space-y-12">
           <SectionHeader
-            eyebrow="Quick answers"
-            title="You might not need"
-            accent="to write at all."
-            lede="Common questions, answered already."
+            title="Quick answers."
+            lede="You may not need to write."
           />
           <div className="grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
             {QUICK_ANSWERS.map((item) => (
@@ -262,10 +254,7 @@ export default function ContactPage() {
       {/* Socials + closing */}
       <section className="space-y-8 px-4 py-20 sm:text-center md:py-28">
         <SectionHeader
-          eyebrow="Elsewhere"
-          title="Not the"
-          accent="writing type?"
-          lede="Find us on social media."
+          title="Find us on social media."
         />
         <div className="flex gap-3 sm:justify-center">
           {SOCIALS.map((social) => (

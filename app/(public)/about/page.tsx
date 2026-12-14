@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils"
 export const metadata: Metadata = pageMetadata({
   title: "About us",
   description:
-    "Why we built a name checker for the age of AI: 401.6 million domains are registered, name disputes hit a record 6,282 last year, and 900 million people ask ChatGPT about everything, including whatever your name already means.",
+    "Why we built UnclaimedbyAI: to check a name's domain, social handles, app stores and AI chatbots in one place before you pick it.",
   path: "/about",
 })
 
@@ -30,7 +30,7 @@ const aboutJsonLd = {
   url: `${SITE_URL}/about`,
   name: `About ${SITE_NAME}`,
   description:
-    "UnclaimedbyAI checks whether the name you want is free as a domain, as a social handle, and as an idea in the heads of the AI models people ask first.",
+    "UnclaimedbyAI checks whether a name is free as a domain, as a social handle, in app stores and in what AI chatbots say.",
   mainEntity: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
@@ -42,23 +42,23 @@ const aboutJsonLd = {
 const PRINCIPLES = [
   {
     index: "01",
-    title: "Live, not cached",
-    body: "Domain availability comes straight from RDAP, the protocol registrars use internally, seconds before you see it. If we said it's open, it was open.",
+    title: "Live results",
+    body: "Domain answers come from the registry seconds before you see them. If we say it's open, it was open.",
   },
   {
     index: "02",
     title: "Honest about limits",
-    body: "Where an exact answer doesn't exist (X has no public API for this), we label the result a best guess. A truthful maybe beats a fake green checkmark.",
+    body: "Some answers can't be exact. X has no public lookup, so we mark those results a best guess.",
   },
   {
     index: "03",
-    title: "The check nobody else runs",
-    body: "Every name gets asked to GPT, Claude, and Perplexity independently. If a chatbot already has an answer for it, you deserve to know before you print the logo.",
+    title: "Chatbots included",
+    body: "We ask ChatGPT, Claude and Perplexity about every name. If one already links it to a company, you find out before you print the logo.",
   },
   {
     index: "04",
-    title: "Free where it matters",
-    body: `The first check on every name is free, forever. Credits buy depth when you need it and never expire. If you live in the tool, Pro adds more searches, more re-checks and the watchlist for $${PRO_PRICE} a month. Cancel from the billing page, no phone call.`,
+    title: "Free to start",
+    body: `The first check on every name is free. Credits buy more and never expire. Pro is $${PRO_PRICE} a month and you can cancel from the billing page.`,
   },
 ]
 
@@ -74,7 +74,7 @@ function Chapter({
 }: {
   kicker: string
   title: string
-  accent: string
+  accent?: string
   source: string
   chart: React.ReactNode
   reverse?: boolean
@@ -114,7 +114,7 @@ const NUMBERS = [
     value: 401.6,
     decimals: 1,
     suffix: "M",
-    caption: "names already registered across every TLD",
+    caption: "names already registered",
   },
   {
     label: "Name disputes, 2025",
@@ -124,11 +124,11 @@ const NUMBERS = [
     caption: "cybersquatting cases at WIPO, a record",
   },
   {
-    label: "Ask ChatGPT weekly",
+    label: "ChatGPT users a week",
     value: 900,
     decimals: 0,
     suffix: "M",
-    caption: "people inheriting what the model believes",
+    caption: "people who get its answers",
   },
 ]
 
@@ -143,10 +143,8 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl space-y-14">
           <SectionHeader
             as="h1"
-            eyebrow="About us"
-            title="We built the checker"
-            accent="we needed ourselves."
-            lede={`${SITE_NAME} exists because naming something in 2026 means clearing three land grabs at once, and nobody was selling a map.`}
+            title="About us"
+            lede={`${SITE_NAME} checks a name everywhere it can be taken, in one place.`}
           />
           <div
             data-field-avoid
@@ -183,82 +181,67 @@ export default function AboutPage() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeader
               align="start"
-              eyebrow="The story"
-              title="Three tabs,"
-              accent="no clear answer."
+              title="Why we built it."
             />
           </div>
           <div className="space-y-6 text-lg leading-8 sm:text-xl sm:leading-9">
             <p className="first-letter:float-left first-letter:me-3 first-letter:font-heading first-letter:text-7xl first-letter:leading-[0.85] first-letter:text-primary">
-              We picked a name for our own thing the hard way, typing candidates
-              into a registrar tab, a handle checker tab, and a chatbot window,
-              then trying to hold three maybe-answers in our head at once.
+              We picked a name for our own project the hard way. We typed each
+              idea into a domain site, a handle checker and a chatbot, one tab
+              at a time.
             </p>
             <p className="text-muted-foreground">
-              The frustrating part wasn&apos;t the work. It was realizing the
-              third check, the AI one, was the one that mattered most and
-              existed nowhere. Domain tools told us about domains. Handle tools
-              told us about handles. Nothing told us whether the name already{" "}
-              <em>meant</em> something to the models 900 million people ask
-              every day.
+              No tool told us whether a chatbot already linked the name to
+              another company. Domain tools only knew domains and handle tools
+              only knew handles.
             </p>
             <p className="text-muted-foreground">
-              So that&apos;s the whole company, really: the checks in one pass,
-              run live, labeled honestly, free for a first look, with credits or
-              a monthly plan when you need more. Generate the names, see
-              what&apos;s actually free, and claim yours before someone&apos;s
-              chatbot already has it.
+              So we built one place that runs every check live. The first check
+              is free, and credits or Pro are there when you need more.
             </p>
           </div>
         </GsapReveal>
       </section>
 
       <Chapter
-        kicker="The first land grab"
-        title="Every year,"
-        accent="the namespace shrinks."
+        kicker="Domains"
+        title="Good domains are running out."
         source="Verisign Domain Name Industry Brief, Q2 2026. Selected quarter-ends, all TLDs."
         chart={<DomainGrowthChart />}
       >
         <p>
           The internet passed{" "}
-          <strong>400 million registered domain names</strong> in mid-2026. The
-          good two-word .coms ran out long ago; the gold-rush pace of the last
-          two years, up 8.1% year over year, is mostly everyone else racing to
-          park names before you do.
+          <strong>400 million registered domain names</strong> in mid-2026, up
+          8.1% in a year. Good two-word .coms ran out long ago.
         </p>
       </Chapter>
 
       <Chapter
-        kicker="The fight over names"
-        title="When a name matters,"
-        accent="people fight over it."
+        kicker="Disputes"
+        title="People fight over names."
         source="WIPO Arbitration and Mediation Center, annual UDRP and ccTLD case filings."
         chart={<DisputeFilingsChart />}
         reverse
         tinted
       >
         <p>
-          WIPO&apos;s cybersquatting docket set its{" "}
-          <strong>all-time record in 2025</strong>: 6,282 cases, on top of three
-          straight record-ish years before it. Pick a name that brushes against
-          someone else&apos;s mark and this chart is where you end up.
+          WIPO handled a record <strong>6,282 cases</strong> in 2025. Pick a
+          name that is too close to someone else&apos;s and you could be one of
+          them.
         </p>
       </Chapter>
 
       <Chapter
-        kicker="The second land grab"
-        title="Now there's a land grab"
-        accent="inside people's heads."
+        kicker="Chatbots"
+        title="Chatbots now answer for your name."
         source="OpenAI figures reported by TechCrunch, The Verge, CNBC, and Business Insider, Nov 2023 to Feb 2026."
         chart={<ChatGptGrowthChart />}
       >
         <p>
-          <strong>900 million people</strong> ask ChatGPT something every week,
-          four times the count of two years ago. Whatever a model already
-          associates with your name, that&apos;s what it tells all of them. No
-          domain search on earth catches that collision. So we run it: three
-          models, one question, independent answers.
+          <strong>900 million people</strong> use ChatGPT every week, four
+          times as many as two years ago. Whatever it already links to your
+          name, it tells all of them. A domain search can&apos;t show that, so
+          we ask three chatbots the same question and show their answers.
         </p>
       </Chapter>
 
@@ -266,9 +249,7 @@ export default function AboutPage() {
       <section className="border-b px-4 py-20 md:py-28">
         <div className="mx-auto max-w-7xl space-y-12">
           <SectionHeader
-            eyebrow="How we build"
-            title="Four rules we argue about"
-            accent="so you don't have to."
+            title="How we work."
           />
           <GsapReveal
             stagger={0.08}
@@ -300,10 +281,8 @@ export default function AboutPage() {
         <LetterField mode="claim" quiet fade="both" />
         <div className="mx-auto max-w-7xl space-y-10">
           <SectionHeader
-            eyebrow="Your turn"
-            title="See it work"
-            accent="on your name."
-            lede="The first check on every name is free. No card, no subscription, no catch."
+            title="Check your name."
+            lede="The first check is free. No card needed."
           />
           <div data-field-avoid>
             <PrompterCta />
@@ -319,7 +298,7 @@ export default function AboutPage() {
             >
               Write in
             </Link>
-            . A human reads every message.
+            . We read every message.
           </p>
         </div>
       </section>

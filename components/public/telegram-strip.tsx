@@ -23,7 +23,7 @@ export default function TelegramStrip({
           <p className="font-heading text-xl">Making a Telegram bot?</p>
           <p className="text-sm text-muted-foreground">
             Start <span className="font-mono break-all">@{username}</span>.
-            Telegram tells you there if the username is free.
+            Telegram tells you if the username is free.
           </p>
         </div>
         <Button variant="outline" asChild>

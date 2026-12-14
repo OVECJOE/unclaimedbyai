@@ -94,8 +94,7 @@ export default function ReportLeaderboard({
               The names, ranked
             </h2>
             <p className="text-sm text-muted-foreground">
-              Safest to build on first. Each row shows the score, the verdict
-              behind it, and what the three checks found.
+              Best first. Each row shows the score and what the checks found.
             </p>
           </div>
           <ol className="grid gap-3">

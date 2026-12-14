@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic"
 export const metadata: Metadata = {
   title: "The docket",
   description:
-    "Cases the court dismissed: ideas the market had never heard of, with the evidence that said so.",
+    "Ideas the court dismissed, with the record and the verdict.",
 }
 
 export default async function DocketPage() {
@@ -27,9 +27,8 @@ export default async function DocketPage() {
             The docket.
           </h1>
           <p className="text-lg text-muted-foreground">
-            Cases the court dismissed: ideas the market had never heard of. The
-            defendant chose to show each one, record and verdict, as proof for
-            whoever comes next.
+            Ideas the court dismissed. Each owner chose to publish the record
+            and the verdict.
           </p>
         </div>
         {entries.length === 0 ? (

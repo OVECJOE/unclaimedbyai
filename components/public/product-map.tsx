@@ -8,37 +8,37 @@ import { EXTENSION_URL, TELEGRAM_BOT_URL } from "@/lib/apps"
 const AREAS = [
   {
     title: "Check a name",
-    body: "Domains on .com, .ai, .io and .co, social handles, app stores, and what ChatGPT, Claude and Perplexity already say. Scored out of 100.",
+    body: "Domains, social handles, app stores and what AI chatbots say, scored out of 100.",
     href: "/product",
     cta: "How checks work",
   },
   {
     title: "Find a name",
-    body: "Describe what you are building and get a shortlist of names whose .com we confirmed unregistered.",
+    body: "Describe what you are building and get names whose .com is free.",
     href: "/auth",
     cta: "Get name ideas",
   },
   {
     title: "Watch your shortlist",
-    body: "Pro rechecks the names you love every few hours and tells you the moment one is taken.",
+    body: "Pro rechecks your names every few hours and emails you when one is taken.",
     href: "/pricing",
     cta: "See Pro",
   },
   {
     title: "Test the idea",
-    body: "Idea Court looks up who already builds it, cross-examines you, and gives a verdict with what to do next.",
+    body: "Idea Court finds who already builds it, questions you, and gives a verdict.",
     href: "/court/docket",
     cta: "Read dismissed cases",
   },
   {
     title: "Ask on Telegram",
-    body: "Send the bot a name or an idea and get the answer in the chat. No account needed to start.",
+    body: "Send the bot a name or an idea and get the answer in the chat.",
     href: TELEGRAM_BOT_URL,
     cta: "Open in Telegram",
   },
   {
     title: "Check as you browse",
-    body: "Highlight a name on any page and right-click. Get name ideas from the page you are on.",
+    body: "Highlight a name on any page and right-click to check it.",
     href: EXTENSION_URL,
     cta: "Add to Chrome",
   },
@@ -50,10 +50,8 @@ export default function ProductMap() {
     <section className="border-b bg-sidebar px-4 py-20 md:py-28">
       <div className="mx-auto max-w-7xl space-y-12">
         <SectionHeader
-          eyebrow="What we sell now"
-          title="The map, in"
-          accent="six places."
-          lede="We started with a name checker. Naming a company turned out to be a chain of questions, so each link in it got a tool."
+          title="What you can do here."
+          lede="Check names, find names, watch them, test your idea, and do it from Telegram or your browser."
         />
         <GsapReveal
           stagger={0.06}
