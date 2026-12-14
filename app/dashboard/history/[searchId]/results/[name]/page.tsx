@@ -16,8 +16,10 @@ import { WatchButton } from "@/components/dashboard/watch-button"
 import ChatbotAnswers from "@/components/report/chatbot-answers"
 import DomainBoard, { Domains } from "@/components/report/domain-board"
 import HandleList from "@/components/report/handle-list"
+import HeroLogo from "@/components/report/hero-logo"
+import NameStrip from "@/components/report/name-strip"
 import LogoPanel from "@/components/report/logo-panel"
-import NameList, { type ListedName } from "@/components/report/name-list"
+import type { ListedName } from "@/components/report/name-list"
 import NameStepper from "@/components/report/name-stepper"
 import RunCheck from "@/components/report/run-check"
 import ScoreBreakdown from "@/components/report/score-breakdown"
@@ -48,7 +50,7 @@ import {
 import { firstTab } from "@/lib/report-tiles"
 import { nextStep, readReport } from "@/lib/report-view"
 import { toTier } from "@/lib/result-mappers"
-import { cn, formatDateTime } from "@/lib/utils"
+import { formatDateTime } from "@/lib/utils"
 
 export const dynamic = "force-dynamic"
 
@@ -236,128 +238,147 @@ export default async function SearchResultNamePage({
             </p>
           ) : null}
 
-          <div
-            className={cn(
-              "grid items-start gap-4 md:gap-6",
-              listed.length > 1 && "lg:grid-cols-[14rem_minmax(0,1fr)]"
-            )}
-          >
-            <div className="min-w-0 space-y-4 md:space-y-6">
-              <div>
-                <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3 border bg-card p-3 sm:p-6 md:gap-x-8">
-                  <div className="min-w-0 space-y-2">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <h1 className="min-w-0 font-heading text-5xl leading-none font-semibold break-words text-primary md:text-7xl dark:text-foreground">
-                        {nameItem.name}
-                      </h1>
-                      <WatchButton
-                        name={nameItem.name}
-                        searchId={id}
-                        watchId={watch?.id ?? null}
-                      />
-                    </div>
-                    {nameItem.about ? (
-                      <p className="line-clamp-2 max-w-prose text-sm text-muted-foreground md:line-clamp-none md:text-lg">
-                        {nameItem.about}
-                      </p>
-                    ) : null}
-                  </div>
-                  {report && tier ? (
-                    <div className="flex flex-col items-center gap-2">
-                      <span className="sm:hidden">
-                        <ScoreGauge
-                          score={report.overall_score}
-                          tier={tier}
-                          size={72}
-                        />
-                      </span>
-                      <span className="hidden sm:block">
-                        <ScoreGauge score={report.overall_score} tier={tier} />
-                      </span>
-                      <TierBadge tier={tier} />
-                    </div>
-                  ) : null}
-                  {report ? null : (
-                    <p className="col-span-full border-t pt-3 text-sm text-muted-foreground">
-                      Not checked yet. Run the check to see who already has this
-                      name.
-                    </p>
-                  )}
-                </header>
+          {listed.length > 1 ? (
+            <NameStrip
+              names={listed}
+              current={nameItem.id}
+              compareHref={backHref}
+            />
+          ) : null}
 
-                {report && view && step ? (
-                  // The answer, joined to the name it is about.
-                  <section
-                    id="next-step"
-                    aria-labelledby="next-step-title"
-                    className="space-y-3 border border-t-0 bg-primary/5 p-3 sm:space-y-4 sm:p-6"
-                  >
-                    <div className="space-y-1">
-                      {keeper ? (
-                        <p className="text-xs font-semibold tracking-wider text-primary uppercase">
-                          A keeper
-                        </p>
-                      ) : null}
-                      <h2
-                        id="next-step-title"
-                        className="font-heading text-2xl font-semibold md:text-4xl"
-                      >
-                        {step.title}
-                      </h2>
-                      <p className="max-w-prose text-sm text-muted-foreground md:text-base">
-                        {step.body}
-                      </p>
-                    </div>
-                    {view.free.length && view.verdict !== "hard" ? (
-                      <div className="hidden sm:block">
-                        <Domains
-                          items={view.free.slice(0, 3)}
-                          placement={keeper ? "keeper-card" : "report-domains"}
+          <div className="grid items-start gap-4 md:gap-6">
+            <div className="min-w-0 space-y-4 md:space-y-6">
+              <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
+                <HeroLogo name={nameItem.name} design={nameItem.mark} />
+                <div className="min-w-0">
+                  <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3 border bg-card p-3 sm:p-6 md:gap-x-8">
+                    <div className="min-w-0 space-y-2">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <h1 className="min-w-0 font-heading text-5xl leading-none font-semibold break-words text-primary md:text-6xl dark:text-foreground">
+                          {nameItem.name}
+                        </h1>
+                        <WatchButton
+                          name={nameItem.name}
+                          searchId={id}
+                          watchId={watch?.id ?? null}
                         />
                       </div>
-                    ) : null}
-                    <div className="flex flex-wrap items-center gap-2">
-                      {buyHref ? (
-                        <Button size="lg" className="w-full sm:w-auto" asChild>
-                          <a
-                            href={buyHref}
-                            target="_blank"
-                            rel="sponsored noopener noreferrer"
-                          >
-                            Get {domain}
-                            <HugeiconsIcon icon={ArrowUpRight01Icon} />
-                          </a>
-                        </Button>
-                      ) : (
-                        <Button size="lg" className="w-full sm:w-auto" asChild>
-                          <Link href={backHref}>See your other names</Link>
-                        </Button>
-                      )}
-                      <CopySummaryButton text={summaryText} />
-                      <p className="min-w-0 flex-1 text-right text-xs text-muted-foreground max-sm:basis-full max-sm:text-center">
-                        <span className="sm:hidden">
-                          Checked{" "}
-                          {formatDateTime(report.created_at).split(",")[0]}.
-                        </span>
-                        <span
-                          className={`hidden sm:inline ${stale ? "font-medium text-amber-700 dark:text-amber-400" : ""}`}
-                        >
-                          Checked {formatDateTime(report.created_at)}
-                          {ageDays >= 1
-                            ? `, ${ageDays} ${ageDays === 1 ? "day" : "days"} ago`
-                            : ", today"}
-                          {stale ? ", worth checking again" : ""}.{" "}
-                        </span>
-                        <a
-                          href="#this-check"
-                          className="block text-primary underline sm:inline"
-                        >
-                          Check again
-                        </a>
-                      </p>
+                      {nameItem.about ? (
+                        <p className="line-clamp-2 max-w-prose text-sm text-muted-foreground md:line-clamp-none md:text-lg">
+                          {nameItem.about}
+                        </p>
+                      ) : null}
                     </div>
-                  </section>
-                ) : null}
+                    {report && tier ? (
+                      <div className="flex flex-col items-center gap-2">
+                        <span className="sm:hidden">
+                          <ScoreGauge
+                            score={report.overall_score}
+                            tier={tier}
+                            size={72}
+                          />
+                        </span>
+                        <span className="hidden sm:block">
+                          <ScoreGauge
+                            score={report.overall_score}
+                            tier={tier}
+                          />
+                        </span>
+                        <TierBadge tier={tier} />
+                      </div>
+                    ) : null}
+                    {report ? null : (
+                      <p className="col-span-full border-t pt-3 text-sm text-muted-foreground">
+                        Not checked yet. Run the check to see who already has
+                        this name.
+                      </p>
+                    )}
+                  </header>
+
+                  {report && view && step ? (
+                    // The answer, joined to the name it is about.
+                    <section
+                      id="next-step"
+                      aria-labelledby="next-step-title"
+                      className="space-y-3 border border-t-0 bg-primary/5 p-3 sm:space-y-4 sm:p-6"
+                    >
+                      <div className="space-y-1">
+                        {keeper ? (
+                          <p className="text-xs font-semibold tracking-wider text-primary uppercase">
+                            A keeper
+                          </p>
+                        ) : null}
+                        <h2
+                          id="next-step-title"
+                          className="font-heading text-2xl font-semibold md:text-4xl"
+                        >
+                          {step.title}
+                        </h2>
+                        <p className="max-w-prose text-sm text-muted-foreground md:text-base">
+                          {step.body}
+                        </p>
+                      </div>
+                      {view.free.length && view.verdict !== "hard" ? (
+                        <div className="hidden sm:block">
+                          <Domains
+                            items={view.free.slice(0, 3)}
+                            placement={
+                              keeper ? "keeper-card" : "report-domains"
+                            }
+                          />
+                        </div>
+                      ) : null}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {buyHref ? (
+                          <Button
+                            size="lg"
+                            className="w-full sm:w-auto"
+                            asChild
+                          >
+                            <a
+                              href={buyHref}
+                              target="_blank"
+                              rel="sponsored noopener noreferrer"
+                            >
+                              Get {domain}
+                              <HugeiconsIcon icon={ArrowUpRight01Icon} />
+                            </a>
+                          </Button>
+                        ) : (
+                          <Button
+                            size="lg"
+                            className="w-full sm:w-auto"
+                            asChild
+                          >
+                            <Link href={backHref}>See your other names</Link>
+                          </Button>
+                        )}
+                        <CopySummaryButton text={summaryText} />
+                        <p className="min-w-0 flex-1 text-right text-xs text-muted-foreground max-sm:basis-full max-sm:text-center">
+                          <span className="sm:hidden">
+                            Checked{" "}
+                            {formatDateTime(report.created_at).split(",")[0]}.
+                          </span>
+                          <span
+                            className={`hidden sm:inline ${stale ? "font-medium text-amber-700 dark:text-amber-400" : ""}`}
+                          >
+                            Checked {formatDateTime(report.created_at)}
+                            {ageDays >= 1
+                              ? `, ${ageDays} ${ageDays === 1 ? "day" : "days"} ago`
+                              : ", today"}
+                            {stale ? ", worth checking again" : ""}.{" "}
+                          </span>
+                          <a
+                            href="#this-check"
+                            className="block text-primary underline sm:inline"
+                          >
+                            Check again
+                          </a>
+                        </p>
+                      </div>
+                    </section>
+                  ) : null}
+                </div>
               </div>
 
               <LogoPanel
@@ -541,22 +562,6 @@ export default async function SearchResultNamePage({
                 </div>
               ) : null}
             </div>
-
-            {listed.length > 1 ? (
-              // Last on a phone, the left column on a wide screen.
-              <aside className="flex min-w-0 flex-col border bg-card lg:sticky lg:top-6 lg:order-first lg:max-h-[calc(100dvh-3rem)]">
-                <div className="flex items-baseline justify-between gap-3 px-4 py-3">
-                  <h2 className={EYEBROW}>{listed.length} names</h2>
-                  <Link
-                    href={backHref}
-                    className="text-xs text-primary underline"
-                  >
-                    Compare all
-                  </Link>
-                </div>
-                <NameList names={listed} current={nameItem.id} />
-              </aside>
-            ) : null}
           </div>
         </div>
       </div>
