@@ -23,7 +23,7 @@ export const SAMPLE_SHEETS: FeaturedSheet[] = (
     name: string
     about: string
     design: Design
-    art: NonNullable<Design["art"]>
+    art?: NonNullable<Design["art"]>
     checked_at: string
     domains: { tld: string; free: boolean }[]
     handles: { free: number; of: number }
@@ -33,7 +33,7 @@ export const SAMPLE_SHEETS: FeaturedSheet[] = (
   slug: `${SAMPLE_PREFIX}${one.name.toLowerCase()}`,
   name: one.name,
   about: one.about.charAt(0).toUpperCase() + one.about.slice(1) + ".",
-  mark: { ...one.design, art: one.art },
+  mark: one.art ? { ...one.design, art: one.art } : one.design,
   variant: 0,
   shared_at: one.checked_at,
   checked_at: one.checked_at,
@@ -43,14 +43,16 @@ export const SAMPLE_SHEETS: FeaturedSheet[] = (
   app_store: null,
 }))
 
-/** The brand sheets shown on the home page: the featured real ones when
- *  there are at least three, otherwise the six examples. */
-export async function loadFeatured(): Promise<FeaturedSheet[]> {
+/** The logos in the hero row: the featured real sheets when there are at
+ *  least three, otherwise the examples, drawn and plain ones alternating. */
+export async function loadRow(): Promise<FeaturedSheet[]> {
   try {
     const real = await apiServer<FeaturedSheet[]>("/api/v1/sheets/featured")
     if (real.length >= 3) return real
   } catch {}
-  return SAMPLE_SHEETS
+  const drawn = SAMPLE_SHEETS.filter((one) => one.mark?.art)
+  const plain = SAMPLE_SHEETS.filter((one) => !one.mark?.art)
+  return drawn.flatMap((one, index) => [one, plain[index]]).filter(Boolean)
 }
 
 /** A brand sheet by its slug: an example from the repo, or a shared one. */

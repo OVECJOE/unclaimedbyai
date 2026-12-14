@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Hero from "@/components/landing/hero"
-import Gallery from "@/components/landing/gallery"
 import Answers from "@/components/landing/answers"
 import Also from "@/components/landing/also"
 import LogoRow from "@/components/landing/logo-row"
@@ -10,7 +9,7 @@ import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
 import { JsonLd } from "@/components/app/json-ld"
 import { homeJsonLd, pageMetadata, SITE_URL } from "@/lib/site"
 import { getMeServer } from "@/lib/api-server"
-import { loadFeatured } from "@/lib/landing-sheets"
+import { loadRow } from "@/lib/landing-sheets"
 import { loadDocket } from "@/lib/landing-court"
 
 // The schema mirrors what the page shows: the six landing questions,
@@ -37,9 +36,9 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default async function Page() {
-  const [user, featured, docket] = await Promise.all([
+  const [user, row, docket] = await Promise.all([
     getMeServer().catch(() => null),
-    loadFeatured(),
+    loadRow(),
     loadDocket(3),
   ])
   const signedIn = Boolean(user)
@@ -49,10 +48,8 @@ export default async function Page() {
       <JsonLd data={homeJsonLd} />
       <JsonLd data={faqJsonLdData} />
 
-      {/* The result first (logos), then a gallery of real sheets, what is
-          checked, the idea test, the other places to use it, price, questions. */}
-      <Hero logos={<LogoRow featured={featured} />} />
-      <Gallery sheets={featured} />
+      {/* The result first (logos), then what is checked, the idea test, the other places to use it, price, questions. */}
+      <Hero logos={<LogoRow featured={row} />} />
       <Answers />
       <CourtSection cases={docket} className="bg-sidebar" />
       <Also />
