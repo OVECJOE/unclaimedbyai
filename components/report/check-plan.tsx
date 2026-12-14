@@ -3,6 +3,12 @@
 import { useState } from "react"
 import { toast } from "sonner"
 import { ChipGroup } from "@/components/dashboard/watch-button"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { getCheckPlan, setCheckPlan, type CheckPlan } from "@/lib/api"
@@ -59,79 +65,81 @@ export default function CheckPlanEditor({ searchId }: { searchId: number }) {
     }
   }
 
-  if (!open) {
-    return (
-      <button
-        type="button"
-        onClick={() => void show()}
-        className="min-h-8 text-sm text-primary underline underline-offset-4"
-      >
-        What gets checked
-      </button>
-    )
-  }
-  if (!plan) {
-    return (
-      <p role="status" className="text-sm text-muted-foreground">
-        Picking checks for your idea…
-      </p>
-    )
-  }
   return (
-    <div className="space-y-4 border-t pt-4">
-      <p className="text-sm text-muted-foreground">
-        Picked for your idea. .com is always checked.
-      </p>
-      <ChipGroup
-        label="Domains"
-        unit="tld"
-        options={TLDS}
-        selected={plan.tlds}
-        max={TLDS.length}
-        onToggle={(value) =>
-          value === "com" ||
-          setPlan({ ...plan, tlds: toggle(plan.tlds, value) })
-        }
-      />
-      <ChipGroup
-        label="Usernames"
-        unit="handle"
-        options={PLATFORMS}
-        selected={plan.platforms}
-        max={PLATFORMS.length}
-        onToggle={(value) =>
-          setPlan({ ...plan, platforms: toggle(plan.platforms, value) })
-        }
-      />
-      {SWITCHES.map(([key, label]) => (
-        <label
-          key={key}
-          className="flex items-center justify-between gap-3 text-sm"
-        >
-          {label}
-          <Switch
-            checked={plan[key]}
-            onCheckedChange={(on) => setPlan({ ...plan, [key]: on })}
-          />
-        </label>
-      ))}
-      <div className="flex justify-end gap-2">
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={busy}
-          onClick={() => setOpen(false)}
-        >
-          Close
-        </Button>
-        <Button
-          size="sm"
-          disabled={busy || plan.platforms.length === 0}
-          onClick={() => void save()}
-        >
-          Save
-        </Button>
-      </div>
-    </div>
+    <Accordion
+      type="single"
+      collapsible
+      value={open ? "plan" : ""}
+      onValueChange={(value) => (value ? void show() : setOpen(false))}
+    >
+      <AccordionItem value="plan" className="border-b-0">
+        <AccordionTrigger className="items-center py-2 text-sm font-medium">
+          What gets checked
+        </AccordionTrigger>
+        <AccordionContent>
+          {plan ? (
+            <div className="space-y-4 pt-2">
+              <p className="text-sm text-muted-foreground">
+                Picked for your idea. .com is always checked.
+              </p>
+              <ChipGroup
+                label="Domains"
+                unit="tld"
+                options={TLDS}
+                selected={plan.tlds}
+                max={TLDS.length}
+                onToggle={(value) =>
+                  value === "com" ||
+                  setPlan({ ...plan, tlds: toggle(plan.tlds, value) })
+                }
+              />
+              <ChipGroup
+                label="Usernames"
+                unit="handle"
+                options={PLATFORMS}
+                selected={plan.platforms}
+                max={PLATFORMS.length}
+                onToggle={(value) =>
+                  setPlan({ ...plan, platforms: toggle(plan.platforms, value) })
+                }
+              />
+              {SWITCHES.map(([key, label]) => (
+                <label
+                  key={key}
+                  className="flex items-center justify-between gap-3 text-sm"
+                >
+                  {label}
+                  <Switch
+                    checked={plan[key]}
+                    onCheckedChange={(on) => setPlan({ ...plan, [key]: on })}
+                  />
+                </label>
+              ))}
+              <div className="flex justify-end gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={busy}
+                  onClick={() => setOpen(false)}
+                >
+                  Close
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={busy || plan.platforms.length === 0}
+                  onClick={() => void save()}
+                >
+                  Save
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <p role="status" className="py-2 text-sm text-muted-foreground">
+              Picking checks for your idea…
+            </p>
+          )}
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   )
 }

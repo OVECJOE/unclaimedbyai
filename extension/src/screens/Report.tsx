@@ -6,15 +6,15 @@ import { WatchButton } from "@/components/dashboard/watch-button"
 import ChatbotAnswers from "@/components/report/chatbot-answers"
 import DomainBoard from "@/components/report/domain-board"
 import HandleList from "@/components/report/handle-list"
-import LiveLookups from "@/components/report/live-lookups"
 import RunCheck from "@/components/report/run-check"
 import ReportSection from "@/components/report/section"
-import ReportSummary, { firstTab } from "@/components/report/summary"
+import ReportSummary from "@/components/report/summary"
 import { TierBadge } from "@/components/tier-badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { registrarLink } from "@/lib/affiliate"
 import { getReport, getSearch, getSearchResults, listWatches } from "@/lib/api"
+import { firstTab } from "@/lib/report-tiles"
 import { readReport } from "@/lib/report-view"
 import { toTier } from "@/lib/result-mappers"
 import { navigate } from "../router"
@@ -113,9 +113,8 @@ export default function Report({
               watchId={watch?.id}
             />
           </div>
-          <LiveLookups key={`lookups-${report.id}`} nameId={item.id} />
           <Tabs key={report.id} defaultValue={firstTab(view)} className="gap-4">
-            <ReportSummary view={view} />
+            <ReportSummary view={view} nameId={item.id} />
             <TabsContent value="domains">
               <ReportSection
                 id="domains"
