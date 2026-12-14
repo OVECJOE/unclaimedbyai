@@ -360,7 +360,12 @@ export default async function SearchResultNamePage({
                 ) : null}
               </div>
 
-              <LogoPanel name={nameItem.name} design={nameItem.mark} />
+              <LogoPanel
+                name={nameItem.name}
+                nameId={nameItem.id}
+                design={nameItem.mark}
+                canDraw
+              />
 
               {report && view ? (
                 <>

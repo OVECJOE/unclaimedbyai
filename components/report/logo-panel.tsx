@@ -1,9 +1,19 @@
 "use client"
 
-import { Download01Icon, ShuffleIcon } from "@hugeicons/core-free-icons"
+import {
+  Download01Icon,
+  Loading03Icon,
+  PaintBrush01Icon,
+  ShuffleIcon,
+} from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
+import { toast } from "sonner"
 import Wordmark, { useVariant } from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
+import { drawLogo } from "@/lib/api"
+import { toastApiError } from "@/lib/api-errors"
 import { buildKit } from "@/lib/logo-kit"
 import type { Design } from "@/lib/wordmark"
 
@@ -19,12 +29,38 @@ async function save(name: string, variant: number, design?: Design | null) {
  *  and as an app icon. One button tries another look. */
 export default function LogoPanel({
   name,
+  nameId,
   design,
+  canDraw = false,
 }: {
   name: string
+  nameId?: number
   design?: Design | null
+  /** True when the person is signed in and may ask for a drawing. */
+  canDraw?: boolean
 }) {
   const [variant, next] = useVariant(name)
+  const router = useRouter()
+  const [drawing, setDrawing] = useState(false)
+  const drawn = !!design?.art
+
+  async function draw() {
+    if (!nameId) return
+    setDrawing(true)
+    try {
+      const made = await drawLogo(nameId, drawn)
+      toast.success(
+        made.free_left > 0
+          ? `Drawn. ${made.free_left} free ${made.free_left === 1 ? "drawing" : "drawings"} left this month.`
+          : `Drawn. You have ${made.credits} ${made.credits === 1 ? "credit" : "credits"} left.`
+      )
+      router.refresh()
+    } catch (error) {
+      toastApiError(error, "Could not draw the logo. Try again.")
+    } finally {
+      setDrawing(false)
+    }
+  }
   return (
     <section aria-label="Logo" className="space-y-3 border bg-card p-3 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -36,6 +72,26 @@ export default function LogoPanel({
             <HugeiconsIcon icon={ShuffleIcon} data-icon="inline-start" />
             Try another look
           </Button>
+          {canDraw && nameId ? (
+            <Button
+              variant="outline"
+              className="flex-1"
+              disabled={drawing}
+              title="Free drawings each month, then 1 credit each. A failed drawing costs nothing."
+              onClick={() => void draw()}
+            >
+              <HugeiconsIcon
+                icon={drawing ? Loading03Icon : PaintBrush01Icon}
+                data-icon="inline-start"
+                className={drawing ? "animate-spin" : undefined}
+              />
+              {drawing
+                ? "Drawing…"
+                : drawn
+                  ? "Draw another"
+                  : "Draw an original logo"}
+            </Button>
+          ) : null}
           <Button
             variant="outline"
             className="flex-1"

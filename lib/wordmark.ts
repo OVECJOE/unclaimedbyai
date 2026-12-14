@@ -424,6 +424,18 @@ export type Layout = (typeof LAYOUTS)[number]
 export type Case = (typeof CASES)[number]
 export type Frame = (typeof FRAMES)[number]
 
+/** A mark an image model drew: filled shapes cropped to their edges. */
+export type Art = {
+  v: 1
+  box: [number, number, number, number]
+  paths: {
+    d: string
+    tone: "ink" | "accent" | "bg"
+    dx?: number
+    dy?: number
+  }[]
+}
+
 /** How a model designed a name's logo, from the menu the web app can draw. */
 export type Design = {
   symbol: string
@@ -434,30 +446,75 @@ export type Design = {
   frame?: Frame
   /** The one custom detail on a plain wordmark. */
   craft?: Craft
+  /** A drawn mark, when someone asked for one. It replaces the symbol. */
+  art?: Art
 }
 
 /** A design read from the server, or null when it is missing or is not
  *  something we can draw. The optional parts are dropped when unknown. */
 function usable(design: Design | null | undefined): Design | null {
   if (!design) return null
+  const art = validArt(design.art)
   const ok =
     design.font in FONTS &&
     drawConcept(design.symbol, 1) !== null &&
     Number.isInteger(design.palette) &&
     design.palette >= 0 &&
     design.palette < PALETTES.length
-  if (!ok) return null
+  // A name with only a drawing still gets a typeface and colours.
+  if (!ok && !art) return null
   return {
-    symbol: design.symbol,
-    font: design.font,
-    palette: design.palette,
+    symbol: ok ? design.symbol : "spark",
+    font: ok ? design.font : "outfit",
+    palette: ok ? design.palette : 0,
     layout: LAYOUTS.includes(design.layout as Layout)
       ? design.layout
       : undefined,
     case: CASES.includes(design.case as Case) ? design.case : undefined,
     frame: FRAMES.includes(design.frame as Frame) ? design.frame : undefined,
     craft: CRAFTS.includes(design.craft as Craft) ? design.craft : undefined,
+    art: art ?? undefined,
   }
+}
+
+const PATH_CHARS = /^[MmLlHhVvCcSsQqTtZz0-9eE+\-., \t\r\n]+$/
+
+/** A drawing from the server, or null when it is not what we expect. Only
+ *  path data of known characters is ever drawn. */
+function validArt(art: Art | null | undefined): Art | null {
+  if (!art || art.v !== 1 || !Array.isArray(art.paths) || !art.paths.length)
+    return null
+  const [x0, y0, x1, y1] = art.box ?? []
+  if (![x0, y0, x1, y1].every(Number.isFinite) || x1 <= x0 || y1 <= y0)
+    return null
+  const ok = art.paths.every(
+    (p) =>
+      typeof p.d === "string" &&
+      p.d.length < 80_000 &&
+      PATH_CHARS.test(p.d) &&
+      (p.tone === "ink" || p.tone === "accent" || p.tone === "bg")
+  )
+  return ok ? art : null
+}
+
+/** The drawing as shapes in the 100-unit box every symbol lives in. */
+function artEls(art: Art): El[] {
+  const [x0, y0, x1, y1] = art.box
+  const w = x1 - x0
+  const h = y1 - y0
+  const k = 100 / Math.max(w, h)
+  const tx = (100 - w * k) / 2 - x0 * k
+  const ty = (100 - h * k) / 2 - y0 * k
+  return art.paths.map((p) => ({
+    tag: "path",
+    d: p.d,
+    // The main shapes read as the ink, the accent is for secondary ones: the
+    // accent alone can be too pale on the ground.
+    fill: p.tone === "accent" ? "ink" : p.tone === "ink" ? "accent" : p.tone,
+    transform: `translate(${n(tx)} ${n(ty)}) scale(${Math.round(k * 1e5) / 1e5})${
+      p.dx || p.dy ? ` translate(${p.dx ?? 0} ${p.dy ?? 0})` : ""
+    }`,
+  }))
 }
 
 export type Logo = {
@@ -581,12 +638,15 @@ function build(
   const canRebuild = !!symbol && REBUILDABLE.has(font)
 
   // The idea the icon shows.
-  const idea = design
-    ? { id: design.symbol, els: drawConcept(design.symbol, seed)! }
-    : (() => {
-        const found = conceptFor(text, seed, step)
-        return { id: found.id, els: drawConcept(found.id, seed) ?? found.els }
-      })()
+  const drawn = design?.art ?? null
+  const idea = drawn
+    ? { id: "drawn", els: artEls(drawn) }
+    : design
+      ? { id: design.symbol, els: drawConcept(design.symbol, seed)! }
+      : (() => {
+          const found = conceptFor(text, seed, step)
+          return { id: found.id, els: drawConcept(found.id, seed) ?? found.els }
+        })()
 
   let layout: Layout
   let letterCase: Case
@@ -625,6 +685,17 @@ function build(
     craft = available[0]
   if (layout === "plain" && craft === "letter") layout = "letter"
   if (layout === "letter" && !canRebuild) layout = "plain"
+  // A drawn mark is a whole symbol: it stands beside the name, uncropped by
+  // a frame, and the name carries no extra detail.
+  if (drawn) {
+    craft = "none"
+    frame = "none"
+    if (
+      !force &&
+      (layout === "plain" || layout === "letter" || layout === "badge")
+    )
+      layout = "inline"
+  }
   if (layout === "letter") letterCase = "lower"
   if (font === "pacifico" && letterCase === "upper") letterCase = "title"
 
@@ -838,7 +909,10 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
         ? el
         : {
             ...el,
-            ...(el.fill && el.fill !== "none" ? { fill: "glyph" } : {}),
+            // A cut-out in a drawn mark shows the tile through it.
+            ...(el.fill && el.fill !== "none"
+              ? { fill: el.fill === "bg" ? "accent" : "glyph" }
+              : {}),
             ...(el.stroke ? { stroke: "glyph" } : {}),
           }
     return {

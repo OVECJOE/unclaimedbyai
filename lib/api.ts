@@ -1,4 +1,4 @@
-import type { Design } from "@/lib/wordmark"
+import type { Art, Design } from "@/lib/wordmark"
 const CONFIGURED_API_ORIGIN = process.env.NEXT_PUBLIC_API_URL
 
 if (!CONFIGURED_API_ORIGIN && process.env.NODE_ENV === "production") {
@@ -396,6 +396,19 @@ export function setCheckPlan(
   return apiRequest(`/api/v1/searches/${searchId}/check-plan`, {
     method: "PUT",
     body: plan,
+  })
+}
+
+/** An image model draws an original mark for a name. Takes about ten
+ *  seconds. Free up to the plan's monthly number, then one credit. */
+export function drawLogo(
+  nameId: number,
+  again = false
+): Promise<{ art: Art; free_left: number; credits: number }> {
+  return apiRequest(`/api/v1/names/${nameId}/logo`, {
+    method: "POST",
+    body: { again },
+    timeoutMs: 120000,
   })
 }
 
