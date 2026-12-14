@@ -120,6 +120,7 @@ export default async function SearchResultNamePage({
       id: item.id,
       name: item.name,
       score: item.latest_check?.overall_score ?? null,
+      about: item.about ?? null,
       href: hrefFor(item.name),
     }))
   const at = listed.findIndex((item) => item.id === nameItem.id)
@@ -359,7 +360,7 @@ export default async function SearchResultNamePage({
                 ) : null}
               </div>
 
-              <LogoPanel name={nameItem.name} />
+              <LogoPanel name={nameItem.name} about={nameItem.about ?? null} />
 
               {report && view ? (
                 <>

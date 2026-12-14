@@ -66,6 +66,7 @@ function part(el: El, drawing: Composed, index: number) {
         fill={fill}
         stroke={stroke}
         strokeWidth={el.sw}
+        transform={el.transform}
       />
     )
   }
@@ -77,6 +78,7 @@ function part(el: El, drawing: Composed, index: number) {
       stroke={stroke}
       strokeWidth={el.sw}
       strokeLinecap={el.cap}
+      strokeLinejoin={el.join}
       transform={el.transform}
     />
   )
@@ -109,19 +111,22 @@ export default function Wordmark({
   name,
   variant,
   kind = "wide",
+  about,
   aspect,
   className,
 }: {
   name: string
   variant: number
   kind?: Kind
+  /** The name's one-line description, which can suggest its symbol. */
+  about?: string | null
   /** Width over height of the tile; the logo is centred in it. */
   aspect?: number
   className?: string
 }) {
   return (
     <Drawing
-      drawing={compose(logo(name, variant), kind, aspect)}
+      drawing={compose(logo(name, variant, about ?? ""), kind, aspect)}
       label={`${name} as a logo`}
       className={className}
     />

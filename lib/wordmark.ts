@@ -7,6 +7,7 @@
  */
 
 import raw from "@/lib/wordmark-glyphs.json"
+import { conceptFor } from "@/lib/wordmark-concepts"
 
 export type FontKey =
   | "outfit"
@@ -52,6 +53,7 @@ export type El =
       stroke?: Tone
       sw?: number
       cap?: "round" | "butt"
+      join?: "round"
       transform?: string
     }
   | {
@@ -62,6 +64,7 @@ export type El =
       fill?: Tone | "none"
       stroke?: Tone
       sw?: number
+      transform?: string
     }
   | {
       tag: "rect"
@@ -423,6 +426,10 @@ export type Logo = {
   font: FontKey
   palette: Palette
   symbol: string | null
+  /** The idea the name's icon shows. */
+  concept: string
+  /** The icon's drawing, in a 100 by 100 box. */
+  mark: El[]
   letters: El[]
   /** The symbol alone, or the first letter when the name has none. */
   glyph: Placed
@@ -443,7 +450,7 @@ const DESCENDERS = "gjpqy"
 
 /** The logo for a name. Variant 0 is the first pick; each higher one changes
  *  the typeface, the letter that becomes the symbol, and the colours. */
-export function logo(name: string, variant = 0): Logo {
+export function logo(name: string, variant = 0, about = ""): Logo {
   const text = name.toLowerCase().replace(/[^a-z]/g, "")
   const seed = hash(text)
   const step = Math.abs(variant)
@@ -461,21 +468,36 @@ export function logo(name: string, variant = 0): Logo {
     ? choices[((seed >>> 11) + Math.floor(step / 2)) % choices.length]
     : null
 
+  // The icon's idea. A look either rebuilds one letter as a symbol, or sets
+  // the same idea as a mark before a plain word.
+  const idea = conceptFor(text, about, seed, step)
+  const lockup = !symbol || step % 2 === 1
   const letters: El[] = []
-  let glyph: Placed | null = null
+  const glyph: Placed = { els: idea.els, box: [0, 0, 100, 100] }
   let x = 0
   let top = -f.xHeight
   let bottom = 0
+  if (lockup) {
+    const height = f.xHeight * 2.2
+    const scale = height / 100
+    const y0 = -f.xHeight / 2 - height / 2
+    for (const el of idea.els) {
+      if (el.tag === "rect") continue
+      letters.push({ ...el, transform: `translate(0 ${y0}) scale(${scale})` })
+    }
+    top = Math.min(top, y0)
+    bottom = Math.max(bottom, y0 + height)
+    x = height + f.xHeight * 0.55
+  }
   for (let i = 0; i < text.length; i += 1) {
     const c = text[i]
     const g = f.glyphs[c]
     const b = f.bounds[c]
     if (ASCENDERS.includes(c)) top = Math.min(top, -b[3])
     if (DESCENDERS.includes(c)) bottom = Math.max(bottom, -b[1])
-    if (i === at && symbol) {
+    if (i === at && symbol && !lockup) {
       const placed = symbol.draw(f, c, x)
       letters.push(...placed.els)
-      glyph = placed
       top = Math.min(top, placed.box[1])
       bottom = Math.max(bottom, placed.box[3])
       x += g.w + symbol.extra * f.stem + gap
@@ -490,20 +512,13 @@ export function logo(name: string, variant = 0): Logo {
     }
   }
   x -= gap
-  if (!glyph) {
-    const c = text[0]
-    const g = f.glyphs[c]
-    const b = f.bounds[c]
-    glyph = {
-      els: [{ tag: "path", d: g.d, fill: "ink" }],
-      box: [b[0], -b[3], b[2], -b[1]],
-    }
-  }
   return {
     name: text,
     font,
     palette,
-    symbol: symbol?.id ?? null,
+    symbol: lockup ? null : (symbol?.id ?? null),
+    concept: idea.id,
+    mark: idea.els,
     letters,
     glyph,
     box: [0, top, x, bottom],
@@ -605,10 +620,10 @@ export function toSvg(drawing: Composed): string {
             ? colour(el.fill, palette)
             : "none"
       const stroke = el.stroke
-        ? ` stroke="${colour(el.stroke, palette)}" stroke-width="${n(el.sw ?? 0)}"${el.tag === "path" ? ` stroke-linecap="${el.cap ?? "butt"}"` : ""}`
+        ? ` stroke="${colour(el.stroke, palette)}" stroke-width="${n(el.sw ?? 0)}"${el.tag === "path" ? ` stroke-linecap="${el.cap ?? "butt"}"${el.join ? ` stroke-linejoin="${el.join}"` : ""}` : ""}`
         : ""
       if (el.tag === "circle") {
-        return `<circle cx="${n(el.cx)}" cy="${n(el.cy)}" r="${n(el.r)}" fill="${fill}"${stroke}/>`
+        return `<circle cx="${n(el.cx)}" cy="${n(el.cy)}" r="${n(el.r)}" fill="${fill}"${stroke}${el.transform ? ` transform="${el.transform}"` : ""}/>`
       }
       const transform = el.transform
       return `<path d="${el.d}" fill="${fill}"${stroke}${transform ? ` transform="${transform}"` : ""}/>`
