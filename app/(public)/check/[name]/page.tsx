@@ -6,10 +6,26 @@ import { TableSkeleton } from "@/components/skeletons/shared"
 import DirectCheckKickoff from "@/components/public/direct-check-kickoff"
 import CopyPermalink from "@/components/public/copy-permalink"
 import PrompterCta from "@/components/public/prompter-cta"
-import NameStory from "@/components/public/name-story"
-import FreeStrip from "@/components/public/free-strip"
+import CheckDetails from "@/components/public/check-details"
+import CheckFaq from "@/components/public/check-faq"
+import CheckGlance from "@/components/public/check-glance"
 import TelegramStrip from "@/components/public/telegram-strip"
-import { answerLine, storyFrom } from "@/lib/name-facts"
+import { JsonLd } from "@/components/app/json-ld"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import {
+  answerLine,
+  factsOf,
+  faqOf,
+  glanceOf,
+  storyFrom,
+} from "@/lib/name-facts"
 import ResultHero, { toTier } from "@/components/public/result-hero"
 import LetterField from "@/components/fields/letter-field"
 import ReportLeaderboard from "@/components/public/report-leaderboard"
@@ -23,17 +39,62 @@ import {
 } from "@/lib/dashboard-data"
 import { getMeServer } from "@/lib/api-server"
 import { formatDateTime, slugToName } from "@/lib/utils"
-import { OG_PATH, SITE_URL } from "@/lib/site"
+import { OG_PATH, SITE_NAME, SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
 
 // The metadata and the page both ask for the same search; ask once.
 const lookup = cache((name: string) => searchByQuery(name))
 
+/** The name's latest check and its full report, or null when nobody has
+ *  checked it yet. Shared by the metadata and the page. */
+const loadCheck = cache(async (decoded: string) => {
+  let search: Awaited<ReturnType<typeof lookup>> | null = null
+  try {
+    search = await lookup(decoded)
+  } catch {
+    return null
+  }
+  const entry = search.names.find(
+    (candidate) => candidate.name.toLowerCase() === decoded.toLowerCase()
+  )
+  if (!entry?.latest_check) return null
+  const checked = search.names
+    .filter((candidate) => candidate.latest_check !== null)
+    .map((candidate) => ({
+      id: candidate.id,
+      name: candidate.name,
+      about: candidate.about,
+      check: candidate.latest_check!,
+    }))
+    .sort((a, b) => b.check.overall_score - a.check.overall_score)
+  const star = checked.find(
+    (candidate) => candidate.name.toLowerCase() === decoded.toLowerCase()
+  )!
+  let report: CheckReport | null = null
+  try {
+    report = await getReport(star.check.public_id)
+  } catch {
+    report = null
+  }
+  return {
+    search,
+    checked,
+    star,
+    report,
+    uncheckedNames: search.names
+      .filter((candidate) => candidate.latest_check === null)
+      .map((candidate) => candidate.name),
+  }
+})
+
 type PageProps = {
   params: Promise<{ name: string }>
   searchParams: Promise<{ s?: string; sid?: string }>
 }
+
+const clip = (text: string, max: number) =>
+  text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`
 
 export async function generateMetadata({
   params,
@@ -41,24 +102,31 @@ export async function generateMetadata({
   const { name } = await params
   const decoded = slugToName(name)
   // A name nobody has checked has nothing to index yet.
-  const checked = await lookup(decoded).then(
-    () => true,
-    () => false
-  )
+  const found = await loadCheck(decoded)
+  const title = `Is "${decoded}" available? Domain, usernames and AI check`
+  // The description is the answer itself, so a result shows it unopened.
+  const description = found?.report
+    ? clip(
+        `${decoded}: ${answerLine(found.report)} Scored ${found.star.check.overall_score} out of 100. Checked ${formatDateTime(found.report.created_at)}.`,
+        158
+      )
+    : `Live check of "${decoded}": is the .com free, which usernames are open, and what chatbots already know.`
   return {
-    title: `Is "${decoded}" still free?`,
-    description: `Live check of "${decoded}": domain availability, open social handles and apps with the same name.`,
+    title,
+    description,
     alternates: { canonical: `/check/${name}` },
-    robots: checked ? undefined : { index: false },
+    robots: found ? undefined : { index: false },
     openGraph: {
-      title: `Check the name "${decoded}"`,
-      description: `Domains, social handles and apps for "${decoded}".`,
+      title,
+      description,
       url: `${SITE_URL}/check/${name}`,
       type: "website",
       images: [OG_PATH],
     },
     twitter: {
       card: "summary_large_image",
+      title,
+      description,
       images: [OG_PATH],
     },
   }
@@ -134,57 +202,107 @@ export default async function CheckNamePage({
   }
 
   // Phase two: someone already checked this name, show them the report.
-  let search: Awaited<ReturnType<typeof lookup>> | null = null
-  try {
-    search = await lookup(decoded)
-  } catch {
-    search = null
-  }
-  const entry = search?.names.find(
-    (candidate) => candidate.name.toLowerCase() === decoded.toLowerCase()
-  )
-  if (search && entry?.latest_check) {
-    const checked = search.names
-      .filter((candidate) => candidate.latest_check !== null)
-      .map((candidate) => ({
-        id: candidate.id,
-        name: candidate.name,
-        about: candidate.about,
-        check: candidate.latest_check!,
-      }))
-      .sort((a, b) => b.check.overall_score - a.check.overall_score)
-    const uncheckedNames = search.names
-      .filter((candidate) => candidate.latest_check === null)
-      .map((candidate) => candidate.name)
-    const star = checked.find(
-      (candidate) => candidate.name.toLowerCase() === decoded.toLowerCase()
-    )!
-    let report: CheckReport | null = null
-    try {
-      report = await getReport(star.check.public_id)
-    } catch {
-      report = null
-    }
+  const found = await loadCheck(decoded)
+  if (found) {
+    const { search, checked, star, report, uncheckedNames } = found
     const user = await getMeServer().catch(() => null)
     const others = checked.filter((candidate) => candidate.id !== star.id)
+    const tier = toTier(star.check.overall_risk_level)
+    const answer = report
+      ? answerLine(report)
+      : `It scored ${star.check.overall_score} out of 100 across domains and social usernames.`
+    const checkedAt = report?.created_at ?? search.created_at
+    const url = `${SITE_URL}/check/${name}`
+    const faq = report
+      ? faqOf(
+          star.name,
+          star.check.overall_score,
+          tier,
+          report,
+          formatDateTime(checkedAt).split(",")[0]
+        )
+      : []
+    const pageTitle = `Is "${star.name}" available? Domain, usernames and AI check`
 
     return (
       <>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebPage",
+                "@id": `${url}#page`,
+                url,
+                name: pageTitle,
+                description: answer,
+                inLanguage: "en",
+                dateModified: checkedAt,
+                isPartOf: { "@id": `${SITE_URL}/#website` },
+                breadcrumb: { "@id": `${url}#crumbs` },
+                about: { "@type": "Thing", name: star.name },
+                ...(faq.length ? { mainEntity: { "@id": `${url}#faq` } } : {}),
+              },
+              {
+                "@type": "BreadcrumbList",
+                "@id": `${url}#crumbs`,
+                itemListElement: [
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: SITE_NAME,
+                    item: SITE_URL,
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: `Check ${star.name}`,
+                    item: url,
+                  },
+                ],
+              },
+              ...(faq.length
+                ? [
+                    {
+                      "@type": "FAQPage",
+                      "@id": `${url}#faq`,
+                      mainEntity: faq.map((item) => ({
+                        "@type": "Question",
+                        name: item.q,
+                        acceptedAnswer: { "@type": "Answer", text: item.a },
+                      })),
+                    },
+                  ]
+                : []),
+            ],
+          }}
+        />
+
+        <div className="px-4 pt-4">
+          <Breadcrumb className="mx-auto max-w-7xl">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/">Home</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Check {star.name}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+        </div>
+
         <ResultHero
-          eyebrow={`Checked ${formatDateTime(search.created_at)}, free to read`}
+          eyebrow={`Name check, ${formatDateTime(checkedAt)}`}
           title={
             <>
-              Is <span className="text-primary">&ldquo;{decoded}&rdquo;</span>{" "}
-              still free?
+              Is <span className="text-primary">&ldquo;{star.name}&rdquo;</span>{" "}
+              available?
             </>
           }
-          answer={
-            report
-              ? answerLine(report)
-              : `It scored ${star.check.overall_score} out of 100 across domains and social usernames.`
-          }
+          answer={answer}
           score={star.check.overall_score}
-          tier={toTier(star.check.overall_risk_level)}
+          tier={tier}
           partial={!!report && report.chatbots !== "checked"}
           actions={
             <>
@@ -204,10 +322,16 @@ export default async function CheckNamePage({
 
         {report ? (
           <>
-            <NameStory
-              story={storyFrom(star.name, star.check.overall_score, report)}
-            />
-            <FreeStrip report={report} />
+            <CheckGlance name={star.name} rows={glanceOf(report)} />
+            <section className="px-4">
+              <div className="mx-auto max-w-7xl">
+                <CheckDetails
+                  story={storyFrom(star.name, star.check.overall_score, report)}
+                  free={factsOf(report).freeDomains}
+                />
+              </div>
+            </section>
+            <CheckFaq name={star.name} items={faq} />
             <TelegramStrip name={star.name} report={report} />
           </>
         ) : null}
@@ -257,9 +381,8 @@ export default async function CheckNamePage({
               Check a name of your own.
             </h2>
             <p className="text-muted-foreground">
-              Pick Name, type a candidate, and we&apos;ll run the same checks
-              right here. No account needed. Chatbot answers open with a free
-              account.
+              Type a name and we&apos;ll run the same checks right here. No
+              account needed. Chatbot answers open with a free account.
             </p>
             <PrompterCta />
           </div>

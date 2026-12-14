@@ -201,7 +201,7 @@ export function storyFrom(
           : facts.comStatus === "taken"
             ? "The .com is taken."
             : "We couldn't confirm the .com.",
-      sub: `${facts.freeDomains.length} of ${facts.domainsChecked} extensions are free to register${
+      sub: `${facts.freeDomains.length} of ${facts.domainsChecked} web address endings are free to register${
         hiddenFree > 0 ? `, including ${hiddenFree} not shown here` : ""
       }.`,
       tiles: known.slice(0, 8).map((d) => ({
@@ -265,4 +265,153 @@ export function storyFrom(
         : null,
     },
   }
+}
+
+export type GlanceRow = {
+  label: string
+  value: string
+  state: "good" | "bad" | "neutral"
+}
+
+/** The result in four rows a person can read in one look. */
+export function glanceOf(report: CheckReport): GlanceRow[] {
+  const facts = factsOf(report)
+  const rows: GlanceRow[] = [
+    {
+      label: ".com web address",
+      value:
+        facts.comStatus === "free"
+          ? "Free to register"
+          : facts.comStatus === "taken"
+            ? "Taken"
+            : "Not confirmed",
+      state:
+        facts.comStatus === "free"
+          ? "good"
+          : facts.comStatus === "taken"
+            ? "bad"
+            : "neutral",
+    },
+    {
+      label: "All endings checked",
+      value:
+        facts.domainsChecked === 0
+          ? "Not confirmed"
+          : `${facts.freeDomains.length} of ${facts.domainsChecked} free`,
+      state: "neutral",
+    },
+    {
+      label: "Social usernames",
+      value:
+        facts.handlesChecked === 0
+          ? "Not confirmed"
+          : `${facts.openHandles} of ${facts.handlesChecked} open`,
+      state:
+        facts.handlesChecked === 0
+          ? "neutral"
+          : facts.takenHandles.length === 0
+            ? "good"
+            : "bad",
+    },
+  ]
+  if (report.apps?.status === "ok") {
+    const found = report.apps.matches.length
+    rows.push({
+      label: "Apps with this name",
+      value: found === 0 ? "None found" : `${found} found`,
+      state: found === 0 ? "good" : "bad",
+    })
+  }
+  if (report.chatbots === "checked") {
+    rows.push({
+      label: "Chatbots",
+      value:
+        facts.confused.length === 0
+          ? facts.lookalike
+            ? "A similar name exists"
+            : "None link it to another brand"
+          : `${facts.confused.length} of ${facts.answered} link it to a brand`,
+      state: facts.confused.length === 0 && !facts.lookalike ? "good" : "bad",
+    })
+  }
+  return rows
+}
+
+const list = (items: string[]) =>
+  items.length > 1
+    ? `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`
+    : (items[0] ?? "")
+
+/** Questions people ask about a name, answered from this one check. */
+export function faqOf(
+  name: string,
+  score: number,
+  tier: string,
+  report: CheckReport,
+  checkedOn: string
+): { q: string; a: string }[] {
+  const facts = factsOf(report)
+  const lower = name.toLowerCase().replace(/\s+/g, "")
+  const free = facts.freeDomains.map((domain) => `.${domain.tld}`)
+  const open = report.socials
+    .filter((social) => social.status === "available")
+    .map((social) => platformName(social.platform))
+  const taken = facts.takenHandles.map((social) =>
+    platformName(social.platform)
+  )
+
+  const com =
+    facts.comStatus === "free"
+      ? `Yes. ${lower}.com was free to register when we checked on ${checkedOn}.`
+      : facts.comStatus === "taken"
+        ? `No. ${lower}.com was already registered when we checked on ${checkedOn}.`
+        : `We could not confirm ${lower}.com when we checked on ${checkedOn}.`
+  const endings =
+    free.length > 0
+      ? ` These endings were also free: ${list(free.slice(0, 8))}.`
+      : facts.domainsChecked > 0
+        ? " None of the other endings we looked at were free."
+        : ""
+
+  const items = [
+    {
+      q: `Is ${lower}.com available?`,
+      a: `${com}${endings} Names get registered every day, so check again just before you buy.`,
+    },
+    {
+      q: `Is the username ${lower} free on social media?`,
+      a:
+        facts.handlesChecked === 0
+          ? `The social sites did not answer, so we did not guess.`
+          : `${open.length > 0 ? `Open: ${list(open)}. ` : ""}${
+              taken.length > 0 ? `Already taken: ${list(taken)}. ` : ""
+            }We asked each site live on ${checkedOn}.`.trim(),
+    },
+  ]
+  if (report.chatbots === "checked" && facts.answered > 0) {
+    items.push({
+      q: `Do ChatGPT, Claude and Perplexity already know ${name}?`,
+      a:
+        facts.confused.length === 0
+          ? facts.lookalike
+            ? `None tied the exact name to a brand, but a very similar name, ${facts.lookalike}, already exists.`
+            : `No. We asked ${facts.answered} chatbots what they know about ${name}, and none tied it to another brand.`
+          : `Yes. ${facts.confused.length} of ${facts.answered} chatbots link ${name} to an existing brand, so people searching for it may find that brand first.`,
+    })
+  }
+  items.push(
+    {
+      q: `Is ${name} a good name for a business?`,
+      a: `It scored ${score} out of 100 (${tier.toLowerCase()}). The score weighs the web address, the social usernames, and what chatbots already know. A name is only as good as it is easy to say and remember, so say it out loud to a few people too.`,
+    },
+    {
+      q: `How was ${name} checked?`,
+      a: `We looked up the domain registry live, asked each social site whether the username exists, searched the app stores, and asked chatbots what they know. Nothing is guessed: when a site does not answer, we say so.`,
+    },
+    {
+      q: `What if ${name} is taken?`,
+      a: `Try a different ending or a small variation, or tell us your idea and we suggest names with a free .com.`,
+    }
+  )
+  return items
 }
