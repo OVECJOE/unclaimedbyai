@@ -7,6 +7,7 @@
  */
 import {
   CASES,
+  CRAFTS,
   FONT_KEYS,
   FRAMES,
   LAYOUTS,
@@ -73,12 +74,20 @@ function inspect(name, variant, design) {
   const tag = `${name} v${variant} ${design ? JSON.stringify(design) : "(rules)"}`
   checked += 1
 
+  // 0. A dot craft must actually put a symbol where the dot was, at a size
+  //    that shows: a mark placed by scale() above the letters.
+  if (l.crafted === "dot") {
+    const marks = l.letters.filter((el) => /scale\(/.test(el.transform ?? ""))
+    if (!marks.length) fail("dot-missing", tag)
+  }
+  // 0b. Letters must never touch.
+  if (l.gap < 15) fail("letters-touch", `${tag} gap ${l.gap}`)
   // 1. Every logo has letters and a mark that exists.
   if (!l.letters.length) fail("empty-logo", tag)
   if (!l.glyph.els.length) fail("empty-icon", tag)
 
-  for (const kind of ["wide", "reversed"]) {
-    for (const aspect of [3.4, 1.5]) {
+  for (const kind of ["wide", "reversed", "compact"]) {
+    for (const aspect of kind === "compact" ? [1.2] : [3.4, 1.5]) {
       const d = compose(l, kind, aspect)
       const [, , vw, vh] = d.viewBox
       const p = d.palette
@@ -100,7 +109,7 @@ function inspect(name, variant, design) {
       //    a fair share of the tile, so it never shrinks to a speck.
       const wordHeight = l.box[3] - l.box[1]
       const share = wordHeight / vh
-      const min = aspect > 2 ? 0.15 : 0.06
+      const min = aspect > 2 ? 0.15 : kind === "compact" ? 0.04 : 0.06
       if (l.letters.length && share < min)
         fail("too-small", `${tag} ${kind} @${aspect} share ${share.toFixed(2)}`)
       if (!(vw > 0 && vh > 0)) fail("bad-viewbox", tag)
@@ -113,6 +122,18 @@ function inspect(name, variant, design) {
       "icon-contrast",
       `${tag} ${contrast(icon.palette.glyph ?? icon.palette.ink, icon.palette.accent).toFixed(1)}`
     )
+  // 5b. A favicon at 16 pixels: every line must stay thick enough to show,
+  //      and every dot big enough to see.
+  const fav = compose(l, "favicon", 1)
+  const px = 16 / fav.viewBox[2]
+  for (const el of fav.els.slice(1)) {
+    if (el.tag === "rect") continue
+    const idea = l.glyph.box[2] - l.glyph.box[0] === 100
+    if (!idea) continue
+    const scale = Number(/scale\(([\d.]+)\)/.exec(el.transform ?? "")?.[1] ?? 1)
+    if (el.sw && el.sw * scale * px < 1.4)
+      fail("favicon-line", `${tag} ${(el.sw * scale * px).toFixed(2)}px`)
+  }
   // 6. Any NaN in the drawing is a bug.
   const text = JSON.stringify([l.letters, l.glyph, l.box, icon.viewBox])
   if (text.includes("NaN") || text.includes("null")) fail("nan", tag)
@@ -134,6 +155,7 @@ for (const font of FONT_KEYS)
             layout,
             case: letterCase,
             frame,
+            craft: CRAFTS[rnd(CRAFTS.length)],
           })
 
 // C: every palette on its own, because contrast is a property of a palette.

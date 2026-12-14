@@ -66,8 +66,10 @@ for key, file, weight in PICKS:
     cmap = font.getBestCmap()
 
     glyph_out, bounds = {}, {}
-    for char in CHARS:
-        name = cmap[ord(char)]
+    # Dotless i and j, so a logo can put its own mark where the dot was.
+    extras = {"i0": 0x131, "j0": 0x237}
+    for char in list(CHARS) + [k for k, cp in extras.items() if cp in cmap]:
+        name = cmap[extras[char]] if char in extras else cmap[ord(char)]
         pen = SVGPathPen(glyphs, ntos=lambda v: str(r(v)))
         # Flip so y grows downward, as SVG does, and scale to 1000 units.
         glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, 0, 0)))

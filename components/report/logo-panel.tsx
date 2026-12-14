@@ -4,13 +4,13 @@ import { Download01Icon, ShuffleIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import Wordmark, { useVariant } from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
-import { compose, logo, toSvg, type Design } from "@/lib/wordmark"
+import { buildKit } from "@/lib/logo-kit"
+import type { Design } from "@/lib/wordmark"
 
-function save(name: string, variant: number, design?: Design | null) {
-  const svg = toSvg(compose(logo(name, variant, design), "wide"))
+async function save(name: string, variant: number, design?: Design | null) {
   const link = document.createElement("a")
-  link.href = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }))
-  link.download = `${name.toLowerCase()}-logo.svg`
+  link.href = URL.createObjectURL(await buildKit(name, variant, design))
+  link.download = `${name.toLowerCase()}-brand-kit.zip`
   link.click()
   URL.revokeObjectURL(link.href)
 }
@@ -42,7 +42,7 @@ export default function LogoPanel({
             onClick={() => save(name, variant, design)}
           >
             <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
-            Download
+            Download kit
           </Button>
         </div>
       </div>

@@ -418,6 +418,8 @@ export const LAYOUTS = [
 ] as const
 export const CASES = ["lower", "upper", "title"] as const
 export const FRAMES = ["none", "circle", "squircle", "hex", "diamond"] as const
+export const CRAFTS = ["dot", "letter", "tint", "none"] as const
+export type Craft = (typeof CRAFTS)[number]
 export type Layout = (typeof LAYOUTS)[number]
 export type Case = (typeof CASES)[number]
 export type Frame = (typeof FRAMES)[number]
@@ -430,6 +432,8 @@ export type Design = {
   layout?: Layout
   case?: Case
   frame?: Frame
+  /** The one custom detail on a plain wordmark. */
+  craft?: Craft
 }
 
 /** A design read from the server, or null when it is missing or is not
@@ -452,6 +456,7 @@ function usable(design: Design | null | undefined): Design | null {
       : undefined,
     case: CASES.includes(design.case as Case) ? design.case : undefined,
     frame: FRAMES.includes(design.frame as Frame) ? design.frame : undefined,
+    craft: CRAFTS.includes(design.craft as Craft) ? design.craft : undefined,
   }
 }
 
@@ -469,8 +474,14 @@ export type Logo = {
   glyph: Placed
   /** The shape of the app icon's tile. */
   tile: Frame
+  /** The craft that was applied to the name. */
+  crafted: Craft
+  /** The smallest gap between two letters, in font units. */
+  gap: number
   /** The same logo laid out in one line, for wide small spaces. */
   flat?: Logo
+  /** The compact version: symbol over the name, for square spaces. */
+  compact?: Logo
   box: [number, number, number, number]
 }
 
@@ -535,6 +546,7 @@ const WEIGHT_CASE: Case[] = ["lower", "lower", "lower", "upper", "title"]
 export function logo(name: string, variant = 0, given?: Design | null): Logo {
   const main = build(name, variant, given)
   if (main.stacked) main.flat = build(name, variant, given, "inline")
+  main.compact = main.stacked ? main : build(name, variant, given, "stacked")
   return main
 }
 
@@ -580,16 +592,39 @@ function build(
   let letterCase: Case
   let frame: Frame
   if (design) {
-    layout = step === 1 ? "letter" : (design.layout ?? "inline")
+    layout = design.layout ?? "plain"
     letterCase = design.case ?? "lower"
     frame = design.frame ?? "none"
   } else {
-    layout = LAYOUTS[((seed >>> 9) + step) % LAYOUTS.length]
+    // Most rule-made logos are a plain wordmark with one crafted detail.
+    const roll = ((seed >>> 9) + step) % 8
+    layout =
+      roll < 4
+        ? "plain"
+        : (["inline", "stacked", "end", "badge"] as const)[roll - 4]
     letterCase = WEIGHT_CASE[((seed >>> 13) + step) % WEIGHT_CASE.length]
     frame = FRAMES[((seed >>> 3) + step) % FRAMES.length]
   }
   if (force) layout = force
-  if (layout === "letter" && !canRebuild) layout = "inline"
+  // The one crafted detail on a plain wordmark. A designed name's next look
+  // moves on to the next detail.
+  const hasDot = !!f.glyphs.i0 && text.includes("i")
+  const available = CRAFTS.filter(
+    (c) =>
+      c === "tint" ||
+      c === "none" ||
+      (c === "dot" && hasDot) ||
+      (c === "letter" && canRebuild)
+  ).filter((c) => c !== "none")
+  let craft: Craft =
+    design?.craft ?? available[((seed >>> 2) + 0) % available.length]
+  if (step === 1 && design)
+    craft =
+      available[((available as Craft[]).indexOf(craft) + 1) % available.length]
+  if (craft !== "none" && !(available as Craft[]).includes(craft))
+    craft = available[0]
+  if (layout === "plain" && craft === "letter") layout = "letter"
+  if (layout === "letter" && !canRebuild) layout = "plain"
   if (layout === "letter") letterCase = "lower"
   if (font === "pacifico" && letterCase === "upper") letterCase = "title"
 
@@ -602,6 +637,9 @@ function build(
   const gap = (TRACKING[font] ?? -0.02) * f.upem + (upper ? 0.07 * f.upem : 0)
   const base = upper ? f.capHeight : f.xHeight
   const onAccent = layout === "badge"
+  const wordCraft = layout === "plain" ? craft : "none"
+  const dotAt = wordCraft === "dot" ? text.indexOf("i") : -1
+  const tintAt = wordCraft === "tint" ? (seed >>> 6) % text.length : -1
 
   // Set the word.
   const word: El[] = []
@@ -610,10 +648,21 @@ function build(
   let bottom = 0
   let glyph: Placed = { els: idea.els, box: [0, 0, 100, 100] }
   let symbolId: string | null = null
+  // Letters are never allowed to touch: if tightening would close the gap
+  // between two shapes below this, they are pushed apart.
+  const MIN_GAP = 22
+  let prevRight = -Infinity
+  let tightest = Infinity
   for (let i = 0; i < shown.length; i += 1) {
     const c = shown[i]
     const g = f.glyphs[c]
     const b = f.bounds[c]
+    if (i > 0) {
+      const need = prevRight + MIN_GAP - (x + b[0])
+      if (need > 0) x += need
+      tightest = Math.min(tightest, x + b[0] - prevRight)
+    }
+    prevRight = x + b[2] + (layout === "letter" && i === at ? 0 : 0)
     top = Math.min(top, -b[3])
     bottom = Math.max(bottom, -b[1])
     if (layout === "letter" && i === at && symbol) {
@@ -624,11 +673,30 @@ function build(
       top = Math.min(top, placed.box[1])
       bottom = Math.max(bottom, placed.box[3])
       x += g.w + symbol.extra * f.stem + gap
+    } else if (i === dotAt && f.glyphs.i0 && f.bounds.i0) {
+      // The dot of the i becomes the symbol.
+      const z = f.bounds.i0
+      // The space the dot had, measured from the letter itself.
+      const room = b[3] - z[3]
+      const dotSize = Math.min(room * 1.55, f.xHeight * 0.7)
+      word.push({
+        tag: "path",
+        d: f.glyphs.i0.d,
+        fill: "ink",
+        transform: `translate(${x} 0)`,
+      })
+      // Its base sits where the old dot's base did, and it grows upward.
+      const dotY = -b[3] + room * 0.92 - dotSize
+      word.push(
+        ...mount(idea.els, x + (z[0] + z[2]) / 2 - dotSize / 2, dotY, dotSize)
+      )
+      top = Math.min(top, dotY)
+      x += g.w + gap
     } else {
       word.push({
         tag: "path",
         d: g.d,
-        fill: onAccent ? "glyph" : "ink",
+        fill: onAccent ? "glyph" : i === tintAt ? "accent" : "ink",
         transform: `translate(${x} 0)`,
       })
       x += g.w + gap
@@ -706,17 +774,6 @@ function build(
     box = [0, top - padY, w, bottom + padY]
   } else {
     letters = [...word]
-    if (layout === "plain") {
-      const r = Math.max(f.stem * 0.32, 40)
-      letters.push({
-        tag: "circle",
-        cx: wordWidth + r * 1.3 + gap,
-        cy: -r,
-        r,
-        fill: "accent",
-      })
-      box = [0, top, wordWidth + r * 2.6 + gap, bottom]
-    }
   }
 
   return {
@@ -730,6 +787,9 @@ function build(
     glyph,
     tile: frame === "none" ? "squircle" : frame,
     stacked: layout === "stacked",
+    gap: tightest === Infinity ? 999 : tightest,
+    crafted:
+      layout === "plain" ? craft : layout === "letter" ? "letter" : "none",
     box,
   }
 }
@@ -749,18 +809,26 @@ export type Composed = {
   palette: Palette
 }
 
-export type Kind = "wide" | "reversed" | "icon"
+export type Kind = "wide" | "reversed" | "compact" | "icon" | "favicon"
 
 /** One drawing of the logo: the wide lockup, its reverse, or the app icon. */
 export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
   const mark =
-    aspect > 2 && full.flat ? { ...full.flat, flat: undefined } : full
+    kind === "compact" && full.compact
+      ? full.compact
+      : aspect > 2 && full.flat
+        ? { ...full.flat, flat: undefined }
+        : full
   const base = kind === "reversed" ? reverse(mark.palette) : mark.palette
   const palette = { ...base, glyph: onTile(base) }
-  if (kind === "icon") {
+  if (kind === "icon" || kind === "favicon") {
     const [gx0, gy0, gx1, gy1] = mark.glyph.box
+    // A favicon is drawn bigger in its tile with heavier lines, so it holds
+    // up at sixteen pixels.
+    const small = kind === "favicon"
     const share =
-      mark.tile === "diamond" ? 0.44 : mark.tile === "hex" ? 0.54 : 0.5
+      (mark.tile === "diamond" ? 0.44 : mark.tile === "hex" ? 0.54 : 0.5) *
+      (small ? 1.28 : 1)
     const side = Math.max(gx1 - gx0, gy1 - gy0) / share
     const cx = (gx0 + gx1) / 2
     const cy = (gy0 + gy1) / 2
@@ -777,7 +845,17 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
       viewBox: [cx - side / 2, cy - side / 2, side, side],
       els: [
         frameShape(mark.tile, cx - side / 2, cy - side / 2, side, "accent"),
-        ...mark.glyph.els.map(recolour),
+        ...mark.glyph.els.map((el) => {
+          const out = recolour(el)
+          if (!small || out.tag === "rect" || !out.sw) return out
+          const idea = mark.glyph.box[2] - mark.glyph.box[0] === 100
+          return idea
+            ? {
+                ...out,
+                sw: Math.max(out.sw * 1.2, (FAVICON_PIXELS * side) / 16),
+              }
+            : out
+        }),
       ],
       palette,
     }
@@ -807,6 +885,9 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
     palette,
   }
 }
+
+/** The thinnest line, in pixels, a 16-pixel favicon may keep. */
+export const FAVICON_PIXELS = 1.5
 
 const colour = (tone: Tone, p: Palette) =>
   tone === "ink"
