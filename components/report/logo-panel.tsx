@@ -136,22 +136,32 @@ export default function LogoPanel({
           </Button>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      {/* Three views the big logo above is not: on the other background,
+          stacked for square spaces, and as an app icon. */}
+      <div className="grid gap-2 sm:grid-cols-3">
         <Wordmark
           name={name}
           variant={variant}
           design={design}
           kind="reversed"
-          aspect={2}
+          aspect={4 / 3}
           className="rounded-2xl border"
         />
-        <div className="flex aspect-[2/1] items-center justify-center rounded-2xl border bg-muted">
+        <Wordmark
+          name={name}
+          variant={variant}
+          design={design}
+          kind="compact"
+          aspect={4 / 3}
+          className="rounded-2xl border"
+        />
+        <div className="flex aspect-[4/3] items-center justify-center rounded-2xl border bg-muted">
           <Wordmark
             name={name}
             variant={variant}
             design={design}
             kind="icon"
-            className="w-1/4"
+            className="w-2/5"
           />
         </div>
       </div>
