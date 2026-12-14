@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 export const SITE_NAME = "UnclaimedbyAI"
 export const SITE_URL = "https://www.unclaimedbyai.com"
 export const SITE_DESCRIPTION =
-  "A name checker for founders and creators. Check any name against live .com registration, real social handles, and what GPT, Claude, and Perplexity already associate with it, all before you register. No name yet? We can suggest options worth checking, and Idea Court tests the idea behind them."
+  "Find a business name that is actually free. Check .com domains, social handles, app stores and what ChatGPT, Claude and Perplexity say about a name. Get name ideas, logos, and test your idea in Idea Court."
 export const OG_PATH = "/og-image.png?v=2"
 
 export const FREE_SEARCHES = 3
@@ -53,32 +53,32 @@ export const PRO_WATCH_SLOTS = 25
 
 /** What the free plan gives, in the words a founder would use. */
 export const FREE_BENEFITS = [
-  "Full check on any name, free: .com, .ai, .io and .co, social handles and app stores",
-  "Free account adds what ChatGPT, Claude and Perplexity already say about it",
-  `${FREE_SEARCHES} searches a month: describe your idea, get a checked shortlist`,
-  "Idea Court hearing, free: who already builds your idea",
-  `${FREE_TRIALS} Idea Court trials a month with a free account`,
-  "Telegram bot and browser extension: check a name from a chat or any web page",
+  "Check any name: .com, .ai, .io, .co, social handles and app stores",
+  "See what ChatGPT, Claude and Perplexity say about a name",
+  `${FREE_SEARCHES} searches a month: describe your idea, get checked names`,
+  "Idea Court hearing: see who already builds your idea",
+  `${FREE_TRIALS} Idea Court trials a month`,
+  "Telegram bot and browser extension",
 ]
 
 /** What a credit pack buys, said as things done rather than a unit. */
 export function creditPackBenefits(credits: number): string[] {
   const trials = Math.floor(credits / CREDIT_COSTS.trial)
   return [
-    `${credits} credits, yours until spent`,
-    `Or ${Math.floor(credits / CREDIT_COSTS.search)} extra searches, or ${credits} re-checks`,
+    `${credits} credits that never expire`,
+    `${Math.floor(credits / CREDIT_COSTS.search)} extra searches, or ${credits} re-checks`,
     trials > 0
-      ? `Or ${trials} Idea Court ${trials === 1 ? "trial" : "trials"}, cross-examined live, with your documents and recordings as evidence`
-      : "Mix and match across all of it",
-    "Spend them on the site, in Telegram or in the extension. They never expire",
+      ? `Or ${trials} Idea Court ${trials === 1 ? "trial" : "trials"}`
+      : "Mix and match as you like",
+    "Use them on the site, in Telegram or in the extension",
   ]
 }
 
 /** One line that says who each pack is for. Keyed by the pack's size. */
 export function packPitch(credits: number): string {
-  if (credits <= 20) return "Enough to settle one name."
-  if (credits <= 50) return "Enough to compare a whole shortlist."
-  return "Enough to name a company and keep checking."
+  if (credits <= 20) return "For settling one name."
+  if (credits <= 50) return "For comparing a shortlist."
+  return "For naming a whole company."
 }
 
 export function proBenefits(limits: {
@@ -87,11 +87,11 @@ export function proBenefits(limits: {
 }): string[] {
   return [
     `${limits.max_searches} searches a month, with 2 free new rounds on each`,
-    `${limits.max_checks_per_name} checks per name, so availability stays fresh while you decide`,
-    `Watch ${PRO_WATCH_SLOTS} names: we recheck domains and handles every few hours and tell you the moment one is taken`,
-    `${PRO_TRIALS} Idea Court trials a month, worth ${PRO_TRIALS * CREDIT_COSTS.trial} credits, with files and recordings as evidence`,
-    "Watch alerts also show on the browser extension's badge",
-    "Higher daily limits on free first checks",
+    `${limits.max_checks_per_name} checks per name`,
+    `Watch ${PRO_WATCH_SLOTS} names and hear the moment one is taken`,
+    `${PRO_TRIALS} Idea Court trials a month`,
+    `${PRO_LOGOS} original logos drawn a month`,
+    "Higher daily limits",
   ]
 }
 
@@ -120,7 +120,7 @@ const planSummary = PLANS.map(
   (plan) => `${plan.credits} for ${formatPrice(plan.amount)}`
 )
 
-export const PRICING_DESCRIPTION = `Start free with ${FREE_SEARCHES} searches and ${FREE_TRIALS} Idea Court trials a month, and a free first check on every name. Buy credits for extra searches, re-checks, new rounds and Idea Court trials: ${planSummary
+export const PRICING_DESCRIPTION = `Free to start: ${FREE_SEARCHES} searches and ${FREE_TRIALS} Idea Court trials a month, and a free first check on every name. Credit packs: ${planSummary
   .slice(0, -1)
   .join(", ")}, or ${planSummary[planSummary.length - 1]}.`
 

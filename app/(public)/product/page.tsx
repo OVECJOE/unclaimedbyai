@@ -22,9 +22,9 @@ import {
 } from "./constants"
 
 export const metadata: Metadata = pageMetadata({
-  title: "What happens when you hit check?",
+  title: "How checks work",
   description:
-    "No black box. Live RDAP domain checks, social handle checks, App Store look-alikes, and independent AI association checks across ChatGPT, Claude, and Perplexity, with the receipts for each one.",
+    "What we check for a name: live domain lookups, social handles, App Store apps, and what ChatGPT, Claude and Perplexity say about it.",
   path: "/product",
 })
 
@@ -37,7 +37,7 @@ const productJsonLd = {
       name: `${SITE_NAME} name checker`,
       url: `${SITE_URL}/product`,
       description:
-        "No black box, no made-up score. Four checks for a name: live RDAP domain lookups, social handle checks, App Store look-alikes, and independent AI association checks across ChatGPT, Claude, and Perplexity.",
+        "Four checks for a name: live domain lookups, social handles, App Store apps, and what ChatGPT, Claude and Perplexity say about it.",
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Name checker",
       operatingSystem: "Web",
@@ -130,7 +130,7 @@ function Chapter({
   id?: string
   kicker: string
   title: string
-  accent: string
+  accent?: string
   receipt: React.ReactNode
   reverse?: boolean
   children: React.ReactNode
@@ -182,20 +182,17 @@ export default async function ProductPage() {
         <div className="mx-auto max-w-7xl space-y-14">
           <SectionHeader
             as="h1"
-            eyebrow="How checks work"
             title={
               <>
-                {/* The slogan alone names no entity; the screen-reader
-                    prefix gives the heading the brand and category that
-                    crawlers and assistive tech both key on. */}
+                {/* The screen-reader prefix gives the heading the brand and
+                    category that crawlers and assistive tech key on. */}
                 <span className="sr-only">
                   UnclaimedbyAI, the name checker:{" "}
                 </span>
-                What actually happens when you hit
+                What we check
               </>
             }
-            accent="“check”?"
-            lede="No black box and no made-up score. Four checks run on every name while you watch, each with its receipts. Idea Court then tests the idea itself."
+            lede="Four checks run on every name: domains, social handles, app stores and AI chatbots. Here is how each one works."
           />
 
           <div
@@ -244,8 +241,7 @@ export default async function ProductPage() {
           <Chapter
             id="domains"
             kicker="Domains"
-            title="Checked live,"
-            accent="not cached."
+            title="Domains, checked live."
             receipt={
               <Receipt path="rdap for vantis">
                 <div className="space-y-3">
@@ -268,22 +264,19 @@ export default async function ProductPage() {
             }
           >
             <p>
-              We check .com, .ai, .io and .co through RDAP, the protocol
-              registrars use internally, not a WHOIS mirror that might be three
-              months stale.
+              We check .com, .ai, .io and .co with RDAP, the lookup registries
+              use themselves. The answer is live, not a stored copy.
             </p>
             <p>
-              If we say a domain is open, it was open a few seconds ago. We
-              can&apos;t hold it for you, so when you settle on a name, register
-              it soon.
+              If a domain shows as open, it was open seconds ago. We can&apos;t
+              hold it for you, so register it soon after you decide.
             </p>
           </Chapter>
 
           <Chapter
             id="handles"
             kicker="Social handles"
-            title="Checked honestly,"
-            accent="labeled plainly."
+            title="Handles, marked exact or best guess."
             reverse
             receipt={
               <Receipt path="handles for vantis">
@@ -324,22 +317,17 @@ export default async function ProductPage() {
             }
           >
             <p>
-              GitHub has a public API that gives a straight yes or no, so those
-              results are exact. X and YouTube don&apos;t offer one, so we load
-              the live profile page and label the answer a best guess. Instagram
-              and TikTok we look up when you open a name signed in.
-            </p>
-            <p>
-              We&apos;d rather tell you where the limit is than show you a green
-              checkmark we can&apos;t back up.
+              GitHub gives a straight yes or no, so its results are exact. X and
+              YouTube don&apos;t, so we load the profile page and mark the
+              answer a best guess. Instagram and TikTok are checked when you
+              open a name signed in.
             </p>
           </Chapter>
 
           <Chapter
             id="chatbots"
-            kicker="AI memory"
-            title="The check"
-            accent="nobody else runs."
+            kicker="AI chatbots"
+            title="What chatbots say about your name."
             receipt={
               <Receipt path="ask chatgpt, claude, perplexity">
                 <p className="mb-4 text-xs text-muted-foreground">
@@ -368,23 +356,20 @@ export default async function ProductPage() {
             }
           >
             <p>
-              More people now ask ChatGPT, Claude and Perplexity to explain and
-              recommend products. If a model already ties your name to another
-              business, it will hand that business your reviews, your pricing
-              and your reputation.
+              People ask ChatGPT, Claude and Perplexity what to use. If a
+              chatbot already links your name to another business, it will send
+              that business your customers.
             </p>
             <p>
-              So we ask three models the same question, separately, and show you
-              what each one says. When they disagree, you see the split instead
-              of an average.
+              We ask all three the same question, separately, and show each
+              answer. If they disagree, you see both.
             </p>
           </Chapter>
 
           <Chapter
             id="apps"
-            kicker="App Store"
-            title="Already an app"
-            accent="called that?"
+            kicker="App stores"
+            title="Is there already an app with that name?"
             reverse
             receipt={
               <Receipt path="app store for vantis">
@@ -406,14 +391,12 @@ export default async function ProductPage() {
             }
           >
             <p>
-              We search the US App Store for apps with your name, or one close
-              enough to be mistaken for it, and link each match so you can open
-              it.
+              We search the US App Store for apps with your name or a name close
+              enough to be confused with it, and link each match.
             </p>
             <p>
-              An app that does a similar job counts against the name. When you
-              open a name signed in, we also search Google Play, though that
-              search can miss even big apps.
+              An app that does a similar job counts against your name. Signed
+              in, we also search Google Play, which can miss some apps.
             </p>
           </Chapter>
         </div>
@@ -424,10 +407,8 @@ export default async function ProductPage() {
         <section className="border-b bg-sidebar px-4 py-20 md:py-28">
           <div className="mx-auto max-w-7xl space-y-12">
             <SectionHeader
-              eyebrow="Put together"
-              title="One report,"
-              accent="scored out of 100."
-              lede="The readings land on one page with a single score, so you can rank names against each other on the same terms. The evidence for every line stays one click away."
+              title="One report, scored out of 100."
+              lede="All the checks land on one page with one score, so you can rank names against each other. The evidence for every line stays one click away."
             />
             <VerdictSpecimen specimens={specimens} />
           </div>
@@ -441,10 +422,8 @@ export default async function ProductPage() {
       <section className="border-b px-4 py-20 md:py-28">
         <div className="mx-auto max-w-7xl space-y-12">
           <SectionHeader
-            eyebrow="Where the others stop"
-            title="A free generator"
-            accent="stops at the idea."
-            lede="Side by side with the free generators, a plain domain search and a lawyer's trademark search."
+            title="How we compare."
+            lede="Next to free name generators, a plain domain search and a trademark search."
           />
           <CompareTable />
         </div>
@@ -454,12 +433,7 @@ export default async function ProductPage() {
       <section id="faq" className="scroll-mt-20 border-b px-4 py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeader
-              align="start"
-              eyebrow={`${FAQS.length} questions`}
-              title="Questions people"
-              accent="actually ask."
-            />
+            <SectionHeader align="start" title="Common questions." />
           </div>
           <FaqList className="border-t">
             {FAQS.map((faq) => (
@@ -472,7 +446,7 @@ export default async function ProductPage() {
               >
                 {/* The schema keeps the plain answer; the row shows the
                     rich body when an entry earned one. */}
-                {faq.body ?? faq.answer}
+                {faq.answer}
               </FaqItem>
             ))}
           </FaqList>
@@ -484,10 +458,8 @@ export default async function ProductPage() {
         <LetterField mode="claim" quiet fade="both" />
         <div className="mx-auto max-w-7xl space-y-10">
           <SectionHeader
-            eyebrow="Your turn"
-            title="Type the name you're"
-            accent="actually considering."
-            lede="We'll tell you the truth about it in under a minute. The first check is free."
+            title="Check your name."
+            lede="It takes under a minute and the first check is free."
           />
           <div data-field-avoid>
             <PrompterCta />

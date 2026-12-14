@@ -11,21 +11,21 @@ const CHOICES = [
     label: "I'm checking one name",
     target: "plan-free",
     answer:
-      "Free covers it. Check any name on the web, in Telegram or in the extension, and come back if you need more.",
+      "The free plan covers it. Check on the web, in Telegram or in the extension.",
   },
   {
     id: "build",
     label: "I'm building something and need to keep watch",
     target: "plan-pro",
     answer:
-      "Pro watches your shortlist and tells you the moment a name is taken, with more searches and Idea Court trials each month.",
+      "Pro watches your names and tells you the moment one is taken. It also has more searches and trials.",
   },
   {
     id: "idea",
     label: "I want to test an idea or two",
     target: "credit-packs",
     answer:
-      "Credits are the fit. A trial costs a few credits, they never expire, and there is no subscription to cancel.",
+      "Credits fit best. A trial costs a few credits, and they never expire.",
   },
 ]
 

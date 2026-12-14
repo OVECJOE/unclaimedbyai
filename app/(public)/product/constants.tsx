@@ -1,4 +1,3 @@
-import type { ReactNode } from "react"
 import {
   BASE_RATE,
   CREDIT_COSTS,
@@ -40,596 +39,151 @@ export const SOCIAL_HANDLES = [
   },
 ]
 
-/**
- * The FAQ set doubles as structured data, so every entry keeps a plain
- * `answer` for the schema. Entries that deserve more than a paragraph
- * also carry a rich `body`, which is what the accordion renders: a
- * lead paragraph, optional bordered examples in mono, optional points
- * with bold lead-ins, and an optional closing line.
- */
-function FaqFacts({
-  label,
-  rows,
-}: {
-  label: string
-  rows: [string, string][]
-}) {
-  return (
-    <div className="mt-4 border bg-card p-4">
-      <p className="mb-1 text-sm font-semibold">{label}</p>
-      <div className="divide-y">
-        {rows.map(([left, right]) => (
-          <div
-            key={left}
-            className="flex items-baseline justify-between gap-4 py-2 text-base"
-          >
-            <span>{left}</span>
-            <span className="text-right text-muted-foreground">{right}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function FaqPoints({ points }: { points: [string, string][] }) {
-  return (
-    <ul className="mt-3 space-y-2">
-      {points.map(([term, detail]) => (
-        <li key={term} className="text-base">
-          <strong>{term}.</strong> {detail}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-function FaqAnswer({ lead, children }: { lead: string; children?: ReactNode }) {
-  return (
-    <div className="space-y-3">
-      <p className="text-base leading-7">{lead}</p>
-      {children}
-    </div>
-  )
-}
-
+/** Each answer is plain text: it is also what the FAQ schema carries. */
 export const FAQS: {
   id: string
   question: string
   answer: string
-  body?: ReactNode
 }[] = [
   {
     id: "what-is-unclaimedbyai",
-    question: "What is UnclaimedbyAI, exactly?",
+    question: "What is UnclaimedbyAI?",
     answer:
-      "A name checker for the age of AI. Describe what you are building and it suggests a shortlist of names, listing only names whose .com is unregistered. Run the full check on any of them: domains, social handles, App Store apps, and, with a free account, what ChatGPT, Claude and Perplexity already associate with the name. You can also skip generation and check a name you already have. Before the name, Idea Court puts the idea itself on trial. Generate, check, watch: one place, from blank page to claimed name.",
-    body: (
-      <FaqAnswer lead="A name checker for the age of AI. One place, from a blank page to a claimed name.">
-        <p className="text-base leading-7">
-          The old version of this problem had two tools: a generator that spit
-          out names nobody would use, and a WHOIS lookup that told you half of
-          them were taken. Neither knew what the other was for. This tool runs
-          the whole path in one place.
-        </p>
-        <FaqPoints
-          points={[
-            [
-              "Generate",
-              "describe what you are building and we suggest names from different angles, with an editor ranking them",
-            ],
-            [
-              "Check",
-              "run the full check on any name: domains by RDAP, social handles, App Store apps, and what three AI models already believe the name means",
-            ],
-            [
-              "Watch",
-              "star the names you love and Pro rechecks them every few hours, emailing you the morning something gets claimed",
-            ],
-          ]}
-        />
-        <p className="text-base leading-7">
-          Already have a name in mind? Skip the generator entirely. The{" "}
-          <strong>Name mode</strong> runs the same checks on one exact name and
-          hands you a shareable results page.
-        </p>
-      </FaqAnswer>
-    ),
+      "A tool for finding a business name that is free. Describe what you are building and it suggests names whose .com is unregistered. Check any name for domains, social handles, app stores and what AI chatbots say about it. It can also draw a logo and test your idea in Idea Court.",
   },
   {
     id: "what-does-unclaimedbyai-check-when-i-enter-a-name",
-    question: "What does UnclaimedbyAI check when I enter a name?",
+    question: "What does it check when I enter a name?",
     answer:
-      "It runs four checks together. It looks up whether the matching domain is registered on .com, .ai, .io and .co, it checks the same handle on GitHub, X and YouTube, plus Instagram and TikTok when you open a name signed in, it searches the US App Store for the same or a look-alike name (and Google Play when you open the name, though that search can miss apps), and, with a free account, it asks ChatGPT, Claude and Perplexity whether they already associate the name with an existing company or product. In the score out of 100, domains count for 50, handles for 30 and chatbot answers for 20. Each result comes with the evidence behind it, so you can judge the risk yourself.",
-    body: (
-      <FaqAnswer lead="Four checks, run together, in front of you. Not a score pulled out of a black box.">
-        <FaqPoints
-          points={[
-            [
-              "Domains",
-              "registered or not on .com, .ai, .io and .co, answered live by the registry itself",
-            ],
-            [
-              "Social handles",
-              "free or taken on GitHub, X and YouTube, and Instagram and TikTok when you open a name signed in",
-            ],
-            [
-              "AI associations",
-              "what ChatGPT, Claude and Perplexity already believe the name means, asked independently, with no hint about your idea",
-            ],
-            [
-              "App Store",
-              "apps in the US store with the same or a look-alike name, and Google Play when you open a name",
-            ],
-          ]}
-        />
-        <p className="text-base leading-7">
-          Chatbot answers need a free account. In the score out of 100, domains
-          count for 50, handles for 30 and chatbot answers for 20. Every result
-          ships with the evidence behind it, because the point is not a score.
-          The point is that you can <strong>judge the risk yourself</strong>.
-        </p>
-      </FaqAnswer>
-    ),
+      "Four things. Domains: whether .com, .ai, .io and .co are registered. Handles: GitHub, X and YouTube, plus Instagram and TikTok when you are signed in. App stores: the US App Store for the same or a similar name, and Google Play when you are signed in. Chatbots: whether ChatGPT, Claude and Perplexity already link the name to a company, which needs a free account. The score out of 100 counts domains for 50, handles for 30 and chatbots for 20, and every result shows its evidence.",
   },
   {
     id: "how-do-you-check-whether-domain-name-is-available",
-    question: "How do you check whether a domain name is available?",
+    question: "How do you check if a domain is available?",
     answer:
-      "We query the registry directly through RDAP, the protocol that replaced WHOIS for registration data, at the moment you run the check. Because the answer comes from the registry and not from a stored copy, a domain marked open was unregistered a few seconds earlier. Availability can still change before you buy, so register the domain soon after you settle on a name.",
-    body: (
-      <FaqAnswer lead="We ask the registry itself, at the moment you click. No cached copy, no WHOIS mirror that might be three months stale.">
-        <FaqFacts
-          label="Live lookup, vantis.ai"
-          rows={[
-            ["query", "rdap.verisign.com/com/v1/domain/vantis.ai"],
-            ["answer", "404 not found"],
-            ["meaning", "unregistered as of a few seconds ago"],
-          ]}
-        />
-        <p className="text-base leading-7">
-          <strong>RDAP</strong> is the protocol that replaced WHOIS for
-          registration data, and it is what registrars use internally. If we say
-          a domain is open, it was open when we asked.
-        </p>
-        <p className="text-base leading-7">
-          What we cannot do is hold it for you. Someone can register the name
-          between our answer and your purchase, so when you settle on a name,{" "}
-          <strong>buy the domain soon</strong>.
-        </p>
-      </FaqAnswer>
-    ),
+      "We ask the registry directly with RDAP, at the moment you check. A domain shown as open was unregistered seconds ago. We can't hold it for you, so register it soon after you decide.",
   },
   {
     id: "are-the-social-handle-results-accurate",
     question: "Are the social handle results accurate?",
     answer:
-      "GitHub publishes a public API that gives a definite yes or no, so those results are exact. X and YouTube offer nothing comparable, so we load the public profile page and label the result a best guess. Instagram and TikTok are looked up when you open a name signed in, and finding no account does not promise you can register it. A best guess is usually right, but confirm it on the platform itself before you commit to a handle in your branding.",
-    body: (
-      <FaqAnswer lead="It depends on the platform, and we label which is which rather than pretending every answer is equal.">
-        <FaqFacts
-          label="Three kinds of answer"
-          rows={[
-            ["GitHub", "public API, exact yes or no"],
-            ["X and YouTube", "live page check, best guess"],
-            ["Instagram and TikTok", "looked up when you open a name"],
-          ]}
-        />
-        <p className="text-base leading-7">
-          The big platforms publish nothing that gives a definite answer, so we
-          load the public profile page and reason from what comes back. A best
-          guess is usually right.
-        </p>
-        <p className="text-base leading-7">
-          Where an exact answer does not exist,{" "}
-          <strong>we say so on the card</strong> instead of faking a green
-          checkmark. Confirm the handle on the platform itself before you print
-          it on anything.
-        </p>
-      </FaqAnswer>
-    ),
+      "GitHub results are exact. X and YouTube have no public yes or no, so we load the profile page and mark the result a best guess. Instagram and TikTok are checked when you are signed in. Confirm a handle on the platform before you use it in your branding.",
   },
   {
     id: "what-is-ai-association-check-and-why-does-it-matter-for-new-name",
-    question:
-      "What is an AI association check, and why does it matter for a new name?",
+    question: "What is the chatbot check and why does it matter?",
     answer:
-      "More people now ask ChatGPT, Claude and Perplexity to explain or recommend products, and an assistant that already links your name to another business can credit that business with your reviews, pricing and reputation. We ask several models what they know about the name, separately and without any hint about your idea, then show you what they associate with it. A domain search or trademark search will never surface this kind of overlap.",
-    body: (
-      <FaqAnswer lead="This is the check no domain search will ever catch, and it is the reason this site exists.">
-        <p className="text-base leading-7">
-          <strong>900 million people</strong> ask ChatGPT something every week.
-          When someone asks about your category, the assistant answers from what
-          it already associates with names in that space. If your name is
-          already tied to a different business, the model will describe{" "}
-          <em>that</em> business when asked about yours. Your reviews, your
-          pricing, your reputation, all credited to someone else.
-        </p>
-        <p className="text-base leading-7">
-          So we ask the models directly. Three of them, separately, with{" "}
-          <strong>no hint about your idea</strong>, so the answer cannot be
-          coached. A domain search or trademark search will never surface this
-          overlap, because it is not a legal question. It is a question about
-          what a machine already believes.
-        </p>
-      </FaqAnswer>
-    ),
+      "People ask ChatGPT, Claude and Perplexity what to use. If a chatbot already links your name to another business, it can send that business your customers. We ask each one about the name, separately and without any hint about your idea, and show what they say. A domain or trademark search can't show this.",
   },
   {
     id: "how-reliable-is-the-ai-association-check",
-    question: "How reliable is the AI association check?",
+    question: "How reliable is the chatbot check?",
     answer:
-      "It works best as an early warning. When more than one model recognizes your name as an existing brand in your category, that is a strong reason to reconsider. When none of them do, it only means they have not come across the name yet, and since models are updated regularly, a name that looks clear today could be linked to something else later.",
-    body: (
-      <FaqAnswer lead="Treat it as an early warning system, not a verdict. And read it asymmetrically.">
-        <FaqPoints
-          points={[
-            [
-              "Multiple models recognize the name",
-              "strong signal. That is a real brand with real presence, and you should probably pick a different name",
-            ],
-            [
-              "No model recognizes it",
-              "weak signal. It means they have not come across the name yet, which is not the same as nobody owning it",
-            ],
-          ]}
-        />
-        <p className="text-base leading-7">
-          Models get updated regularly, so a name that looks clear today could
-          be linked to something else later. That is another reason the
-          watchlist exists.
-        </p>
-      </FaqAnswer>
-    ),
+      "Treat it as a warning. If more than one chatbot knows your name as an existing brand, pick another name. If none do, they may simply not have heard of it yet, and that can change when the models update.",
   },
   {
     id: "does-this-replace-trademark-search",
     question: "Does this replace a trademark search?",
     answer:
-      "No. UnclaimedbyAI tells you whether a name is practical to use online, across domains, social handles and AI assistants, while a trademark search tells you whether someone holds legal rights to it. Running a name here first is a quick way to rule out obvious conflicts, and the names you are serious about should then go through a trademark search or an attorney.",
-    body: (
-      <FaqAnswer lead="No, and anyone who tells you otherwise is selling something.">
-        <FaqPoints
-          points={[
-            [
-              "What we check",
-              "whether the name is practical to use online: domains, handles, and what the AI models already associate with it",
-            ],
-            [
-              "What a trademark search checks",
-              "whether someone holds legal rights to the name, in a specific jurisdiction and class of commerce",
-            ],
-          ]}
-        />
-        <p className="text-base leading-7">
-          Run a name here first. It is a fast way to rule out the obvious
-          conflicts. Then the names you are serious about go through a trademark
-          search or an attorney, because that is a different question with
-          different consequences.
-        </p>
-      </FaqAnswer>
-    ),
+      "No. We tell you whether a name is usable online. A trademark search tells you whether someone holds legal rights to it. Use us first to rule out obvious conflicts, then have a trademark search or a lawyer look at the names you are serious about.",
   },
   {
     id: "why-does-name-show-as-taken-on-com-but-open-on-ai",
-    question: "Why does a name show as taken on .com but open on .ai?",
+    question: "Why is a name taken on .com but open on .ai?",
     answer:
-      "Each domain extension is run by its own registry, so availability is independent for every one of them. A name can be registered on .com for years and still be free on .ai, .io or .co, which are popular with startups. We show all four side by side so you can decide whether another extension suits your brand or whether a taken .com is a reason to pick a different name.",
-    body: (
-      <FaqAnswer lead="Each extension is its own registry, so availability is independent per extension. There is no single global yes or no.">
-        <FaqFacts
-          label="One name, three answers"
-          rows={[
-            ["vantis.com", "taken, registered years ago"],
-            ["vantis.ai", "open"],
-            ["vantis.io", "open"],
-          ]}
-        />
-        <p className="text-base leading-7">
-          A name can sit registered on .com for a decade and still be free on{" "}
-          <strong>.ai, .io and .co</strong>, the extensions startups actually
-          reach for. We show all four side by side so you can decide whether
-          another extension suits the brand or whether the taken .com is a
-          reason to pick a different name.
-        </p>
-      </FaqAnswer>
-    ),
+      "Every extension has its own registry, so each one is checked separately. A name can be taken on .com and free on .ai, .io or .co. We show all four so you can decide whether another extension works or the taken .com means a different name.",
   },
   {
     id: "can-i-buy-the-domain-through-you",
     question: "Can I buy the domain through you?",
     answer:
-      "We don't sell domains, so no. What we do is tell you it's open, then hand you a link to a registrar that does: Namecheap. Some of those links earn us a commission at no extra cost to you, and we label them when they appear. The check is the product; the registration is yours to finish, at the registrar, in your own name.",
-    body: (
-      <FaqAnswer lead="We don't sell domains, so no. What we do is tell you it's open, then hand you a registrar that does.">
-        <p className="text-base leading-7">
-          A domain check and a domain purchase are two different businesses.
-          Ours is the check: live RDAP lookups, social handles, App Store apps,
-          three AI models, all in front of you with the receipts. The purchase
-          is a registrar&apos;s job, and it should stay that way.
-        </p>
-        <p className="text-base leading-7">
-          So when a name comes back open, we hand you a link to{" "}
-          <strong>Namecheap</strong>, and you finish there, in your own name, at
-          their price. Some of those links earn us a commission at no extra cost
-          to you, and we label them when they appear.
-        </p>
-        <p className="text-base leading-7">
-          We say this plainly because the alternative is a middleman who marks
-          up a domain and calls it convenience.{" "}
-          <strong>The check is the product.</strong> The registration is yours
-          to finish, and it should be in your name, not ours.
-        </p>
-      </FaqAnswer>
-    ),
+      "No. When a name is open we link to Namecheap, and you buy it there in your own name. Some of those links earn us a commission at no extra cost to you, and we label them.",
   },
   {
     id: "what-should-i-do-if-my-favorite-name-is-already-taken",
-    question: "What should I do if my favorite name is already taken?",
+    question: "What if my favourite name is taken?",
     answer:
-      "Look at how it is taken before you give up on it. A name held by an active company in your category, or one that AI models already tie to that company, will cause confusion with customers and search results, so a different name is the safer choice. If the conflict is only on one domain extension or one handle, a small variation or another extension may be enough, and you can run each variation through the same checks.",
-    body: (
-      <FaqAnswer lead="Before you grieve, look at how it is taken. Not every conflict is equal.">
-        <FaqPoints
-          points={[
-            [
-              "Active company in your category",
-              "confusion with customers and search results. A different name is the safer choice",
-            ],
-            [
-              "Only one extension or one handle conflicts",
-              "a variation or another extension may be enough, and each variation goes through the same checks in under a minute",
-            ],
-            [
-              "Sitting dormant with no use",
-              "a legal question, not a technical one. This tool will not tell you whether you can take it, and no honest tool can",
-            ],
-          ]}
-        />
-      </FaqAnswer>
-    ),
+      "Look at who has it. If an active company in your category owns it, or chatbots already link it to that company, choose another name. If only one extension or one handle is taken, a small variation or another extension may be enough. Run each variation through the same checks.",
   },
   {
     id: "can-i-check-name-i-already-have-in-mind",
-    question: "Can I check a name I already have in mind?",
+    question: "Can I check a name I already have?",
     answer:
-      "Yes. Switch the prompter from Idea to Name, type the exact name, and it goes through the same checks without the generation step, landing on a shareable results page. This is useful when you are comparing a shortlist from a co-founder, deciding between a rebrand and your current name, or testing a name someone suggested before you spend money on it.",
-    body: (
-      <FaqAnswer lead="Yes, and you never have to generate anything to do it.">
-        <p className="text-base leading-7">
-          Switch the prompter from <strong>Idea</strong> to{" "}
-          <strong>Name</strong>, type the exact name, and it runs the same
-          checks without the generation step, landing on a results page you can
-          share with whoever is arguing with you about this.
-        </p>
-        <p className="text-base leading-7">
-          Useful when you are comparing a shortlist from a co-founder, deciding
-          between a rebrand and your current name, or testing the name someone
-          suggested at dinner before you spend money on it.
-        </p>
-      </FaqAnswer>
-    ),
+      "Yes. Type it into the box on the home page and choose Name. It gets the same checks and a page you can share.",
   },
   {
     id: "can-i-keep-watching-a-name-after-i-check-it",
-    question: "Can I keep watching a name after I check it?",
-    answer:
-      "Yes, on Pro. Star any name in your results and it joins your watchlist, where we recheck its domains and handles every few hours and email you the moment something gets claimed. The streak on each card shows how long a name has stayed untouched, and watching saves you from manually re-running checks while you are still deciding.",
-    body: (
-      <FaqAnswer lead="Yes, on Pro. Star a name and it goes on the watchlist, where we recheck it every few hours.">
-        <p className="text-base leading-7">
-          Domains get registered while you sleep. Handles get claimed during
-          your commute. The watchlist is how a name you love stops being a
-          screenshot you forgot and becomes something that emails you the
-          morning it changes.
-        </p>
-        <p className="text-base leading-7">
-          The streak on each card shows how long a name has stayed untouched,
-          and watching saves you from manually re-running checks while you are
-          still deciding.
-        </p>
-      </FaqAnswer>
-    ),
+    question: "Can I keep watching a name?",
+    answer: `Yes, on Pro. Add a name to your watchlist and we recheck its domains and handles every few hours. You get an email the moment something is taken. Pro watches ${PRO_WATCH_SLOTS} names.`,
   },
   {
     id: "what-kinds-of-names-can-i-check",
     question: "What kinds of names can I check?",
     answer:
-      "Anything you plan to put in front of customers, including a company name, a product, a feature, a service, a newsletter or content series, a marketing campaign or an internal process. The checks are the same for each.",
+      "Anything customers will see: a company, a product, a feature, a newsletter, a campaign. The checks are the same.",
   },
   {
     id: "why-would-i-check-the-same-name-more-than-once",
-    question: "Why would I check the same name more than once?",
+    question: "Why check the same name twice?",
     answer:
-      "Domains get registered and handles get claimed every day, so a result that was clear last week may have changed by the time you are ready to commit. Running a final check just before you register the domain or announce the name gives you fresh results from every source, and a re-check repeats every check from scratch.",
+      "Domains and handles get taken every day. Check again just before you register or announce a name. A re-check repeats every check from scratch.",
   },
   {
     id: "how-does-idea-generation-actually-work",
-    question: "How does the name generation actually work?",
+    question: "How are names generated?",
     answer:
-      "Your brief is sharpened into a short positioning, names are suggested in three different ways at once, and an editor scores them. Each candidate's .com and some of its handles are looked up while that happens, and a name that fails is dropped, with the reason shown. You watch each step as it happens, then ask for changes in another round if you want. A search gives you a shortlist of up to twelve names, and free accounts get three searches a month.",
-    body: (
-      <FaqAnswer lead="Names come from three different angles, an editor ranks the results, and availability is looked up before you see them.">
-        <FaqFacts
-          label="One search"
-          rows={[
-            ["ways of naming", "3: invented, blended and borrowed words"],
-            ["shortlist", "up to 12 names"],
-            ["editor", "scores every candidate and drops duplicates"],
-            ["new rounds", "2 free per search with an account"],
-            ["free allowance", "3 searches a month"],
-          ]}
-        />
-        <p className="text-base leading-7">
-          Why not one model and forty names? Because{" "}
-          <strong>one model in one mood produces one flavor of name</strong>.
-          Three angles produce a range you can actually choose within.
-        </p>
-      </FaqAnswer>
-    ),
+      "We turn your description into a short brief, suggest names in three different ways, and rank them. Each name's .com and some handles are checked as it is made, and names that fail are dropped with the reason shown. A search gives up to twelve names. You can ask for changes in a new round, and each search includes 2 free rounds.",
   },
   {
     id: "how-do-credits-work",
     question: "How do credits work?",
-    answer: `Credits are the pay-as-you-go layer on top of the free plan. A search past your monthly allowance costs ${CREDIT_COSTS.search}, re-checking a name costs ${CREDIT_COSTS.recheck}, and so does a new round of names after the 2 free ones on each search. An Idea Court trial costs ${CREDIT_COSTS.trial}, plus ${CREDIT_COSTS.visitingJudge} for a visiting judge. The first check on every name and the Idea Court hearing are free, within a daily fair-use limit. Credits never expire and cost $${BASE_RATE.toFixed(2)} each at the single rate and less in packs.`,
-    body: (
-      <FaqAnswer lead="Credits are the pay-as-you-go layer on top of the free plan. Five things cost them, and the rest is free.">
-        <FaqFacts
-          label="What things cost"
-          rows={[
-            ["search (past allowance)", `${CREDIT_COSTS.search} credits`],
-            ["re-check a name", `${CREDIT_COSTS.recheck} credit`],
-            ["new round (after 2 free)", `${CREDIT_COSTS.round} credit`],
-            ["Idea Court trial", `${CREDIT_COSTS.trial} credits`],
-            ["visiting judge, on top", `${CREDIT_COSTS.visitingJudge} credits`],
-            ["first check, every name", "free, daily fair use"],
-            ["Idea Court hearing", "free"],
-          ]}
-        />
-        <p className="text-base leading-7">
-          They cost{" "}
-          <strong>
-            {"$"}
-            {BASE_RATE.toFixed(2)} each
-          </strong>
-          at the single rate and less in packs, and they never expire. The
-          monthly search and trial allowance on your plan always spends first;
-          credits pick up when it runs dry, so running out of plan never blocks
-          you.
-        </p>
-      </FaqAnswer>
-    ),
+    answer: `Credits pay for the extras. A search past your monthly allowance costs ${CREDIT_COSTS.search}. A re-check costs ${CREDIT_COSTS.recheck}, and so does a new round after the 2 free ones. An Idea Court trial costs ${CREDIT_COSTS.trial}, plus ${CREDIT_COSTS.visitingJudge} for a visiting judge. First checks and the Idea Court hearing are free. A credit costs $${BASE_RATE.toFixed(2)} alone and less in packs, and credits never expire. Your plan's monthly allowance is used first.`,
   },
   {
     id: "is-unclaimedbyai-free-to-use",
-    question: "Is UnclaimedbyAI free to use?",
-    answer: `Yes, and the free tier is a real product, not a demo. Every account starts with three searches and ${FREE_TRIALS} Idea Court trials a month, and the first check on every name costs nothing, within a daily fair-use limit. When you need more, credits buy searches, re-checks, new rounds and Idea Court trials without a subscription, and Pro at $${PRO_PRICE} a month is for people who live in the tool: fifty searches, five checks per name, ${PRO_TRIALS} Idea Court trials a month, and a watchlist of ${PRO_WATCH_SLOTS} names. Without an account you can check a name, or confirm your email to get one set of name ideas with one new round. Chatbot answers need a free account.`,
-    body: (
-      <FaqAnswer lead="Yes, and the free tier is a real product, not a demo that ends at the good part.">
-        <p className="text-base leading-7">
-          Without an account you can check a name, or confirm your email to get
-          one set of name ideas with one new round. Chatbot answers need a free
-          account.
-        </p>
-        <FaqFacts
-          label="Free, from day one"
-          rows={[
-            ["searches", "3 a month"],
-            ["first check, every name", "free, daily fair use"],
-            ["card required", "no"],
-          ]}
-        />
-        <p className="text-base leading-7">
-          When you need more than that, <strong>credits</strong> buy extra
-          searches, re-checks, new rounds and Idea Court trials with no
-          subscription attached. And{" "}
-          <strong>
-            Pro, at {"$"}
-            {PRO_PRICE} a month
-          </strong>
-          , is for people who live in the tool: fifty searches a month, five
-          checks per name, {PRO_TRIALS} Idea Court trials and a watchlist of{" "}
-          {PRO_WATCH_SLOTS} names.
-        </p>
-        <p className="text-base leading-7">
-          The distinction is simple. Credits are for occasional depth. Pro is
-          for when naming stops being a one-weekend problem and becomes part of
-          how you work.
-        </p>
-      </FaqAnswer>
-    ),
+    question: "Is it free?",
+    answer: `Yes, to start. A free account has 3 searches and ${FREE_TRIALS} Idea Court trials a month, and the first check on every name is free. Credits buy more. Pro is $${PRO_PRICE} a month and has 50 searches, 5 checks per name, ${PRO_TRIALS} trials and a watchlist of ${PRO_WATCH_SLOTS} names. Without an account you can check a name, or confirm your email to get one set of name ideas. Chatbot answers need a free account.`,
   },
   {
     id: "do-you-train-on-my-ideas-or-briefs",
-    question: "Do you train on my ideas or briefs?",
+    question: "Do you train on my ideas?",
     answer:
-      "No. Your briefs and ideas are yours. Generation runs through third-party model providers, so the text you type is sent to them to answer the request, which the privacy policy states plainly. We do not use your content to train models, and the providers we use do not train on API traffic by default.",
-    body: (
-      <FaqAnswer lead="No. Your briefs and ideas are yours, and we do not train models on them.">
-        <p className="text-base leading-7">
-          To generate names, your text is sent to third-party model providers,
-          because that is where the models live. That is a
-          <strong> request</strong>, not training data, and the privacy policy
-          states it plainly rather than burying it.
-        </p>
-        <p className="text-base leading-7">
-          The same honesty applies to the checks: to tell you what AI models
-          associate with a name, the name has to be sent to AI providers. Type
-          brand names here, not passwords.
-        </p>
-      </FaqAnswer>
-    ),
+      "No. To generate names and run the chatbot check, your text is sent to the AI providers we use, and the privacy policy says so. We don't train models on it, and those providers don't train on API traffic by default. Type brand names, not passwords.",
   },
   {
     id: "what-happens-to-my-work-if-i-stop-paying",
-    question: "What happens to my work if I stop paying for Pro?",
+    question: "What happens if I stop paying for Pro?",
     answer:
-      "It stays yours. Your searches and check history all survive; you drop to the free tier's limits, which means the monthly free search allowance. Nothing is deleted and nothing is held hostage. Buy credits or re-subscribe and the same account picks up where it left off.",
-    body: (
-      <FaqAnswer lead="It stays yours. Nothing is deleted and nothing is held hostage.">
-        <p className="text-base leading-7">
-          Your searches and check history all survive the downgrade. You drop to
-          the free tier&apos;s limits, including the monthly free search
-          allowance. The rest of your work is still there, readable.
-        </p>
-        <p className="text-base leading-7">
-          Buy credits or re-subscribe later and the{" "}
-          <strong>same account picks up where it left off</strong>. Naming is a
-          project you return to, not a treadmill, and the tool should behave
-          that way.
-        </p>
-      </FaqAnswer>
-    ),
+      "Your searches and history stay. You go back to the free plan's limits. Buy credits or subscribe again and your account picks up where it was.",
   },
   {
     id: "how-long-does-a-name-check-take",
-    question: "How long does a name check take?",
+    question: "How long does a check take?",
     answer:
-      "The full check runs three models in parallel, so a complete check finishes in seconds. In a study of one hundred fifty one names, the median wall clock was two seconds and the ninety fifth percentile was two point nine seconds, while the worst case was five point nine seconds. The first check on any name stays free, and every re-check after it costs one credit.",
+      "A few seconds. The first check on any name is free, and each re-check costs one credit.",
   },
   {
     id: "what-happens-when-the-ai-association-check-cannot-answer",
-    question: "What happens when the AI association check cannot answer?",
-    answer:
-      "The check reports the failure instead of guessing. When an AI provider is unavailable at the moment of the probe, the report marks that pillar as unverified rather than filling the answer with a confident wrong one.",
+    question: "What if a chatbot can't answer?",
+    answer: "The report marks that check as unverified instead of guessing.",
   },
   {
     id: "how-many-names-can-a-search-check",
     question: "How many names can a search check?",
     answer:
-      "A search carries a shortlist of generated names, and the check all action runs the same checks against every unchecked name in the shortlist. Names that already carry a verdict are skipped, and each pending job reports its own progress.",
+      "A search holds a shortlist of generated names. Check all runs every check on the names you haven't checked yet and skips the rest.",
   },
   {
     id: "how-does-ai-name-check-score-a-name",
-    question: "How does an AI name check score a name?",
+    question: "How is a name scored?",
     answer:
-      "An AI name check builds a short question about the name, its category, and the words inside it, then sends that question to each AI model in turn. It turns the answer into a structured score, because a reasoned verdict is comparable and a raw answer is not. That is how the same check can rank names on the same footing.",
+      "We ask each chatbot a short question about the name and its category, then turn each answer into a score so names can be compared on the same terms. Domains and handles are scored from what we find. The weights are 50 for domains, 30 for handles and 20 for chatbots.",
   },
   {
     id: "why-do-ai-assistants-disagree-about-the-same-name",
-    question: "Why do AI assistants disagree about the same name?",
+    question: "Why do chatbots disagree about a name?",
     answer:
-      "Each model weighs the same signals differently, so they can surface different associations for one name. The check asks each model the same focused question with no hint about the idea, and it reports what each one says, so the disagreement is visible instead of papered over.",
-    body: (
-      <FaqAnswer lead="The split matters more than either answer alone, because a name one model flags and another misses is exactly the kind of ambiguity worth a human look.">
-        <FaqPoints
-          points={[
-            [
-              "Same question",
-              "GPT, Claude, and Perplexity are asked the same focused query with no hint about the idea",
-            ],
-            [
-              "Different weights",
-              "each model weighs context, phrasing, and training differently, so answers can diverge",
-            ],
-            [
-              "Reported split",
-              "the check shows each answer, so you judge the disagreement instead of trusting one model",
-            ],
-          ]}
-        />
-      </FaqAnswer>
-    ),
+      "Each one knows different things. We ask all three the same question and show every answer. If they disagree, take a closer look at the name.",
   },
 ]
 
@@ -644,21 +198,21 @@ export const PROOF_POINTS = [
   {
     label: "Handles",
     value: "4",
-    caption: "platforms, two of them when you open a name",
+    caption: "platforms, some only when you are signed in",
     chips: ["GitHub", "X", "YouTube", "TikTok"],
     live: false,
   },
   {
     label: "AI models",
     value: "3",
-    caption: "models asked, independently, no hints",
+    caption: "chatbots asked, separately",
     chips: ["ChatGPT", "Claude", "Perplexity"],
     live: false,
   },
   {
     label: "Apps",
     value: "1",
-    caption: "app store searched for the same or a look-alike name",
+    caption: "app store searched for the same or a similar name",
     chips: ["US App Store"],
     live: false,
   },

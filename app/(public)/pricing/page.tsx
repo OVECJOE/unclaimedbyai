@@ -120,37 +120,37 @@ const COSTS = [
   {
     action: "First check on any name",
     credits: "Free",
-    note: "Domains, handles and app stores. Every plan, within daily fair use",
+    note: "Domains, handles and app stores, on every plan",
   },
   {
     action: "Idea Court hearing",
     credits: "Free",
-    note: "Who already builds your idea, with their websites, before you spend anything",
+    note: "See who already builds your idea",
   },
   {
     action: "Re-check a name",
     credits: String(CREDIT_COSTS.recheck),
-    note: "Availability is what changes while you decide",
+    note: "Domains and handles get taken",
   },
   {
     action: "New round of names",
     credits: String(CREDIT_COSTS.round),
-    note: "After 2 free on each search",
+    note: "The first 2 on each search are free",
   },
   {
     action: "Search past your allowance",
     credits: String(CREDIT_COSTS.search),
-    note: "A shortlist, generated and checked",
+    note: "A checked shortlist of names",
   },
   {
     action: "Idea Court trial",
     credits: String(CREDIT_COSTS.trial),
-    note: `Live cross-examination, your files and recordings as evidence, a jury and a verdict. Free accounts include ${FREE_TRIALS} a month and Pro ${PRO_TRIALS}`,
+    note: `Questions, a jury and a verdict. ${FREE_TRIALS} a month free, ${PRO_TRIALS} on Pro`,
   },
   {
     action: "Visiting judge at your trial",
     credits: `+${CREDIT_COSTS.visitingJudge}`,
-    note: "A different judge, a different temperament",
+    note: "Pick a different judge",
   },
 ]
 
@@ -194,9 +194,8 @@ export default async function PricingPage() {
     {
       title: "Free",
       price: 0,
-      cadence: "forever. No card, ever.",
-      label:
-        "Find out if a name, or an idea, has a chance, before you spend a cent.",
+      cadence: "free, no card needed",
+      label: "Check names and test your idea.",
       benefits: FREE_BENEFITS,
       cta: signedIn ? "Open your dashboard" : "Start free",
       href: signedIn ? "/dashboard" : "/auth",
@@ -205,9 +204,8 @@ export default async function PricingPage() {
     {
       title: "Pro",
       price: PRO_PRICE,
-      cadence: "a month. Cancel from Billing any time.",
-      label:
-        "Keep watch while you build. Know the moment a name you love is taken, and put your idea on trial.",
+      cadence: "a month, cancel any time",
+      label: "Watch your names and get more searches and trials.",
       benefits: proBenefits(PRO_LIMITS),
       cta: signedIn ? "Upgrade to Pro" : "Start with Pro",
       href: signedIn ? "/dashboard/billing" : "/auth",
@@ -232,10 +230,8 @@ export default async function PricingPage() {
         <div className="mx-auto max-w-7xl space-y-14">
           <SectionHeader
             as="h1"
-            eyebrow="Pricing"
-            title="Checking is free."
-            accent="Depth costs pocket change."
-            lede="Check any name and hear what the market holds for your idea without paying anything. Pay when you want more searches, fresher results, a watch on your favourites, or your idea put on trial."
+            title="Checking a name is free."
+            lede="Pay only if you want more searches, re-checks, a watch on your names, or more Idea Court trials."
           />
 
           <PlanChooser />
@@ -298,9 +294,8 @@ export default async function PricingPage() {
             data-field-avoid
             className="text-sm text-muted-foreground sm:text-center"
           >
-            Pro bills monthly and cancels from Billing; the plan stays active
-            until the period ends. Credits never expire, on any plan. Free first
-            checks have a daily fair-use limit, higher on Pro.
+            Pro renews monthly and stays active until the period ends. Credits
+            never expire. First checks have a daily limit, higher on Pro.
           </p>
         </div>
       </section>
@@ -312,10 +307,8 @@ export default async function PricingPage() {
       >
         <div className="mx-auto max-w-7xl space-y-12">
           <SectionHeader
-            eyebrow="Credits"
-            title="Top up once."
-            accent="Spend whenever."
-            lede="No subscription. Credits pay for searches, re-checks, new rounds and Idea Court trials, sit on top of any plan and never expire. Running out of plan never blocks you while credits last."
+            title="Buy credits."
+            lede="One payment, no subscription. Credits pay for extra searches, re-checks, new rounds and trials, and never expire."
           />
 
           {calculatorPacks.length > 0 ? (
@@ -386,8 +379,8 @@ export default async function PricingPage() {
             </div>
           ) : (
             <p className="border p-6 text-sm text-muted-foreground sm:text-center">
-              Credit packs could not load right now. Refresh in a moment. The
-              free plan works regardless.
+              Credit packs did not load. Refresh the page. The free plan still
+              works.
             </p>
           )}
 
@@ -412,7 +405,7 @@ export default async function PricingPage() {
                     scope="col"
                     className="p-4 text-start font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase"
                   >
-                    Why
+                    Note
                   </th>
                 </tr>
               </thead>
@@ -438,10 +431,8 @@ export default async function PricingPage() {
       <section className="border-b bg-sidebar px-4 py-20 md:py-28">
         <div className="mx-auto max-w-7xl space-y-12">
           <SectionHeader
-            eyebrow="Calculator"
-            title="Which pack do you"
-            accent="actually need?"
-            lede="Slide in what you expect to do in a month. We'll work out the cheapest way to cover it, and tell you when Pro would cost less."
+            title="Which pack do you need?"
+            lede="Enter what you expect to do in a month. We show the cheapest way to pay for it."
           />
           <CreditCalculator packs={calculatorPacks} signedIn={signedIn} />
         </div>
@@ -451,17 +442,12 @@ export default async function PricingPage() {
       <section id="faq" className="scroll-mt-20 px-4 py-20 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeader
-              align="start"
-              eyebrow="Money questions"
-              title="No fine print,"
-              accent="just print."
-            />
+            <SectionHeader align="start" title="Questions about money." />
           </div>
           <FaqList className="border-t">
             {PRICING_FAQS.map((faq, index) => (
               <FaqItem key={faq.id} question={faq.question} open={index === 0}>
-                {faq.body ?? faq.answer}
+                {faq.answer}
               </FaqItem>
             ))}
           </FaqList>
