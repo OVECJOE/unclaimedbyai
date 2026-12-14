@@ -88,12 +88,6 @@ export default function AppFooter() {
                 </Link>
               ))}
             </div>
-            <div className="max-w-sm space-y-2 pt-2">
-              <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-primary uppercase">
-                One email a week
-              </p>
-              <NewsletterForm source="footer" stack />
-            </div>
           </div>
 
           <nav
@@ -120,6 +114,19 @@ export default function AppFooter() {
               </div>
             ))}
           </nav>
+        </div>
+
+        {/* After the links, so it never sits between them and the logo. */}
+        <div className="mt-12 grid gap-4 border-t pt-8 lg:grid-cols-[1.1fr_2fr] lg:items-center lg:gap-12">
+          <div>
+            <p className="font-heading text-2xl leading-tight">
+              One short email a week.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              The names checked that week that came back clear.
+            </p>
+          </div>
+          <NewsletterForm source="footer" />
         </div>
 
         {/* The wordmark, set huge and hollow: a signature, not a link. */}
