@@ -204,6 +204,15 @@ export default function Prompter({
     onCourtChange?.(next)
   }
 
+  const counter =
+    mode === "name"
+      ? value.length >= 40
+        ? `${value.length}/60`
+        : null
+      : value.length >= 360
+        ? `${value.length}/400`
+        : null
+
   return (
     <form
       data-tour="prompter"
@@ -279,15 +288,16 @@ export default function Prompter({
         />
 
         <div className="mt-2 flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2 text-xs text-muted-foreground">
+          {/* On a phone this only takes room when it has a count to show,
+              so the button beside it can fill the row. */}
+          <span
+            className={cn(
+              "flex items-center gap-2 text-xs text-muted-foreground",
+              !counter && "max-sm:hidden"
+            )}
+          >
             <span id="prompt-limit" className="tabular-nums">
-              {mode === "name"
-                ? value.length >= 40
-                  ? `${value.length}/60`
-                  : null
-                : value.length >= 360
-                  ? `${value.length}/400`
-                  : null}
+              {counter}
             </span>
             <span className="hidden items-center gap-1 sm:flex">
               <kbd className="border bg-muted px-1 font-mono text-[10px]">
@@ -303,7 +313,7 @@ export default function Prompter({
             type="submit"
             disabled={!value.trim() || pending}
             data-sound="none"
-            className="gap-2 max-sm:w-full"
+            className="min-w-0 gap-2 max-sm:flex-1"
           >
             {court
               ? pending
