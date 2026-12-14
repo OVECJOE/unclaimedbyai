@@ -399,6 +399,35 @@ export function setCheckPlan(
   })
 }
 
+/** A name's shared brand sheet, as the public page shows it. */
+export type BrandSheet = {
+  name: string
+  about: string | null
+  mark: Design | null
+  variant: number
+  shared_at: string
+  checked_at: string | null
+  score: number | null
+  domains: { tld: string; free: boolean | null }[]
+  handles: { free: number; of: number } | null
+  app_store: { free: boolean } | null
+}
+
+/** Makes the name's brand sheet a public page and returns its address. */
+export function shareSheet(
+  nameId: number,
+  variant: number
+): Promise<{ slug: string }> {
+  return apiRequest(`/api/v1/names/${nameId}/sheet`, {
+    method: "POST",
+    body: { variant },
+  })
+}
+
+export function unshareSheet(nameId: number): Promise<void> {
+  return apiRequest(`/api/v1/names/${nameId}/sheet`, { method: "DELETE" })
+}
+
 /** An image model draws an original mark for a name. Takes about ten
  *  seconds. Free up to the plan's monthly number, then one credit. */
 export function drawLogo(

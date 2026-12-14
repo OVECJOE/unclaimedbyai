@@ -4,6 +4,7 @@ import {
   Download01Icon,
   Loading03Icon,
   PaintBrush01Icon,
+  Share08Icon,
   ShuffleIcon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -12,7 +13,7 @@ import { useState } from "react"
 import { toast } from "sonner"
 import Wordmark, { useVariant } from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
-import { drawLogo } from "@/lib/api"
+import { drawLogo, shareSheet, unshareSheet } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import { buildKit } from "@/lib/logo-kit"
 import type { Design } from "@/lib/wordmark"
@@ -43,6 +44,29 @@ export default function LogoPanel({
   const router = useRouter()
   const [drawing, setDrawing] = useState(false)
   const drawn = !!design?.art
+
+  async function share() {
+    if (!nameId) return
+    try {
+      const { slug } = await shareSheet(nameId, variant)
+      const url = `${window.location.origin}/brand/${slug}`
+      await navigator.clipboard.writeText(url).catch(() => undefined)
+      toast.success(
+        "Link to the brand sheet copied. Anyone with it can see it.",
+        {
+          action: {
+            label: "Stop sharing",
+            onClick: () =>
+              void unshareSheet(nameId).then(() =>
+                toast("Not shared any more.")
+              ),
+          },
+        }
+      )
+    } catch (error) {
+      toastApiError(error, "Could not make the link. Try again.")
+    }
+  }
 
   async function draw() {
     if (!nameId) return
@@ -90,6 +114,16 @@ export default function LogoPanel({
                 : drawn
                   ? "Draw another"
                   : "Draw an original logo"}
+            </Button>
+          ) : null}
+          {canDraw && nameId ? (
+            <Button
+              variant="outline"
+              className="flex-1"
+              onClick={() => void share()}
+            >
+              <HugeiconsIcon icon={Share08Icon} data-icon="inline-start" />
+              Share brand sheet
             </Button>
           ) : null}
           <Button
