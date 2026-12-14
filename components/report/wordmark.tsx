@@ -109,16 +109,19 @@ export default function Wordmark({
   name,
   variant,
   kind = "wide",
+  aspect,
   className,
 }: {
   name: string
   variant: number
   kind?: Kind
+  /** Width over height of the tile; the logo is centred in it. */
+  aspect?: number
   className?: string
 }) {
   return (
     <Drawing
-      drawing={compose(logo(name, variant), kind)}
+      drawing={compose(logo(name, variant), kind, aspect)}
       label={`${name} as a logo`}
       className={className}
     />

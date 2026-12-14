@@ -40,20 +40,27 @@ export default function LogoPanel({ name }: { name: string }) {
           </Button>
         </div>
       </div>
-      <div className="grid gap-2 sm:grid-cols-[2fr_1fr] sm:grid-rows-2">
+      <div className="grid gap-2 sm:grid-cols-3">
         <Wordmark
           name={name}
           variant={variant}
-          className="rounded-2xl sm:row-span-2 sm:h-full sm:object-cover"
+          aspect={4 / 3}
+          className="rounded-2xl"
         />
         <Wordmark
           name={name}
           variant={variant}
           kind="reversed"
+          aspect={4 / 3}
           className="rounded-2xl border"
         />
-        <div className="mx-auto w-1/2 sm:w-2/3">
-          <Wordmark name={name} variant={variant} kind="icon" />
+        <div className="flex aspect-[4/3] items-center justify-center rounded-2xl border bg-muted">
+          <Wordmark
+            name={name}
+            variant={variant}
+            kind="icon"
+            className="w-1/3"
+          />
         </div>
       </div>
     </section>
