@@ -2,8 +2,14 @@
 
 import { useSyncExternalStore } from "react"
 import { cn } from "@/lib/utils"
-import { fit, wordmark } from "@/lib/wordmark"
-import { wordmarkFamily } from "@/components/report/wordmark-fonts"
+import {
+  colour,
+  compose,
+  logo,
+  type Composed,
+  type El,
+  type Kind,
+} from "@/lib/wordmark"
 
 const EVENT = "wordmark-variant"
 const key = (name: string) => `wordmark:${name.toLowerCase()}`
@@ -32,91 +38,89 @@ export function useVariant(name: string): [number, () => void] {
   return [Number(stored) || 0, next]
 }
 
-/** A name set as a logo, filling its box. The box sets the size: give it a
- *  height or an aspect ratio. */
+function part(el: El, drawing: Composed, index: number) {
+  const { palette } = drawing
+  if (el.tag === "rect") {
+    return (
+      <rect
+        key={index}
+        x={el.x}
+        y={el.y}
+        width={el.width}
+        height={el.height}
+        rx={el.rx}
+        fill={colour(el.fill, palette)}
+      />
+    )
+  }
+  const fill =
+    !el.fill || el.fill === "none" ? "none" : colour(el.fill, palette)
+  const stroke = el.stroke ? colour(el.stroke, palette) : undefined
+  if (el.tag === "circle") {
+    return (
+      <circle
+        key={index}
+        cx={el.cx}
+        cy={el.cy}
+        r={el.r}
+        fill={fill}
+        stroke={stroke}
+        strokeWidth={el.sw}
+      />
+    )
+  }
+  return (
+    <path
+      key={index}
+      d={el.d}
+      fill={fill}
+      stroke={stroke}
+      strokeWidth={el.sw}
+      strokeLinecap={el.cap}
+      transform={el.transform}
+    />
+  )
+}
+
+/** A logo drawing, scaled to its box. */
+export function Drawing({
+  drawing,
+  label,
+  className,
+}: {
+  drawing: Composed
+  label: string
+  className?: string
+}) {
+  return (
+    <svg
+      role="img"
+      aria-label={label}
+      viewBox={drawing.viewBox.join(" ")}
+      className={cn("block w-full", className)}
+    >
+      {drawing.els.map((el, index) => part(el, drawing, index))}
+    </svg>
+  )
+}
+
+/** A name as a logo: the wide lockup, its reverse, or the app icon. */
 export default function Wordmark({
   name,
   variant,
+  kind = "wide",
   className,
-  share,
 }: {
   name: string
   variant: number
+  kind?: Kind
   className?: string
-  share?: number
 }) {
-  const mark = wordmark(name, variant)
-  const { palette, detail, text } = mark
-  const head = text.slice(0, 1)
-  const rest = text.slice(1)
-  const ink = { color: palette.ink }
-  const accent = { color: palette.accent }
-
-  let body: React.ReactNode = text
-  if (detail === "accent-first") {
-    body = (
-      <>
-        <span style={accent}>{head}</span>
-        {rest}
-      </>
-    )
-  } else if (detail === "accent-last") {
-    body = (
-      <>
-        {text.slice(0, -1)}
-        <span style={accent}>{text.slice(-1)}</span>
-      </>
-    )
-  } else if (detail === "accent-tail") {
-    body = (
-      <>
-        {text.slice(0, -3)}
-        <span style={accent}>{text.slice(-3)}</span>
-      </>
-    )
-  } else if (detail === "stop") {
-    body = (
-      <>
-        {text}
-        <span style={accent}>.</span>
-      </>
-    )
-  } else if (detail === "bar") {
-    body = (
-      <span className="relative inline-block">
-        {text}
-        <span
-          aria-hidden
-          className="absolute -bottom-[0.1em] left-0 h-[0.07em] w-[0.9em] rounded-full"
-          style={{ background: palette.accent }}
-        />
-      </span>
-    )
-  }
-
   return (
-    <span
-      role="img"
-      aria-label={`${name} as a logo`}
-      className={cn(
-        "@container flex items-center justify-center overflow-hidden",
-        className
-      )}
-      style={{ background: palette.background }}
-    >
-      <span
-        aria-hidden
-        className="leading-none whitespace-nowrap"
-        style={{
-          ...ink,
-          fontFamily: wordmarkFamily(mark.font),
-          fontWeight: mark.weight,
-          letterSpacing: `${mark.tracking}em`,
-          fontSize: `${fit(mark, share) * 100}cqw`,
-        }}
-      >
-        {body}
-      </span>
-    </span>
+    <Drawing
+      drawing={compose(logo(name, variant), kind)}
+      label={`${name} as a logo`}
+      className={className}
+    />
   )
 }

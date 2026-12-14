@@ -26,8 +26,7 @@ function Mark({ name }: { name: string }) {
       <Wordmark
         name={name}
         variant={variant}
-        share={0.9}
-        className="h-9 w-24 shrink-0 border"
+        className="w-24 shrink-0 rounded-md border"
       />
       <span className="truncate font-heading text-lg font-semibold">
         {name}
