@@ -97,7 +97,7 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
               className={cn(
                 "relative flex flex-col gap-6 p-6 sm:p-8",
                 tier.featured
-                  ? "dark bg-[#1c0840] text-foreground"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-background"
               )}
             >
@@ -106,7 +106,7 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
                   {tier.name}
                 </p>
                 {tier.featured ? (
-                  <span className="bg-primary px-2 py-0.5 font-mono text-[0.625rem] font-semibold tracking-widest text-primary-foreground uppercase">
+                  <span className="bg-primary-foreground px-2 py-0.5 font-mono text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
                     Best value
                   </span>
                 ) : null}
@@ -115,17 +115,34 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
                 <p className="font-heading text-5xl leading-none">
                   {tier.price}
                 </p>
-                <p className="mt-2 font-mono text-xs text-muted-foreground">
+                <p
+                  className={cn(
+                    "mt-2 font-mono text-xs",
+                    tier.featured
+                      ? "text-primary-foreground/75"
+                      : "text-muted-foreground"
+                  )}
+                >
                   {tier.cadence}
                 </p>
               </div>
               <p className="font-heading text-xl leading-snug">{tier.pitch}</p>
-              <ul className="flex-1 space-y-2.5 border-t pt-5 text-sm">
+              <ul
+                className={cn(
+                  "flex-1 space-y-2.5 border-t pt-5 text-sm",
+                  tier.featured && "border-primary-foreground/25"
+                )}
+              >
                 {tier.lines.map((line) => (
                   <li key={line} className="flex items-start gap-2">
                     <HugeiconsIcon
                       icon={CheckmarkCircle02Icon}
-                      className="mt-0.5 size-4 shrink-0 text-primary"
+                      className={cn(
+                        "mt-0.5 size-4 shrink-0",
+                        tier.featured
+                          ? "text-primary-foreground"
+                          : "text-primary"
+                      )}
                     />
                     {line}
                   </li>
@@ -135,7 +152,11 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
                 asChild
                 size="lg"
                 variant={tier.featured ? "default" : "outline"}
-                className="w-full"
+                className={cn(
+                  "w-full",
+                  tier.featured &&
+                    "bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+                )}
               >
                 <Link
                   href={
