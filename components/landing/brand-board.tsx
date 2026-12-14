@@ -98,9 +98,12 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
           </div>
         </div>
 
-        <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+        {/* One row that scrolls sideways and stays at the bottom of the
+            screen while this section is in view, so a logo can be picked
+            without scrolling back up. */}
+        <ul className="sticky bottom-0 z-10 -mx-4 flex snap-x [scrollbar-width:thin] gap-2 overflow-x-auto border-t bg-background/95 px-4 py-2 backdrop-blur">
           {sheets.map((one) => (
-            <li key={one.slug}>
+            <li key={one.slug} className="w-36 shrink-0 snap-start sm:w-44">
               <button
                 type="button"
                 onClick={() => setSlug(one.slug)}
