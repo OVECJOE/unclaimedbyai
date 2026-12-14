@@ -2,7 +2,7 @@ import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons"
 import Wordmark from "@/components/report/wordmark"
-import { SAMPLE_LOGOS, type FeaturedSheet } from "@/lib/landing-sheets"
+import type { FeaturedSheet } from "@/lib/landing-sheets"
 import type { Design } from "@/lib/wordmark"
 
 type Item = {
@@ -15,22 +15,13 @@ type Item = {
 }
 
 function itemsFrom(featured: FeaturedSheet[]): Item[] {
-  if (featured.length >= 3) {
-    return featured.map((one) => ({
-      key: one.slug,
-      name: one.name,
-      design: one.mark,
-      variant: one.variant,
-      href: `/brand/${one.slug}`,
-      comFree: one.domains.find((d) => d.tld === "com")?.free === true,
-    }))
-  }
-  return SAMPLE_LOGOS.map((one) => ({
-    key: one.name,
+  return featured.map((one) => ({
+    key: one.slug,
     name: one.name,
-    design: one.design,
-    variant: 0,
-    comFree: false,
+    design: one.mark,
+    variant: one.variant,
+    href: `/brand/${one.slug}`,
+    comFree: one.domains.find((d) => d.tld === "com")?.free === true,
   }))
 }
 

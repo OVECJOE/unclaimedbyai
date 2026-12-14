@@ -4,24 +4,15 @@ import { notFound } from "next/navigation"
 import { cache } from "react"
 import Wordmark from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
-import { ApiError, type BrandSheet } from "@/lib/api"
-import { apiServer } from "@/lib/api-server"
+import type { BrandSheet } from "@/lib/api"
+import { getSheet } from "@/lib/landing-sheets"
 import { SITE_NAME } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { PALETTES, type Palette } from "@/lib/wordmark"
 
 export const dynamic = "force-dynamic"
 
-const load = cache(async (slug: string): Promise<BrandSheet | null> => {
-  try {
-    return await apiServer<BrandSheet>(
-      `/api/v1/sheets/${encodeURIComponent(slug)}`
-    )
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 404) return null
-    throw error
-  }
-})
+const load = cache(getSheet)
 
 export async function generateMetadata({
   params,
@@ -115,7 +106,9 @@ export default async function BrandSheetPage({
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:py-16">
-      <p className={label}>Brand sheet</p>
+      <p className={label}>
+        {sheet.checked_at ? "Brand sheet" : "Example brand sheet"}
+      </p>
       <h1 className="mt-3 font-heading text-5xl leading-none sm:text-7xl">
         {sheet.name}
       </h1>

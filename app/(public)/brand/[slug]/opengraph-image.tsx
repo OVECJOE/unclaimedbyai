@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og"
-import { ApiError, type BrandSheet } from "@/lib/api"
-import { apiServer } from "@/lib/api-server"
+import { getSheet } from "@/lib/landing-sheets"
 import { PALETTES, compose, logo, toSvg } from "@/lib/wordmark"
 
 export const alt = "A brand sheet"
@@ -12,14 +11,7 @@ export default async function Image({
 }: {
   params: Promise<{ slug: string }>
 }) {
-  let sheet: BrandSheet | null = null
-  try {
-    sheet = await apiServer<BrandSheet>(
-      `/api/v1/sheets/${encodeURIComponent((await params).slug)}`
-    )
-  } catch (error) {
-    if (!(error instanceof ApiError)) throw error
-  }
+  const sheet = await getSheet((await params).slug)
   const palette = PALETTES[sheet?.mark?.palette ?? 0] ?? PALETTES[0]
   const svg = sheet
     ? toSvg(compose(logo(sheet.name, sheet.variant, sheet.mark), "wide", 1.6))

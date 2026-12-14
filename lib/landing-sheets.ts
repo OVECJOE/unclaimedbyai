@@ -1,38 +1,56 @@
+import { ApiError, type BrandSheet } from "@/lib/api"
 import { apiServer } from "@/lib/api-server"
-import type { BrandSheet } from "@/lib/api"
+import samples from "@/lib/sample-brands.json"
 import type { Design } from "@/lib/wordmark"
 
 export type FeaturedSheet = BrandSheet & { slug: string }
 
-/** The brand sheets chosen for the home page. Empty when none are set or the
- *  API is unreachable: the sections that show them then stay out. */
+const SAMPLE_PREFIX = "example-"
+
+/** Six brands drawn once with the image model, kept in the repo. They fill
+ *  the home page until real sheets are featured. They are examples: no
+ *  availability is claimed for them, and their pages say so. */
+export const SAMPLE_SHEETS: FeaturedSheet[] = (
+  samples as {
+    name: string
+    about: string
+    design: Design
+    art: NonNullable<Design["art"]>
+  }[]
+).map((one) => ({
+  slug: `${SAMPLE_PREFIX}${one.name.toLowerCase()}`,
+  name: one.name,
+  about: one.about.charAt(0).toUpperCase() + one.about.slice(1) + ".",
+  mark: { ...one.design, art: one.art },
+  variant: 0,
+  shared_at: "",
+  checked_at: null,
+  score: null,
+  domains: [],
+  handles: null,
+  app_store: null,
+}))
+
+/** The brand sheets shown on the home page: the featured real ones when
+ *  there are at least three, otherwise the six examples. */
 export async function loadFeatured(): Promise<FeaturedSheet[]> {
   try {
-    return await apiServer<FeaturedSheet[]>("/api/v1/sheets/featured")
-  } catch {
-    return []
-  }
+    const real = await apiServer<FeaturedSheet[]>("/api/v1/sheets/featured")
+    if (real.length >= 3) return real
+  } catch {}
+  return SAMPLE_SHEETS
 }
 
-/** Logos drawn by the engine for invented names, shown in the hero row when
- *  no real sheet is featured yet. They are examples, never linked or ticked. */
-export const SAMPLE_LOGOS: { name: string; design: Design }[] = [
-  { name: "Remindaid", design: { symbol: "bell", font: "outfit", palette: 4 } },
-  {
-    name: "Sablevet",
-    design: { symbol: "leaf", font: "fraunces", palette: 9 },
-  },
-  {
-    name: "Tailnudge",
-    design: { symbol: "spark", font: "bricolage", palette: 7 },
-  },
-  { name: "Duepaw", design: { symbol: "paw", font: "sora", palette: 5 } },
-  {
-    name: "Harborvax",
-    design: { symbol: "anchor", font: "manrope", palette: 8 },
-  },
-  {
-    name: "Notalert",
-    design: { symbol: "bell", font: "figtree", palette: 15 },
-  },
-]
+/** A brand sheet by its slug: an example from the repo, or a shared one. */
+export async function getSheet(slug: string): Promise<BrandSheet | null> {
+  const example = SAMPLE_SHEETS.find((one) => one.slug === slug)
+  if (example) return example
+  try {
+    return await apiServer<BrandSheet>(
+      `/api/v1/sheets/${encodeURIComponent(slug)}`
+    )
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null
+    throw error
+  }
+}
