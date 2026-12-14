@@ -21,6 +21,7 @@ import {
 } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import {
+  ideaKey,
   openIdea,
   sendIdeaCode,
   signUpFromIdea,
@@ -74,12 +75,18 @@ function VisitorSearch({
   filters,
   onSignUp,
   onRetry,
+  previewKey,
+  gate,
 }: {
   searchId: number
   email: string
   filters: IdeaFilters
   onSignUp: () => void
   onRetry: () => void
+  /** Before any email: the key that opens these names. */
+  previewKey?: string
+  /** What stands in for the sign-up banner until the email is confirmed. */
+  gate?: React.ReactNode
 }) {
   const [search, setSearch] = useState<Search | null>(null)
   const [failed, setFailed] = useState(false)
@@ -89,9 +96,9 @@ function VisitorSearch({
   useEffect(() => {
     let cancelled = false
     Promise.all([
-      getSearchHeader(searchId),
-      getSearchSummary(searchId),
-      getSearchResults(searchId, first),
+      getSearchHeader(searchId, previewKey),
+      getSearchSummary(searchId, previewKey),
+      getSearchResults(searchId, { ...first, anonSessionId: previewKey }),
     ])
       .then(([header, summary, data]) => {
         if (!cancelled) setSearch({ header, summary, data })
@@ -102,7 +109,7 @@ function VisitorSearch({
     return () => {
       cancelled = true
     }
-  }, [searchId, first, attempt])
+  }, [searchId, first, attempt, previewKey])
 
   if (failed) {
     return (
@@ -133,7 +140,8 @@ function VisitorSearch({
   return (
     <LiveSearch
       searchId={searchId}
-      visitor
+      sid={previewKey}
+      visitor={!previewKey}
       availableOnly={first.availableOnly}
       sort={first.sort}
       q={first.q}
@@ -150,7 +158,7 @@ function VisitorSearch({
           Sign up free
         </Button>
       }
-      banner={<KeepNames email={email} onSignUp={onSignUp} />}
+      banner={gate ?? <KeepNames email={email} onSignUp={onSignUp} />}
     />
   )
 }
@@ -338,6 +346,59 @@ export default function IdeaChat({
     )
   }
 
+  const key = ideaKey(id)
+  if (idea.state === "preview" && idea.search_id && key) {
+    const keepNames = () =>
+      document
+        .getElementById("keep-names")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" })
+    return (
+      <VisitorSearch
+        key={idea.search_id}
+        searchId={idea.search_id}
+        email=""
+        filters={filters}
+        previewKey={key}
+        onSignUp={keepNames}
+        onRetry={() => void load()}
+        gate={
+          <div
+            id="keep-names"
+            className="space-y-4 border bg-primary/5 p-4 sm:p-5"
+          >
+            <div>
+              <p className="font-heading text-2xl font-semibold">
+                Keep these names
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {sentTo === null
+                  ? "Add your email to save them and open the full reports. No password."
+                  : `I sent a code to ${sentTo || "your address"}. Type it to keep them.`}
+              </p>
+            </div>
+            {sentTo === null ? (
+              <EmailAsk busy={busy} onSend={(email) => void send(email)} />
+            ) : (
+              <CodeAsk
+                key={round}
+                busy={busy}
+                error={codeError}
+                resendIn={resendIn}
+                onCode={(code) => void confirm(code)}
+                onResend={() => void send(sentTo || undefined)}
+                onChangeEmail={() => {
+                  setSentTo(null)
+                  setCodeError(null)
+                }}
+              />
+            )}
+            {turnstile.widget}
+          </div>
+        }
+      />
+    )
+  }
+
   const codeAsk = (
     <CodeAsk
       key={round}
@@ -347,7 +408,7 @@ export default function IdeaChat({
       onCode={(code) => void confirm(code)}
       onResend={() => void send(sentTo || undefined)}
       onChangeEmail={
-        idea.state === "email"
+        idea.state === "email" || idea.state === "preview"
           ? () => {
               setSentTo(null)
               setCodeError(null)
@@ -360,7 +421,7 @@ export default function IdeaChat({
   return (
     <Thread>
       {idea.brief ? <UserTurn>{idea.brief}</UserTurn> : null}
-      {idea.state === "email" ? (
+      {idea.state === "email" || idea.state === "preview" ? (
         sentTo === null ? (
           <Ask
             title="Where should I send your names?"

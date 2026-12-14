@@ -5,6 +5,8 @@ export type IdeaState = {
   id: string
   state:
     | "email"
+    /** The names are being made; this browser holds the key to read them. */
+    | "preview"
     | "locked"
     | "ready"
     | "not_started"
@@ -55,11 +57,31 @@ export function deviceSignals(): Record<string, string> {
   return cached
 }
 
-export function createIdea(input: {
+const KEY = (id: string) => `uba-idea-key:${id}`
+
+/** The key to the names made before any email, kept in this browser only. */
+export function ideaKey(id: string): string | null {
+  try {
+    return localStorage.getItem(KEY(id))
+  } catch {
+    return null
+  }
+}
+
+export async function createIdea(input: {
   brief: string
   cf_turnstile_token?: string
-}): Promise<{ id: string }> {
-  return apiRequest("/api/v1/guest-ideas", { method: "POST", body: input })
+}): Promise<{ id: string; session: string | null }> {
+  const made = await apiRequest<{ id: string; session: string | null }>(
+    "/api/v1/guest-ideas",
+    { method: "POST", body: input }
+  )
+  if (made.session) {
+    try {
+      localStorage.setItem(KEY(made.id), made.session)
+    } catch {}
+  }
+  return made
 }
 
 const visit = <T>(id: string, step: string, body: object = {}) =>
