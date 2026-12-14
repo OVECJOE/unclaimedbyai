@@ -692,11 +692,7 @@ function build(
   if (drawn) {
     craft = "none"
     frame = "none"
-    if (
-      !force &&
-      (layout === "plain" || layout === "letter" || layout === "badge")
-    )
-      layout = "inline"
+    if (!force && layout !== "stacked" && layout !== "inline") layout = "inline"
   }
   if (layout === "letter") letterCase = "lower"
   if (font === "pacifico" && letterCase === "upper") letterCase = "title"
@@ -777,7 +773,8 @@ function build(
   }
   const wordWidth = x - gap
   const wordHeight = bottom - top
-  const size = Math.max(base * 2.2, wordHeight * 1.05)
+  // A drawn mark is the logo's centre, so it is set larger than a symbol.
+  const size = Math.max(base * 2.2, wordHeight * 1.05) * (drawn ? 1.45 : 1)
   const framed = (px: number, py: number, s: number): El[] =>
     frame === "none"
       ? mount(idea.els, px, py, s)
@@ -892,7 +889,15 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
       : aspect > 2 && full.flat
         ? { ...full.flat, flat: undefined }
         : full
-  const base = kind === "reversed" ? reverse(mark.palette) : mark.palette
+  // A drawn mark's icon is the dark-mode logo: its background, its colours.
+  const drawnIcon =
+    mark.concept === "drawn" && (kind === "icon" || kind === "favicon")
+  const base =
+    kind === "reversed"
+      ? reverse(mark.palette)
+      : drawnIcon && luminance(mark.palette.bg) >= 0.25
+        ? reverse(mark.palette)
+        : mark.palette
   const palette = { ...base, glyph: onTile(base) }
   if (kind === "icon" || kind === "favicon") {
     const [gx0, gy0, gx1, gy1] = mark.glyph.box
@@ -901,13 +906,15 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
     const small = kind === "favicon"
     const share =
       (mark.tile === "diamond" ? 0.44 : mark.tile === "hex" ? 0.54 : 0.5) *
-      (small ? 1.28 : 1)
+      (small ? 1.28 : 1) *
+      // A drawn mark is the whole icon, so it fills more of its tile.
+      (mark.concept === "drawn" ? 1.3 : 1)
     const side = Math.max(gx1 - gx0, gy1 - gy0) / share
     const cx = (gx0 + gx1) / 2
     const cy = (gy0 + gy1) / 2
     // The symbol sits on a tile in the accent, in the clearest colour.
     const recolour = (el: El): El =>
-      el.tag === "rect"
+      el.tag === "rect" || drawnIcon
         ? el
         : {
             ...el,
@@ -920,7 +927,13 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
     return {
       viewBox: [cx - side / 2, cy - side / 2, side, side],
       els: [
-        frameShape(mark.tile, cx - side / 2, cy - side / 2, side, "accent"),
+        frameShape(
+          mark.tile,
+          cx - side / 2,
+          cy - side / 2,
+          side,
+          drawnIcon ? "bg" : "accent"
+        ),
         ...mark.glyph.els.map((el) => {
           const out = recolour(el)
           if (!small || out.tag === "rect" || !out.sw) return out
