@@ -6,38 +6,6 @@ import {
   PRO_TRIALS,
   PRO_WATCH_SLOTS,
 } from "@/lib/site"
-import {
-  GithubIcon,
-  InstagramIcon,
-  NewTwitterIcon,
-} from "@hugeicons/core-free-icons"
-
-export const DOMAIN_STATUSES = [
-  { domain: "vantis.com", available: false },
-  { domain: "vantis.ai", available: true },
-  { domain: "vantis.io", available: true },
-]
-
-export const SOCIAL_HANDLES = [
-  {
-    icon: NewTwitterIcon,
-    handle: "x.com/vantis",
-    open: true,
-    exact: false,
-  },
-  {
-    icon: GithubIcon,
-    handle: "github.com/vantis",
-    open: false,
-    exact: true,
-  },
-  {
-    icon: InstagramIcon,
-    handle: "instagram.com/vantis",
-    open: null,
-    exact: false,
-  },
-]
 
 /** Each answer is plain text: it is also what the FAQ schema carries. */
 export const FAQS: {
@@ -55,19 +23,19 @@ export const FAQS: {
     id: "what-does-unclaimedbyai-check-when-i-enter-a-name",
     question: "What does it check when I enter a name?",
     answer:
-      "Four things. Domains: whether .com, .ai, .io and .co are registered. Handles: GitHub, X and YouTube, plus Instagram and TikTok when you are signed in. App stores: the US App Store for the same or a similar name, and Google Play when you are signed in. Chatbots: whether ChatGPT, Claude and Perplexity already link the name to a company, which needs a free account. The score out of 100 counts domains for 50, handles for 30 and chatbots for 20, and every result shows its evidence.",
+      "Four things. Website addresses: whether .com, .ai, .io and .co are free. Usernames: GitHub, X and YouTube, plus Instagram and TikTok when you are signed in. App stores: the US App Store for the same or a similar name, and Google Play when you are signed in. Chatbots: whether ChatGPT, Claude and Perplexity already link the name to a company, which needs a free account. Everything rolls up into a score out of 100.",
   },
   {
     id: "how-do-you-check-whether-domain-name-is-available",
     question: "How do you check if a domain is available?",
     answer:
-      "We ask the registry directly with RDAP, at the moment you check. A domain shown as open was unregistered seconds ago. We can't hold it for you, so register it soon after you decide.",
+      "We look it up at the moment you check, so a domain shown as free was free seconds ago. We can't hold it for you, so register it soon after you decide.",
   },
   {
     id: "are-the-social-handle-results-accurate",
     question: "Are the social handle results accurate?",
     answer:
-      "GitHub results are exact. X and YouTube have no public yes or no, so we load the profile page and mark the result a best guess. Instagram and TikTok are checked when you are signed in. Confirm a handle on the platform before you use it in your branding.",
+      "Very accurate on GitHub. On the other platforms we look at the profile page, which is reliable but not perfect, so confirm a username on the platform before you build your branding on it.",
   },
   {
     id: "what-is-ai-association-check-and-why-does-it-matter-for-new-name",
@@ -132,7 +100,7 @@ export const FAQS: {
     id: "how-does-idea-generation-actually-work",
     question: "How are names generated?",
     answer:
-      "We turn your description into a short brief, suggest names in three different ways, and rank them. Each name's .com and some handles are checked as it is made, and names that fail are dropped with the reason shown. A search gives up to twelve names. You can ask for changes in a new round, and each search includes 2 free rounds.",
+      "You describe your idea and we suggest names for it. Each name's .com and some usernames are checked as it is made, and names that are taken are left out. A search gives up to twelve names, and you can ask for changes in a new round: each search includes 2 free rounds.",
   },
   {
     id: "how-do-credits-work",
@@ -177,43 +145,12 @@ export const FAQS: {
     id: "how-does-ai-name-check-score-a-name",
     question: "How is a name scored?",
     answer:
-      "We ask each chatbot a short question about the name and its category, then turn each answer into a score so names can be compared on the same terms. Domains and handles are scored from what we find. The weights are 50 for domains, 30 for handles and 20 for chatbots.",
+      "Free website addresses count the most, then usernames, then what chatbots say. Names with a free .com, free usernames and a clean chatbot answer score highest, so you can compare names on the same terms.",
   },
   {
     id: "why-do-ai-assistants-disagree-about-the-same-name",
     question: "Why do chatbots disagree about a name?",
     answer:
       "Each one knows different things. We ask all three the same question and show every answer. If they disagree, take a closer look at the name.",
-  },
-]
-
-export const PROOF_POINTS = [
-  {
-    label: "Domains",
-    value: "4",
-    caption: "registries checked live, by RDAP",
-    chips: [".com", ".ai", ".io", ".co"],
-    live: true,
-  },
-  {
-    label: "Handles",
-    value: "4",
-    caption: "platforms, some only when you are signed in",
-    chips: ["GitHub", "X", "YouTube", "TikTok"],
-    live: false,
-  },
-  {
-    label: "AI models",
-    value: "3",
-    caption: "chatbots asked, separately",
-    chips: ["ChatGPT", "Claude", "Perplexity"],
-    live: false,
-  },
-  {
-    label: "Apps",
-    value: "1",
-    caption: "app store searched for the same or a similar name",
-    chips: ["US App Store"],
-    live: false,
   },
 ]
