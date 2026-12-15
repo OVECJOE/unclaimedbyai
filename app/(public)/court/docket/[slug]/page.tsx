@@ -5,7 +5,7 @@ import CaseCard from "@/components/docket/case-card"
 import { JsonLd } from "@/components/app/json-ld"
 import { SectionHeader } from "@/components/public/section-header"
 import { Button } from "@/components/ui/button"
-import Courtroom from "@/components/court/courtroom"
+import CaseFile from "@/components/docket/case-file"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -78,10 +78,8 @@ export default async function PublicCasePage({
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Courtroom
-        initial={courtCase}
-        readOnly
-        crumbs={
+      <div className="border-b px-4 py-4">
+        <div className="mx-auto max-w-7xl">
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
@@ -99,8 +97,9 @@ export default async function PublicCasePage({
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-        }
-      />
+        </div>
+      </div>
+      <CaseFile courtCase={courtCase} />
       {others.length > 0 ? (
         <section className="border-t bg-sidebar px-4 py-16 md:py-24">
           <div className="mx-auto max-w-7xl space-y-10">
