@@ -46,7 +46,7 @@ function loadTurnstile(): Promise<void> {
  * consumed to pre-solve a fresh one, and `waitForToken()` before a submit
  * so fast typists never fire a request ahead of the first solve.
  */
-export function useTurnstile(action: string) {
+export function useTurnstile(action: string, enabled = true) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
   const containerRef = useRef<HTMLDivElement>(null)
   const widgetIdRef = useRef<string | null>(null)
@@ -115,7 +115,7 @@ export function useTurnstile(action: string) {
       attempt: (token?: string) => Promise<T>,
       options: { waitMs?: number } = {}
     ): Promise<T | null> => {
-      if (!siteKey) return attempt()
+      if (!siteKey || !enabled) return attempt()
       verifyingRef.current = true
       try {
         return await attempt((await waitForToken(2500)) ?? undefined)
@@ -145,11 +145,13 @@ export function useTurnstile(action: string) {
         verifyingRef.current = false
       }
     },
-    [siteKey, waitForToken]
+    [siteKey, enabled, waitForToken]
   )
 
   useEffect(() => {
-    if (!siteKey) return
+    // Off for someone signed in: they are never asked, so no challenge
+    // should be loaded, let alone shown to them.
+    if (!siteKey || !enabled) return
     let cancelled = false
     void loadTurnstile()
       .then(() => {
@@ -202,11 +204,18 @@ export function useTurnstile(action: string) {
         }
       }
     }
-  }, [siteKey, action, reset, settleWaiters])
+  }, [siteKey, enabled, action, reset, settleWaiters])
 
-  const widget = siteKey ? (
-    <div ref={containerRef} className="flex justify-center" />
-  ) : null
+  const widget =
+    siteKey && enabled ? (
+      <div ref={containerRef} className="flex justify-center" />
+    ) : null
 
-  return { widget, waitForToken, verify, reset, enabled: Boolean(siteKey) }
+  return {
+    widget,
+    waitForToken,
+    verify,
+    reset,
+    enabled: Boolean(siteKey) && enabled,
+  }
 }

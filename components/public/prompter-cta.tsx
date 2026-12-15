@@ -49,7 +49,23 @@ export default function PrompterCta({
   } | null>(null)
   const userRef = useRef<ApiUser | null>(null)
   const router = useRouter()
-  const turnstile = useTurnstile("anonymous_generate")
+  // The human check is for visitors. Someone signed in is never asked, so
+  // the widget only mounts once we know there is no account.
+  const [visitor, setVisitor] = useState(false)
+  const turnstile = useTurnstile("anonymous_generate", visitor)
+
+  useEffect(() => {
+    let cancelled = false
+    void getMe(5000)
+      .catch(() => null)
+      .then((user) => {
+        userRef.current = user
+        if (!cancelled) setVisitor(user === null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     let cancelled = false
