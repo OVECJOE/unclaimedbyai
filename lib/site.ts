@@ -4,7 +4,7 @@ export const SITE_NAME = "UnclaimedbyAI"
 export const SITE_URL = "https://www.unclaimedbyai.com"
 export const SITE_DESCRIPTION =
   "Find a business name that is actually free. Check .com domains, social handles, app stores and what ChatGPT, Claude and Perplexity say about a name. Get name ideas, logos, and test your idea in Idea Court."
-export const OG_PATH = "/og-image.png?v=2"
+export const OG_PATH = "/og-image.png?v=3"
 
 export const FREE_SEARCHES = 3
 export const PRO_PRICE = 4.99
