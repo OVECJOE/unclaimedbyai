@@ -1,4 +1,5 @@
 import { apiRequest, type NotificationItem } from "@/lib/api"
+import { accessToken } from "./token"
 
 export const SITE = process.env.EXT_SITE_ORIGIN
 const API = process.env.NEXT_PUBLIC_API_URL
@@ -18,11 +19,9 @@ function auth(apiKey: string): Record<string, string> {
 
 /* ---------------------------------------------------------------- storage */
 
+/** The bearer for now: a fresh access token, or a key from before OAuth. */
 export async function loadApiKey(): Promise<string | null> {
-  const { apiKey = null } = await chrome.storage.local.get("apiKey")
-  return typeof apiKey === "string" && apiKey.startsWith("uba_live_")
-    ? apiKey
-    : null
+  return accessToken()
 }
 
 /** Read state belongs to an account, so a different key starts afresh. */

@@ -1,5 +1,6 @@
 import type { NotificationItem } from "@/lib/api"
 import { saveNames, splitNames } from "./lists"
+import { accessToken, refreshTokens } from "./token"
 
 // Built by Vite's define — same source of truth as the panel.
 const API = process.env.NEXT_PUBLIC_API_URL
@@ -145,14 +146,23 @@ chrome.alarms.onAlarm.addListener((alarm) => {
 })
 
 async function pollWatches(): Promise<void> {
-  const { apiKey } = await chrome.storage.local.get("apiKey")
-  if (typeof apiKey !== "string" || !apiKey) return
+  let token = await accessToken()
+  if (!token) return
   try {
     const stored = await chrome.storage.local.get("afterId")
     const afterId = typeof stored.afterId === "number" ? stored.afterId : 0
-    const res = await fetch(`${API}/api/v1/notifications?after_id=${afterId}`, {
-      headers: { Authorization: `Bearer ${apiKey}` },
-    })
+    const ask = (bearer: string) =>
+      fetch(`${API}/api/v1/notifications?after_id=${afterId}`, {
+        headers: { Authorization: `Bearer ${bearer}` },
+      })
+    let res = await ask(token)
+    if (res.status === 401) {
+      // The token was refused: take a new one once, then give up till the
+      // next alarm.
+      token = await refreshTokens(token)
+      if (!token) return
+      res = await ask(token)
+    }
     if (!res.ok) return
     const items = (await res.json()) as NotificationItem[]
     if (items.length === 0) return

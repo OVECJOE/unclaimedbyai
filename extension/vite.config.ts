@@ -15,7 +15,7 @@ const here = import.meta.dirname
 const MANIFEST = {
   manifest_version: 3,
   name: "UnclaimedbyAI",
-  version: "0.2.0",
+  version: "0.3.0",
   description:
     "Name your idea or check a name without leaving the page: free web addresses, usernames, apps and what AI thinks.",
   minimum_chrome_version: "116",
