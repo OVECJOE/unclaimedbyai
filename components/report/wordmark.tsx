@@ -1,6 +1,6 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
+import { useEdit } from "@/lib/logo-edit"
 import { cn } from "@/lib/utils"
 import {
   colour,
@@ -12,34 +12,7 @@ import {
   type Kind,
 } from "@/lib/wordmark"
 
-const EVENT = "wordmark-variant"
-const key = (name: string) => `wordmark:${name.toLowerCase()}`
-
-function subscribe(listen: () => void) {
-  window.addEventListener(EVENT, listen)
-  window.addEventListener("storage", listen)
-  return () => {
-    window.removeEventListener(EVENT, listen)
-    window.removeEventListener("storage", listen)
-  }
-}
-
-/** The style the person last chose for a name, shared by the list and the
- *  report so both always show the same logo. */
-export function useVariant(name: string): [number, () => void] {
-  const stored = useSyncExternalStore(
-    subscribe,
-    () => window.localStorage.getItem(key(name)) ?? "0",
-    () => "0"
-  )
-  const next = () => {
-    window.localStorage.setItem(key(name), String(Number(stored) + 1))
-    window.dispatchEvent(new Event(EVENT))
-  }
-  return [Number(stored) || 0, next]
-}
-
-function part(el: El, drawing: Composed, index: number) {
+export function part(el: El, drawing: Composed, index: number) {
   const { palette } = drawing
   if (el.tag === "rect") {
     return (
@@ -50,13 +23,17 @@ function part(el: El, drawing: Composed, index: number) {
         width={el.width}
         height={el.height}
         rx={el.rx}
-        fill={colour(el.fill, palette)}
+        fill={el.color ?? colour(el.fill, palette)}
       />
     )
   }
   const fill =
-    !el.fill || el.fill === "none" ? "none" : colour(el.fill, palette)
-  const stroke = el.stroke ? colour(el.stroke, palette) : undefined
+    !el.fill || el.fill === "none"
+      ? "none"
+      : (el.color ?? colour(el.fill, palette))
+  const stroke = el.stroke
+    ? (el.color ?? colour(el.stroke, palette))
+    : undefined
   if (el.tag === "circle") {
     return (
       <circle
@@ -110,14 +87,18 @@ export function Drawing({
 /** A name as a logo: the wide lockup, its reverse, or the app icon. */
 export default function Wordmark({
   name,
-  variant,
+  variant = 0,
   kind = "wide",
   design,
   aspect,
   className,
+  fixed = false,
 }: {
   name: string
-  variant: number
+  /** Only for brand sheets shared before looks were removed. */
+  variant?: number
+  /** Show exactly this design, not the visitor's own edits of the name. */
+  fixed?: boolean
   kind?: Kind
   /** How a model designed this name's logo, when it has been. */
   design?: Design | null
@@ -125,9 +106,14 @@ export default function Wordmark({
   aspect?: number
   className?: string
 }) {
+  const edited = useEdit(name)
   return (
     <Drawing
-      drawing={compose(logo(name, variant, design), kind, aspect)}
+      drawing={compose(
+        logo(name, variant, fixed ? design : (edited ?? design)),
+        kind,
+        aspect
+      )}
       label={`${name} as a logo`}
       className={className}
     />

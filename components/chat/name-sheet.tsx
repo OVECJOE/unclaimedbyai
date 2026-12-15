@@ -3,6 +3,8 @@
 import { useState } from "react"
 import Link from "next/link"
 import { toast } from "sonner"
+import EditLogoButton from "@/components/logo-editor/edit-button"
+import Wordmark from "@/components/report/wordmark"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -175,6 +177,20 @@ export default function NameSheet({
               </SheetDescription>
             </SheetHeader>
             <div className="space-y-6 px-6 pb-8">
+              <div className="relative">
+                <Wordmark
+                  name={open.name}
+                  design={open.result?.mark ?? open.pending?.mark}
+                  aspect={2.4}
+                  className="rounded-2xl"
+                />
+                <EditLogoButton
+                  name={open.name}
+                  design={open.result?.mark ?? open.pending?.mark}
+                  nameId={open.pending?.id}
+                  className="top-2 right-2"
+                />
+              </div>
               {why ? (
                 <div className="space-y-1">
                   <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">

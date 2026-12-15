@@ -118,6 +118,7 @@ export default async function BrandSheetPage({
 
       <section aria-label="Logo" className="mt-10 grid gap-2 sm:grid-cols-3">
         <Wordmark
+          fixed
           name={sheet.name}
           variant={sheet.variant}
           design={sheet.mark}
@@ -125,6 +126,7 @@ export default async function BrandSheetPage({
           className="rounded-2xl"
         />
         <Wordmark
+          fixed
           name={sheet.name}
           variant={sheet.variant}
           design={sheet.mark}
@@ -134,6 +136,7 @@ export default async function BrandSheetPage({
         />
         <div className="flex aspect-[4/3] items-center justify-center rounded-2xl border bg-muted">
           <Wordmark
+            fixed
             name={sheet.name}
             variant={sheet.variant}
             design={sheet.mark}

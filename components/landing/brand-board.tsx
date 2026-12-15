@@ -62,16 +62,23 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
           aria-label={`${sheet.name} brand board`}
         >
           <div className="col-span-2 row-span-2">
-            <Wordmark {...common} className="w-full rounded-2xl" />
+            <Wordmark fixed {...common} className="w-full rounded-2xl" />
           </div>
           <Wordmark
+            fixed
             {...common}
             kind="reversed"
             className="rounded-2xl border"
           />
-          <Wordmark {...common} kind="compact" className="rounded-2xl border" />
+          <Wordmark
+            fixed
+            {...common}
+            kind="compact"
+            className="rounded-2xl border"
+          />
           <div className="flex aspect-square items-center justify-center rounded-2xl border bg-muted">
             <Wordmark
+              fixed
               name={sheet.name}
               variant={sheet.variant}
               design={sheet.mark}
@@ -116,6 +123,7 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
                 )}
               >
                 <Wordmark
+                  fixed
                   name={one.name}
                   variant={one.variant}
                   design={one.mark}

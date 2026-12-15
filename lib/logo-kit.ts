@@ -19,7 +19,7 @@ const text = (name: string, body: string): KitFile => ({
 })
 
 /** Draws a composed logo to a PNG at the given pixel width. */
-async function png(
+export async function png(
   drawing: Composed,
   width: number,
   height?: number

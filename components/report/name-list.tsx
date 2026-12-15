@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import Wordmark, { useVariant } from "@/components/report/wordmark"
+import Wordmark from "@/components/report/wordmark"
 import type { Design } from "@/lib/wordmark"
 import { cn } from "@/lib/utils"
 
@@ -22,12 +22,10 @@ function reveal(row: HTMLLIElement | null) {
 }
 
 function Mark({ name, design }: { name: string; design?: Design | null }) {
-  const [variant] = useVariant(name)
   return (
     <span className="flex min-w-0 flex-1 items-center gap-2">
       <Wordmark
         name={name}
-        variant={variant}
         design={design}
         className="w-24 shrink-0 rounded-md border"
       />

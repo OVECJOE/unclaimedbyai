@@ -1,7 +1,7 @@
 """Turns the wordmark fonts into outlines, so a name becomes real SVG shapes
 that can be reshaped and downloaded.
 
-Writes lib/wordmark-glyphs.json.
+Writes lib/wordmark/glyphs.json.
 
     python scripts/build_glyphs.py   (needs fonttools, brotli)
 """
@@ -89,6 +89,6 @@ for key, file, weight in PICKS:
         "glyphs": glyph_out,
     }
 
-target = ROOT / "lib" / "wordmark-glyphs.json"
+target = ROOT / "lib" / "wordmark" / "glyphs.json"
 target.write_text(json.dumps(meta, separators=(",", ":")))
 print("bytes", target.stat().st_size)

@@ -1,6 +1,6 @@
 "use client"
 
-import Wordmark, { useVariant } from "@/components/report/wordmark"
+import Wordmark from "@/components/report/wordmark"
 import type { Design } from "@/lib/wordmark"
 import { cn } from "@/lib/utils"
 
@@ -15,10 +15,9 @@ export default function NameIcon({
   design?: Design | null
   className?: string
 }) {
-  const [variant] = useVariant(name)
   return (
     <span className={cn("block size-6 shrink-0", className)}>
-      <Wordmark name={name} variant={variant} design={design} kind="icon" />
+      <Wordmark name={name} design={design} kind="icon" />
     </span>
   )
 }

@@ -5,29 +5,31 @@ import {
   Loading03Icon,
   PaintBrush01Icon,
   Share08Icon,
-  ShuffleIcon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
-import Wordmark, { useVariant } from "@/components/report/wordmark"
+import EditLogoButton from "@/components/logo-editor/edit-button"
+import Wordmark from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
 import { drawLogo, shareSheet, unshareSheet } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import { buildKit } from "@/lib/logo-kit"
+import { useEdit } from "@/lib/logo-edit"
 import type { Design } from "@/lib/wordmark"
 
-async function save(name: string, variant: number, design?: Design | null) {
+async function save(name: string, design?: Design | null) {
   const link = document.createElement("a")
-  link.href = URL.createObjectURL(await buildKit(name, variant, design))
+  link.href = URL.createObjectURL(await buildKit(name, 0, design))
   link.download = `${name.toLowerCase()}-brand-kit.zip`
   link.click()
   URL.revokeObjectURL(link.href)
 }
 
 /** The name as a logo: the main lockup, the same on the other background,
- *  and as an app icon. One button tries another look. */
+ *  and as an app icon. */
 export default function LogoPanel({
   name,
   nameId,
@@ -40,15 +42,15 @@ export default function LogoPanel({
   /** True when the person is signed in and may ask for a drawing. */
   canDraw?: boolean
 }) {
-  const [variant, next] = useVariant(name)
   const router = useRouter()
+  const edited = useEdit(name)
   const [drawing, setDrawing] = useState(false)
   const drawn = !!design?.art
 
   async function share() {
     if (!nameId) return
     try {
-      const { slug } = await shareSheet(nameId, variant)
+      const { slug } = await shareSheet(nameId)
       const url = `${window.location.origin}/brand/${slug}`
       await navigator.clipboard.writeText(url).catch(() => undefined)
       toast.success(
@@ -92,10 +94,6 @@ export default function LogoPanel({
           A first idea of how {name} could look.
         </p>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
-          <Button variant="outline" className="min-w-fit flex-1" onClick={next}>
-            <HugeiconsIcon icon={ShuffleIcon} data-icon="inline-start" />
-            Try another look
-          </Button>
           {canDraw && nameId ? (
             <Button
               variant="outline"
@@ -126,14 +124,23 @@ export default function LogoPanel({
               Share brand sheet
             </Button>
           ) : null}
-          <Button
-            variant="outline"
-            className="min-w-fit flex-1"
-            onClick={() => save(name, variant, design)}
-          >
-            <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
-            Download kit
-          </Button>
+          {canDraw ? (
+            <Button
+              variant="outline"
+              className="min-w-fit flex-1"
+              onClick={() => save(name, edited ?? design)}
+            >
+              <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
+              Download kit
+            </Button>
+          ) : (
+            <Button asChild variant="outline" className="min-w-fit flex-1">
+              <Link href="/auth">
+                <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
+                Sign up free for the full kit
+              </Link>
+            </Button>
+          )}
         </div>
       </div>
       {/* Three views the big logo above is not: on the other background,
@@ -141,7 +148,6 @@ export default function LogoPanel({
       <div className="grid gap-2 sm:grid-cols-3">
         <Wordmark
           name={name}
-          variant={variant}
           design={design}
           kind="reversed"
           aspect={4 / 3}
@@ -149,19 +155,21 @@ export default function LogoPanel({
         />
         <Wordmark
           name={name}
-          variant={variant}
           design={design}
           kind="compact"
           aspect={4 / 3}
           className="rounded-2xl border"
         />
-        <div className="flex aspect-[4/3] items-center justify-center rounded-2xl border bg-muted">
-          <Wordmark
+        <div className="relative flex aspect-[4/3] items-center justify-center rounded-2xl border bg-muted">
+          <Wordmark name={name} design={design} kind="icon" className="w-2/5" />
+          <EditLogoButton
             name={name}
-            variant={variant}
             design={design}
-            kind="icon"
-            className="w-2/5"
+            nameId={nameId}
+            tab="pixels"
+            label="Edit icon"
+            compact
+            className="right-2 bottom-2"
           />
         </div>
       </div>

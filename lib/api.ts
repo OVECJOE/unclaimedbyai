@@ -414,13 +414,19 @@ export type BrandSheet = {
 }
 
 /** Makes the name's brand sheet a public page and returns its address. */
-export function shareSheet(
+export function shareSheet(nameId: number): Promise<{ slug: string }> {
+  return apiRequest(`/api/v1/names/${nameId}/sheet`, { method: "POST" })
+}
+
+/** Keeps the owner's edit of a name's logo, or puts the first logo back with
+ *  null. Visitors can save too, for a name they own. */
+export function saveLogoEdit(
   nameId: number,
-  variant: number
-): Promise<{ slug: string }> {
-  return apiRequest(`/api/v1/names/${nameId}/sheet`, {
-    method: "POST",
-    body: { variant },
+  design: Design | null
+): Promise<void> {
+  return apiRequest(`/api/v1/names/${nameId}/logo-edit`, {
+    method: "PUT",
+    body: { design },
   })
 }
 

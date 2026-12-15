@@ -1,7 +1,7 @@
 /**
  * Sweeps the logo engine over thousands of names and every kind of design,
  * and fails when any logo breaks a rule. Run it after any change to
- * lib/wordmark*.ts:
+ * lib/wordmark/:
  *
  *   npm run logos:audit
  */
@@ -12,11 +12,12 @@ import {
   FRAMES,
   LAYOUTS,
   PALETTES,
+  CONCEPTS,
+  MADE_IDS,
   compose,
   contrast,
   logo,
-} from "@/lib/wordmark.ts"
-import { CONCEPTS, MADE_IDS } from "@/lib/wordmark-concepts.ts"
+} from "@/lib/wordmark/index.ts"
 
 const symbols = [...Object.keys(CONCEPTS), ...MADE_IDS]
 const syll = [

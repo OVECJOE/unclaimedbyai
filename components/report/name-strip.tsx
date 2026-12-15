@@ -2,12 +2,11 @@
 
 import Link from "next/link"
 import { useEffect, useRef } from "react"
-import Wordmark, { useVariant } from "@/components/report/wordmark"
+import Wordmark from "@/components/report/wordmark"
 import type { ListedName } from "@/components/report/name-list"
 import { cn } from "@/lib/utils"
 
 function Tile({ item, current }: { item: ListedName; current: boolean }) {
-  const [variant] = useVariant(item.name)
   const ref = useRef<HTMLAnchorElement>(null)
   // The name being read starts in view, without moving the page up or down.
   useEffect(() => {
@@ -27,7 +26,6 @@ function Tile({ item, current }: { item: ListedName; current: boolean }) {
     >
       <Wordmark
         name={item.name}
-        variant={variant}
         design={item.mark}
         aspect={5 / 3}
         className="rounded-md"
