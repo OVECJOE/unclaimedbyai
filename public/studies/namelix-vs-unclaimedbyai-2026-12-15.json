@@ -5222,5 +5222,2418 @@
    "app_store_exact": null,
    "github_exact": false
   }
- ]
+ ],
+ "unclaimedbyai": {
+  "what": "Top 29 names per idea from the production generator (live model), registry .com status via RDAP. App Store and GitHub checked for free-.com names only.",
+  "rows": [
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Solowed",
+    "registry_com_free": true,
+    "judge_score": 80.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Copperdue",
+    "registry_com_free": true,
+    "judge_score": 75.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Duenow",
+    "registry_com_free": false,
+    "judge_score": 72.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Slipful",
+    "registry_com_free": true,
+    "judge_score": 70.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Otterdue",
+    "registry_com_free": true,
+    "judge_score": 70.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Sendowed",
+    "registry_com_free": true,
+    "judge_score": 65.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Paytrack",
+    "registry_com_free": false,
+    "judge_score": 65.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Ambertab",
+    "registry_com_free": true,
+    "judge_score": 62.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Aspentab",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Tracklate",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Recordue",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Signearn",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Reedbill",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Hoursole",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Sparrowdue",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Billsend",
+    "registry_com_free": false,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Taxwake",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Paydesk",
+    "registry_com_free": false,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Cedarpay",
+    "registry_com_free": false,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Shigoto",
+    "registry_com_free": false,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Canyontab",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Glacierdue",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Counthours",
+    "registry_com_free": false,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Countearn",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Gigheron",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Duelento",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Gigremind",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Colvoice",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "invoicing for freelancers",
+    "name": "Paidledge",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Pairdose",
+    "registry_com_free": true,
+    "judge_score": 70.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Tastable",
+    "registry_com_free": false,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Dripmantle",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Pourdrift",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Pairoast",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Savorbean",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Crematide",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Batchriver",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Cremaridge",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Drippond",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Poursole",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Beansavor",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Steepfox",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Cremalake",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Sendose",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Pressole",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Wakettle",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Batchwake",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Baristle",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Brewshale",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Masteep",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Beanshare",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Latteridge",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Beanorchid",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Pressheath",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Unwraphome",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Cupsample",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Roastate",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "coffee subscription for home brewers",
+    "name": "Sendroast",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Pairescue",
+    "registry_com_free": true,
+    "judge_score": 80.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Findleash",
+    "registry_com_free": true,
+    "judge_score": 70.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Fosterfind",
+    "registry_com_free": true,
+    "judge_score": 70.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Pairdog",
+    "registry_com_free": true,
+    "judge_score": 65.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Placepup",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Homanchor",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Leashcove",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Pupfern",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Tailmoss",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Puplace",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Joincollar",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Safehome",
+    "registry_com_free": false,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Whiskerfern",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Cuddletide",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Shelterwren",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Adoptink",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Huggable",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Leashmist",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Crateglow",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Matchoose",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Shelterfit",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Homeorca",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Leashtide",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Whiskermist",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Kennelark",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Fosterdusk",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Dogember",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Shelterlark",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "dog rescue adoption matching",
+    "name": "Bonheur",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Bookatune",
+    "registry_com_free": true,
+    "judge_score": 80.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Lessondate",
+    "registry_com_free": true,
+    "judge_score": 78.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Pianodate",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Scalesson",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Pitchable",
+    "registry_com_free": false,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Tuneanchor",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Inklesson",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Pupilink",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Vocalbook",
+    "registry_com_free": false,
+    "judge_score": 52.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Pupilfree",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Slateach",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Pianonda",
+    "registry_com_free": true,
+    "judge_score": null,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Musiclaim",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Openkey",
+    "registry_com_free": false,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Pairchord",
+    "registry_com_free": true,
+    "judge_score": 46.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Beateach",
+    "registry_com_free": true,
+    "judge_score": 46.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Violinkey",
+    "registry_com_free": true,
+    "judge_score": 46.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Plainvite",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Lessonmoss",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Booserve",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Minorlark",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Lentoplay",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Tutorbon",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Slotutor",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Pupilsol",
+    "registry_com_free": false,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Strumful",
+    "registry_com_free": true,
+    "judge_score": 42.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Sessionda",
+    "registry_com_free": true,
+    "judge_score": 42.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Grainkey",
+    "registry_com_free": false,
+    "judge_score": 42.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "booking page for independent music teachers",
+    "name": "Pianaire",
+    "registry_com_free": true,
+    "judge_score": 42.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Leftover",
+    "registry_com_free": false,
+    "judge_score": 72.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Chilled",
+    "registry_com_free": false,
+    "judge_score": 62.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Fridoma",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Scrapsave",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Fridgemix",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Cookwith",
+    "registry_com_free": false,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Larderfern",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Prepsort",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Prepantry",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Scraplans",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Thawaste",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Portionsave",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Bonfridge",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Saucefern",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Stockmoss",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Batchuse",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Pantrymoss",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Frostock",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": "FROSTOCK: Food Expiry Tracker",
+    "github_exact": true
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Ricetta",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Nevera",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Planglen",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Ricomeal",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Dillcove",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Plangrain",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Freshbon",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Mealinen",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Swaplans",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Repas",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "meal plans from what is in your fridge",
+    "name": "Cookedfrom",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Cragmart",
+    "registry_com_free": true,
+    "judge_score": 80.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Racklist",
+    "registry_com_free": false,
+    "judge_score": 72.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Ropeable",
+    "registry_com_free": false,
+    "judge_score": 68.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Crimplist",
+    "registry_com_free": true,
+    "judge_score": 66.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Cragrade",
+    "registry_com_free": true,
+    "judge_score": 63.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Cragyard",
+    "registry_com_free": true,
+    "judge_score": 62.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Findrope",
+    "registry_com_free": true,
+    "judge_score": 62.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Cragdepot",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Pitchable",
+    "registry_com_free": false,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Clipass",
+    "registry_com_free": true,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Crimpass",
+    "registry_com_free": true,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Rockshare",
+    "registry_com_free": false,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Belaybuy",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Buybelay",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Sharechalk",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Cragroute",
+    "registry_com_free": true,
+    "judge_score": 53.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Slingowl",
+    "registry_com_free": true,
+    "judge_score": 52.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Cragheath",
+    "registry_com_free": true,
+    "judge_score": 52.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Cragpike",
+    "registry_com_free": true,
+    "judge_score": 52.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Gritowl",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Pitonfox",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Belayfox",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Perchalk",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Tradanchor",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Renewsling",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Boulderlark",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Tradebolt",
+    "registry_com_free": false,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Belayowl",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "used climbing gear marketplace",
+    "name": "Cragtide",
+    "registry_com_free": true,
+    "judge_score": 43.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Remindose",
+    "registry_com_free": false,
+    "judge_score": 72.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Vetremind",
+    "registry_com_free": false,
+    "judge_score": 65.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Petlist",
+    "registry_com_free": false,
+    "judge_score": 62.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Dosefern",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Petnote",
+    "registry_com_free": false,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Shotbell",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Vetrecall",
+    "registry_com_free": false,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Vetboard",
+    "registry_com_free": false,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Jablark",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Vetcomet",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Jabsage",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Petlumen",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Jabatlas",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Logleash",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Shotfern",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Trackshot",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Calmadose",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Trackleash",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Vaxember",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Notinel",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Jabrecall",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Shotcomet",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Shotmoss",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Aurabies",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Tagensure",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Vetmoss",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Sanocard",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Petether",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "pet vaccination reminders",
+    "name": "Calmacard",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Calcove",
+    "registry_com_free": false,
+    "judge_score": 72.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Swaplark",
+    "registry_com_free": true,
+    "judge_score": 66.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Halfweeks",
+    "registry_com_free": true,
+    "judge_score": 62.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Turnweek",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Swapsort",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": "Swap Sort!",
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Cedarcal",
+    "registry_com_free": true,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Remindad",
+    "registry_com_free": true,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Weekswitch",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Reminday",
+    "registry_com_free": false,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Harborcal",
+    "registry_com_free": true,
+    "judge_score": 52.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Calfinch",
+    "registry_com_free": true,
+    "judge_score": 52.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Swapember",
+    "registry_com_free": true,
+    "judge_score": 52.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Calmoss",
+    "registry_com_free": false,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Momalign",
+    "registry_com_free": false,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Weeklyfair",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Calfern",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Custlark",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Schedlark",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Dadalign",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Pebblecal",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Agreekids",
+    "registry_com_free": true,
+    "judge_score": 48.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Sealcal",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Ownweeks",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Confirmom",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Solshared",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Swaprest",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Solvisit",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Pickupease",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "shared calendar for divorced parents",
+    "name": "Splitern",
+    "registry_com_free": true,
+    "judge_score": 44.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Mendlease",
+    "registry_com_free": true,
+    "judge_score": 80.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Mendrent",
+    "registry_com_free": true,
+    "judge_score": 78.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Dueroll",
+    "registry_com_free": true,
+    "judge_score": 72.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Rentrack",
+    "registry_com_free": false,
+    "judge_score": 70.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Propkeep",
+    "registry_com_free": false,
+    "judge_score": 65.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Preventask",
+    "registry_com_free": true,
+    "judge_score": 62.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Repairsol",
+    "registry_com_free": false,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Upkeepful",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Trackfix",
+    "registry_com_free": false,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Logremind",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Clearepair",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Tidyflint",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Comblease",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Logranite",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Sortenant",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Fixtern",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Keepmoss",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Taskaze",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Remindroof",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Visitridge",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Gearvisit",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Mendcedar",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Roofflint",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Planotice",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Metersort",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Leaseember",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Leakhaus",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Plantenant",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "maintenance scheduling for small landlords",
+    "name": "Tendfern",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Mamastride",
+    "registry_com_free": true,
+    "judge_score": 72.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Nurtureps",
+    "registry_com_free": false,
+    "judge_score": 62.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Cradlewren",
+    "registry_com_free": true,
+    "judge_score": 60.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Pramready",
+    "registry_com_free": true,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Strollfern",
+    "registry_com_free": true,
+    "judge_score": 58.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Sablepace",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Pramorbit",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Respiro",
+    "registry_com_free": false,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Tidecradle",
+    "registry_com_free": true,
+    "judge_score": 55.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Glowpram",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Stridemoss",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Restrally",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Napheal",
+    "registry_com_free": true,
+    "judge_score": 50.0,
+    "app_store_exact": null,
+    "github_exact": true
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Dunepace",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Restoreps",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Guiderest",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Dailywalk",
+    "registry_com_free": false,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Robinrest",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Birchpace",
+    "registry_com_free": true,
+    "judge_score": 45.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Cinderrest",
+    "registry_com_free": true,
+    "judge_score": 42.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Stronger",
+    "registry_com_free": false,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Napthorn",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Sagesling",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Spindlepace",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Selona",
+    "registry_com_free": false,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": null
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Squatheal",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Guideburn",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Napheron",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": false
+   },
+   {
+    "idea": "fitness app for new parents",
+    "name": "Carrotter",
+    "registry_com_free": true,
+    "judge_score": 40.0,
+    "app_store_exact": null,
+    "github_exact": true
+   }
+  ]
+ },
+ "taken_com_home_pages": {
+  "what": "Home page of each distinct taken .com in the Namelix set, fetched once on 2026-12-15. for_sale = redirected to a domain marketplace or titled for sale. A floor, not a count of every parked page.",
+  "for_sale": [
+   "barkfriends",
+   "beyondbrew",
+   "billster",
+   "brewdelivery",
+   "brewhome",
+   "brewify",
+   "climbmarket",
+   "eatwise",
+   "excalendar",
+   "familydates",
+   "fitbaby",
+   "fitmommy",
+   "fitnessmama",
+   "fitnessmommy",
+   "fixmeal",
+   "forfreelance",
+   "forlandlords",
+   "freelancerpro",
+   "gearout",
+   "gigpage",
+   "infood",
+   "infridge",
+   "invoicelab",
+   "mamafit",
+   "matchpup",
+   "mealmix",
+   "momsfit",
+   "musbook",
+   "musicbooker",
+   "musivox",
+   "outgear",
+   "pantryplan",
+   "parentfit",
+   "petmatches",
+   "petremind",
+   "recgear",
+   "rentschedule",
+   "thebrewbox",
+   "thecoparent",
+   "usedrock",
+   "vaxpet",
+   "vetalert",
+   "vetaware",
+   "vetreminder",
+   "vetvax"
+  ],
+  "no_response": [
+   "allmountaingear",
+   "allthingsclimbing",
+   "billit",
+   "billwork",
+   "bookingpage",
+   "buygear",
+   "calshare",
+   "coffeeup",
+   "dogmatch",
+   "famdays",
+   "fitparent",
+   "fitparents",
+   "fridgecook",
+   "fridgeme",
+   "gearforclimbers",
+   "invoice",
+   "maintic",
+   "maintplan",
+   "mealbox",
+   "momdads",
+   "myfridgemeals",
+   "ourcalendar",
+   "pagetix",
+   "parentsync",
+   "pawreminder",
+   "petvaccine",
+   "rentplan",
+   "rescuepup",
+   "sharedparent",
+   "teachly",
+   "tenancytracker",
+   "thecoffeeclub",
+   "thesmalllandlord",
+   "vetcare",
+   "vetremind"
+  ],
+  "total": 254
+ }
 }
