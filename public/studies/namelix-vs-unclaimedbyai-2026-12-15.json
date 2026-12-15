@@ -1,0 +1,5226 @@
+{
+ "collected": "2026-12-15",
+ "what": "Namelix results for 10 ideas in two styles (Auto, Brandable), .com only, randomness medium, first page of each run. registry_com is Verisign RDAP (free = unregistered). App Store and GitHub were checked for names with a Namelix .com tick only.",
+ "rows": [
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Billify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Edge Invoicing",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Billworks",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Invoice Genie",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Bill Me",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Billzify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Billit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Invoivo",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Simplify Invoices",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Invoice My Way",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Quick Invoice",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Note Invoice",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Moneyify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Inkopay",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Next Invoicing",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "For Freelance",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Think GST",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "The Invoicery",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Simply Bills",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Easy Billing",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "GSTFix",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Easy Invoice",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Simply Billify",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Invoice Lab",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Simply Bill It",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Billing Bros",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Invozilla",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Freelancer Pro",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "auto",
+   "name": "Invoice Monk",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billwork",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Payfolo",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Invaful",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Eff Bill",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Work Pay",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Headgig",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Tax Gigs",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billable",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Gigobi",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billwork",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Feezify",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Frelity",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Bill Bree",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billed",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billable",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billfix",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Invuto",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Invoyyo",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Pay Tales",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billbird",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Invoice",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Bill Upp",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Invosave",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billster",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Billmate",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "Bill Me",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "invoicing for freelancers",
+   "style": "brandable",
+   "name": "EZBillz",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Think Fit Mom",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fit Moms",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "The New Mom Fitness",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fit Mom Life",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Little Fitness",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fit Mama",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Momsfit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Mombile",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fit For New Parents",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "My Fitness Mom",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fit Mummy",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Parents Fit",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Mom Sprint",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Mommyfit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fitness Mommy",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Kindermove",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Mummy Gym",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fit Parents",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "My First Fit",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fit Mom Life",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Parentmotion",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Mommy Fitness",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Parent Body",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fitness Mama",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "New Mom Fitness",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Next Step Mom",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Baby Fitness",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Lilstrides",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "The Fit Mummy",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "auto",
+   "name": "Fit Parent",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mom Xfit",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mombile",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Nabree",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mom&Fit",
+   "namelix_com_tick": true,
+   "registry_com": "taken",
+   "app_store_exact": "MomFit: Weight Loss & Workouts",
+   "github_exact": true
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Ezvivo",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Mum",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Parent Fit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Mums",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "fitkids",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mama Fit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mom Fit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mumfitz",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Mama",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Bababody",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Baby",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mummfit",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mumgym",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Mum",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Mommy",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Push Mom",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Dad",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Mummy",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Mama",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mom Dad Go",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mombics",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Paren Fit",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Mom Pump",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": "MomPump",
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Mom",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Bab",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "fitness app for new parents",
+   "style": "brandable",
+   "name": "Fit Mom",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "The Home Brew Club",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Brew Coffee Box",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "The Coffee Sub",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Beyond Brew",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "The Coffee Subscription",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Baristas At Home",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Bean By Mail",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "For Coffee Lovers",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Daily Beanbox",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Our Coffee Days",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Javaflare",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Home Brew Club",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "The Daily Brewer",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Home Barista Club",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "The Coffee Club",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "The Brew Box",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Brew Box",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "My House Brew",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Brew For Me",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Brewfor You",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Brew It Daily",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "All Around Coffee",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "The Brew Box",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Brew Delivery",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "The Daily Brew",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Brew At Home",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Morning Brewbox",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "For Your Brew",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "auto",
+   "name": "Bean To Brews",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Say Brew",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brewbox",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brew Home",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Moka Pik",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brew Live",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brew Box",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brewify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brew Next",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brewlyz",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Roastery",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Mokaris",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brewite",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Home Brew",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brew Bae",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brew Moi",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brewrco",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Bob Brew",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Hobs Bar",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Coffee Go",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Home Brew",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brewmew",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brewify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Per Brew",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brew Kits",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brew Book",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Ficklee",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Easipot",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Coffee Up",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "coffee subscription for home brewers",
+   "style": "brandable",
+   "name": "Brewpal",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Pet Matched",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "My New Furry Friend",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Bark&Find",
+   "namelix_com_tick": true,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Match ACanine",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Rescue Hound",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Pet Matches",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Dog Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Paws Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Match My Pup",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Match My Pup",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Rescue Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Rescue Pup",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Poundsafe",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Shelterhound",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Next Pups",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Fourth Paws",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Puppy Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "The Puppy Matcher",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Rescue Love",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Bark&Friends",
+   "namelix_com_tick": true,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Pup Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Reconnect Pets",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Pup Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Hounds Together",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Pupperkins",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Pets Connection",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Paws Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Petmatchup",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "auto",
+   "name": "Little Heart Rescues",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Muttlet",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Puppius",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Match Pup",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Adoptify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Dogmates",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Adopted",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Rescue Co",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "BFFPaws",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Pup Pair",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Mutcher",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Repups",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Wagfind",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Pawmatch",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Dog Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Mutt Boy",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Re Dog",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Dog Bond",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Pup Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Dog Mates",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Adoptit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Pup Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Pawtook",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Woof Next",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Paw Match",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Match Woof",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Puppian",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Once Pet",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Adopaws",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "dog rescue adoption matching",
+   "style": "brandable",
+   "name": "Pup Hunt",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Music Page",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "My Jam Page",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Solo Classes",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Book My Notes",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "The Booking Page",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Book My Musician",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Book My Music",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Book My Musician",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "My Music Pages",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Music Pages",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Music Booking",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Page4Music",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Music Page",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Music Booker",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Book For Artists",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Booking Page",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Music Book Me",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Playmasterclass",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "The Book Musician",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Musician Page",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Book My Music",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Giguro",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Book My Tutor",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "My Lesson Page",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Music Pages",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "The Studio Page",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Teach Music",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "auto",
+   "name": "Book It For Music",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Indi Book",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Tunebook",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musisite",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Mused On",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Tutors",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Bpm Page",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musivox",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Book Mus",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musileo",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "It's Gigs",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Bookify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Muzpage",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musicoa",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musbook",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musikolo",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musizoo",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Book Lou",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Famelet",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Gig Book",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musibook",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Imusia",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Gig Page",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musinly",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Page Tix",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Bookify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Musipage",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "booking page for independent music teachers",
+   "style": "brandable",
+   "name": "Teachly",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "The Fridge Plan",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Fridge Foodie",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "The Dinner Map",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "What Is In My Fridge",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Fridge Cook",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Food Planz",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Easy Eats Lab",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "What's In My Fridge",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "What In My Fridge",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Fridge Finder",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "What My Fridge",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Meal Plotter",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Plan My Fridge",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Meal Finder",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Meal Of Mine",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "What Is In My Fridge",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Meal Plans",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "In My Fridge",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Better Meal Plan",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Freezerhacks",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "What's In My Fridge",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Keto Fridge",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Fridgehive",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Fridge Chef",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Mealkeepers",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "Pantry Plan",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "What Next Eats",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "What In Your Fridge",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "My Fridge Meals",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "auto",
+   "name": "My Fridge Guide",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "In Fridge",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "In Fridge",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Eatify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Eatnine",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Meal Mix",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Fridge Up",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Mealtive",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Mealpia",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Eatify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Eat Wise",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Fridgen",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Fridge",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Meal What",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Eat Wizz",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Frig Meal",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Frigito",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Eat Odds",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Mealbox",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Fix Meal",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Whatz In",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Meal Fry",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Frid Food",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Tinfry",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Plan Eat",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "In Food",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Fridge Ex",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Bimeal",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Fridge Me",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Meal Rex",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "meal plans from what is in your fridge",
+   "style": "brandable",
+   "name": "Mealble",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climb Market",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "The Climbing Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climber Mart",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "The Climbing Bazaar",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "The Climb Store",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climb Stuff",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Used Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Gear For Climbers",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Next Level Climb",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climb Crate",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Used Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climbing Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Gearclimber",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climbit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "The Climbing Source",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "All Mountain Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climb Mart",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Roclimb",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "The Climbing Shop",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climbing Cart",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "My Climbing Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climb Second",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Thriftclimb",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "All Things Climbing",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "The Climb Zone",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Gear Gather",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climb Mart",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "auto",
+   "name": "Climb Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Used Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Farope",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Out Crag",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Climb Ex",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Climb Mart",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Climbase",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Gearout",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Sell Climb",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Climbit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Climb On",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Ropebay",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "UClimb",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Alp Sell",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Reclimb",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Buy Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Out Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Climb Buy",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Re Cliff",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Used Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Used Rock",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Beli Gear",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Arc Rox",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Used Climb",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Ziphigh",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Reclimb",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Zine Gear",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Used Buy",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "used climbing gear marketplace",
+   "style": "brandable",
+   "name": "Rec Gear",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Vaccination Bell",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Vax Buddy",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "My Vet Alerts",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Cronopet",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Paw Reminder",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Vet Remind",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Pet Remind",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Pet Vaccine",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Pet Alerts",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Vacipet",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Pet Reminders",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Miracle Pet Care",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "My Pet Reminders",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Life Care Pets",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Pets Vax",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "One Little Vet",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Vet Reminder",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "The Bark Doc",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "My Vax Care",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Pet Care Reminder",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Pet Vax Me",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Vet Remind",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Vet Aware",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "My Vet Alert",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Pet Alerts",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Vet Reminder",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Pet Remind",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "auto",
+   "name": "Imunito",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vax Paws",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vet Alert",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vacshot",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vax Pet",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vet Care",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vax Care",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Pet Vak",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vaxy Pet",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vaccip",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vax Pets",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Pet Meds",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Imunito",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vax Pup",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Pet Vax",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vexi Pets",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vet Shot",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vax Pets",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vax Tail",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Litevet",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vax Pups",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vax Dog",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vet Vax",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Pikamed",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vaxtic",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Pup Vax",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Mutt Med",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Vacci Pet",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "pet vaccination reminders",
+   "style": "brandable",
+   "name": "Pet Jab",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Bparent",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Parent Schedules",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Share Parents",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Mom Dad Calendar",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Unipare",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Better Mom Dad",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Common Calendar",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Split Dates",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Coparas",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Shared Parent",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Parent Plan",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Date Shares",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Parent Slot",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Mom&Dad Calendar",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Divorce Schedules",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Co Parent",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Share Weeks",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Co Parent List",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Family Dates",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Our Calendar",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "We Calendar",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Split Dates",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Co Parents",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Parencal",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Parentsync",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Co Parent Plan",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "My Ex Calendar",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Fammify",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "The Co Parent",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "auto",
+   "name": "Ex Calendar",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Splitit",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Kins Pal",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Exocals",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Boo Sync",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Ex Time",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Kid Share",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Parental",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Co Parent",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Planzit",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Divorly",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Mom Dads",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Calshare",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Fam Pace",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Ex Timely",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Ex Co Fix",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Co Parent",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Divorcey",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Divore",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Kinteri",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Divomap",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Divordex",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Ex-Days",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Divorcal",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Dadmom",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Bparent",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Lafamy",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Ex Calend",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Caldiv",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Fam Days",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "shared calendar for divorced parents",
+   "style": "brandable",
+   "name": "Excalen",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Rental Tracker",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Tenancy Tracker",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Landlords Life",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Rent Plan",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Rent Trackers",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Small Property",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Maint Plan",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "House Month",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Tiny Landlord",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "For My Rentals",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Small Property Solutions",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Rental Care",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Landlord Tools",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Prop Sched",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "For Landlords",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Rent Details",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Landlords Fix",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "The Small Landlord",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Small Rent Solutions",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "My Rental Log",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "My Small Fix",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Rent Schedule",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Apt Keeper",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Fix Landlord",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Tenant Planner",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Homestead Butler",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Easy Steward",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Simply Tenants",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "auto",
+   "name": "Rent Maintain",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "My Landi",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Housefix",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Landlord",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Renterly",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "House BMS",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Rent Fix",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Maintic",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Allo Maint",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Rentlet",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Rentify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Fixzex",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Landlordi",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Renter",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Inn Sched",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Maintify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Renterly",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Homulus",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Maintize",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Upskeep",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Rent Key",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Maintfly",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Maint Mee",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Maintor",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Mr Landy",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": true
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Maintify",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Homenie",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Maintor",
+   "namelix_com_tick": false,
+   "registry_com": "taken",
+   "app_store_exact": null,
+   "github_exact": null
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Moplog",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  },
+  {
+   "idea": "maintenance scheduling for small landlords",
+   "style": "brandable",
+   "name": "Lessfix",
+   "namelix_com_tick": true,
+   "registry_com": "free",
+   "app_store_exact": null,
+   "github_exact": false
+  }
+ ]
+}
