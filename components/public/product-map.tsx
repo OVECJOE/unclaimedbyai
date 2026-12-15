@@ -10,7 +10,7 @@ const AREAS = [
     title: "Check a name",
     body: "Domains, social handles, app stores and what AI chatbots say, scored out of 100.",
     href: "/product",
-    cta: "How checks work",
+    cta: "See what you get",
   },
   {
     title: "Find a name",
@@ -26,9 +26,9 @@ const AREAS = [
   },
   {
     title: "Test the idea",
-    body: "Idea Court finds who already builds it, questions you, and gives a verdict.",
+    body: "Idea Court finds who already builds it, questions you, and gives a verdict. Read real cases on the docket.",
     href: "/court/docket",
-    cta: "Read dismissed cases",
+    cta: "Browse the docket",
   },
   {
     title: "Ask on Telegram",

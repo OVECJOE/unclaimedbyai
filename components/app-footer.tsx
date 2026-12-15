@@ -17,10 +17,8 @@ const COLUMNS = [
       { href: "/", label: "Name checker" },
       { href: EXTENSION_URL, label: "Browser extension" },
       { href: TELEGRAM_BOT_URL, label: "Telegram bot" },
-      { href: "/product", label: "How checks work" },
-      { href: "/court/docket", label: "Idea Court docket" },
+      { href: "/product", label: "How it works" },
       { href: "/pricing", label: "Pricing" },
-      { href: "/product#faq", label: "FAQ" },
     ],
   },
   {

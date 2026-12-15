@@ -52,8 +52,8 @@ export async function GET(): Promise<Response> {
     "## Product",
     "",
     `- [Home](${SITE_URL}/): What the product does, in one screen.`,
-    `- [How it works](${SITE_URL}/product): The check pipeline, explained.`,
-    `- [Pricing](${SITE_URL}/pricing): Free and Pro tiers, and what a credit buys.`,
+    `- [What you get](${SITE_URL}/product): Names from your idea, website address, username, app store and chatbot checks, logos, Idea Court, watchlist alerts.`,
+    `- [Pricing](${SITE_URL}/pricing): Free to start. Pro is $4.99 a month. Credit packs from $3.99 never expire.`,
     `- [Idea Court docket](${SITE_URL}/court/docket): Ideas the court dismissed, with the record and the verdict, published by their owners.`,
     "",
     // The worked example is a name someone has really checked. With no

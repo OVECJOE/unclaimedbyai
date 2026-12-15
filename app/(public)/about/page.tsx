@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils"
 export const metadata: Metadata = pageMetadata({
   title: "About us",
   description:
-    "Why we built UnclaimedbyAI: to check a name's domain, social handles, app stores and AI chatbots in one place before you pick it.",
+    "Why we built UnclaimedbyAI: so anyone can find out in seconds whether a name is free everywhere, and whether the idea behind it is worth building.",
   path: "/about",
 })
 
@@ -30,7 +30,7 @@ const aboutJsonLd = {
   url: `${SITE_URL}/about`,
   name: `About ${SITE_NAME}`,
   description:
-    "UnclaimedbyAI checks whether a name is free as a domain, as a social handle, in app stores and in what AI chatbots say.",
+    "UnclaimedbyAI shows whether a name is free as a website address, a username and an app, what AI chatbots say about it, and tests the idea behind it in Idea Court.",
   mainEntity: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
@@ -43,12 +43,12 @@ const PRINCIPLES = [
   {
     index: "01",
     title: "Live results",
-    body: "Domain answers come from the registry seconds before you see them. If we say it's open, it was open.",
+    body: "When we say a website address is free, it was free seconds ago, not as of last week.",
   },
   {
     index: "02",
     title: "Honest about limits",
-    body: "Some answers can't be exact. X has no public lookup, so we mark those results a best guess.",
+    body: "When we are not sure, we say so instead of guessing. Confirm a username on the platform before you build on it.",
   },
   {
     index: "03",
@@ -144,7 +144,7 @@ export default function AboutPage() {
           <SectionHeader
             as="h1"
             title="About us"
-            lede={`${SITE_NAME} checks a name everywhere it can be taken, in one place.`}
+            lede={`${SITE_NAME} helps you find a name that is free everywhere, and test the idea behind it in Idea Court, in one place.`}
           />
           <div
             data-field-avoid
