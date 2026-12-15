@@ -4,6 +4,7 @@ import {
   PreferencesForm,
   ProfileForm,
   DeleteAccount,
+  SignOutEverywhere,
 } from "@/components/dashboard/account"
 import ApiKeysSection from "@/components/dashboard/account/api-keys-section"
 import ConnectedAppsSection from "@/components/dashboard/account/connected-apps"
@@ -103,6 +104,8 @@ export default async function AccountPage({
                   email={user.email}
                 />
                 <ProfileForm fullName={user.full_name} email={user.email} />
+                <Separator orientation="horizontal" />
+                <SignOutEverywhere />
                 <Separator orientation="horizontal" />
                 <DeleteAccount />
               </TabsContent>

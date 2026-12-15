@@ -524,6 +524,10 @@ export function logout(): Promise<{ signed_out: boolean }> {
   return apiRequest("/api/v1/auth/logout", { method: "POST" })
 }
 
+export function logoutEverywhere(): Promise<{ signed_out: boolean }> {
+  return apiRequest("/api/v1/auth/logout-all", { method: "POST" })
+}
+
 export function directCheck(input: {
   name: string
   anon_session_id?: string
