@@ -138,7 +138,7 @@ export default function Hero({
             />
           </div>
           <div data-field-avoid className="mx-auto w-fit max-w-2xl">
-            <ExampleChips />
+            <ExampleChips track={track} />
           </div>
         </div>
       </div>

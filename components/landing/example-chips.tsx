@@ -1,6 +1,10 @@
 "use client"
 
-import { fillPrompter, type PrompterMode } from "@/components/app/prompter"
+import {
+  fillPrompter,
+  type PrompterMode,
+  type PrompterTrack,
+} from "@/components/app/prompter"
 import { cn } from "@/lib/utils"
 
 const EXAMPLES: { label: string; value: string; mode: PrompterMode }[] = [
@@ -22,9 +26,21 @@ const EXAMPLES: { label: string; value: string; mode: PrompterMode }[] = [
 /**
  * One-tap starting points under the hero prompter. A visitor who came
  * to look can try the product without thinking of a name first: a tap
- * fills the box in the right mode, and the submit is still theirs.
+ * fills the box, and the submit is still theirs. Only the examples that
+ * fit the open tab are shown: a name offered while the box wants an idea
+ * (or the court's brief) would either do nothing sensible or yank the
+ * visitor to another tab.
  */
-export default function ExampleChips({ className }: { className?: string }) {
+export default function ExampleChips({
+  className,
+  track,
+}: {
+  className?: string
+  track: PrompterTrack
+}) {
+  const shown = EXAMPLES.filter((example) =>
+    track === "name" ? example.mode === "name" : example.mode === "idea"
+  )
   return (
     <div
       className={cn(
@@ -35,7 +51,7 @@ export default function ExampleChips({ className }: { className?: string }) {
       <span className="font-mono tracking-[0.12em] text-muted-foreground uppercase">
         Try
       </span>
-      {EXAMPLES.map((example) => (
+      {shown.map((example) => (
         <button
           key={example.label}
           type="button"
@@ -44,12 +60,6 @@ export default function ExampleChips({ className }: { className?: string }) {
           }
           className="inline-flex min-h-8 items-center gap-1.5 border border-border bg-background px-2.5 py-1 transition-colors hover:border-primary/50 hover:text-primary"
         >
-          <span
-            aria-hidden
-            className="font-mono text-[0.625rem] text-muted-foreground uppercase"
-          >
-            {example.mode === "name" ? "name" : "idea"}
-          </span>
           {example.label}
         </button>
       ))}

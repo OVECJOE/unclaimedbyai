@@ -151,6 +151,12 @@ export default function Prompter({
       const detail = (event as CustomEvent<PrompterFillDetail>).detail
       if (!detail) return
       setMode(detail.mode)
+      // A name is checked, never tried in court: filling one leaves the
+      // court track, or the box would offer to put a name on trial.
+      if (detail.mode === "name") {
+        setCourt(false)
+        courtRef.current?.(false)
+      }
       setValue(detail.value.slice(0, detail.mode === "name" ? 60 : 400))
       const field = document.getElementById("prompt")
       if (field instanceof HTMLTextAreaElement) {
