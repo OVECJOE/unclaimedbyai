@@ -30,7 +30,7 @@ export function Stage({
   )
 }
 
-function Status({ free, label }: { free: boolean; label?: string }) {
+export function Status({ free, label }: { free: boolean; label?: string }) {
   return (
     <span
       className={cn(

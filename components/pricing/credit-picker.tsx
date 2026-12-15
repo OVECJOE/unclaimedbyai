@@ -7,7 +7,7 @@ import {
   ArrowReloadHorizontalIcon,
   JusticeScale01Icon,
   Search01Icon,
-  SparklesIcon,
+  PlusSignIcon,
 } from "@hugeicons/core-free-icons"
 import BuyButton from "@/components/dashboard/buy-button"
 import { Button } from "@/components/ui/button"
@@ -31,7 +31,7 @@ const USES = [
     unit: "re-checks",
   },
   {
-    icon: SparklesIcon,
+    icon: PlusSignIcon,
     title: "New round of names",
     note: "Ask for more names and say what to change.",
     cost: CREDIT_COSTS.round,
