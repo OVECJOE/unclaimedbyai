@@ -6,6 +6,7 @@ import CourtSection from "@/components/landing/court-section"
 import PricingTeaser from "@/components/landing/pricing-teaser"
 import FaqTeaser, { LANDING_FAQS } from "@/components/landing/faq-teaser"
 import ClosingCta from "@/components/landing/closing-cta"
+import FounderNote from "@/components/landing/founder-note"
 import CheckDemo from "@/components/product/check-demo"
 import { SectionHeader } from "@/components/public/section-header"
 import { Button } from "@/components/ui/button"
@@ -111,6 +112,7 @@ export default async function Page() {
       <BrandBoard sheets={row} />
       <CourtSection cases={docket} className="bg-sidebar" />
       <Also />
+      <FounderNote />
       <PricingTeaser signedIn={signedIn} />
       <FaqTeaser />
       <ClosingCta title="Find your name before someone else does." />
