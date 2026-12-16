@@ -1,8 +1,8 @@
-import Image from "next/image"
 import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import TelegramPhone from "@/components/landing/telegram-phone"
+import ExtensionScene from "@/components/landing/extension-scene"
 import { EXTENSION_URL, TELEGRAM_BOT_URL } from "@/lib/apps"
 
 const CARD = "flex flex-col gap-8 border bg-card p-6 sm:p-10"
@@ -38,21 +38,8 @@ export default function Also() {
             </p>
             <Cta href={EXTENSION_URL}>Add to Chrome</Cta>
           </div>
-          <div className="flex flex-1 items-start justify-center gap-4 sm:gap-6">
-            <Image
-              src="/landing/extension-idea.jpg"
-              alt="The extension's side panel, ready to turn an idea into names"
-              width={361}
-              height={735}
-              className="w-[46%] border shadow-xl"
-            />
-            <Image
-              src="/landing/extension-report.jpg"
-              alt="A report for a name inside the extension's side panel"
-              width={405}
-              height={735}
-              className="mt-12 w-[52%] border shadow-xl"
-            />
+          <div className="flex flex-1 items-center">
+            <ExtensionScene />
           </div>
         </div>
         <div id="telegram" className={`${CARD} scroll-mt-24`}>
