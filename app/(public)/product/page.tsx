@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { FaqItem, FaqList } from "@/components/ui/faq-list"
-import PrompterCta from "@/components/public/prompter-cta"
+import ClosingCta from "@/components/landing/closing-cta"
 import LetterField from "@/components/fields/letter-field"
 import CompareTable from "@/components/public/compare-table"
 import { SectionHeader } from "@/components/public/section-header"
@@ -349,19 +349,7 @@ export default async function ProductPage() {
         </div>
       </section>
 
-      {/* Prompt the visitor to check */}
-      <section className="relative isolate overflow-hidden px-4 py-20 md:py-28">
-        <LetterField mode="claim" quiet fade="both" />
-        <div className="mx-auto max-w-7xl space-y-10">
-          <SectionHeader
-            title="Check your name."
-            lede="It takes under a minute and the first check is free."
-          />
-          <div data-field-avoid>
-            <PrompterCta />
-          </div>
-        </div>
-      </section>
+      <ClosingCta />
     </>
   )
 }

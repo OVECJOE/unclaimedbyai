@@ -186,8 +186,22 @@ export default function Prompter({
     }
   }, [])
 
+  const fieldRef = useRef<HTMLTextAreaElement>(null)
+
   function submit() {
-    if (!value.trim() || pending) return
+    if (pending) return
+    // An empty box never greys the button out: a faded main button reads
+    // as broken. Pressing it shows what to type instead: the example being
+    // typed in the box, ready to send, or the cursor in the name field.
+    if (!value.trim()) {
+      const example =
+        mode !== "name" && ghostText.trim()
+          ? EXAMPLES.find((one) => one.startsWith(ghostText.trim()))
+          : undefined
+      if (example) setValue(example)
+      fieldRef.current?.focus()
+      return
+    }
     // The launch chord is seeded by the brief itself: every idea
     // sounds like the idea it was born from, and never twice the same.
     playSound("launch", `${mode}:${value.trim()}`)
@@ -264,6 +278,7 @@ export default function Prompter({
         </p>
         <Textarea
           id="prompt"
+          ref={fieldRef}
           autoFocus={autoFocus}
           name="prompt"
           data-sound-keys
@@ -317,7 +332,7 @@ export default function Prompter({
           </span>
           <Button
             type="submit"
-            disabled={!value.trim() || pending}
+            disabled={pending}
             data-sound="none"
             className="min-w-0 gap-2 max-sm:flex-1"
           >
