@@ -70,6 +70,8 @@ export function useLiveCheck(
         finished = true
         setCheck({ state: "done", specimen: reportToSpecimen(name, report) })
       } catch {
+        // A replaced check's failure is not this card's news.
+        if (controller.signal.aborted) return
         loading = false
         // The report can trail the results by a moment; past that, stop.
         failures += 1
