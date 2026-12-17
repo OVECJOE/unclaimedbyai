@@ -605,8 +605,12 @@ export function listSearches(page = 1, pageSize = 10): Promise<SearchList> {
   )
 }
 
-export function getSearch(searchId: number): Promise<SearchDetail> {
-  return apiRequest<SearchDetail>(`/api/v1/searches/${searchId}`)
+export function getSearch(
+  searchId: number,
+  anonSessionId?: string
+): Promise<SearchDetail> {
+  const sid = anonSessionId ? `?anon_session_id=${anonSessionId}` : ""
+  return apiRequest<SearchDetail>(`/api/v1/searches/${searchId}${sid}`)
 }
 
 export type SearchHeader = {

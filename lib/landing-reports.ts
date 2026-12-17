@@ -1,4 +1,9 @@
-import { API_ORIGIN, type CheckReport, type SearchDetail } from "@/lib/api"
+import {
+  API_ORIGIN,
+  type CheckReport,
+  type PendingName,
+  type SearchDetail,
+} from "@/lib/api"
 import { nameToSlug } from "@/lib/utils"
 
 /**
@@ -81,26 +86,91 @@ function shorten(text: string, max = 26): string {
   return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text
 }
 
-/** Turns an API report into the rows the landing cards show. */
-export function reportToSpecimen(name: string, report: CheckReport): Specimen {
-  const domains = [...report.domains]
+type Answer = { value: string; tone: Tone }
+
+/** The four website endings a card shows, .com first. */
+function domainRows(
+  name: string,
+  found: ({ tld: string; domain?: string } & Answer)[]
+): Row[] {
+  // The API's own spelling (registrable() in the check service):
+  // whitespace joined out and a leading @ dropped, nothing else.
+  const base = name.replace(/\s+/g, "").replace(/^@+/, "").toLowerCase()
+  return [...found]
     .sort((a, b) => {
       const ai = DOMAIN_ORDER.indexOf(a.tld)
       const bi = DOMAIN_ORDER.indexOf(b.tld)
       return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi)
     })
     .slice(0, 4)
-    .map((domain) => ({
+    .map(({ tld, domain, value, tone }) => ({
       kind: "domain" as const,
-      label: domain.domain.toLowerCase(),
+      // The report names the exact domain it asked about; a running
+      // check only knows the ending.
+      label: domain?.toLowerCase() ?? `${base}.${tld}`,
+      value,
+      tone,
+    }))
+}
+
+/** The usernames a card shows, in one fixed order. */
+function handleRows(found: ({ platform: string } & Answer)[]): Row[] {
+  return PLATFORMS.flatMap(({ platform, kind, label }) => {
+    const row = found.find((one) => one.platform === platform)
+    return row ? [{ kind, label, value: row.value, tone: row.tone }] : []
+  })
+}
+
+const fromFlag = (available: boolean | null): Answer =>
+  available === true
+    ? { value: "free", tone: "open" }
+    : available === false
+      ? { value: "taken", tone: "taken" }
+      : { value: "couldn't check", tone: "muted" }
+
+/** The answers a running check has so far, as card rows. A group is null
+ *  until its first answer lands. */
+export function snapshotToRows(
+  name: string,
+  snapshot: NonNullable<NonNullable<PendingName["job"]>["snapshot"]>
+): { domains: Row[] | null; handles: Row[] | null } {
+  return {
+    domains: snapshot.domains?.length
+      ? domainRows(
+          name,
+          snapshot.domains.map((one) => ({
+            tld: one.tld,
+            ...fromFlag(one.available),
+          }))
+        )
+      : null,
+    handles: snapshot.socials?.length
+      ? handleRows(
+          snapshot.socials.map((one) => ({
+            platform: one.platform,
+            ...fromFlag(one.available),
+          }))
+        )
+      : null,
+  }
+}
+
+/** Turns an API report into the rows the landing cards show. */
+export function reportToSpecimen(name: string, report: CheckReport): Specimen {
+  const domains = domainRows(
+    name,
+    report.domains.map((domain) => ({
+      tld: domain.tld,
+      domain: domain.domain,
       ...status(domain.status),
     }))
-
-  const handles = PLATFORMS.flatMap(({ platform, kind, label }) => {
-    const row = report.socials.find((social) => social.platform === platform)
-    if (!row) return []
-    return [{ kind, label, ...status(row.status) }]
-  })
+  )
+  const handles = handleRows(
+    report.socials.map((social) => ({
+      platform: social.platform,
+      ...status(social.status),
+    }))
+  )
 
   const found = report.apps?.status === "ok" ? report.apps.matches : null
   const apps: Row[] = !found

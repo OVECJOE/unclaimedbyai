@@ -17,6 +17,9 @@ import { toastApiError } from "@/lib/api-errors"
 import { createIdea } from "@/lib/guest"
 import { nameToSlug } from "@/lib/utils"
 
+/** A direct check that has started: enough to follow it live. */
+export type NameCheck = { name: string; searchId: number; sid?: string }
+
 /**
  * The prompter's public wiring. Signed in, an idea becomes a search and
  * lands on its report; a name goes straight to its check. Signed out,
@@ -28,6 +31,7 @@ export default function PrompterCta({
   defaultMode = "name",
   onModeChange,
   onCourtChange,
+  onNameCheck,
   bare,
 }: {
   defaultValue?: string
@@ -36,6 +40,9 @@ export default function PrompterCta({
   onCourtChange?: (court: boolean) => void
   /** The page chooses the track with its own tabs. */
   bare?: boolean
+  /** Set by a page that answers a name check in place. Without it, a
+   *  checked name opens its own check page. */
+  onNameCheck?: (check: NameCheck) => void
 }) {
   const [pending, setPending] = useState(false)
   const [lastMode, setLastMode] = useState<PrompterMode>("name")
@@ -120,6 +127,10 @@ export default function PrompterCta({
       if (user) {
         if (mode === "name") {
           const result = await directCheck({ name: value })
+          if (onNameCheck) {
+            onNameCheck({ name: value, searchId: result.search_id })
+            return
+          }
           // The check page streams the run live for its owner; a
           // history entry is not created, because a check is not a
           // search.
@@ -144,8 +155,13 @@ export default function PrompterCta({
           toast.error("The human check did not finish. Try again.")
           return
         }
+        const sid = getAnonSessionId()
+        if (onNameCheck) {
+          onNameCheck({ name: value, searchId: result.search_id, sid })
+          return
+        }
         router.push(
-          `/check/${nameToSlug(value)}?s=${result.search_id}&sid=${encodeURIComponent(getAnonSessionId())}`
+          `/check/${nameToSlug(value)}?s=${result.search_id}&sid=${encodeURIComponent(sid)}`
         )
         return
       }

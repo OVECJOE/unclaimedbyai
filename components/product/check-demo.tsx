@@ -1,8 +1,11 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import ReportRows from "@/components/landing/report-rows"
-import { TierBadge } from "@/components/tier-badge"
+import {
+  CheckGroup,
+  CheckGroups,
+  CheckVerdict,
+} from "@/components/landing/check-card"
 import type { Row } from "@/lib/landing-reports"
 import { cn } from "@/lib/utils"
 
@@ -37,27 +40,6 @@ const APPS: Row[] = [
 // When each part lands, in milliseconds after the name is typed.
 const STEPS = [500, 1300, 2100, 2900, 3700]
 const HOLD = 8500
-
-function Group({
-  title,
-  rows,
-  shown,
-  cycle,
-}: {
-  title: string
-  rows: Row[]
-  shown: boolean
-  cycle: number
-}) {
-  return (
-    <div className={cn("space-y-2.5", !shown && "invisible")}>
-      <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-        {title}
-      </p>
-      <ReportRows key={`${cycle}-${shown}`} rows={rows} animate />
-    </div>
-  )
-}
 
 /**
  * The product page's opening picture: a name gets typed and the checks
@@ -133,52 +115,41 @@ export default function CheckDemo({ className }: { className?: string }) {
         </div>
       </div>
 
-      <div className="grid gap-x-6 gap-y-6 p-4 sm:grid-cols-2 sm:p-6">
-        <Group
+      <CheckGroups>
+        <CheckGroup
           title="Websites"
           rows={DOMAINS}
-          shown={step >= 1}
-          cycle={cycle}
+          hidden={step < 1}
+          animateKey={`${cycle}-${step >= 1}`}
         />
-        <Group
+        <CheckGroup
           title="Usernames"
           rows={HANDLES}
-          shown={step >= 2}
-          cycle={cycle}
+          hidden={step < 2}
+          animateKey={`${cycle}-${step >= 2}`}
         />
-        <Group
+        <CheckGroup
           title="AI chatbots"
           rows={CHATBOTS}
-          shown={step >= 3}
-          cycle={cycle}
+          hidden={step < 3}
+          animateKey={`${cycle}-${step >= 3}`}
         />
-        <Group title="Apps" rows={APPS} shown={step >= 4} cycle={cycle} />
-      </div>
+        <CheckGroup
+          title="Apps"
+          rows={APPS}
+          hidden={step < 4}
+          animateKey={`${cycle}-${step >= 4}`}
+        />
+      </CheckGroups>
 
-      <div
-        className={cn(
-          "flex items-center justify-between gap-4 border-t bg-sidebar p-4 sm:p-6",
-          !done && "invisible"
-        )}
-      >
-        <div className="space-y-1">
-          <p className="font-heading text-2xl leading-tight">
-            Good to go on .ai and .io
-          </p>
-          <p className="text-sm text-muted-foreground">
-            The .com is taken, nothing else stands in the way.
-          </p>
-        </div>
-        <div
-          key={`${cycle}-${done}`}
-          className="row-in flex shrink-0 flex-col items-center gap-1.5"
-        >
-          <span className="font-heading text-6xl leading-none text-primary">
-            82
-          </span>
-          <TierBadge tier="Good" />
-        </div>
-      </div>
+      <CheckVerdict
+        title="Good to go on .ai and .io"
+        detail="The .com is taken, nothing else stands in the way."
+        score={82}
+        tier="Good"
+        hidden={!done}
+        animateKey={`${cycle}-${done}`}
+      />
     </div>
   )
 }

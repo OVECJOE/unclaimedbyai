@@ -3,7 +3,8 @@
 import LetterField from "@/components/fields/letter-field"
 import { useState } from "react"
 import type { PrompterMode } from "@/components/app/prompter"
-import PrompterCta from "@/components/public/prompter-cta"
+import LiveCheckCard from "@/components/landing/live-check-card"
+import PrompterCta, { type NameCheck } from "@/components/public/prompter-cta"
 import {
   choosePrompterTrack,
   type PrompterTrack,
@@ -97,6 +98,8 @@ export default function Hero({
 }) {
   const [mode, setMode] = useState<PrompterMode>("idea")
   const [court, setCourt] = useState(false)
+  // A name checked here is answered here, under the box.
+  const [check, setCheck] = useState<NameCheck | null>(null)
   const copy = court ? COURT_COPY : COPY[mode]
   const track: PrompterTrack = court ? "court" : mode
 
@@ -134,8 +137,17 @@ export default function Hero({
               defaultMode="idea"
               onModeChange={setMode}
               onCourtChange={setCourt}
+              onNameCheck={setCheck}
               bare
             />
+            {check ? (
+              <LiveCheckCard
+                key={check.searchId}
+                name={check.name}
+                searchId={check.searchId}
+                sid={check.sid}
+              />
+            ) : null}
           </div>
           <div data-field-avoid className="mx-auto w-fit max-w-2xl">
             <ExampleChips track={track} />
