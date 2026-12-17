@@ -1,18 +1,15 @@
-import { HugeiconsIcon } from "@hugeicons/react"
-import {
-  CheckmarkCircle02Icon,
-  CreditCardIcon,
-  InfinityCircleIcon,
-  Calendar03Icon,
-} from "@hugeicons/core-free-icons"
 import { Button } from "@/components/ui/button"
 import { FaqItem, FaqList } from "@/components/ui/faq-list"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
 import { SectionHeader } from "@/components/public/section-header"
-import CreditPicker, {
-  type PickerPack,
-} from "@/components/pricing/credit-picker"
-import GsapReveal from "@/components/about/gsap-reveal"
-import { cn } from "@/lib/utils"
+import PackPlan, { type PickerPack } from "@/components/pricing/pack-plan"
 import RegistryField from "@/components/fields/registry-field"
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -32,6 +29,7 @@ import {
   PRO_TRIALS,
   PRO_WATCH_SLOTS,
   PLANS,
+  SIGNUP_CREDITS,
   SITE_NAME,
   SITE_URL,
   formatPrice,
@@ -158,96 +156,87 @@ const planOffersJsonLd = {
   ],
 }
 
-const FREE_STATS = [
-  { value: FREE_SEARCHES, label: "searches a month" },
-  { value: FREE_TRIALS, label: "Idea Court trials" },
-  { value: FREE_LOGOS, label: "logos drawn" },
-]
+const credits = (n: number) => `${n} ${n === 1 ? "credit" : "credits"}`
 
-const PRO_STATS = [
-  { value: PRO_LIMITS.max_searches, label: "searches a month" },
-  { value: PRO_TRIALS, label: "Idea Court trials" },
-  { value: PRO_LOGOS, label: "logos drawn" },
-]
-
-const FREE_LINES = [
-  "What ChatGPT, Claude and Perplexity say, with a free account",
-  "Idea Court hearing: who already builds your idea",
-  "Telegram bot and Chrome extension",
-]
-
-const PRO_LINES = [
-  "Higher daily limits on every check",
-  `${PRO_LIMITS.max_checks_per_name} checks per name, to see it change`,
-  "2 free new rounds on every search",
-  "Cancel any time, no questions",
+/** Every limit, once: what Free and Pro include, and what credits buy
+ *  past them. A plain table answers "what do I get if I pay?" at a glance. */
+const ROWS: { what: string; free: string; pro: string; extra: string }[] = [
+  {
+    what: "First check on any name",
+    free: "Free",
+    pro: "Free",
+    extra: "Always free",
+  },
+  {
+    what: "Searches: describe an idea, get checked names",
+    free: `${FREE_SEARCHES} a month`,
+    pro: `${PRO_LIMITS.max_searches} a month`,
+    extra: `${credits(CREDIT_COSTS.search)} each`,
+  },
+  {
+    what: "New rounds of names on a search",
+    free: "2 free",
+    pro: "2 free",
+    extra: `${credits(CREDIT_COSTS.round)} each`,
+  },
+  {
+    what: "Checks on the same name, to see what changed",
+    free: "The first only",
+    pro: `Up to ${PRO_LIMITS.max_checks_per_name}`,
+    extra: `Re-check for ${credits(CREDIT_COSTS.recheck)}`,
+  },
+  {
+    what: "Watch names and get an email when one is taken",
+    free: "No",
+    pro: `${PRO_WATCH_SLOTS} names`,
+    extra: "Pro only",
+  },
+  {
+    what: "Original logos drawn",
+    free: `${FREE_LOGOS} a month`,
+    pro: `${PRO_LOGOS} a month`,
+    extra: `${credits(1)} each`,
+  },
+  {
+    what: "Idea Court hearing: who already builds your idea",
+    free: "Free",
+    pro: "Free",
+    extra: "Always free",
+  },
+  {
+    what: "Idea Court trials",
+    free: `${FREE_TRIALS} a month`,
+    pro: `${PRO_TRIALS} a month`,
+    extra: `${credits(CREDIT_COSTS.trial)} each, +${CREDIT_COSTS.visitingJudge} for a visiting judge`,
+  },
+  {
+    what: "What ChatGPT, Claude and Perplexity say",
+    free: "Yes, with an account",
+    pro: "Yes",
+    extra: "Not needed",
+  },
+  {
+    what: "Daily limit on checks",
+    free: "Standard",
+    pro: "Higher",
+    extra: "Not needed",
+  },
+  {
+    what: "Telegram bot and Chrome extension",
+    free: "Yes",
+    pro: "Yes",
+    extra: "Not needed",
+  },
 ]
 
 const PROMISES = [
+  { title: "No card to start", note: "Check names today." },
+  { title: "Credits never expire", note: "Buy once, use them whenever." },
   {
-    icon: CreditCardIcon,
-    title: "No card to start",
-    note: "Check names today.",
-  },
-  {
-    icon: InfinityCircleIcon,
-    title: "Credits never expire",
-    note: "Buy once, use them whenever.",
-  },
-  {
-    icon: Calendar03Icon,
     title: "Cancel Pro any time",
     note: "It stays active until the month ends.",
   },
 ]
-
-function Line({ children }: { children: React.ReactNode }) {
-  return (
-    <li className="flex items-start gap-2.5">
-      <HugeiconsIcon
-        icon={CheckmarkCircle02Icon}
-        className="mt-0.5 size-4 shrink-0 text-primary"
-      />
-      <span>{children}</span>
-    </li>
-  )
-}
-
-function Stats({
-  stats,
-  featured,
-}: {
-  stats: { value: number; label: string }[]
-  featured?: boolean
-}) {
-  return (
-    <div
-      className={cn(
-        "grid grid-cols-3 gap-px border",
-        featured ? "border-primary/30 bg-primary/20" : "bg-border"
-      )}
-    >
-      {stats.map((stat) => (
-        <div
-          key={stat.label}
-          className="flex flex-col gap-1.5 bg-background p-3 sm:p-4"
-        >
-          <span
-            className={cn(
-              "font-heading text-5xl leading-none tabular-nums sm:text-6xl",
-              featured && "text-primary"
-            )}
-          >
-            {stat.value}
-          </span>
-          <span className="text-xs text-muted-foreground sm:text-sm">
-            {stat.label}
-          </span>
-        </div>
-      ))}
-    </div>
-  )
-}
 
 export default async function PricingPage() {
   const packs = await loadPacks()
@@ -282,57 +271,42 @@ export default async function PricingPage() {
         <PaymentFlag />
       </Suspense>
 
-      {/* The offer, and the two plans side by side */}
+      {/* The answer, then three ways to pay for more */}
       <section className="relative isolate overflow-hidden border-b px-4 pt-16 pb-20 md:pt-24">
         <RegistryField quiet />
-        <div className="mx-auto max-w-7xl space-y-14">
+        <div className="mx-auto max-w-7xl space-y-12">
           <SectionHeader
             as="h1"
             title="Checking a name is free."
-            lede={`Upgrade when you want more searches, a watch on your names and more Idea Court trials. Pro is ${formatPrice(PRO_PRICE)} a month. Or pay as you go: credits start at ${formatPrice(CHEAPEST)} and never expire.`}
+            lede={`Every name's first check costs nothing, and a free account starts with ${SIGNUP_CREDITS} credits. Pay only when you want more.`}
           />
 
           <div
             data-field-avoid
-            className="grid gap-3 md:grid-cols-[1fr_1.15fr]"
+            className="grid grid-cols-1 gap-3 lg:grid-cols-3"
           >
             <article
               id="plan-free"
-              className="flex flex-col gap-6 border bg-card p-6 sm:p-8"
+              className="flex min-w-0 flex-col gap-6 border bg-card p-6 sm:p-8"
             >
-              <div>
+              <div className="space-y-3">
                 <h2 className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
                   Free
                 </h2>
-                <p className="mt-3 font-heading text-7xl leading-none">$0</p>
-                <p className="mt-2 text-muted-foreground">
-                  Find out if a name or an idea has a chance.
+                <p className="font-heading text-6xl leading-none">$0</p>
+                <p className="text-muted-foreground">
+                  For finding out if a name has a chance.
                 </p>
               </div>
-              <Stats stats={FREE_STATS} />
-              <div className="flex items-center gap-4 border bg-background p-4">
-                <span className="flex size-12 shrink-0 items-center justify-center bg-primary/10 text-primary">
-                  <HugeiconsIcon icon={InfinityCircleIcon} className="size-6" />
-                </span>
-                <span>
-                  <span className="block font-medium">
-                    The first check on every name
-                  </span>
-                  <span className="block text-sm text-muted-foreground">
-                    Websites, usernames and apps for any name, on us.
-                  </span>
-                </span>
-              </div>
-              <ul className="flex-1 space-y-3 text-sm">
-                {FREE_LINES.map((line) => (
-                  <Line key={line}>{line}</Line>
-                ))}
-              </ul>
+              <p className="flex-1 text-sm">
+                The first check on every name, {FREE_SEARCHES} searches a month,
+                and {SIGNUP_CREDITS} credits when you sign up.
+              </p>
               <Button
                 asChild
                 size="lg"
                 variant="outline"
-                className="h-12 w-full bg-background"
+                className="h-12 w-full"
               >
                 <Link href={signedIn ? "/dashboard" : "/auth"}>
                   {signedIn ? "Open your dashboard" : "Start free"}
@@ -342,100 +316,128 @@ export default async function PricingPage() {
 
             <article
               id="plan-pro"
-              className="relative flex flex-col gap-6 border border-primary/30 bg-tint p-6 sm:p-8"
+              className="flex min-w-0 flex-col gap-6 border border-primary bg-tint p-6 sm:p-8"
             >
-              <span
-                aria-hidden
-                className="absolute inset-x-0 top-0 h-1 bg-primary"
-              />
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h2 className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
-                    Pro
-                  </h2>
-                  <p className="mt-3 font-heading text-7xl leading-none">
-                    {formatPrice(PRO_PRICE)}
-                    <span className="ms-2 font-sans text-base text-muted-foreground">
-                      a month
-                    </span>
-                  </p>
-                  <p className="mt-2 text-muted-foreground">
-                    Keep watch while you build.
-                  </p>
-                </div>
-                <span className="shrink-0 bg-primary px-2 py-1 font-mono text-[0.625rem] font-semibold tracking-widest text-primary-foreground uppercase">
-                  Most popular
-                </span>
-              </div>
-              <Stats stats={PRO_STATS} featured />
-              <div className="flex items-center gap-4 border border-primary/30 bg-background p-4">
-                <span className="font-heading text-5xl leading-none text-primary tabular-nums">
-                  {PRO_WATCH_SLOTS}
-                </span>
-                <span>
-                  <span className="block font-medium">Names on your watch</span>
-                  <span className="block text-sm text-muted-foreground">
-                    We re-check them for you and email you the moment one is
-                    taken.
+              <div className="space-y-3">
+                <h2 className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
+                  Pro
+                </h2>
+                <p className="font-heading text-6xl leading-none">
+                  {formatPrice(PRO_PRICE)}
+                  <span className="ms-2 font-sans text-base text-muted-foreground">
+                    a month
                   </span>
-                </span>
+                </p>
+                <p className="text-muted-foreground">
+                  For keeping watch while you build.
+                </p>
               </div>
-              <ul className="flex-1 space-y-3 text-sm">
-                {PRO_LINES.map((line) => (
-                  <Line key={line}>{line}</Line>
-                ))}
-              </ul>
+              <p className="flex-1 text-sm">
+                {PRO_LIMITS.max_searches} searches a month, and we re-check{" "}
+                {PRO_WATCH_SLOTS} of your names and email you the moment one is
+                taken.
+              </p>
               <Button asChild size="lg" className="h-12 w-full">
                 <Link href={signedIn ? "/dashboard/billing" : "/auth"}>
                   {signedIn ? "Upgrade to Pro" : "Start with Pro"}
                 </Link>
               </Button>
             </article>
+
+            <article
+              id="credits"
+              className="flex min-w-0 scroll-mt-20 flex-col gap-6 border bg-card p-6 sm:p-8"
+            >
+              <PackPlan packs={pickerPacks} signedIn={signedIn} />
+            </article>
           </div>
 
           <ul
             data-field-avoid
-            className="grid gap-px overflow-hidden border bg-border sm:grid-cols-3"
+            className="grid gap-x-8 gap-y-3 text-sm sm:grid-cols-3"
           >
             {PROMISES.map((promise) => (
-              <li
-                key={promise.title}
-                className="flex items-center gap-4 bg-background p-4 sm:p-5"
-              >
-                <span className="flex size-11 shrink-0 items-center justify-center bg-primary/10 text-primary">
-                  <HugeiconsIcon icon={promise.icon} className="size-5" />
-                </span>
-                <span>
-                  <span className="block font-medium">{promise.title}</span>
-                  <span className="block text-sm text-muted-foreground">
-                    {promise.note}
-                  </span>
-                </span>
+              <li key={promise.title}>
+                <span className="font-medium">{promise.title}.</span>{" "}
+                <span className="text-muted-foreground">{promise.note}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Credits, shown by what they do */}
+      {/* Every limit in one place */}
       <section
-        id="credits"
+        id="compare"
         className="scroll-mt-20 border-b bg-sidebar px-4 py-20 md:py-28"
       >
-        <div className="mx-auto max-w-7xl space-y-12">
+        <div className="mx-auto max-w-7xl space-y-10">
           <SectionHeader
-            title="Or pay only for what you use."
-            lede="One payment, no subscription. Pick a pack and see what it covers."
+            title="What you get on each."
+            lede="Your plan's monthly allowance is used first. Credits pay for anything past it, on either plan."
           />
-          <GsapReveal y={24}>
-            <CreditPicker packs={pickerPacks} signedIn={signedIn} />
-          </GsapReveal>
-          <p className="text-sm text-muted-foreground sm:text-center">
-            The first check on every name stays free, and so does the Idea Court
-            hearing. A visiting judge at a trial costs{" "}
-            {CREDIT_COSTS.visitingJudge} more credits. Your plan&apos;s monthly
-            allowance is used first.
-          </p>
+          {/* Phones: each row is a block, all three answers side by side. */}
+          <dl className="divide-y border bg-background sm:hidden">
+            {ROWS.map((row) => (
+              <div key={row.what} className="space-y-2 p-4">
+                <dt className="font-medium">{row.what}</dt>
+                <dd className="grid grid-cols-3 gap-3 text-sm">
+                  <span>
+                    <span className="block font-mono text-[0.625rem] tracking-widest text-muted-foreground uppercase">
+                      Free
+                    </span>
+                    {row.free}
+                  </span>
+                  <span>
+                    <span className="block font-mono text-[0.625rem] tracking-widest text-primary uppercase">
+                      Pro
+                    </span>
+                    {row.pro}
+                  </span>
+                  <span>
+                    <span className="block font-mono text-[0.625rem] tracking-widest text-muted-foreground uppercase">
+                      Credits
+                    </span>
+                    <span className="text-muted-foreground">{row.extra}</span>
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="hidden border bg-background sm:block">
+            <Table className="min-w-[44rem]">
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-[34%]">
+                    <span className="sr-only">What</span>
+                  </TableHead>
+                  <TableHead>Free</TableHead>
+                  <TableHead className="text-primary">
+                    Pro, {formatPrice(PRO_PRICE)} a month
+                  </TableHead>
+                  <TableHead>With credits</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {ROWS.map((row) => (
+                  <TableRow key={row.what}>
+                    <TableCell className="font-medium whitespace-normal">
+                      {row.what}
+                    </TableCell>
+                    <TableCell className="whitespace-normal">
+                      {row.free}
+                    </TableCell>
+                    <TableCell className="whitespace-normal">
+                      {row.pro}
+                    </TableCell>
+                    <TableCell className="whitespace-normal text-muted-foreground">
+                      {row.extra}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </div>
       </section>
 
