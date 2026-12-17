@@ -456,7 +456,9 @@ export const CONCEPTS: Record<string, Concept> = {
   halves: {
     words: [],
     draw: () => [
-      solid("M50 12A38 38 0 0 0 50 88Z", "ink"),
+      // A whole disc under one half, not two halves side by side: drawn in
+      // a single colour, two halves leave a hairline seam down the middle.
+      dot(50, 50, 38, "ink"),
       solid("M50 12A38 38 0 0 1 50 88Z"),
     ],
   },

@@ -86,6 +86,19 @@ function inspect(name, variant, design) {
   // 1. Every logo has letters and a mark that exists.
   if (!l.letters.length) fail("empty-logo", tag)
   if (!l.glyph.els.length) fail("empty-icon", tag)
+  // A ring or arc whose line is wider than its circle folds over itself at
+  // the centre: stray marks that show once the icon is drawn large.
+  for (const el of [...l.glyph.els, ...l.mark]) {
+    if (!el.sw || !el.stroke) continue
+    const r =
+      el.tag === "circle"
+        ? el.r
+        : el.tag === "path"
+          ? Number(/A([\d.]+)/.exec(el.d)?.[1] ?? Infinity)
+          : Infinity
+    if (r - el.sw / 2 < r * 0.1)
+      fail("ring-closed", `${tag} r ${r.toFixed(0)} line ${el.sw.toFixed(0)}`)
+  }
   // One brand, one mark: the compact version and the icon show the same
   // symbol as the logo itself.
   if (l.compact && l.compact.concept !== l.concept)

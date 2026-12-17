@@ -32,6 +32,13 @@ function bowl(f: FontData) {
   }
 }
 
+/** The line width for a ring that fills a bowl of this radius: the
+ *  wanted width, but never so wide that the hole in the middle closes. The
+ *  hole keeps at least 40% of the bowl. */
+function ringWidth(wanted: number, outer: number): number {
+  return Math.min(wanted, outer * 0.6)
+}
+
 /** One letter of the name rebuilt as a symbol. */
 export const SYMBOLS: Record<string, Symbol[]> = {
   i: [
@@ -74,8 +81,11 @@ export const SYMBOLS: Record<string, Symbol[]> = {
       extra: 0,
       draw: (f, _l, x) => {
         const { cx, cy, outer } = bowl(f)
-        const s = f.stem
-        const rc = outer - s * 0.4
+        // A heavy face's stem can be wider than the bowl allows: the ring
+        // is capped so its hole stays open and the dot fits inside it.
+        const sw = ringWidth(f.stem * 0.8, outer)
+        const rc = outer - sw / 2
+        const dot = Math.min(f.stem * 0.42, (outer - sw) * 0.6)
         return {
           els: [
             {
@@ -85,9 +95,9 @@ export const SYMBOLS: Record<string, Symbol[]> = {
               r: rc,
               fill: "none",
               stroke: "ink",
-              sw: s * 0.8,
+              sw,
             },
-            { tag: "circle", cx: x + cx, cy, r: s * 0.42, fill: "accent" },
+            { tag: "circle", cx: x + cx, cy, r: dot, fill: "accent" },
           ],
           box: [x + cx - outer, cy - outer, x + cx + outer, cy + outer],
         }
@@ -99,7 +109,10 @@ export const SYMBOLS: Record<string, Symbol[]> = {
       draw: (f, _l, x) => {
         const { cx, cy, outer } = bowl(f)
         const s = f.stem
-        const rc = outer - s * 0.45
+        // Capped like the record's ring: past this the line is wider than
+        // its own circle and folds over itself at the centre.
+        const sw = ringWidth(s * 0.9, outer)
+        const rc = outer - sw / 2
         const lift = s * 0.35
         const X = x + cx
         return {
@@ -108,7 +121,7 @@ export const SYMBOLS: Record<string, Symbol[]> = {
               tag: "path",
               d: `M${X} ${cy - rc}A${rc} ${rc} 0 0 0 ${X} ${cy + rc}`,
               stroke: "ink",
-              sw: s * 0.9,
+              sw,
               cap: "butt",
               fill: "none",
             },
@@ -116,7 +129,7 @@ export const SYMBOLS: Record<string, Symbol[]> = {
               tag: "path",
               d: `M${X} ${cy - rc - lift}A${rc} ${rc} 0 0 1 ${X} ${cy + rc - lift}`,
               stroke: "accent",
-              sw: s * 0.9,
+              sw,
               cap: "butt",
               fill: "none",
             },
@@ -148,7 +161,8 @@ export const SYMBOLS: Record<string, Symbol[]> = {
       draw: (f, _l, x) => {
         const { cx, cy, outer } = bowl(f)
         const s = f.stem
-        const rc = outer - s * 0.45
+        const sw = ringWidth(s * 0.9, outer)
+        const rc = outer - sw / 2
         const X = x + cx
         const t = (44 * Math.PI) / 180
         const ex = X + rc * Math.cos(t)
@@ -159,7 +173,7 @@ export const SYMBOLS: Record<string, Symbol[]> = {
               tag: "path",
               d: `M${ex} ${cy - dy}A${rc} ${rc} 0 1 0 ${ex} ${cy + dy}`,
               stroke: "ink",
-              sw: s * 0.9,
+              sw,
               cap: "round",
               fill: "none",
             },
@@ -167,7 +181,7 @@ export const SYMBOLS: Record<string, Symbol[]> = {
               tag: "circle",
               cx: X + rc * 0.1,
               cy,
-              r: s * 0.42,
+              r: Math.min(s * 0.42, (outer - sw) * 0.6),
               fill: "accent",
             },
           ],
@@ -179,8 +193,11 @@ export const SYMBOLS: Record<string, Symbol[]> = {
 }
 
 function arch(f: FontData, l: string, x: number, kind: "u" | "n"): Placed {
-  const s = f.stem
   const [bx0, , bx1] = f.bounds[l]
+  // The stem, unless the letter is too narrow for it: then the curve would
+  // be wider than its own circle and fold shut. At 40% of the letter the
+  // counter between the two stems stays open.
+  const s = Math.min(f.stem, (bx1 - bx0) * 0.4)
   const xl = x + bx0 + s / 2
   const xr = x + bx1 - s / 2
   const r = (xr - xl) / 2
