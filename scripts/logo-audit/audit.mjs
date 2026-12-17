@@ -86,6 +86,12 @@ function inspect(name, variant, design) {
   // 1. Every logo has letters and a mark that exists.
   if (!l.letters.length) fail("empty-logo", tag)
   if (!l.glyph.els.length) fail("empty-icon", tag)
+  // One brand, one mark: the compact version and the icon show the same
+  // symbol as the logo itself.
+  if (l.compact && l.compact.concept !== l.concept)
+    fail("mark-differs", `${tag} ${l.concept} vs ${l.compact.concept}`)
+  if (l.compact && JSON.stringify(l.compact.glyph) !== JSON.stringify(l.glyph))
+    fail("icon-differs", tag)
 
   for (const kind of ["wide", "reversed", "compact"]) {
     for (const aspect of kind === "compact" ? [1.2] : [3.4, 1.5]) {

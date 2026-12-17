@@ -146,20 +146,40 @@ export default function LogoPanel({
       {/* Three views the big logo above is not: on the other background,
           stacked for square spaces, and as an app icon. */}
       <div className="grid gap-2 sm:grid-cols-3">
-        <Wordmark
-          name={name}
-          design={design}
-          kind="reversed"
-          aspect={4 / 3}
-          className="rounded-2xl border"
-        />
-        <Wordmark
-          name={name}
-          design={design}
-          kind="compact"
-          aspect={4 / 3}
-          className="rounded-2xl border"
-        />
+        <div className="relative">
+          <Wordmark
+            name={name}
+            design={design}
+            kind="reversed"
+            aspect={4 / 3}
+            className="rounded-2xl border"
+          />
+          <EditLogoButton
+            name={name}
+            design={design}
+            nameId={nameId}
+            label="Edit logo on the other background"
+            compact
+            className="right-2 bottom-2"
+          />
+        </div>
+        <div className="relative">
+          <Wordmark
+            name={name}
+            design={design}
+            kind="compact"
+            aspect={4 / 3}
+            className="rounded-2xl border"
+          />
+          <EditLogoButton
+            name={name}
+            design={design}
+            nameId={nameId}
+            label="Edit stacked logo"
+            compact
+            className="right-2 bottom-2"
+          />
+        </div>
         <div className="relative flex aspect-[4/3] items-center justify-center rounded-2xl border bg-muted">
           <Wordmark name={name} design={design} kind="icon" className="w-2/5" />
           <EditLogoButton
