@@ -160,7 +160,12 @@ async function LiveCheckView({
       ),
     ])
   } catch (error) {
-    if (error instanceof ApiError && error.status === 404) notFound()
+    // A live link from someone else's session (or one that ran out) is
+    // not this visitor's to watch: they get the name's answer instead, or
+    // a check of their own when it has none.
+    if (error instanceof ApiError && [401, 403, 404].includes(error.status)) {
+      redirect(`/check/${nameToSlug(name)}`)
+    }
     throw error
   }
   // Already done when the page was opened again: show the answer itself.

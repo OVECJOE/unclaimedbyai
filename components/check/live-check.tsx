@@ -131,7 +131,16 @@ function byCom(a: Answer, b: Answer) {
   )
 }
 
-function Readout({ label, value }: { label: string; value: string | null }) {
+function Readout({
+  label,
+  value,
+  stopped,
+}: {
+  label: string
+  value: string | null
+  /** Nothing more is coming: an answer not in was never given. */
+  stopped?: boolean
+}) {
   return (
     <div className="space-y-1">
       <dt className="text-sm">{label}</dt>
@@ -141,7 +150,7 @@ function Readout({ label, value }: { label: string; value: string | null }) {
           value === null && "font-normal text-muted-foreground"
         )}
       >
-        {value ?? "Checking…"}
+        {value ?? (stopped ? "Not checked" : "Checking…")}
       </dd>
     </div>
   )
@@ -188,6 +197,8 @@ export type LiveState = {
   mark: Design | null
   /** Set when the check could not finish. */
   failed?: string | null
+  /** In place of the usual headline, when there is something else to say. */
+  title?: string
   /** The connection dropped; it is being tried again. */
   lost?: boolean
   done?: boolean
@@ -206,11 +217,15 @@ export function LiveView({
   const com = domains.find((row) => row.label.endsWith(".com"))
   const free = (rows: Answer[]) => rows.filter((row) => row.free).length
   const answered = domains.length + socials.length + state.models
-  const headline = state.failed
-    ? `The check of ${name} stopped.`
-    : com
-      ? `${com.label} is ${com.free ? "free" : "taken"}.`
-      : `Checking ${name}…`
+  const stopped = !!state.failed
+  const anyAnswers = domains.length + socials.length > 0
+  const headline = state.title
+    ? state.title
+    : state.failed
+      ? `The check of ${name} stopped.`
+      : com
+        ? `${com.label} is ${com.free ? "free" : "taken"}.`
+        : `Checking ${name}…`
   const detail = state.failed
     ? state.failed
     : state.lost
@@ -227,13 +242,15 @@ export function LiveView({
           <div className="space-y-8">
             <div className="space-y-5">
               <p className="text-sm" role="status">
-                {state.failed
-                  ? "Not finished"
-                  : state.done
-                    ? "Checked just now"
-                    : answered
-                      ? `${answered} answer${answered === 1 ? "" : "s"} in`
-                      : "Starting the check"}
+                {state.title
+                  ? "Not checked"
+                  : state.failed
+                    ? "Not finished"
+                    : state.done
+                      ? "Checked just now"
+                      : answered
+                        ? `${answered} answer${answered === 1 ? "" : "s"} in`
+                        : "Starting the check"}
               </p>
               <h1
                 aria-live="polite"
@@ -246,38 +263,44 @@ export function LiveView({
               </p>
             </div>
 
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-4">
-              <Readout
-                label="Website addresses"
-                value={
-                  domains.length
-                    ? `${free(domains)} of ${domains.length} free`
-                    : null
-                }
-              />
-              <Readout
-                label="Usernames"
-                value={
-                  socials.length
-                    ? `${free(socials)} of ${socials.length} free`
-                    : null
-                }
-              />
-              <Readout
-                label="App stores"
-                value={state.appsDone ? "Looked through" : null}
-              />
-              <Readout
-                label="AI chatbots"
-                value={
-                  state.models
-                    ? `${state.models} asked`
-                    : state.done
-                      ? "Free account to read"
+            {state.title ? null : (
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-4">
+                <Readout
+                  stopped={stopped}
+                  label="Website addresses"
+                  value={
+                    domains.length
+                      ? `${free(domains)} of ${domains.length} free`
                       : null
-                }
-              />
-            </dl>
+                  }
+                />
+                <Readout
+                  stopped={stopped}
+                  label="Usernames"
+                  value={
+                    socials.length
+                      ? `${free(socials)} of ${socials.length} free`
+                      : null
+                  }
+                />
+                <Readout
+                  stopped={stopped}
+                  label="App stores"
+                  value={state.appsDone ? "Looked through" : null}
+                />
+                <Readout
+                  stopped={stopped}
+                  label="AI chatbots"
+                  value={
+                    state.models
+                      ? `${state.models} asked`
+                      : state.done
+                        ? "Free account to read"
+                        : null
+                  }
+                />
+              </dl>
+            )}
 
             {action ?? (
               <div
@@ -296,36 +319,48 @@ export function LiveView({
             )}
           </div>
 
-          <figure className="relative overflow-hidden border shadow-2xl shadow-primary/20">
-            {state.mark ? (
-              <div className="row-in">
-                <Wordmark name={name} design={state.mark} aspect={1.6} fixed />
-              </div>
-            ) : (
-              <>
-                <div
-                  className={cn(
-                    "aspect-[1.6] w-full bg-muted",
-                    !state.failed && "animate-pulse"
-                  )}
-                />
-                <p className="absolute inset-x-0 bottom-0 border-t bg-card px-4 py-2.5 text-sm">
-                  {state.failed
-                    ? `No logo for ${name} yet.`
-                    : `A logo for ${name} is designed once the check is in.`}
-                </p>
-              </>
-            )}
-          </figure>
+          {stopped && !state.mark ? null : (
+            <figure className="relative overflow-hidden border shadow-2xl shadow-primary/20">
+              {state.mark ? (
+                <div className="row-in">
+                  <Wordmark
+                    name={name}
+                    design={state.mark}
+                    aspect={1.6}
+                    fixed
+                  />
+                </div>
+              ) : (
+                <>
+                  <div
+                    className={cn(
+                      "aspect-[1.6] w-full bg-muted",
+                      !state.failed && "animate-pulse"
+                    )}
+                  />
+                  <p className="absolute inset-x-0 bottom-0 border-t bg-card px-4 py-2.5 text-sm">
+                    {state.failed
+                      ? `No logo for ${name} yet.`
+                      : `A logo for ${name} is designed once the check is in.`}
+                  </p>
+                </>
+              )}
+            </figure>
+          )}
         </div>
       </section>
 
-      <section className="border-t px-4 py-12 md:py-16">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
-          <Answers title="Website addresses" rows={[...domains].sort(byCom)} />
-          <Answers title="Usernames" rows={socials} />
-        </div>
-      </section>
+      {stopped && !anyAnswers ? null : (
+        <section className="border-t px-4 py-12 md:py-16">
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">
+            <Answers
+              title="Website addresses"
+              rows={[...domains].sort(byCom)}
+            />
+            <Answers title="Usernames" rows={socials} />
+          </div>
+        </section>
+      )}
     </>
   )
 }

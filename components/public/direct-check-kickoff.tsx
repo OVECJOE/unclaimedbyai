@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { LiveView } from "@/components/check/live-check"
 import { Button } from "@/components/ui/button"
@@ -16,6 +17,20 @@ import { nameToSlug } from "@/lib/utils"
  * not. A signed-in caller needs no session id — the cookie resolves
  * their own check server-side.
  */
+/** The names the check accepts, said plainly before asking: 2 to 60
+ *  characters, starting with a letter or number, then letters, numbers,
+ *  spaces and - . & ' only. */
+export function nameProblem(name: string): string | null {
+  const length = [...name].length
+  if (length < 2) return "A name needs at least two characters to check."
+  if (length > 60)
+    return "That is longer than a name can be: 60 characters at most."
+  if (!/^[\p{L}\p{N}][\p{L}\p{N}\p{M} .&'-]*$/u.test(name)) {
+    return "Names use letters, numbers, spaces and - . & ' only, and start with a letter or number."
+  }
+  return null
+}
+
 export default function DirectCheckKickoff({ name }: { name: string }) {
   const router = useRouter()
   const { widget, verify, reset } = useTurnstile("anonymous_check")
@@ -36,6 +51,8 @@ export default function DirectCheckKickoff({ name }: { name: string }) {
       }
     }
     startedRef.current = true
+    // A name the check would refuse is not sent; the page says why.
+    if (nameProblem(name)) return
 
     async function run() {
       try {
@@ -86,6 +103,7 @@ export default function DirectCheckKickoff({ name }: { name: string }) {
     }
   }, [name, router, verify])
 
+  const problem = nameProblem(name)
   // The same page the check runs and ends on, from the first moment.
   return (
     <>
@@ -99,13 +117,20 @@ export default function DirectCheckKickoff({ name }: { name: string }) {
           models: 0,
           appsDone: false,
           mark: null,
-          failed: failed
-            ? (failureDetail ??
-              "The human check could not run. Allowing challenges.cloudflare.com for this site, or a private window, usually fixes it.")
-            : null,
+          title: problem ? `${name} cannot be checked.` : undefined,
+          failed: problem
+            ? problem
+            : failed
+              ? (failureDetail ??
+                "The human check could not run. Allowing challenges.cloudflare.com for this site, or a private window, usually fixes it.")
+              : null,
         }}
         action={
-          failed ? (
+          problem ? (
+            <Button asChild size="lg" className="max-sm:w-full">
+              <Link href="/">Check another name</Link>
+            </Button>
+          ) : failed ? (
             <Button
               size="lg"
               className="max-sm:w-full"
