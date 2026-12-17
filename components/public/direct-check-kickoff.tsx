@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
+import { LiveView } from "@/components/check/live-check"
 import { Button } from "@/components/ui/button"
 import { useTurnstile } from "@/components/public/turnstile"
 import { getAnonSessionId } from "@/lib/anon"
@@ -22,17 +23,26 @@ export default function DirectCheckKickoff({ name }: { name: string }) {
   const [failed, setFailed] = useState(false)
   const [failureDetail, setFailureDetail] = useState<string | null>(null)
 
+  // Whether the page is still showing. Set on every run of the effect, so
+  // React running it twice in development does not strand the check: the
+  // request starts once, and whichever run is current takes the answer.
+  const aliveRef = useRef(true)
+
   useEffect(() => {
-    if (startedRef.current) return
+    aliveRef.current = true
+    if (startedRef.current) {
+      return () => {
+        aliveRef.current = false
+      }
+    }
     startedRef.current = true
-    let cancelled = false
 
     async function run() {
       try {
         const user = await getMe(5000).catch(() => null)
         if (user) {
           const result = await directCheck({ name })
-          if (!cancelled) {
+          if (aliveRef.current) {
             router.replace(`/check/${nameToSlug(name)}?s=${result.search_id}`)
           }
           return
@@ -53,13 +63,13 @@ export default function DirectCheckKickoff({ name }: { name: string }) {
           setFailed(true)
           return
         }
-        if (!cancelled) {
+        if (aliveRef.current) {
           router.replace(
             `/check/${nameToSlug(name)}?s=${result.search_id}&sid=${encodeURIComponent(getAnonSessionId())}`
           )
         }
       } catch (error) {
-        if (cancelled) return
+        if (!aliveRef.current) return
         setFailed(true)
         // The API's own reason (spent allowance, credits, outage) is
         // more useful than any blanket explanation.
@@ -72,55 +82,48 @@ export default function DirectCheckKickoff({ name }: { name: string }) {
 
     void run()
     return () => {
-      cancelled = true
+      aliveRef.current = false
     }
   }, [name, router, verify])
 
+  // The same page the check runs and ends on, from the first moment.
   return (
-    <div className="mx-auto max-w-prose space-y-4 border bg-card p-8 sm:p-10 sm:text-center">
-      <p className="text-[0.6875rem] font-semibold tracking-widest text-primary uppercase">
-        {failed ? "Couldn't start" : "Checking now"}
-      </p>
-      <p className="font-heading text-4xl text-balance break-words">{name}</p>
-      {failed ? (
-        <>
-          {failureDetail ? (
-            <p className="text-sm text-muted-foreground">{failureDetail}</p>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              This usually means the human check could not run. Try allowlisting{" "}
-              <span className="font-mono">challenges.cloudflare.com</span> for
-              this site, or opening this page in a private window.
-            </p>
-          )}
-          <Button
-            onClick={() => {
-              setFailed(false)
-              reset()
-              startedRef.current = false
-              window.location.reload()
-            }}
-          >
-            Try again
-          </Button>
-        </>
-      ) : (
-        <>
-          <p className="text-sm text-muted-foreground" role="status">
-            We&apos;re looking up the website address, the social usernames, and
-            what chatbots already say about it. The first check on a name is
-            free and usually takes under a minute.
-          </p>
-          <div
-            className="mx-auto h-1.5 w-full max-w-xs overflow-hidden bg-muted"
-            role="progressbar"
-            aria-label={`Checking ${name}`}
-          >
-            <span className="block h-full w-1/3 animate-pulse bg-primary" />
-          </div>
-        </>
-      )}
-      {widget}
-    </div>
+    <>
+      <LiveView
+        state={{
+          name,
+          progress: 2,
+          step: null,
+          domains: [],
+          socials: [],
+          models: 0,
+          appsDone: false,
+          mark: null,
+          failed: failed
+            ? (failureDetail ??
+              "The human check could not run. Allowing challenges.cloudflare.com for this site, or a private window, usually fixes it.")
+            : null,
+        }}
+        action={
+          failed ? (
+            <Button
+              size="lg"
+              className="max-sm:w-full"
+              onClick={() => {
+                setFailed(false)
+                reset()
+                startedRef.current = false
+                window.location.reload()
+              }}
+            >
+              Try again
+            </Button>
+          ) : undefined
+        }
+      />
+      {widget ? (
+        <div className="flex justify-center px-4 pb-12">{widget}</div>
+      ) : null}
+    </>
   )
 }

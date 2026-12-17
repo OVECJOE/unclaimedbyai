@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
-import { Suspense, cache } from "react"
-import LiveSearch from "@/components/dashboard/live-search"
-import { TableSkeleton } from "@/components/skeletons/shared"
+import { notFound, redirect } from "next/navigation"
+import { cache } from "react"
+import LiveCheck from "@/components/check/live-check"
 import DirectCheckKickoff from "@/components/public/direct-check-kickoff"
 import CopyPermalink from "@/components/public/copy-permalink"
 import NewsletterStrip from "@/components/public/newsletter-strip"
@@ -35,10 +34,9 @@ import {
 import {
   getCachedSearchHeader,
   getCachedSearchResultsPage,
-  getCachedSearchSummary,
 } from "@/lib/dashboard-data"
 import { apiServer, getMeServer } from "@/lib/api-server"
-import { formatDateTime, slugToName } from "@/lib/utils"
+import { formatDateTime, nameToSlug, slugToName } from "@/lib/utils"
 import { OG_PATH, SITE_NAME, SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
@@ -143,15 +141,16 @@ export async function generateMetadata({
 async function LiveCheckView({
   searchId,
   sid,
+  name,
 }: {
   searchId: number
   sid: string | null
+  name: string
 }) {
-  let header, summary, data
+  let header, data
   try {
-    ;[header, summary, data] = await Promise.all([
+    ;[header, data] = await Promise.all([
       getCachedSearchHeader(searchId, sid ?? undefined),
-      getCachedSearchSummary(searchId, sid ?? undefined),
       getCachedSearchResultsPage(
         searchId,
         false,
@@ -164,18 +163,19 @@ async function LiveCheckView({
     if (error instanceof ApiError && error.status === 404) notFound()
     throw error
   }
+  // Already done when the page was opened again: show the answer itself.
+  const running =
+    header.generation.status === "generating" || data.pending.length > 0
+  if (!running && (await loadCheck(name)))
+    redirect(`/check/${nameToSlug(name)}`)
 
   return (
-    <LiveSearch
+    <LiveCheck
       key={`${searchId}-${sid ?? "session"}`}
+      name={header.query || name}
       searchId={searchId}
       sid={sid ?? undefined}
-      availableOnly={false}
-      sort="overall-score-high-to-low"
-      homeHref="/"
-      homeLabel="Home"
       initialHeader={header}
-      initialSummary={summary}
       initialItems={data.items}
       initialPending={data.pending}
     />
@@ -199,13 +199,7 @@ export default async function CheckNamePage({
   const liveId = Number.parseInt(query.s ?? "", 10)
   if (query.s && Number.isInteger(liveId)) {
     return (
-      <section className="px-4 py-10">
-        <div className="mx-auto max-w-7xl">
-          <Suspense fallback={<TableSkeleton />}>
-            <LiveCheckView searchId={liveId} sid={query.sid ?? null} />
-          </Suspense>
-        </div>
-      </section>
+      <LiveCheckView searchId={liveId} sid={query.sid ?? null} name={decoded} />
     )
   }
 
@@ -393,9 +387,5 @@ export default async function CheckNamePage({
   }
 
   // Phase three: nobody has checked this name, so run the free first check.
-  return (
-    <section className="px-4 py-16 md:py-24">
-      <DirectCheckKickoff name={decoded} />
-    </section>
-  )
+  return <DirectCheckKickoff name={decoded} />
 }
