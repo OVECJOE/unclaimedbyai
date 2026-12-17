@@ -32,20 +32,32 @@ import LetterField from "@/components/fields/letter-field"
 import ReportLeaderboard from "@/components/public/report-leaderboard"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { ApiError, getReport, searchByQuery, type CheckReport } from "@/lib/api"
+import {
+  ApiError,
+  getReport,
+  type CheckReport,
+  type SearchDetail,
+} from "@/lib/api"
 import {
   getCachedSearchHeader,
   getCachedSearchResultsPage,
   getCachedSearchSummary,
 } from "@/lib/dashboard-data"
-import { getMeServer } from "@/lib/api-server"
+import { apiServer, getMeServer } from "@/lib/api-server"
 import { formatDateTime, slugToName } from "@/lib/utils"
 import { OG_PATH, SITE_NAME, SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
 
 // The metadata and the page both ask for the same search; ask once.
-const lookup = cache((name: string) => searchByQuery(name))
+// Asked with the visitor's cookies: a signed-in person's own check is not
+// public, and asking without them came back "not found", which started a
+// second check of a name they had just checked.
+const lookup = cache((name: string) =>
+  apiServer<SearchDetail>(
+    `/api/v1/searches/by-query?q=${encodeURIComponent(name)}`
+  )
+)
 
 /** The name's latest check and its full report, or null when nobody has
  *  checked it yet. Shared by the metadata and the page. */
