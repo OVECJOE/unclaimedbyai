@@ -159,8 +159,15 @@ export const FAVICON_PIXELS = 1.5
 
 /** The drawing as an SVG file's text, for download. */
 export function toSvg(drawing: Composed): string {
-  const { viewBox, els, palette } = drawing
-  const body = els
+  const [a, b, c, d] = drawing.viewBox
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n(a)} ${n(b)} ${n(c)} ${n(d)}">${svgBody(drawing)}</svg>`
+}
+
+/** A drawing's shapes as SVG markup, with no <svg> round them, to place
+ *  inside a larger picture. */
+export function svgBody(drawing: Composed): string {
+  const { els, palette } = drawing
+  return els
     .map((el) => {
       if (el.tag === "rect") {
         return `<rect x="${n(el.x)}" y="${n(el.y)}" width="${n(el.width)}" height="${n(el.height)}" rx="${n(el.rx)}" fill="${el.color ?? colour(el.fill, palette)}"/>`
@@ -181,6 +188,4 @@ export function toSvg(drawing: Composed): string {
       return `<path d="${el.d}" fill="${fill}"${stroke}${transform ? ` transform="${transform}"` : ""}/>`
     })
     .join("")
-  const [a, b, c, d] = viewBox
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n(a)} ${n(b)} ${n(c)} ${n(d)}">${body}</svg>`
 }

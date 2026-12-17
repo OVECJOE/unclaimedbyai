@@ -7,56 +7,10 @@ import { Drawing } from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
 import type { CheckReport } from "@/lib/api"
 import { platformName } from "@/lib/name-facts"
+import { RESULT, ordered, statement, when, type Line } from "@/lib/check-record"
 import { SITE_URL } from "@/lib/site"
 import { compose, type Logo } from "@/lib/wordmark"
 import { cn } from "@/lib/utils"
-
-type Line = { what: string; status: string }
-
-const RESULT: Record<string, string> = {
-  available: "Free",
-  taken: "Taken",
-}
-
-function when(iso: string) {
-  return new Date(iso).toLocaleString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "UTC",
-    timeZoneName: "short",
-  })
-}
-
-function list(items: string[]) {
-  return items.length < 2
-    ? items.join("")
-    : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`
-}
-
-/** The record in one sentence, the way it would be quoted. */
-function statement(name: string, report: CheckReport) {
-  const free = report.domains
-    .filter((d) => d.status === "available")
-    .map((d) => d.domain.toLowerCase())
-  const lead =
-    free.find((d) => d.endsWith(".com")) ??
-    free.find((d) => d.endsWith(".ai")) ??
-    free[0]
-  const others = free.length - 1
-  const handles = report.socials.filter((s) => s.status === "available")
-  const parts = [
-    lead
-      ? `${lead}${others > 0 ? ` and ${others} other website address${others === 1 ? "" : "es"}` : ""} ${others > 0 ? "were" : "was"} free to register`
-      : `no website address for ${name} was free to register`,
-    handles.length
-      ? `@${handles[0].handle} was free on ${list(handles.map((s) => platformName(s.platform)))}`
-      : "",
-  ].filter(Boolean)
-  return `${list(parts)}.`
-}
 
 function Results({ title, lines }: { title: string; lines: Line[] }) {
   return (
@@ -82,17 +36,6 @@ function Results({ title, lines }: { title: string; lines: Line[] }) {
         ))}
       </div>
     </section>
-  )
-}
-
-/** Free first, then taken, then not confirmed; .com before the rest. */
-function ordered(lines: Line[]) {
-  const rank = (s: string) => (s === "available" ? 0 : s === "taken" ? 1 : 2)
-  return [...lines].sort(
-    (a, b) =>
-      rank(a.status) - rank(b.status) ||
-      Number(b.what.endsWith(".com")) - Number(a.what.endsWith(".com")) ||
-      a.what.localeCompare(b.what)
   )
 }
 

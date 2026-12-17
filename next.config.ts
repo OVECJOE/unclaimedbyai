@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
   },
   allowedDevOrigins: ["127.0.0.1"],
+  // The brand pack's typefaces are read from disk when a pack is drawn.
+  outputFileTracingIncludes: {
+    "/pack/*/download": ["./lib/brand-pack/fonts/**/*"],
+  },
   // Idea Court's characters are fetched once and kept, not asked after on every
   // visit. A changed character needs a new file name.
   async headers() {

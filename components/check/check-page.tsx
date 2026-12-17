@@ -7,7 +7,6 @@
  * scrolled away, so the next step is always one press.
  */
 import { useEffect, useRef, useState } from "react"
-import { toast } from "sonner"
 import BrandStudio from "@/components/check/brand-studio"
 import ClaimList from "@/components/check/claim-list"
 import KeepDesigns from "@/components/check/keep-designs"
@@ -74,8 +73,7 @@ export default function CheckPage({
           yours={!!designs.current}
           domain={domain}
           report={report}
-          onBuy={() => toast("Checkout comes with the brand pack build.")}
-          onFree={() => toast("The free files download from here.")}
+          designId={designs.current?.id}
         />
       ) : null}
       <MoreAbout

@@ -10,13 +10,18 @@
  * reversed palette, the same one the reversed logo uses.
  */
 import { part } from "@/components/report/wordmark"
-import { reverse } from "@/lib/wordmark/colour"
+import {
+  launchSize,
+  paletteOf,
+  symbol,
+  wordmark,
+  type Box,
+  type Ground,
+} from "@/lib/brand-pack/art-parts"
 import { compose, type Composed, type Logo } from "@/lib/wordmark"
 import { cn } from "@/lib/utils"
 
-export type Ground = "light" | "dark"
-
-type Box = [number, number, number, number]
+export type { Ground }
 
 /** A drawing placed into a box of the artwork, keeping its proportions. */
 function Placed({
@@ -43,26 +48,6 @@ function Placed({
       {drawing.els.map((el, index) => part(el, drawing, index))}
     </svg>
   )
-}
-
-function paletteOf(full: Logo, ground: Ground) {
-  return ground === "dark" ? reverse(full.palette) : full.palette
-}
-
-/** The wide logo with no ground of its own. */
-function wordmark(full: Logo, ground: Ground): Composed {
-  const drawing = compose(full, ground === "dark" ? "reversed" : "wide", 3)
-  return { ...drawing, els: drawing.els.slice(1) }
-}
-
-/** The symbol alone, in its own colours, with no tile. */
-function symbol(full: Logo, ground: Ground): Composed {
-  const icon = compose(full, "icon")
-  return {
-    ...icon,
-    els: icon.els.slice(1),
-    palette: { ...paletteOf(full, ground), glyph: icon.palette.glyph },
-  }
 }
 
 function Art({
@@ -173,7 +158,6 @@ function Words({
           display: "flex",
           alignItems: "flex-end",
           height: "100%",
-          overflowWrap: "anywhere",
         }}
       >
         {children}
@@ -217,8 +201,16 @@ export function Post({
       ) : kind === "launch" ? (
         <>
           <Placed drawing={symbol(full, ground)} box={[90, 90, 150, 150]} />
-          <Words box={[90, 400, 900, 590]} size={140} colour={p.ink}>
-            {domain} is live.
+          <Words
+            box={[90, 400, 900, 590]}
+            size={launchSize(domain)}
+            colour={p.ink}
+          >
+            <span>
+              <span style={{ whiteSpace: "nowrap" }}>{domain}</span>
+              <br />
+              is live.
+            </span>
           </Words>
         </>
       ) : (

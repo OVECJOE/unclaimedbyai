@@ -252,6 +252,25 @@ export function brandTheme(palette: Palette, font: string): BrandTheme {
   }
 }
 
+/** Every typeface pair a theme can have, for tools that need them all. */
+export const ALL_FACES: { heading: Typeface; body: Typeface }[] =
+  Object.values(FACES)
+
+/** The weights the brand's artwork and guide are set in: headings at the
+ *  weight a browser picks for plain text, body regular and a stronger one
+ *  for labels. */
+export function artWeights(theme: Pick<BrandTheme, "heading" | "body">) {
+  const pick = (weights: number[]) =>
+    weights.includes(400) ? 400 : (weights.find((w) => w > 400) ?? weights[0])
+  const strong = (weights: number[]) =>
+    weights.includes(600) ? 600 : weights[weights.length - 1]
+  return {
+    heading: pick(theme.heading.weights),
+    body: pick(theme.body.weights),
+    bodyStrong: strong(theme.body.weights),
+  }
+}
+
 /** The Google Fonts stylesheet for a theme's two faces. */
 export function fontsHref(theme: BrandTheme): string {
   const families = [theme.heading, theme.body]

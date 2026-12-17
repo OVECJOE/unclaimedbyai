@@ -47,6 +47,7 @@ export {
   FAVICON_PIXELS,
   compose,
   toSvg,
+  svgBody,
   type Composed,
   type Kind,
 } from "@/lib/wordmark/compose"
