@@ -8,6 +8,9 @@ export const OG_PATH = "/og-image.png?v=3"
 
 export const FREE_SEARCHES = 3
 export const PRO_PRICE = 4.99
+/** The brand pack, paid once per name, and what Pro members pay for it. */
+export const PACK_PRICE = 25
+export const PACK_PRICE_PRO = 15
 export const CURRENCY = "USD"
 export const CURRENCY_SYMBOL = "$"
 

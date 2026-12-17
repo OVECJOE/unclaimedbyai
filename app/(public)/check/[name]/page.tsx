@@ -7,11 +7,11 @@ import DirectCheckKickoff from "@/components/public/direct-check-kickoff"
 import CopyPermalink from "@/components/public/copy-permalink"
 import NewsletterStrip from "@/components/public/newsletter-strip"
 import PrompterCta from "@/components/public/prompter-cta"
-import CheckDetails from "@/components/public/check-details"
 import CheckFaq from "@/components/public/check-faq"
-import CheckGlance from "@/components/public/check-glance"
 import TelegramStrip from "@/components/public/telegram-strip"
 import { JsonLd } from "@/components/app/json-ld"
+import CheckPage from "@/components/check/check-page"
+import { getDesign } from "@/lib/guest"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -20,13 +20,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
-import {
-  answerLine,
-  factsOf,
-  faqOf,
-  glanceOf,
-  storyFrom,
-} from "@/lib/name-facts"
+import { answerLine, faqOf } from "@/lib/name-facts"
 import ResultHero, { toTier } from "@/components/public/result-hero"
 import LetterField from "@/components/fields/letter-field"
 import ReportLeaderboard from "@/components/public/report-leaderboard"
@@ -78,6 +72,7 @@ const loadCheck = cache(async (decoded: string) => {
       id: candidate.id,
       name: candidate.name,
       about: candidate.about,
+      mark: candidate.mark ?? null,
       check: candidate.latest_check!,
     }))
     .sort((a, b) => b.check.overall_score - a.check.overall_score)
@@ -103,7 +98,7 @@ const loadCheck = cache(async (decoded: string) => {
 
 type PageProps = {
   params: Promise<{ name: string }>
-  searchParams: Promise<{ s?: string; sid?: string }>
+  searchParams: Promise<{ s?: string; sid?: string; d?: string }>
 }
 
 const clip = (text: string, max: number) =>
@@ -220,11 +215,21 @@ export default async function CheckNamePage({
   const found = await loadCheck(decoded)
   if (found) {
     const { search, checked, star, report, uncheckedNames } = found
-    const user = await signedIn
+    const [user, shared] = await Promise.all([
+      signedIn,
+      // A visitor's logo, from the link they shared (?d=), for this name only.
+      query.d
+        ? getDesign(query.d)
+            .then((found) =>
+              found.name.toLowerCase() === star.name.toLowerCase()
+                ? found
+                : null
+            )
+            .catch(() => null)
+        : Promise.resolve(null),
+    ])
     const others = checked.filter((candidate) => candidate.id !== star.id)
     const tier = toTier(star.check.overall_risk_level)
-    // Only a name worth keeping is worth watching.
-    const worthWatching = tier === "Excellent" || tier === "Good"
     const answer = report
       ? answerLine(report)
       : `It scored ${star.check.overall_score} out of 100 across domains and social usernames.`
@@ -309,72 +314,52 @@ export default async function CheckNamePage({
           </Breadcrumb>
         </div>
 
-        <ResultHero
-          eyebrow={`Name check, ${formatDateTime(checkedAt)}`}
-          title={
-            <>
-              Is <span className="text-primary">&ldquo;{star.name}&rdquo;</span>{" "}
-              available?
-            </>
-          }
-          answer={answer}
-          score={star.check.overall_score}
-          tier={tier}
-          partial={!!report && report.chatbots !== "checked"}
-          actions={
-            <>
-              <Button size="lg" asChild>
-                <Link href="#check-yours">Check your own name</Link>
-              </Button>
-              <span className="flex w-32">
-                <CopyPermalink
-                  name={decoded}
-                  size="default"
-                  variant="outline"
-                />
-              </span>
-            </>
-          }
-        />
-
         {report ? (
           <>
-            <CheckGlance name={star.name} rows={glanceOf(report)} />
-            <section className="px-4">
-              <div className="mx-auto max-w-7xl">
-                <CheckDetails
-                  story={storyFrom(star.name, star.check.overall_score, report)}
-                  free={factsOf(report).freeDomains}
-                />
-              </div>
-            </section>
+            <CheckPage
+              name={star.name}
+              report={report}
+              design={star.mark}
+              shared={shared}
+              signedIn={!!user}
+            />
             <CheckFaq name={star.name} items={faq} />
             <TelegramStrip name={star.name} report={report} />
           </>
-        ) : null}
+        ) : (
+          <ResultHero
+            eyebrow={`Name check, ${formatDateTime(checkedAt)}`}
+            title={
+              <>
+                Is{" "}
+                <span className="text-primary">&ldquo;{star.name}&rdquo;</span>{" "}
+                available?
+              </>
+            }
+            answer={answer}
+            score={star.check.overall_score}
+            tier={tier}
+            // No report to read: only the score is known.
+            partial={false}
+            actions={
+              <>
+                <Button size="lg" asChild>
+                  <Link href="#check-yours">Check your own name</Link>
+                </Button>
+                <span className="flex w-32">
+                  <CopyPermalink
+                    name={decoded}
+                    size="default"
+                    variant="outline"
+                  />
+                </span>
+              </>
+            }
+          />
+        )}
 
         <section className="px-4 pb-12 md:pb-16">
           <div className="mx-auto max-w-7xl space-y-10">
-            {worthWatching ? (
-              <div className="flex flex-wrap items-center justify-between gap-4 border bg-card p-5">
-                <div className="max-w-xl space-y-1">
-                  <p className="font-heading text-xl">
-                    Want to know if {star.name} gets taken?
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {user
-                      ? `Add it to your watchlist and we email you the moment it is taken. Watching comes with Pro.`
-                      : `Sign in to watch it and we email you the moment it is taken. Watching comes with Pro.`}
-                  </p>
-                </div>
-                <Button variant="outline" asChild>
-                  <Link href={user ? "/dashboard/watchlist" : "/auth"}>
-                    {user ? "Open your watchlist" : "Sign in to watch it"}
-                  </Link>
-                </Button>
-              </div>
-            ) : null}
-
             {others.length > 0 ? (
               <div className="space-y-4">
                 <ReportLeaderboard

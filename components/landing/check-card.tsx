@@ -49,11 +49,14 @@ export function CheckGroup({
   )
 }
 
-/** The four groups every check card shows, in two columns. */
+/** The four groups every check card shows: two columns when the card is
+ *  wide enough to keep every label whole, one when it is not. */
 export function CheckGroups({ children }: { children: React.ReactNode }) {
   return (
-    <div className="grid gap-x-6 gap-y-6 p-4 sm:grid-cols-2 sm:p-6">
-      {children}
+    <div className="@container">
+      <div className="grid gap-x-6 gap-y-6 p-4 sm:p-6 @lg:grid-cols-2">
+        {children}
+      </div>
     </div>
   )
 }

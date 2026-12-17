@@ -320,6 +320,8 @@ export type AttemptItem = {
 
 export type CheckReport = {
   id: string
+  /** The name checked, as it was written. Absent on older API versions. */
+  name?: string | null
   attempt_no: number
   overall_score: number
   overall_risk_level: "excellent" | "good" | "okay" | "poor"

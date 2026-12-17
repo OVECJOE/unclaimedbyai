@@ -136,12 +136,31 @@ function inspect(name, variant, design) {
     }
   }
   // 5. The icon's symbol must read on its tile.
+  //    On its own ground, the symbol's strongest colour must stand out; on
+  //    an accent tile, its one colour must read on the accent.
   const icon = compose(l, "icon", 1)
-  if (contrast(icon.palette.glyph ?? icon.palette.ink, icon.palette.accent) < 3)
-    fail(
-      "icon-contrast",
-      `${tag} ${contrast(icon.palette.glyph ?? icon.palette.ink, icon.palette.accent).toFixed(1)}`
-    )
+  const ip = icon.palette
+  const onAccent = icon.els[0].fill === "accent"
+  const strongest = onAccent
+    ? contrast(ip.glyph ?? ip.ink, ip.accent)
+    : Math.max(
+        ...icon.els
+          .slice(1)
+          .flatMap((el) => [el.fill, el.stroke])
+          .filter((t) => t && t !== "none" && t !== "bg")
+          .map((t) =>
+            contrast(
+              t === "ink"
+                ? ip.ink
+                : t === "glyph"
+                  ? (ip.glyph ?? ip.ink)
+                  : ip.accent,
+              ip.bg
+            )
+          ),
+        0
+      )
+  if (strongest < 3) fail("icon-contrast", `${tag} ${strongest.toFixed(1)}`)
   // 5b. A favicon at 16 pixels: every line must stay thick enough to show,
   //      and every dot big enough to see.
   const fav = compose(l, "favicon", 1)

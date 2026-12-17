@@ -1,5 +1,6 @@
 import {
   colour,
+  contrast,
   luminance,
   onTile,
   reverse,
@@ -40,20 +41,25 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
   const palette = { ...base, glyph: onTile(base) }
   if (kind === "icon" || kind === "favicon") {
     const [gx0, gy0, gx1, gy1] = mark.glyph.box
+    // The icon is the symbol as the logo draws it: its own colours, large, on
+    // the logo's ground. Only a symbol too faint on that ground, one drawn
+    // all in a pale accent, goes on a tile in the accent instead.
+    const own = drawnIcon || !faint(mark.glyph.els, base)
     // A favicon is drawn bigger in its tile with heavier lines, so it holds
     // up at sixteen pixels.
     const small = kind === "favicon"
-    const share =
-      (mark.tile === "diamond" ? 0.44 : mark.tile === "hex" ? 0.54 : 0.5) *
-      (small ? 1.28 : 1) *
-      // A drawn mark is the whole icon, so it fills more of its tile.
-      (mark.concept === "drawn" ? 1.3 : 1)
+    const share = own
+      ? small
+        ? 0.86
+        : 0.66
+      : (mark.tile === "diamond" ? 0.44 : mark.tile === "hex" ? 0.54 : 0.5) *
+        (small ? 1.28 : 1)
     const side = Math.max(gx1 - gx0, gy1 - gy0) / share
     const cx = (gx0 + gx1) / 2
     const cy = (gy0 + gy1) / 2
     // The symbol sits on a tile in the accent, in the clearest colour.
     const recolour = (el: El): El =>
-      el.tag === "rect" || drawnIcon
+      el.tag === "rect" || own
         ? el
         : {
             ...el,
@@ -74,7 +80,7 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
       rx: 0,
       fill:
         c === "tile"
-          ? drawnIcon
+          ? own
             ? "bg"
             : "accent"
           : HEX.test(c)
@@ -90,7 +96,7 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
           cx - side / 2,
           cy - side / 2,
           side,
-          drawnIcon ? "bg" : "accent"
+          own ? "bg" : "accent"
         ),
         ...mark.glyph.els.map((el) => {
           const out = recolour(el)
@@ -132,6 +138,20 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
     ],
     palette,
   }
+}
+
+/** Whether a symbol drawn only in the accent would barely show on the
+ *  logo's ground. */
+function faint(els: El[], p: Palette): boolean {
+  const tones = els.flatMap((el) =>
+    el.tag === "rect"
+      ? []
+      : [el.fill, el.stroke].filter((t) => t && t !== "none" && t !== "bg")
+  )
+  return (
+    !tones.some((t) => t === "ink" || t === "glyph") &&
+    contrast(p.accent, p.bg) < 3
+  )
 }
 
 /** The thinnest line, in pixels, a 16-pixel favicon may keep. */

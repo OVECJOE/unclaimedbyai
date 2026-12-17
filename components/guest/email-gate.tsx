@@ -18,9 +18,12 @@ const BOX = cn(
 export function EmailAsk({
   busy,
   onSend,
+  note = "Free. No password. We also email you when your names are ready.",
 }: {
   busy: boolean
   onSend: (email: string) => void
+  /** The line under the field: what the address is used for. */
+  note?: string
 }) {
   const [email, setEmail] = useState("")
   return (
@@ -47,9 +50,7 @@ export function EmailAsk({
           <HugeiconsIcon icon={ArrowUpIcon} className="size-4" />
         </Button>
       </div>
-      <p className="text-xs text-muted-foreground">
-        Free. No password. We also email you when your names are ready.
-      </p>
+      <p className="text-xs text-muted-foreground">{note}</p>
     </form>
   )
 }
