@@ -41,14 +41,16 @@ export async function GET(
     )
   }
 
-  let data = recent.get(id)
+  // Keyed by the logo too: a pack given another logo is drawn again.
+  const key = `${id}:${JSON.stringify(pack.design)}`
+  let data = recent.get(key)
   if (!data) {
     data = await buildPack({
       name: pack.name,
       design: pack.design,
       report: pack.report,
     })
-    recent.set(id, data)
+    recent.set(key, data)
     if (recent.size > KEEP) recent.delete(recent.keys().next().value!)
   }
   return new Response(data as BodyInit, {

@@ -20,7 +20,15 @@ import type { CheckReport } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import { useEdit } from "@/lib/logo-edit"
 import { buildKit } from "@/lib/logo-kit"
-import { packPrice, startPack } from "@/lib/pack"
+import Link from "next/link"
+import { toast } from "sonner"
+import {
+  changePackLogo,
+  myPacks,
+  packPrice,
+  sameDesign,
+  startPack,
+} from "@/lib/pack"
 import { stack } from "@/lib/brand-pack/theme"
 import { PACK_PRICE, PACK_PRICE_PRO } from "@/lib/site"
 import { compose, type Design } from "@/lib/wordmark"
@@ -168,9 +176,19 @@ export default function BrandStudio({
   // What is bought is what is drawn: the visitor's own edits included.
   const edited = useEdit(name)
   const shown = edited ?? design
-  const [busy, setBusy] = useState<"buy" | "free" | null>(null)
+  const [busy, setBusy] = useState<"buy" | "free" | "put" | null>(null)
+  // A pack this visitor already bought for the name: the logo can change.
+  const [owned, setOwned] = useState<{ id: string; design: Design } | null>(
+    null
+  )
   const [price, setPrice] = useState(PACK_PRICE)
   const [pro, setPro] = useState(false)
+
+  useEffect(() => {
+    myPacks(name)
+      .then((found) => setOwned(found[0] ?? null))
+      .catch(() => undefined)
+  }, [name])
 
   useEffect(() => {
     packPrice()
@@ -196,6 +214,22 @@ export default function BrandStudio({
       setBusy(null)
     }
   }
+
+  async function put() {
+    if (!owned || !shown || busy) return
+    setBusy("put")
+    try {
+      const pack = await changePackLogo(owned.id, shown, designId)
+      setOwned({ id: pack.id, design: pack.design })
+      toast.success("Your pack now has this logo. Download it again any time.")
+    } catch (error) {
+      toastApiError(error, "The pack kept its logo. Try again.")
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const inPack = !!owned && !!shown && sameDesign(owned.design, shown)
 
   async function free() {
     if (busy) return
@@ -246,36 +280,80 @@ export default function BrandStudio({
         </div>
 
         <div className="grid gap-6 bg-foreground p-6 text-background sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div className="space-y-2">
-            <p className="font-heading text-4xl leading-tight">
-              {yours ? "Your" : "The"} {name} brand pack, ${price}
-            </p>
-            <p className="max-w-2xl text-pretty text-background/80">
-              {pro
-                ? `Paid once, yours for good, at the Pro price. The link to the files comes by email, so you can download them again whenever you need.`
-                : `Paid once, yours for good. The link to the files comes by email, so you can download them again whenever you need. $${PACK_PRICE_PRO} with Pro.`}
-            </p>
-          </div>
-          <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
-            <Button
-              size="lg"
-              className="max-sm:w-full"
-              disabled={!shown || busy !== null}
-              onClick={() => void buy()}
-            >
-              {busy === "buy" ? "Opening checkout…" : "Get the brand pack"}
-            </Button>
-            <Button
-              size="lg"
-              variant="ghost"
-              className="text-background hover:bg-background/10 hover:text-background max-sm:w-full"
-              disabled={busy !== null}
-              onClick={() => void free()}
-            >
-              <HugeiconsIcon icon={Download04Icon} data-icon="inline-start" />
-              {busy === "free" ? "Making the files…" : "Free logo files"}
-            </Button>
-          </div>
+          {owned ? (
+            <>
+              <div className="space-y-2">
+                <p className="font-heading text-4xl leading-tight">
+                  You own the {name} brand pack.
+                </p>
+                <p className="max-w-2xl text-pretty text-background/80">
+                  {inPack
+                    ? "It holds the logo shown here. Change the logo whenever you like and put the new one in, free; every download draws the logo the pack holds."
+                    : "This logo is not the one in your pack. Put it in, free, and every file is drawn again with it."}
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
+                {inPack ? null : (
+                  <Button
+                    size="lg"
+                    className="max-sm:w-full"
+                    disabled={busy !== null}
+                    onClick={() => void put()}
+                  >
+                    {busy === "put"
+                      ? "Putting it in…"
+                      : "Put this logo in your pack"}
+                  </Button>
+                )}
+                <Button
+                  asChild
+                  size="lg"
+                  variant={inPack ? "default" : "ghost"}
+                  className={cn(
+                    "max-sm:w-full",
+                    !inPack &&
+                      "text-background hover:bg-background/10 hover:text-background"
+                  )}
+                >
+                  <Link href={`/pack/${owned.id}`}>Open your pack</Link>
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="space-y-2">
+                <p className="font-heading text-4xl leading-tight">
+                  {yours ? "Your" : "The"} {name} brand pack, ${price}
+                </p>
+                <p className="max-w-2xl text-pretty text-background/80">
+                  {`Paid once, yours for good${pro ? ", at the Pro price" : ""}. Change the logo whenever you like and download everything again at no charge.${pro ? "" : ` $${PACK_PRICE_PRO} with Pro.`}`}
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
+                <Button
+                  size="lg"
+                  className="max-sm:w-full"
+                  disabled={!shown || busy !== null}
+                  onClick={() => void buy()}
+                >
+                  {busy === "buy" ? "Opening checkout…" : "Get the brand pack"}
+                </Button>
+                <Button
+                  size="lg"
+                  variant="ghost"
+                  className="text-background hover:bg-background/10 hover:text-background max-sm:w-full"
+                  disabled={busy !== null}
+                  onClick={() => void free()}
+                >
+                  <HugeiconsIcon
+                    icon={Download04Icon}
+                    data-icon="inline-start"
+                  />
+                  {busy === "free" ? "Making the files…" : "Free logo files"}
+                </Button>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </section>

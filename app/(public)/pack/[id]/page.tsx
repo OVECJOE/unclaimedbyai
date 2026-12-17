@@ -68,7 +68,9 @@ export default async function PackPage({
               <p className="text-lg text-pretty text-muted-foreground">
                 {pack.email
                   ? `The link to this page went to ${pack.email}. Keep it: it is how you download the files again.`
-                  : "Keep the address of this page: it is how you download the files again."}
+                  : "Keep the address of this page: it is how you download the files again."}{" "}
+                Change the logo any time on {pack.name}&rsquo;s page and put the
+                new one in, free; every download draws the logo shown here.
               </p>
             </div>
             <PackDownload id={pack.id} name={pack.name} />
@@ -103,7 +105,7 @@ export default async function PackPage({
           </div>
         )}
         <Button asChild variant="outline" className="max-sm:w-full">
-          <Link href={back}>Back to {pack.name}</Link>
+          <Link href={back}>Change the logo</Link>
         </Button>
       </div>
 
