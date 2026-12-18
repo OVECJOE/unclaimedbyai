@@ -406,7 +406,6 @@ export type BrandSheet = {
   name: string
   about: string | null
   mark: Design | null
-  variant: number
   shared_at: string
   checked_at: string | null
   score: number | null

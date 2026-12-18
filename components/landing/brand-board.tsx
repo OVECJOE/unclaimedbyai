@@ -43,7 +43,6 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
   ]
   const common = {
     name: sheet.name,
-    variant: sheet.variant,
     design: sheet.mark,
     aspect: 1,
   }
@@ -80,7 +79,6 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
             <Wordmark
               fixed
               name={sheet.name}
-              variant={sheet.variant}
               design={sheet.mark}
               kind="icon"
               className="w-3/5"
@@ -125,7 +123,6 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
                 <Wordmark
                   fixed
                   name={one.name}
-                  variant={one.variant}
                   design={one.mark}
                   aspect={5 / 3}
                   className="rounded-lg"

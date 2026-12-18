@@ -46,6 +46,8 @@ export type Fate = { outcome: IdeaOutcome; count: number; examples: string[] }
 
 export type IdeaView = {
   running: boolean
+  /** Some kept names' marks are still being drawn. */
+  drawing: boolean
   failed: boolean
   /** 0 to 100 while names are being made. */
   progress: number
@@ -170,6 +172,7 @@ export function ideaView(
 
   return {
     running,
+    drawing: false,
     failed:
       !running &&
       (header.generation.status === "failed" || latest?.status === "failed"),

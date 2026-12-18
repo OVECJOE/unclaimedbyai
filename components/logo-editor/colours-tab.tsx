@@ -101,8 +101,8 @@ export default function ColoursTab({
         ) : null}
         {lowAccent && !lowInk ? (
           <p className="text-sm text-muted-foreground">
-            The accent is faint against the background, so the symbol may not
-            stand out.
+            The accent is faint against the background, so parts of the mark may
+            not stand out.
           </p>
         ) : null}
         {draft.colors ? (

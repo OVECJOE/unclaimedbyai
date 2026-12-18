@@ -5,8 +5,7 @@
 import { facesOf, png } from "@/lib/brand-pack/draw/kit"
 import { PAGE_H, PAGE_W, guidePages } from "@/lib/brand-pack/draw/guide"
 import { brandTheme } from "@/lib/brand-pack/theme"
-import { SAMPLE } from "@/lib/landing-sample"
-import { logo, type Design } from "@/lib/wordmark"
+import { SAMPLE, sampleLogo } from "@/lib/landing-sample"
 
 export const dynamic = "force-static"
 export const dynamicParams = false
@@ -22,7 +21,7 @@ export async function GET(
   const { page } = await params
   const index = Number(page) - 1
   const top = SAMPLE.names[0]
-  const full = logo(top.name, 0, top.design as Design)
+  const full = sampleLogo(top)
   const theme = brandTheme(full.palette, full.font)
   const faces = await facesOf(theme)
   const pages = guidePages({ name: top.name, full, theme }, faces)

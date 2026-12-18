@@ -40,17 +40,3 @@ export const TRACKING: Record<string, number> = {
   jetbrains: -0.01,
   pacifico: -0.01,
 }
-
-/** Typefaces whose letters can be rebuilt as a symbol (plain, even stems). */
-export const REBUILDABLE = new Set([
-  "outfit",
-  "outfitLight",
-  "sora",
-  "figtree",
-  "manrope",
-  "bricolage",
-  "spaceGrotesk",
-  "unbounded",
-  "nunito",
-  "fredoka",
-])

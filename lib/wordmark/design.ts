@@ -1,7 +1,6 @@
 import { FONTS } from "@/lib/wordmark/fonts"
 import { PALETTES } from "@/lib/wordmark/colour"
 import type { El } from "@/lib/wordmark/drawing"
-import { drawConcept } from "@/lib/wordmark/concepts"
 import {
   validColors,
   validShapes,
@@ -11,21 +10,10 @@ import {
 } from "@/lib/wordmark/edits"
 import { n } from "@/lib/wordmark/util"
 
-export const LAYOUTS = [
-  "inline",
-  "stacked",
-  "end",
-  "badge",
-  "plain",
-  "letter",
-] as const
+export const LAYOUTS = ["inline", "stacked"] as const
 export const CASES = ["lower", "upper", "title"] as const
-export const FRAMES = ["none", "circle", "squircle", "hex", "diamond"] as const
-export const CRAFTS = ["dot", "letter", "tint", "none"] as const
-export type Craft = (typeof CRAFTS)[number]
 export type Layout = (typeof LAYOUTS)[number]
 export type Case = (typeof CASES)[number]
-export type Frame = (typeof FRAMES)[number]
 
 /** A mark an image model drew: filled shapes cropped to their edges. */
 export type Art = {
@@ -39,50 +27,41 @@ export type Art = {
   }[]
 }
 
-/** How a model designed a name's logo, from the menu the web app can draw. */
+/** A name's logo: the mark an image model drew, and how the name is set
+ *  beside it. There is no logo without a drawn mark. */
 export type Design = {
-  symbol: string
+  art: Art
   font: string
   palette: number
   layout?: Layout
   case?: Case
-  frame?: Frame
-  /** The one custom detail on a plain wordmark. */
-  craft?: Craft
-  /** A drawn mark, when someone asked for one. It replaces the symbol. */
-  art?: Art
   /** The person's own brand colours, in place of the numbered palette. */
   colors?: { bg: string; ink: string; accent: string }
   /** Pixels the person painted on the icon. */
   touch?: Touch
-  /** Changes to single shapes of the symbol, by their number in it. */
+  /** Changes to single shapes of the mark, by their number in it. */
   shapes?: ShapeEdit[]
 }
 
-/** A design read from the server, or null when it is missing or is not
- *  something we can draw. The optional parts are dropped when unknown. */
-export function usable(design: Design | null | undefined): Design | null {
-  if (!design) return null
-  const art = validArt(design.art)
-  const ok =
-    design.font in FONTS &&
-    drawConcept(design.symbol, 1) !== null &&
+/** A design read from the server, or null when it has no drawn mark we can
+ *  show. Older designs carry fields from the retired menu; they are
+ *  dropped, and an unknown typeface or palette falls back to the first. */
+export function usable(
+  design: (Partial<Design> & { art?: Art | null }) | null | undefined
+): Design | null {
+  const art = validArt(design?.art)
+  if (!design || !art) return null
+  const font = typeof design.font === "string" && design.font in FONTS
+  const palette =
     Number.isInteger(design.palette) &&
-    design.palette >= 0 &&
-    design.palette < PALETTES.length
-  // A name with only a drawing still gets a typeface and colours.
-  if (!ok && !art) return null
+    (design.palette as number) >= 0 &&
+    (design.palette as number) < PALETTES.length
   return {
-    symbol: ok ? design.symbol : "spark",
-    font: ok ? design.font : "outfit",
-    palette: ok ? design.palette : 0,
-    layout: LAYOUTS.includes(design.layout as Layout)
-      ? design.layout
-      : undefined,
+    art,
+    font: font ? (design.font as string) : "outfit",
+    palette: palette ? (design.palette as number) : 0,
+    layout: design.layout === "stacked" ? "stacked" : "inline",
     case: CASES.includes(design.case as Case) ? design.case : undefined,
-    frame: FRAMES.includes(design.frame as Frame) ? design.frame : undefined,
-    craft: CRAFTS.includes(design.craft as Craft) ? design.craft : undefined,
-    art: art ?? undefined,
     colors: validColors(design.colors),
     touch: validTouch(design.touch),
     shapes: validShapes(design.shapes),

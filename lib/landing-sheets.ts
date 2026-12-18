@@ -7,9 +7,6 @@ export type FeaturedSheet = BrandSheet & { slug: string }
 
 const SAMPLE_PREFIX = "example-"
 
-/** Six brands drawn once with the image model, kept in the repo. They fill
- *  the home page until real sheets are featured. Their .com, .ai and
- *  username results come from real checks, dated on the sheet. */
 /** Platforms found taken in the real checks, by the same sample name. */
 export const SAMPLE_TAKEN: Record<string, string[]> = Object.fromEntries(
   (samples as { name: string; taken: string[] }[]).map((one) => [
@@ -18,12 +15,15 @@ export const SAMPLE_TAKEN: Record<string, string[]> = Object.fromEntries(
   ])
 )
 
+/** Six brands drawn once with the image model, kept in the repo. They fill
+ *  the page until real sheets are featured. Their .com, .ai and username
+ *  results come from real checks, dated on the sheet. */
 export const SAMPLE_SHEETS: FeaturedSheet[] = (
   samples as {
     name: string
     about: string
-    design: Design
-    art?: NonNullable<Design["art"]>
+    design: Omit<Design, "art">
+    art: Design["art"]
     checked_at: string
     domains: { tld: string; free: boolean }[]
     handles: { free: number; of: number }
@@ -33,8 +33,7 @@ export const SAMPLE_SHEETS: FeaturedSheet[] = (
   slug: `${SAMPLE_PREFIX}${one.name.toLowerCase()}`,
   name: one.name,
   about: one.about.charAt(0).toUpperCase() + one.about.slice(1) + ".",
-  mark: one.art ? { ...one.design, art: one.art } : one.design,
-  variant: 0,
+  mark: { ...one.design, art: one.art },
   shared_at: one.checked_at,
   checked_at: one.checked_at,
   score: null,
@@ -43,16 +42,15 @@ export const SAMPLE_SHEETS: FeaturedSheet[] = (
   app_store: null,
 }))
 
-/** The logos in the hero row: the featured real sheets when there are at
- *  least three, otherwise the examples, drawn and plain ones alternating. */
+/** The logos in the hero row: the featured real sheets that have a drawn
+ *  mark when there are at least three, otherwise the examples. */
 export async function loadRow(): Promise<FeaturedSheet[]> {
   try {
     const real = await apiServer<FeaturedSheet[]>("/api/v1/sheets/featured")
-    if (real.length >= 3) return real
+    const drawn = real.filter((one) => one.mark?.art)
+    if (drawn.length >= 3) return drawn
   } catch {}
-  const drawn = SAMPLE_SHEETS.filter((one) => one.mark?.art)
-  const plain = SAMPLE_SHEETS.filter((one) => !one.mark?.art)
-  return drawn.flatMap((one, index) => [one, plain[index]]).filter(Boolean)
+  return SAMPLE_SHEETS
 }
 
 /** A brand sheet by its slug: an example from the repo, or a shared one. */

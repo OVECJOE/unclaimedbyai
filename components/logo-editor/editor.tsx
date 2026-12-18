@@ -18,13 +18,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { shownDesign } from "@/components/report/wordmark"
 import { useEdit } from "@/lib/logo-edit"
 import { logo, type Design } from "@/lib/wordmark"
 
 export type EditorTab = "style" | "colours" | "shapes" | "pixels"
 
-/** Change how a name's logo looks: its symbol, typeface, layout and colours,
- *  single shapes of the symbol, and single pixels of the icon. Nothing is
+/** Change how a name's logo looks: its typeface, layout and colours, single
+ *  shapes of its drawn mark, and single pixels of the icon. Nothing is
  *  kept until the person saves. Anyone can use it, signed in or not. */
 export default function LogoEditor({
   name,
@@ -45,13 +46,15 @@ export default function LogoEditor({
 }) {
   const edited = useEdit(name)
   const { saving, keep } = useKeepEdit(name, nameId)
-  // Starts from exactly what is on the page.
-  const [draft, setDraft] = useState<Design>(() => {
-    const start = logo(name, 0, edited ?? design)
-    return { ...start.settings, touch: start.touch }
+  // Starts from exactly what is on the page. The editor only opens on a
+  // name with a drawn mark.
+  const [draft, setDraft] = useState<Design | null>(() => {
+    const start = logo(name, shownDesign(design, edited))
+    return start ? { ...start.settings, touch: start.touch } : null
   })
-  const set = (patch: Partial<Design>) => setDraft((d) => ({ ...d, ...patch }))
-  const full = useMemo(() => logo(name, 0, draft), [name, draft])
+  const set = (patch: Partial<Design>) =>
+    setDraft((d) => (d ? { ...d, ...patch } : d))
+  const full = useMemo(() => (draft ? logo(name, draft) : null), [name, draft])
 
   async function finish(next: Design | null, message: string) {
     await keep(next)
@@ -70,26 +73,33 @@ export default function LogoEditor({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-          <Preview name={name} full={full} />
-          <Tabs defaultValue={tab} className="min-w-0">
-            <TabsList>
-              <TabsTrigger value="style">Look</TabsTrigger>
-              <TabsTrigger value="colours">Colours</TabsTrigger>
-              <TabsTrigger value="shapes">Shapes</TabsTrigger>
-              <TabsTrigger value="pixels">Pixels</TabsTrigger>
-            </TabsList>
-            <LookTab name={name} draft={draft} set={set} />
-            <ColoursTab draft={draft} colours={full.palette} set={set} />
-            <ShapesTab
-              name={name}
-              draft={draft}
-              colours={full.palette}
-              set={set}
-            />
-            <PixelsTab name={name} draft={draft} set={set} />
-          </Tabs>
-        </div>
+        {draft && full ? (
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+            <Preview name={name} full={full} />
+            <Tabs defaultValue={tab} className="min-w-0">
+              <TabsList>
+                <TabsTrigger value="style">Look</TabsTrigger>
+                <TabsTrigger value="colours">Colours</TabsTrigger>
+                <TabsTrigger value="shapes">Shapes</TabsTrigger>
+                <TabsTrigger value="pixels">Pixels</TabsTrigger>
+              </TabsList>
+              <LookTab name={name} draft={draft} set={set} />
+              <ColoursTab draft={draft} colours={full.palette} set={set} />
+              <ShapesTab
+                name={name}
+                draft={draft}
+                colours={full.palette}
+                set={set}
+              />
+              <PixelsTab name={name} draft={draft} set={set} />
+            </Tabs>
+          </div>
+        ) : (
+          <p className="text-muted-foreground">
+            {name} has no logo yet. Once its logo is drawn, it can be changed
+            here.
+          </p>
+        )}
 
         <DialogFooter className="gap-2 sm:justify-between">
           <Button
@@ -104,7 +114,7 @@ export default function LogoEditor({
               Cancel
             </Button>
             <Button
-              disabled={saving}
+              disabled={saving || !draft}
               onClick={() =>
                 void finish(
                   draft,

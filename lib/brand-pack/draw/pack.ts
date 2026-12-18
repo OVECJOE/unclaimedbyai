@@ -16,7 +16,6 @@ import { brandTheme } from "@/lib/brand-pack/theme"
 import type { CheckReport } from "@/lib/api"
 import { checkView } from "@/lib/check-view"
 import { compose, logo, toSvg, type Design } from "@/lib/wordmark"
-import { usable } from "@/lib/wordmark/design"
 import { zip, type ZipFile } from "@/lib/zip"
 
 const encoder = new TextEncoder()
@@ -100,7 +99,10 @@ export async function buildPack({
   design,
   report,
 }: PackInput): Promise<Uint8Array> {
-  const full = logo(name, 0, usable(design) ?? design)
+  const full = logo(name, design)
+  // Checkout only takes a logo with a drawn mark; an older pack without one
+  // cannot be drawn.
+  if (!full) throw new Error("This pack's logo has no drawn mark")
   const theme = brandTheme(full.palette, full.font)
   const faces = await facesOf(theme)
   const slug = slugOf(name)

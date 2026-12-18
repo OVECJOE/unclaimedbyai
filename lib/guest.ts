@@ -109,7 +109,7 @@ export const verifyIdeaCode = (id: string, code: string) =>
 export const signUpFromIdea = (id: string) =>
   visit<{ next: string }>(id, "sign-up")
 
-/* Logos a visitor designs for a checked name ------------------------------ */
+/* Logos people draw for a checked name ------------------------------------ */
 
 export type VisitorDesign = {
   /** Short id, for the link that shows the name with this logo. */
@@ -120,21 +120,18 @@ export type VisitorDesign = {
   created_at: string
 }
 
-/** A new logo for a checked name, for this visitor alone. A 401 means an
- *  email is needed first. */
+/** A new logo for a checked name, for this account alone: a new look and
+ *  a newly drawn mark, which takes up to a minute or two. A 401 means the
+ *  caller is not signed in. */
 export const makeDesign = (name: string, brief?: string) =>
   apiRequest<VisitorDesign>("/api/v1/designs", {
     method: "POST",
-    body: {
-      name,
-      brief: brief || undefined,
-      anon_session_id: getAnonSessionId(),
-    },
-    timeoutMs: 60000,
+    body: { name, brief: brief || undefined },
+    timeoutMs: 150000,
   })
 
 export const myDesigns = (name: string) =>
-  apiRequest<{ items: VisitorDesign[]; free_left: number }>(
+  apiRequest<{ items: VisitorDesign[] }>(
     `/api/v1/designs/mine?name=${encodeURIComponent(name)}&anon_session_id=${getAnonSessionId()}`
   )
 
@@ -145,31 +142,3 @@ export const designInterest = (name: string) =>
 
 export const getDesign = (id: string) =>
   apiRequest<VisitorDesign>(`/api/v1/designs/${encodeURIComponent(id)}`)
-
-export const sendDesignCode = (input: {
-  email: string
-  name: string
-  cf_turnstile_token?: string
-}) =>
-  apiRequest<{ id: string; resend_in: number; debug_code: string | null }>(
-    "/api/v1/designs/code",
-    {
-      method: "POST",
-      body: { ...input, device: deviceSignals() },
-      timeoutMs: 20000,
-    }
-  )
-
-export const verifyDesignCode = (id: string, code: string) =>
-  apiRequest<{ state: "confirmed" | "has_account"; email: string }>(
-    `/api/v1/designs/code/${encodeURIComponent(id)}/verify`,
-    {
-      method: "POST",
-      body: {
-        code,
-        device: deviceSignals(),
-        anon_session_id: getAnonSessionId(),
-      },
-      timeoutMs: 20000,
-    }
-  )

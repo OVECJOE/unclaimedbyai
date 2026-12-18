@@ -13,10 +13,9 @@ import TryIdeaButton from "@/components/landing/try-idea-button"
 import FocusPrompterButton from "@/components/landing/focus-prompter-button"
 import Wordmark from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
-import { SAMPLE } from "@/lib/landing-sample"
+import { SAMPLE, sampleLogo } from "@/lib/landing-sample"
 import { PACK_PRICE, PACK_PRICE_PRO } from "@/lib/site"
 import { nameToSlug } from "@/lib/utils"
-import { logo, type Design } from "@/lib/wordmark"
 
 const PLATFORMS: Record<string, string> = {
   x: "X",
@@ -132,7 +131,7 @@ export function CheckSection() {
             <div className="border">
               <Wordmark
                 name={top.name}
-                design={top.design as Design}
+                design={top.design}
                 aspect={1.2}
                 fixed
               />
@@ -198,7 +197,7 @@ export function IdeaSection() {
             >
               <Wordmark
                 name={name.name}
-                design={name.design as Design}
+                design={name.design}
                 aspect={1.6}
                 fixed
               />
@@ -229,7 +228,7 @@ export function IdeaSection() {
 
 /** Launching with the name: the pack's own pieces, drawn from the logo. */
 export function PackSection() {
-  const full = logo(top.name, 0, top.design as Design)
+  const full = sampleLogo(top)
   const domain = `${top.name.toLowerCase()}.com`
   return (
     <section className="border-t px-4 py-20 md:py-28">
@@ -237,7 +236,7 @@ export function PackSection() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-end lg:gap-16">
           <Heading
             title="Then launch with it."
-            text={`The brand pack is $${PACK_PRICE} once, $${PACK_PRICE_PRO} with Pro. Every piece is drawn from your logo at each platform's real size, like these for ${top.name}. Change the logo whenever you like and download it all again, free. The logo files alone are free.`}
+            text={`The brand pack is $${PACK_PRICE} once, $${PACK_PRICE_PRO} with Pro. Every piece is drawn from your logo at each platform's real size, like these for ${top.name}. Change the logo whenever you like and download it all again, free. The logo files alone are free with an account.`}
           >
             <Button asChild size="lg" className="max-sm:w-full">
               <Link href="/brand-pack">

@@ -69,7 +69,9 @@ function Thumb({
           className="size-full"
         />
       ) : (
-        <span className="aspect-[1.6] w-full bg-muted" />
+        <span className="flex aspect-[1.6] w-full items-center justify-center bg-muted text-xs text-muted-foreground">
+          No logo yet
+        </span>
       )}
     </Button>
   )
@@ -139,8 +141,8 @@ export default function BrandCard({
         {waiting ? (
           <p className="absolute inset-x-0 bottom-0 border-t bg-card px-4 py-2.5 text-sm">
             {designs?.missing && !designing
-              ? `Press Another for a logo designed for ${name}.`
-              : `Designing a logo for ${name}…`}
+              ? `${name} has no logo yet. Draw one for it.`
+              : `Drawing a logo for ${name}. This takes up to a minute.`}
           </p>
         ) : null}
       </div>
@@ -161,13 +163,19 @@ export default function BrandCard({
               onClick={() => void redesign()}
             >
               <HugeiconsIcon icon={RefreshIcon} data-icon="inline-start" />
-              Another
+              {!designs.signedIn
+                ? "Sign up to draw another"
+                : design
+                  ? "Another"
+                  : "Draw a logo"}
             </Button>
             <Button
               variant="ghost"
               size="sm"
               disabled={designing}
-              onClick={() => setOpen(true)}
+              onClick={() =>
+                designs.signedIn ? setOpen(true) : void redesign()
+              }
             >
               <HugeiconsIcon icon={MagicWand01Icon} data-icon="inline-start" />
               Describe it
@@ -215,8 +223,8 @@ export default function BrandCard({
           <DialogHeader>
             <DialogTitle>What is {name}?</DialogTitle>
             <DialogDescription>
-              A sentence or two: what it does and who it is for. Every design
-              from now on starts from it, and so does your brand pack.
+              A sentence or two: what it does and who it is for. Every logo
+              drawn from now on starts from it, and so does your brand pack.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
@@ -236,7 +244,7 @@ export default function BrandCard({
               disabled={designing || brief.trim().length < 8}
               onClick={() => void redesign(brief.trim())}
             >
-              Design it from this
+              Draw it from this
             </Button>
           </DialogFooter>
         </DialogContent>

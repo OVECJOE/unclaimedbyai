@@ -2,15 +2,28 @@
 
 import { Download01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { useMemo } from "react"
+import Link from "next/link"
+import { useEffect, useMemo, useState } from "react"
 import { downloadPng } from "@/components/logo-editor/download"
 import { Drawing } from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
+import { getMe } from "@/lib/api"
 import { compose, type Logo } from "@/lib/wordmark"
 
 /** The logo as it is now: the lockup, on the other background, and as an icon,
- *  with a free PNG of each. */
+ *  with a PNG of each for someone with an account. */
 export default function Preview({ name, full }: { name: string; full: Logo }) {
+  // Logo files download with an account only.
+  const [signedIn, setSignedIn] = useState(false)
+  useEffect(() => {
+    let live = true
+    getMe(5000)
+      .then(() => live && setSignedIn(true))
+      .catch(() => undefined)
+    return () => {
+      live = false
+    }
+  }, [])
   const wide = useMemo(() => compose(full, "wide", 2.2), [full])
   const reversed = useMemo(() => compose(full, "reversed", 1.6), [full])
   const icon = useMemo(() => compose(full, "icon", 1), [full])
@@ -32,22 +45,28 @@ export default function Preview({ name, full }: { name: string; full: Logo }) {
           />
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2">
-        <Button
-          variant="outline"
-          onClick={() => void downloadPng(wide, 1600, `${slug}-logo.png`)}
-        >
-          <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
-          Logo PNG
+      {signedIn ? (
+        <div className="grid grid-cols-2 gap-2">
+          <Button
+            variant="outline"
+            onClick={() => void downloadPng(wide, 1600, `${slug}-logo.png`)}
+          >
+            <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
+            Logo PNG
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => void downloadPng(icon, 512, `${slug}-icon.png`)}
+          >
+            <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
+            Icon PNG
+          </Button>
+        </div>
+      ) : (
+        <Button asChild variant="outline" className="w-full">
+          <Link href="/auth">Sign up free to download the logo</Link>
         </Button>
-        <Button
-          variant="outline"
-          onClick={() => void downloadPng(icon, 512, `${slug}-icon.png`)}
-        >
-          <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
-          Icon PNG
-        </Button>
-      </div>
+      )}
     </div>
   )
 }

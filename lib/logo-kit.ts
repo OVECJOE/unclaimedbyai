@@ -47,12 +47,9 @@ export async function png(
   }
 }
 
-export async function buildKit(
-  name: string,
-  variant: number,
-  design?: Design | null
-): Promise<Blob> {
-  const mark = logo(name, variant, design)
+export async function buildKit(name: string, design: Design): Promise<Blob> {
+  const mark = logo(name, design)
+  if (!mark) throw new Error("This name has no drawn logo yet")
   const slug = mark.name || "logo"
   const view = (kind: Kind, aspect = 3) => compose(mark, kind, aspect)
   const svgs: [string, Composed][] = [

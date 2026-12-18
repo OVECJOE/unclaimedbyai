@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
 import EditLogoButton from "@/components/logo-editor/edit-button"
-import Wordmark from "@/components/report/wordmark"
+import Wordmark, { shownDesign } from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
 import { drawLogo, shareSheet, unshareSheet } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
@@ -20,9 +20,10 @@ import { buildKit } from "@/lib/logo-kit"
 import { useEdit } from "@/lib/logo-edit"
 import type { Design } from "@/lib/wordmark"
 
-async function save(name: string, design?: Design | null) {
+async function save(name: string, design: Design | null) {
+  if (!design) return
   const link = document.createElement("a")
-  link.href = URL.createObjectURL(await buildKit(name, 0, design))
+  link.href = URL.createObjectURL(await buildKit(name, design))
   link.download = `${name.toLowerCase()}-brand-kit.zip`
   link.click()
   URL.revokeObjectURL(link.href)
@@ -91,7 +92,9 @@ export default function LogoPanel({
     <section aria-label="Logo" className="space-y-3 border bg-card p-3 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          A first idea of how {name} could look.
+          {drawn
+            ? `A first idea of how ${name} could look.`
+            : `${name} has no logo yet. Draw one to see it here.`}
         </p>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
           {canDraw && nameId ? (
@@ -128,7 +131,8 @@ export default function LogoPanel({
             <Button
               variant="outline"
               className="min-w-fit flex-1"
-              onClick={() => save(name, edited ?? design)}
+              disabled={!drawn}
+              onClick={() => save(name, shownDesign(design, edited))}
             >
               <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
               Download kit

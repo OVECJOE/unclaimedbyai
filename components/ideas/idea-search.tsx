@@ -25,7 +25,7 @@ import { ideaView } from "@/lib/idea-view"
 type Loaded = { header: SearchHeader; data: SearchResultsPayload }
 
 /** How long logos are waited for once the names are in. */
-const MARKS_WAIT_MS = 120_000
+const MARKS_WAIT_MS = 240_000
 
 export default function IdeaSearch({
   searchId,
@@ -43,6 +43,7 @@ export default function IdeaSearch({
 }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [failed, setFailed] = useState(false)
+  const [drawing, setDrawing] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const turnstile = useTurnstile("anonymous_generate")
   const doneAt = useRef<number | null>(null)
@@ -71,12 +72,13 @@ export default function IdeaSearch({
         const view = ideaView(next.header, next.data)
         if (view.running) doneAt.current = null
         else doneAt.current ??= Date.now()
-        // Logos are designed after the names: keep reading until each has
-        // one, or long enough that the rest will not come soon.
+        // Each kept name's mark is drawn after the names come: keep reading
+        // until every one has it, or long enough that the rest will not come.
+        const unmarked = view.names.some((name) => !name.mark?.art)
         const waiting =
           view.running ||
-          (view.names.some((name) => !name.mark) &&
-            Date.now() - (doneAt.current ?? 0) < MARKS_WAIT_MS)
+          (unmarked && Date.now() - (doneAt.current ?? 0) < MARKS_WAIT_MS)
+        setDrawing(unmarked && waiting)
         if (waiting) timer = setTimeout(tick, view.running ? 1500 : 3000)
       } catch (error) {
         if (controller.signal.aborted) return
@@ -193,7 +195,7 @@ export default function IdeaSearch({
   return (
     <>
       <IdeaResults
-        view={view}
+        view={{ ...view, drawing }}
         query={loaded.header.query}
         crowded={loaded.header.brief_attributes?.market?.crowded ?? []}
         refine={loaded.header.refine ?? null}

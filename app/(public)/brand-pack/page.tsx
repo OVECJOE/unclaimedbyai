@@ -11,9 +11,9 @@ import { Button } from "@/components/ui/button"
 import { FaqItem, FaqList } from "@/components/ui/faq-list"
 import { designMd } from "@/lib/brand-pack/files"
 import { brandTheme } from "@/lib/brand-pack/theme"
-import { SAMPLE } from "@/lib/landing-sample"
+import { SAMPLE, sampleLogo } from "@/lib/landing-sample"
 import { PACK_PRICE, PACK_PRICE_PRO, pageMetadata } from "@/lib/site"
-import { logo, type Design } from "@/lib/wordmark"
+import type { Design } from "@/lib/wordmark"
 
 export const metadata: Metadata = pageMetadata({
   title: `Brand pack: every file to launch a name, $${PACK_PRICE} once`,
@@ -22,8 +22,8 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const top = SAMPLE.names[0]
-const design = top.design as Design
-const full = logo(top.name, 0, design)
+const design: Design = top.design
+const full = sampleLogo(top)
 const domain = `${top.name.toLowerCase()}.com`
 const slug = top.name.toLowerCase()
 // The opening of the DESIGN.md this pack would hold, word for word.
@@ -67,7 +67,7 @@ const FAQS = [
   {
     question: "Is anything free?",
     answer:
-      "The logo files are: the logo as SVG and PNG, its icon and a favicon download free from any checked name's page. The pack adds everything else here.",
+      "The logo files are, with a free account: the logo as SVG and PNG, its icon and a favicon download from any checked name's page. The pack adds everything else here.",
   },
   {
     question: "Does it register the name for me?",
@@ -198,7 +198,7 @@ export default function BrandPackPage() {
       <Piece
         id="icons"
         title="Icons for the site and the app."
-        text="The icon at every size an app store, a phone's home screen and a browser tab ask for, with a favicon drawn simpler so it still reads at sixteen pixels."
+        text="The icon at every size an app store, a phone's home screen and a browser tab ask for, with a favicon cropped close so it still reads at sixteen pixels."
         files={[
           "icons/icon-1024.png",
           "icons/icon-512.png",

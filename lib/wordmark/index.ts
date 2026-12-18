@@ -1,14 +1,14 @@
 /**
- * Wordmark logos. A name is set as real letter shapes (outlines taken from a
- * font, see scripts/build_glyphs.py) and one letter is rebuilt as a small
- * symbol: a person-shaped i, a record-like o, an open u. That symbol also
- * becomes the app icon. Everything is flat colour, and the result is plain SVG
- * data so it can be shown and downloaded as the same drawing.
+ * Logos. A name's mark is drawn by an image model (see the API's
+ * logo_art service) and kept as plain path data; here the name is set as
+ * real letter shapes (outlines taken from a font, see
+ * scripts/build_glyphs.py) beside it. Everything is flat colour, and the
+ * result is plain SVG data so it can be shown and downloaded as the same
+ * drawing. A name with no drawn mark has no logo.
  *
  * The folder, in the order a logo is made:
  *   fonts, colour, drawing  the raw material
- *   concepts/               the symbols a name can carry
- *   design, edits           what a person or a model may choose, and its checks
+ *   design, edits           what a design holds, and its checks
  *   choose                  every decision about one logo
  *   set-word, arrange       the name set in type, then laid out
  *   build                   a logo, whole
@@ -26,14 +26,12 @@ export {
 export type { El, Placed } from "@/lib/wordmark/drawing"
 export {
   CASES,
-  CRAFTS,
-  FRAMES,
   LAYOUTS,
+  artEls,
+  usable,
   type Art,
   type Case,
-  type Craft,
   type Design,
-  type Frame,
   type Layout,
 } from "@/lib/wordmark/design"
 export {
@@ -44,19 +42,9 @@ export {
 } from "@/lib/wordmark/edits"
 export { logo, type Logo } from "@/lib/wordmark/build"
 export {
-  FAVICON_PIXELS,
   compose,
   toSvg,
   svgBody,
   type Composed,
   type Kind,
 } from "@/lib/wordmark/compose"
-export { seedFor } from "@/lib/wordmark/util"
-export {
-  CONCEPTS,
-  MADE_IDS,
-  SYMBOL_IDS,
-  conceptFor,
-  drawConcept,
-  mentioned,
-} from "@/lib/wordmark/concepts"

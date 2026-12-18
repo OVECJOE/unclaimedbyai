@@ -15,16 +15,15 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import {
+  artEls,
   restyle,
-  seedFor,
   type Composed,
   type Design,
   type El,
   type ShapeEdit,
 } from "@/lib/wordmark"
-import { drawConcept } from "@/lib/wordmark"
 
-/** The symbol as separate shapes. Pick one, then recolour it, hide it or move
+/** The drawn mark as separate shapes. Pick one, then recolour it, hide it or move
  *  it, without touching the rest. */
 export default function ShapePad({
   name,
@@ -37,10 +36,7 @@ export default function ShapePad({
   colours: { bg: string; ink: string; accent: string }
   onChange: (shapes: ShapeEdit[] | undefined) => void
 }) {
-  const base = useMemo<El[]>(
-    () => drawConcept(draft.symbol, seedFor(name)) ?? [],
-    [draft.symbol, name]
-  )
+  const base = useMemo<El[]>(() => artEls(draft.art), [draft.art])
   const edits = useMemo(() => draft.shapes ?? [], [draft.shapes])
   const [at, setAt] = useState(0)
   const index = Math.min(at, Math.max(0, base.length - 1))
@@ -71,15 +67,6 @@ export default function ShapePad({
       dy: Math.max(-50, Math.min(50, (current?.dy ?? 0) + dy)),
     })
 
-  if (!base.length) {
-    return (
-      <p className="text-sm text-muted-foreground">
-        This logo&apos;s symbol is a drawing, so its shapes can&apos;t be edited
-        one by one. Pixels and colours still work.
-      </p>
-    )
-  }
-
   const swatches = [
     ["ink", "Name colour", colours.ink],
     ["accent", "Accent", colours.accent],
@@ -92,7 +79,7 @@ export default function ShapePad({
         <svg
           viewBox="-10 -10 120 120"
           role="img"
-          aria-label={`The ${name} symbol, shape by shape`}
+          aria-label={`The ${name} mark, shape by shape`}
           className="mx-auto block aspect-square w-full max-w-[28rem] border"
           style={{ background: colours.bg }}
         >

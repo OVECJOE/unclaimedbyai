@@ -9,7 +9,6 @@
 import { useEffect, useRef, useState } from "react"
 import BrandStudio from "@/components/check/brand-studio"
 import ClaimList from "@/components/check/claim-list"
-import KeepDesigns from "@/components/check/keep-designs"
 import MoreAbout from "@/components/check/more-about"
 import { useDesigns } from "@/components/check/use-designs"
 import Verdict from "@/components/check/verdict"
@@ -37,7 +36,7 @@ export default function CheckPage({
   signedIn?: boolean
 }) {
   const view = checkView(name, report)
-  const designs = useDesigns(name, publicDesign, shared)
+  const designs = useDesigns(name, publicDesign, shared, signedIn)
   const design = designs.design
   const top = useRef<HTMLDivElement>(null)
   const [past, setPast] = useState(false)
@@ -74,6 +73,7 @@ export default function CheckPage({
           domain={domain}
           report={report}
           designId={designs.current?.id}
+          signedIn={signedIn}
         />
       ) : null}
       <MoreAbout
@@ -81,13 +81,6 @@ export default function CheckPage({
         report={report}
         signedIn={signedIn}
         keep={strong}
-      />
-
-      <KeepDesigns
-        name={name}
-        open={designs.needEmail}
-        onConfirmed={() => void designs.confirmed()}
-        onClose={designs.dismissEmail}
       />
 
       {strong ? (

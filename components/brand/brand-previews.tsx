@@ -6,7 +6,7 @@
  * drawn from the same theme the brand pack's files are written from.
  */
 import { useMemo } from "react"
-import { Drawing } from "@/components/report/wordmark"
+import { Drawing, shownDesign } from "@/components/report/wordmark"
 import {
   cssVars,
   fontsHref,
@@ -26,14 +26,16 @@ import { cn } from "@/lib/utils"
 
 export type Brand = { name: string; full: Logo; theme: BrandTheme }
 
-/** The name's logo and theme, following the visitor's own edits. */
-export function useBrand(name: string, design?: Design | null): Brand {
+/** The name's logo and theme, following the visitor's own edits, or null
+ *  while the name has no drawn mark. */
+export function useBrand(name: string, design?: Design | null): Brand | null {
   const edited = useEdit(name)
-  const chosen = edited ?? design
   return useMemo(() => {
-    const full = logo(name, 0, chosen)
-    return { name, full, theme: brandTheme(full.palette, full.font) }
-  }, [name, chosen])
+    const full = logo(name, shownDesign(design, edited))
+    return full
+      ? { name, full, theme: brandTheme(full.palette, full.font) }
+      : null
+  }, [name, design, edited])
 }
 
 /** The theme's two typefaces, loaded once for the page. */

@@ -95,13 +95,16 @@ function Writing({ ideas }: { ideas: TraceIdea[] }) {
 function Logo({
   name,
   big = false,
+  drawing = false,
   className,
 }: {
   name: IdeaName | null
   big?: boolean
+  /** The mark is still being drawn. */
+  drawing?: boolean
   className?: string
 }) {
-  if (name?.mark) {
+  if (name?.mark?.art) {
     return (
       <div className={cn("row-in", className)}>
         <Wordmark name={name.name} design={name.mark} aspect={1.6} fixed />
@@ -116,13 +119,23 @@ function Logo({
       )}
     >
       {name ? (
-        <span
-          className={cn(
-            "font-heading text-muted-foreground",
-            big ? "text-5xl" : "text-3xl"
-          )}
-        >
-          {name.name}
+        <span className="space-y-2 text-center">
+          <span
+            className={cn(
+              "block font-heading text-muted-foreground",
+              big ? "text-5xl" : "text-3xl"
+            )}
+          >
+            {name.name}
+          </span>
+          <span
+            className={cn(
+              "block text-xs text-muted-foreground",
+              drawing && "animate-pulse"
+            )}
+          >
+            {drawing ? "Drawing the logo" : "No logo yet"}
+          </span>
         </span>
       ) : (
         <span className="h-full w-full animate-pulse bg-muted" />
@@ -272,7 +285,7 @@ function Answer({ view, onRetry }: { view: IdeaView; onRetry: () => void }) {
             {!top && view.running ? (
               <Writing ideas={view.recent} />
             ) : (
-              <Logo name={top} big />
+              <Logo name={top} big drawing={view.drawing} />
             )}
             <figcaption className="space-y-1 border-t px-5 py-4">
               {top ? (
@@ -299,14 +312,22 @@ function Answer({ view, onRetry }: { view: IdeaView; onRetry: () => void }) {
   )
 }
 
-function NameCard({ name, index }: { name: IdeaName; index: number }) {
+function NameCard({
+  name,
+  index,
+  drawing,
+}: {
+  name: IdeaName
+  index: number
+  drawing: boolean
+}) {
   return (
     <Link
       href={checkHref(name.name)}
       className="group row-in flex flex-col border bg-card transition-shadow hover:shadow-xl hover:shadow-primary/15 focus-visible:ring-4 focus-visible:ring-primary/25 focus-visible:outline-none"
       style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
     >
-      <Logo name={name} />
+      <Logo name={name} drawing={drawing} />
       <div className="flex flex-1 flex-col gap-2 border-t p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-lg leading-snug font-semibold break-words">
@@ -364,7 +385,12 @@ function Names({ view }: { view: IdeaView }) {
             ) : null}
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {round.names.map((name, index) => (
-                <NameCard key={name.name} name={name} index={index} />
+                <NameCard
+                  key={name.name}
+                  name={name}
+                  index={index}
+                  drawing={view.drawing}
+                />
               ))}
               {round.status === "generating" ? (
                 <div className="flex aspect-[1.6] items-center justify-center border border-dashed p-6 text-center text-sm text-muted-foreground">

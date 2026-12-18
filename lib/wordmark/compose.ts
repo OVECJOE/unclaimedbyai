@@ -1,6 +1,5 @@
 import {
   colour,
-  contrast,
   luminance,
   onTile,
   reverse,
@@ -9,7 +8,7 @@ import {
 import type { El } from "@/lib/wordmark/drawing"
 import { HEX, TOUCH_GRID } from "@/lib/wordmark/edits"
 import type { Logo } from "@/lib/wordmark/build"
-import { frameShape } from "@/lib/wordmark/place"
+import { tileShape } from "@/lib/wordmark/place"
 import { n } from "@/lib/wordmark/util"
 import type { Tone } from "@/lib/wordmark/colour"
 
@@ -21,7 +20,8 @@ export type Composed = {
 
 export type Kind = "wide" | "reversed" | "compact" | "icon" | "favicon"
 
-/** One drawing of the logo: the wide lockup, its reverse, or the app icon. */
+/** One drawing of the logo: the wide lockup, its reverse, the compact
+ *  version, or the app icon and favicon. */
 export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
   const mark =
     kind === "compact" && full.compact
@@ -29,88 +29,33 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
       : aspect > 2 && full.flat
         ? { ...full.flat, flat: undefined }
         : full
-  // A drawn mark's icon is the dark-mode logo: its background, its colours.
-  const drawnIcon =
-    mark.concept === "drawn" && (kind === "icon" || kind === "favicon")
+  const icon = kind === "icon" || kind === "favicon"
+  // The icon is the dark version of the logo: the mark in its own colours
+  // on the logo's darker ground.
   const base =
-    kind === "reversed"
+    kind === "reversed" || (icon && luminance(mark.palette.bg) >= 0.25)
       ? reverse(mark.palette)
-      : drawnIcon && luminance(mark.palette.bg) >= 0.25
-        ? reverse(mark.palette)
-        : mark.palette
+      : mark.palette
   const palette = { ...base, glyph: onTile(base) }
-  if (kind === "icon" || kind === "favicon") {
-    const [gx0, gy0, gx1, gy1] = mark.glyph.box
-    // The icon is the symbol as the logo draws it: its own colours, large, on
-    // the logo's ground. Only a symbol too faint on that ground, one drawn
-    // all in a pale accent, goes on a tile in the accent instead.
-    const own = drawnIcon || !faint(mark.glyph.els, base)
-    // A favicon is drawn bigger in its tile with heavier lines, so it holds
-    // up at sixteen pixels.
-    const small = kind === "favicon"
-    const share = own
-      ? small
-        ? 0.86
-        : 0.66
-      : (mark.tile === "diamond" ? 0.44 : mark.tile === "hex" ? 0.54 : 0.5) *
-        (small ? 1.28 : 1)
-    const side = Math.max(gx1 - gx0, gy1 - gy0) / share
-    const cx = (gx0 + gx1) / 2
-    const cy = (gy0 + gy1) / 2
-    // The symbol sits on a tile in the accent, in the clearest colour.
-    const recolour = (el: El): El =>
-      el.tag === "rect" || own
-        ? el
-        : {
-            ...el,
-            // A cut-out in a drawn mark shows the tile through it.
-            ...(el.fill && el.fill !== "none"
-              ? { fill: el.fill === "bg" ? "accent" : "glyph" }
-              : {}),
-            ...(el.stroke ? { stroke: "glyph" } : {}),
-          }
+  if (icon) {
+    // A favicon fills more of its tile, so it holds up at sixteen pixels.
+    const side = 100 / (kind === "favicon" ? 0.86 : 0.66)
+    const x = 50 - side / 2
     const cell = side / TOUCH_GRID
     const painted: El[] = (full.touch?.cells ?? []).map(([col, row, c]) => ({
       tag: "rect",
-      x: cx - side / 2 + col * cell,
-      y: cy - side / 2 + row * cell,
+      x: x + col * cell,
+      y: x + row * cell,
       // A hair over, so neighbouring pixels leave no seam.
       width: cell * 1.02,
       height: cell * 1.02,
       rx: 0,
-      fill:
-        c === "tile"
-          ? own
-            ? "bg"
-            : "accent"
-          : HEX.test(c)
-            ? "ink"
-            : (c as Tone),
+      fill: c === "tile" ? "bg" : HEX.test(c) ? "ink" : (c as Tone),
       color: HEX.test(c) ? c : undefined,
     }))
     return {
-      viewBox: [cx - side / 2, cy - side / 2, side, side],
-      els: [
-        frameShape(
-          mark.tile,
-          cx - side / 2,
-          cy - side / 2,
-          side,
-          own ? "bg" : "accent"
-        ),
-        ...mark.glyph.els.map((el) => {
-          const out = recolour(el)
-          if (!small || out.tag === "rect" || !out.sw) return out
-          const idea = mark.glyph.box[2] - mark.glyph.box[0] === 100
-          return idea
-            ? {
-                ...out,
-                sw: Math.max(out.sw * 1.2, (FAVICON_PIXELS * side) / 16),
-              }
-            : out
-        }),
-        ...painted,
-      ],
+      viewBox: [x, x, side, side],
+      els: [tileShape(x, x, side, "bg"), ...full.mark, ...painted],
       palette,
     }
   }
@@ -139,23 +84,6 @@ export function compose(full: Logo, kind: Kind, aspect = 3): Composed {
     palette,
   }
 }
-
-/** Whether a symbol drawn only in the accent would barely show on the
- *  logo's ground. */
-function faint(els: El[], p: Palette): boolean {
-  const tones = els.flatMap((el) =>
-    el.tag === "rect"
-      ? []
-      : [el.fill, el.stroke].filter((t) => t && t !== "none" && t !== "bg")
-  )
-  return (
-    !tones.some((t) => t === "ink" || t === "glyph") &&
-    contrast(p.accent, p.bg) < 3
-  )
-}
-
-/** The thinnest line, in pixels, a 16-pixel favicon may keep. */
-export const FAVICON_PIXELS = 1.5
 
 /** The drawing as an SVG file's text, for download. */
 export function toSvg(drawing: Composed): string {

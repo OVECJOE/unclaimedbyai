@@ -13,9 +13,8 @@ export default async function Image({
 }) {
   const sheet = await getSheet((await params).slug)
   const palette = PALETTES[sheet?.mark?.palette ?? 0] ?? PALETTES[0]
-  const svg = sheet
-    ? toSvg(compose(logo(sheet.name, sheet.variant, sheet.mark), "wide", 1.6))
-    : null
+  const full = sheet ? logo(sheet.name, sheet.mark) : null
+  const svg = full ? toSvg(compose(full, "wide", 1.6)) : null
   return new ImageResponse(
     <div
       style={{

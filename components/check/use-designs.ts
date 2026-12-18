@@ -1,16 +1,17 @@
 "use client"
 
 /**
- * A visitor's own logos for a name: the ones they made, the one showing,
- * and how many people designed it this week.
+ * A person's own logos for a name: the ones they drew, the one showing, and
+ * how many people designed it this week.
  *
  * The page opens on the name's public logo, or on the design in the link
- * (?d=), or else on the visitor's newest. A new design becomes the one
- * showing, and the address bar takes its link so sharing the page shares
- * it. When the API asks for an email, the request waits until one is
- * confirmed and then runs.
+ * (?d=), or else on the person's newest. A new logo needs an account: a
+ * signed-out press goes to sign up and comes back to the page. A new design
+ * becomes the one showing, and the address bar takes its link so sharing
+ * the page shares it.
  */
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
+import { useCallback, useEffect, useState } from "react"
 import { ApiError, searchByQuery } from "@/lib/api"
 import {
   designInterest,
@@ -33,13 +34,16 @@ export type Designs = {
   /** Different people who designed this name in the last week. */
   people: number
   designing: boolean
-  /** True while a design waits for the visitor to confirm an email. */
-  needEmail: boolean
+  /** New logos need an account; without one a press goes to sign up. */
+  signedIn: boolean
   redesign: (brief?: string) => Promise<void>
   choose: (id: string | null) => void
-  /** The email was confirmed: run the design that was waiting. */
-  confirmed: () => Promise<void>
-  dismissEmail: () => void
+}
+
+/** Where a signed-out person signs up, coming back to this page after. */
+export function signUpHref(): string {
+  const back = window.location.pathname + window.location.search
+  return `/auth?next=${encodeURIComponent(back)}`
 }
 
 function showInAddress(id: string | null) {
@@ -49,19 +53,24 @@ function showInAddress(id: string | null) {
   window.history.replaceState(window.history.state, "", url)
 }
 
+/** A design only counts as a logo once its mark has been drawn. */
+const drawn = (design: Design | null | undefined) =>
+  design?.art ? design : null
+
 export function useDesigns(
   name: string,
-  publicDesign: Design | null,
-  shared: VisitorDesign | null = null
+  given: Design | null,
+  shared: VisitorDesign | null = null,
+  signedIn = false
 ): Designs {
+  const publicDesign = drawn(given)
   const [mine, setMine] = useState<VisitorDesign[]>([])
   const [current, setCurrent] = useState<VisitorDesign | null>(shared)
   const [people, setPeople] = useState(0)
   const [designing, setDesigning] = useState(false)
-  const [needEmail, setNeedEmail] = useState(false)
-  const waiting = useRef<{ brief?: string } | null>(null)
-  // A name checked moments ago gets its logo a few seconds after the
-  // check: until then, ask for it now and then.
+  const router = useRouter()
+  // A name checked moments ago has its mark drawn after the check, which
+  // takes up to a minute or two: until then, ask for it now and then.
   const [arrived, setArrived] = useState<Design | null>(null)
   const [gaveUp, setGaveUp] = useState(false)
 
@@ -70,20 +79,22 @@ export function useDesigns(
     let tries = 0
     const timer = window.setInterval(async () => {
       tries += 1
-      if (tries > 10) {
+      if (tries > 40) {
         window.clearInterval(timer)
         setGaveUp(true)
         return
       }
       const found = await searchByQuery(name).catch(() => null)
-      const mark = found?.names.find(
-        (item) => item.name.toLowerCase() === name.toLowerCase()
-      )?.mark
+      const mark = drawn(
+        found?.names.find(
+          (item) => item.name.toLowerCase() === name.toLowerCase()
+        )?.mark
+      )
       if (mark) {
         setArrived(mark)
         window.clearInterval(timer)
       }
-    }, 4000)
+    }, 3000)
     return () => window.clearInterval(timer)
   }, [name, publicDesign])
 
@@ -107,25 +118,23 @@ export function useDesigns(
 
   const run = useCallback(
     async (brief?: string) => {
+      if (!signedIn) return router.push(signUpHref())
       setDesigning(true)
       try {
         const made = await makeDesign(name, brief)
         setMine((list) => [made, ...list])
         setCurrent(made)
         showInAddress(made.id)
-        waiting.current = null
       } catch (error) {
-        if (error instanceof ApiError && error.status === 401) {
-          waiting.current = { brief }
-          setNeedEmail(true)
-          return
-        }
+        // Signed out in another tab since the page loaded.
+        if (error instanceof ApiError && error.status === 401)
+          return router.push(signUpHref())
         throw error
       } finally {
         setDesigning(false)
       }
     },
-    [name]
+    [name, signedIn, router]
   )
 
   const choose = useCallback(
@@ -137,30 +146,16 @@ export function useDesigns(
     [mine]
   )
 
-  const confirmed = useCallback(async () => {
-    setNeedEmail(false)
-    // The free design now belongs to the email: read the list again.
-    const found = await myDesigns(name).catch(() => null)
-    if (found) setMine(found.items)
-    const ask = waiting.current
-    if (ask) await run(ask.brief)
-  }, [name, run])
-
   return {
     publicDesign: publicDesign ?? arrived,
     missing: gaveUp && !publicDesign && !arrived && !current,
-    design: current?.design ?? publicDesign ?? arrived,
+    design: drawn(current?.design) ?? publicDesign ?? arrived,
     current,
     mine,
     people,
     designing,
-    needEmail,
+    signedIn,
     redesign: run,
     choose,
-    confirmed,
-    dismissEmail: () => {
-      waiting.current = null
-      setNeedEmail(false)
-    },
   }
 }

@@ -120,7 +120,6 @@ export default async function BrandSheetPage({
         <Wordmark
           fixed
           name={sheet.name}
-          variant={sheet.variant}
           design={sheet.mark}
           aspect={4 / 3}
           className="rounded-2xl"
@@ -128,7 +127,6 @@ export default async function BrandSheetPage({
         <Wordmark
           fixed
           name={sheet.name}
-          variant={sheet.variant}
           design={sheet.mark}
           kind="reversed"
           aspect={4 / 3}
@@ -138,7 +136,6 @@ export default async function BrandSheetPage({
           <Wordmark
             fixed
             name={sheet.name}
-            variant={sheet.variant}
             design={sheet.mark}
             kind="icon"
             className="w-1/3"

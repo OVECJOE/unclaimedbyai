@@ -51,8 +51,9 @@ export default function PixelPad({
     | null
   >(null)
 
+  // The editor only shows its tabs for a design with a drawn mark.
   const drawing = useMemo(
-    () => compose(logo(name, 0, draft), "icon", 1),
+    () => compose(logo(name, draft)!, "icon", 1),
     [name, draft]
   )
   const palette = drawing.palette
@@ -65,11 +66,6 @@ export default function PixelPad({
     { id: "ink", label: "Name colour", shown: palette.ink },
     { id: "accent", label: "Accent", shown: palette.accent },
     { id: "bg", label: "Background", shown: palette.bg },
-    {
-      id: "glyph",
-      label: "Symbol on the tile",
-      shown: palette.glyph ?? palette.ink,
-    },
   ]
   const shownInk = ink.startsWith("#")
     ? ink

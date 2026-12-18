@@ -13,14 +13,15 @@ import {
   type Brand,
 } from "@/components/brand/brand-previews"
 import PackTabs from "@/components/check/pack-tabs"
+import { signUpHref } from "@/components/check/use-designs"
 import { Drawing } from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
 import { useEffect, useState } from "react"
 import type { CheckReport } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
-import { useEdit } from "@/lib/logo-edit"
 import { buildKit } from "@/lib/logo-kit"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import {
   changePackLogo,
@@ -161,6 +162,7 @@ export default function BrandStudio({
   domain,
   report,
   designId,
+  signedIn = false,
 }: {
   name: string
   design: Design | null
@@ -171,11 +173,13 @@ export default function BrandStudio({
   report: CheckReport
   /** The visitor's design showing, when it is one, to keep with the order. */
   designId?: string | null
+  /** The logo files download with an account only. */
+  signedIn?: boolean
 }) {
   const brand = useBrand(name, design)
   // What is bought is what is drawn: the visitor's own edits included.
-  const edited = useEdit(name)
-  const shown = edited ?? design
+  const shown = brand?.full.settings ?? null
+  const router = useRouter()
   const [busy, setBusy] = useState<"buy" | "free" | "put" | null>(null)
   // A pack this visitor already bought for the name: the logo can change.
   const [owned, setOwned] = useState<{ id: string; design: Design } | null>(
@@ -233,16 +237,38 @@ export default function BrandStudio({
 
   async function free() {
     if (busy) return
+    if (!signedIn) return router.push(signUpHref())
     setBusy("free")
     try {
       const link = document.createElement("a")
-      link.href = URL.createObjectURL(await buildKit(name, 0, shown))
+      if (!shown) return
+      link.href = URL.createObjectURL(await buildKit(name, shown))
       link.download = `${name.toLowerCase()}-logo-files.zip`
       link.click()
       URL.revokeObjectURL(link.href)
     } finally {
       setBusy(null)
     }
+  }
+  if (!brand) {
+    // The brand is drawn from the logo; until the logo's mark is drawn there
+    // is nothing true to show here.
+    return (
+      <section
+        id="brand"
+        className="scroll-mt-20 border-t bg-sidebar px-4 py-16 md:py-24"
+      >
+        <div className="mx-auto max-w-7xl space-y-4">
+          <h2 className="font-heading text-5xl leading-[1.02] tracking-tight text-balance md:text-6xl">
+            {name}, as a brand.
+          </h2>
+          <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
+            Every file of the brand is drawn from the logo. Once the logo above
+            is drawn, its whole brand and the pack show here.
+          </p>
+        </div>
+      </section>
+    )
   }
   return (
     <section
@@ -349,7 +375,11 @@ export default function BrandStudio({
                     icon={Download04Icon}
                     data-icon="inline-start"
                   />
-                  {busy === "free" ? "Making the files…" : "Free logo files"}
+                  {busy === "free"
+                    ? "Making the files…"
+                    : signedIn
+                      ? "Free logo files"
+                      : "Sign up free for the logo files"}
                 </Button>
               </div>
             </>
