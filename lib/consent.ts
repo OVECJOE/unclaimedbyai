@@ -4,7 +4,16 @@ export const CONSENT_COOKIE = "uba-consent"
 
 export type ConsentChoice = "accepted" | "declined"
 
-const EMPTY_SUBSCRIBE = () => () => {}
+// A cookie tells nobody when it changes, so the choice is announced here:
+// what waits for it starts at once, not on the next full page load.
+const waiting = new Set<() => void>()
+
+function subscribe(onChange: () => void): () => void {
+  waiting.add(onChange)
+  return () => {
+    waiting.delete(onChange)
+  }
+}
 
 function cookieSnapshot(): string {
   return typeof document === "undefined" ? "" : document.cookie
@@ -24,14 +33,11 @@ function parseChoice(cookieString: string): ConsentChoice | null {
  * pass) see an empty snapshot, then the client resolves the real value.
  */
 export function useConsent(): ConsentChoice | null {
-  const cookieString = useSyncExternalStore(
-    EMPTY_SUBSCRIBE,
-    cookieSnapshot,
-    () => ""
-  )
+  const cookieString = useSyncExternalStore(subscribe, cookieSnapshot, () => "")
   return parseChoice(cookieString)
 }
 
 export function writeConsent(value: ConsentChoice): void {
   document.cookie = `${CONSENT_COOKIE}=${value}; Max-Age=${60 * 60 * 24 * 365}; Path=/; SameSite=Lax`
+  for (const onChange of waiting) onChange()
 }
