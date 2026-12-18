@@ -388,7 +388,8 @@ export function faqOf(
             }We asked each site live on ${checkedOn}.`.trim(),
     },
   ]
-  if (report.chatbots === "checked" && facts.answered > 0) {
+  const asked = report.chatbots === "checked"
+  if (asked && facts.answered > 0) {
     items.push({
       q: `Do ChatGPT, Claude and Perplexity already know ${name}?`,
       a:
@@ -402,11 +403,11 @@ export function faqOf(
   items.push(
     {
       q: `Is ${name} a good name for a business?`,
-      a: `It scored ${score} out of 100 (${tier.toLowerCase()}). The score weighs the web address, the social usernames, and what chatbots already know. A name is only as good as it is easy to say and remember, so say it out loud to a few people too.`,
+      a: `It scored ${score} out of 100 (${tier.toLowerCase()}). The score weighs the web address${asked ? ", the social usernames, and what chatbots already know" : " and the social usernames"}. A name is only as good as it is easy to say and remember, so say it out loud to a few people too.`,
     },
     {
       q: `How was ${name} checked?`,
-      a: `We looked up the domain registry live, asked each social site whether the username exists, searched the app stores, and asked chatbots what they know. Nothing is guessed: when a site does not answer, we say so.`,
+      a: `We looked up the domain registry live, asked each social site whether the username exists${asked ? ", searched the app stores, and asked chatbots what they know" : " and searched the app stores"}. Nothing is guessed: when a site does not answer, we say so.`,
     },
     {
       q: `What if ${name} is taken?`,

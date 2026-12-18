@@ -53,7 +53,7 @@ const PRINCIPLES = [
   {
     index: "03",
     title: "Chatbots included",
-    body: "We ask ChatGPT, Claude and Perplexity about every name. If one already links it to a company, you find out before you print the logo.",
+    body: "We ask ChatGPT, Claude and Perplexity about the name. If one already links it to a company, you find out before you print the logo.",
   },
   {
     index: "04",

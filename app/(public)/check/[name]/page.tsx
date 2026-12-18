@@ -117,7 +117,7 @@ export async function generateMetadata({
         `${decoded}: ${answerLine(found.report)} Scored ${found.star.check.overall_score} out of 100. Checked ${formatDateTime(found.report.created_at)}.`,
         158
       )
-    : `Live check of "${decoded}": is the .com free, which usernames are open, and what chatbots already know.`
+    : `Live check of "${decoded}": is the .com free and which usernames are open.`
   return {
     title,
     description,

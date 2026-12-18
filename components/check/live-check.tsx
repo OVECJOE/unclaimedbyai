@@ -233,7 +233,7 @@ export function LiveView({
       : state.done
         ? "Done. Opening the full answer…"
         : ((state.step && STEPS[state.step]) ??
-          "Asking each registry, social site and chatbot directly. Every answer shows the moment it comes in.")
+          "Asking each registry and social site directly. Every answer shows the moment it comes in.")
 
   return (
     <>

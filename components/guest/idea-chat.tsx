@@ -250,7 +250,7 @@ export default function IdeaChat({ id }: { id: string }) {
             title={
               idea.email ? `Saved to ${idea.email}` : "Your names are saved"
             }
-            text="Sign up in one tap to keep them for good, watch the ones you like and ask AI chatbots about each."
+            text="Sign up to keep them for good, watch the ones you like and ask AI chatbots about each."
           >
             <Button
               size="lg"
@@ -258,7 +258,7 @@ export default function IdeaChat({ id }: { id: string }) {
               disabled={busy}
               onClick={() => void signUp()}
             >
-              {busy ? "One moment…" : "Sign up in one tap"}
+              {busy ? "One moment…" : "Sign up"}
             </Button>
           </KeepPanel>
         }
@@ -292,7 +292,7 @@ export default function IdeaChat({ id }: { id: string }) {
               <EmailAsk
                 plain
                 busy={busy}
-                note="Free. We only use it to send you this page."
+                note="Free."
                 onSend={(email) => void send(email)}
               />
             ) : (
@@ -408,7 +408,7 @@ export default function IdeaChat({ id }: { id: string }) {
             ? {
                 line: "Free search used",
                 title: "This idea needs a free account.",
-                text: "Your first search is still saved. Sign up in one tap with the email you confirmed and this idea runs too.",
+                text: "Your first search is still saved. Sign up with the email you confirmed and this idea runs too.",
                 control: (
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <Button
@@ -417,7 +417,7 @@ export default function IdeaChat({ id }: { id: string }) {
                       disabled={busy}
                       onClick={() => void signUp()}
                     >
-                      {busy ? "One moment…" : "Sign up in one tap"}
+                      {busy ? "One moment…" : "Sign up"}
                     </Button>
                     {idea.other_id ? (
                       <Button

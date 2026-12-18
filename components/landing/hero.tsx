@@ -23,7 +23,7 @@ const COPY: Record<
   name: {
     question: "Got a name?",
     answer: "See who has it.",
-    body: "Type it in. We check its .com, usernames and apps, and what chatbots say.",
+    body: "Type it in. We check its .com, usernames and apps.",
   },
 }
 

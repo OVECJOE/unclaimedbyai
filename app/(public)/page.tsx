@@ -34,7 +34,7 @@ const faqJsonLdData = {
 export const metadata: Metadata = pageMetadata({
   title: "Name checker: is this name taken?",
   description:
-    "Check any name against live .com registration, social handles, App Store apps, and what ChatGPT, Claude, and Perplexity already associate with it, all before you register. No name yet? We suggest names with a free .com. The first check on every name is free.",
+    "Check any name against live .com registration, social handles and App Store apps, all before you register. No name yet? We suggest names with a free .com. The first check on every name is free.",
   path: "/",
 })
 

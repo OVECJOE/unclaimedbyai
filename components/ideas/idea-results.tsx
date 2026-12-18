@@ -380,8 +380,8 @@ function Names({ view }: { view: IdeaView }) {
           </h2>
           <p className="text-lg text-pretty text-muted-foreground">
             The best are already drawn as brands. Open any name for its full
-            check, free: every website ending, the usernames, the app stores and
-            what AI chatbots already think it is. Its logo is drawn with it.
+            check, free: every website ending, the usernames and the app stores.
+            Its logo is drawn with it.
           </p>
         </div>
         {[...shown].reverse().map((round) => (

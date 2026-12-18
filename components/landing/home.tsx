@@ -85,7 +85,7 @@ export function CheckSection() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16">
         <Heading
           title="Every answer about a name, on one page."
-          text="Every website ending, the usernames, the app stores and what AI chatbots already think it is. Asked live, answered in about twenty seconds. The first check of any name is free."
+          text="Every website ending, the usernames and the app stores. Asked live, answered in about twenty seconds. The first check of any name is free."
         >
           <FocusPrompterButton mode="name" className="max-sm:w-full">
             Check a name
