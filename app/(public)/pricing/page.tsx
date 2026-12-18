@@ -28,6 +28,8 @@ import {
   PRO_PRICE,
   PRO_TRIALS,
   PRO_WATCH_SLOTS,
+  PACK_PRICE,
+  PACK_PRICE_PRO,
   PLANS,
   SIGNUP_CREDITS,
   SITE_NAME,
@@ -196,6 +198,12 @@ const ROWS: { what: string; free: string; pro: string; extra: string }[] = [
     free: `${FREE_LOGOS} a month`,
     pro: `${PRO_LOGOS} a month`,
     extra: `${credits(1)} each`,
+  },
+  {
+    what: "Brand pack: every file to launch a name",
+    free: `$${PACK_PRICE} a name`,
+    pro: `$${PACK_PRICE_PRO} a name`,
+    extra: "Paid once, not with credits",
   },
   {
     what: "Idea Court hearing: who already builds your idea",

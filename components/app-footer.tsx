@@ -15,6 +15,7 @@ const COLUMNS = [
     title: "Product",
     links: [
       { href: "/", label: "Name checker" },
+      { href: "/brand-pack", label: "Brand pack" },
       { href: EXTENSION_URL, label: "Browser extension" },
       { href: TELEGRAM_BOT_URL, label: "Telegram bot" },
       { href: "/product", label: "How it works" },

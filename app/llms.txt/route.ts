@@ -53,6 +53,7 @@ export async function GET(): Promise<Response> {
     "",
     `- [Home](${SITE_URL}/): What the product does, in one screen.`,
     `- [What you get](${SITE_URL}/product): Names from your idea, website address, username, app store and chatbot checks, logos, Idea Court, watchlist alerts.`,
+    `- [Brand pack](${SITE_URL}/brand-pack): Every file to launch a name, drawn from its logo: logo files, app icons and favicon, a social set, a six-page brand guide, DESIGN.md and design tokens for AI coding tools, and the dated record of the check. $25 once a name, $15 with Pro.`,
     `- [Pricing](${SITE_URL}/pricing): Free to start. Pro is $4.99 a month. Credit packs from $3.99 never expire.`,
     `- [Idea Court docket](${SITE_URL}/court/docket): Ideas the court dismissed, with the record and the verdict, published by their owners.`,
     "",
