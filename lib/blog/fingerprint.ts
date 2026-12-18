@@ -19,7 +19,9 @@ export type Who = {
 }
 
 export function addressHash(headers: Headers): string {
-  const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+  // The last address is the one the host's own edge added. Any before it
+  // came with the request, so a caller could write whatever they liked.
+  const forwarded = headers.get("x-forwarded-for")?.split(",").at(-1)?.trim()
   const address = forwarded || headers.get("x-real-ip") || "unknown"
   return createHash("sha256").update(address).digest("hex").slice(0, 16)
 }

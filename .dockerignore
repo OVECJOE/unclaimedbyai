@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+.env*
+*.tsbuildinfo
+Dockerfile
+.dockerignore
+README.md
+extension/dist
+extension/*.zip
+reports
+research_notes
+app/(public)/preview
+public/_shots

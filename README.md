@@ -51,6 +51,22 @@ site key is left empty locally, and the compose API has no turnstile
 secret, so the bot-check gate stays open and anonymous flows work without
 a Cloudflare account.
 
+## Deploy
+
+The site is one Docker service on Koyeb, beside the API: `Dockerfile` builds
+it and runs the standalone server. A push to `master` deploys.
+
+- **Port** 3000, health check `GET /healthz`.
+- **Needed at build time:** `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_COOKIE_DOMAIN`,
+  `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL` and
+  `BLOG_DATABASE_URL`. Each has an `ARG` in the Dockerfile; a new
+  `NEXT_PUBLIC_` variable needs one too.
+- **Needed at run time:** `BLOG_DATABASE_URL`, `BLOG_SESSION_SECRET`,
+  `BLOG_EMAIL_FROM`, `RESEND_API_KEY`, `BLOB_READ_WRITE_TOKEN`.
+- **Optional:** `NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` counts visits.
+- **One instance.** Cached pages live on the server's own disk, so a second
+  one would need a shared cache.
+
 ## Layout
 
 - `app/(public)/` — landing, product, pricing, blog, auth

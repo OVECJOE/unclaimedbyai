@@ -7,6 +7,12 @@ if (!process.env.NEXT_PUBLIC_API_URL && process.env.NODE_ENV === "production") {
 }
 
 const nextConfig: NextConfig = {
+  // The Docker image runs this: the server and only the files it needs.
+  output: "standalone",
+  // A browser holding a page from before a deploy reloads instead of asking
+  // for files the new server does not have.
+  deploymentId: process.env.KOYEB_GIT_SHA?.slice(0, 12) || undefined,
+  env: { NEXT_PUBLIC_ON_VERCEL: process.env.VERCEL ? "1" : "" },
   // No remote hosts: with a wildcard here, anyone could use /_next/image as
   // a proxy and spend the free image-optimisation quota. Pictures from other
   // sites (blog covers, company logos) are shown with `unoptimized`.

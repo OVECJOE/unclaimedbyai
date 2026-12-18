@@ -9,7 +9,7 @@
  *
  * It is enabled by NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL (the Impact link,
  * base only). With no link set, no link renders, so nothing ships broken.
- * Set it in Vercel, then redeploy, since it is baked in at build time and an
+ * Set it on the host, then redeploy, since it is baked in at build time and an
  * existing deployment will not pick it up at runtime.
  */
 
