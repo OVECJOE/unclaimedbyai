@@ -16,6 +16,16 @@ export function formatShortDate(value: string | Date): string {
   }).format(date)
 }
 
+/** "18 December 2026", as a sentence says it. */
+export function formatDay(value: Date): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(value)
+}
+
 export function formatDateTime(value: string | Date): string {
   const date = value instanceof Date ? value : new Date(value)
 

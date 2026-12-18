@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { listPublishedForSitemap } from "@/lib/blog/store"
 import { SITE_URL } from "@/lib/site"
+import { TRADES } from "@/lib/trade-names"
 import { nameToSlug } from "@/lib/utils"
 
 async function publicReportUrls(): Promise<MetadataRoute.Sitemap> {
@@ -127,6 +128,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: `${SITE_URL}/names`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    ...TRADES.map((trade) => ({
+      url: `${SITE_URL}/names/${trade.slug}`,
+      lastModified,
+      changeFrequency: "daily" as const,
+      priority: 0.7,
+    })),
     ...posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: new Date(post.updatedAt),
