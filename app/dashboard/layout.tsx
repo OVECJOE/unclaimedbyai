@@ -26,7 +26,6 @@ export default async function DashboardLayout({
     const path = (await headers()).get("x-path-query") ?? "/dashboard"
     redirect(`/auth?next=${encodeURIComponent(path)}`)
   }
-  if (!user.onboarded) redirect("/welcome")
   return (
     <div className="min-h-screen">
       <AmbientContours />

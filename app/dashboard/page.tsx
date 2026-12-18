@@ -8,6 +8,7 @@ import DailyNameCard from "@/components/dashboard/daily-name-card"
 import OnboardingChecklist from "@/components/dashboard/onboarding-checklist"
 import CourtWaiting from "@/components/dashboard/court-waiting"
 import MyPacks, { type BoughtPack } from "@/components/dashboard/my-packs"
+import WelcomeQuestions from "@/components/dashboard/welcome-questions"
 import RecentChecks from "@/components/dashboard/recent-checks"
 import DashboardPageHeader from "@/components/dashboard/page-header"
 import { getMeServer, apiServer } from "@/lib/api-server"
@@ -112,6 +113,12 @@ export default async function DashboardHomePage() {
             <RecentChecks items={checked?.items ?? []} />
           </div>
         </div>
+
+        {user.onboarded ? null : (
+          <WelcomeQuestions
+            name={greeting(user.full_name, user.email).slice(0, 40)}
+          />
+        )}
 
         <MyPacks packs={packs} />
 

@@ -6,69 +6,11 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import LetterField from "@/components/fields/letter-field"
 import { Button } from "@/components/ui/button"
+import { Choices, SOURCES, toggled, USES } from "@/components/welcome/choices"
 import { saveOnboarding } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
 import { GLASS } from "@/lib/glass"
 import { cn } from "@/lib/utils"
-
-const SOURCES = [
-  "Google",
-  "A chatbot",
-  "A friend",
-  "X",
-  "LinkedIn",
-  "TikTok",
-  "Somewhere else",
-]
-const USES = [
-  "Name a new business",
-  "Name a product",
-  "Check a name I have",
-  "Name things for clients",
-  "Watch my name",
-]
-
-function Choices({
-  legend,
-  options,
-  picked,
-  onPick,
-}: {
-  legend: string
-  options: string[]
-  picked: string[]
-  onPick: (value: string) => void
-}) {
-  return (
-    <fieldset className="space-y-2 sm:space-y-3" data-field-avoid>
-      <legend className="font-heading text-xl font-semibold sm:text-2xl">
-        {legend}
-      </legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => {
-          const on = picked.includes(option)
-          return (
-            <Button
-              key={option}
-              type="button"
-              variant="secondary"
-              aria-pressed={on}
-              onClick={() => onPick(option)}
-              className={cn(
-                "h-9 border px-3 sm:h-11 sm:px-4",
-                on
-                  ? "border-primary bg-primary text-primary-foreground hover:text-primary"
-                  : "border-border bg-background text-foreground hover:border-primary/50 hover:text-primary"
-              )}
-            >
-              {option}
-            </Button>
-          )
-        })}
-      </div>
-    </fieldset>
-  )
-}
 
 /** One screen: the name is typed straight into the headline and turns up,
  *  claimed, in the field of names behind it. */
@@ -144,13 +86,7 @@ export default function WelcomeForm({
           legend="What are you here to do?"
           options={USES}
           picked={uses}
-          onPick={(value) =>
-            setUses((current) =>
-              current.includes(value)
-                ? current.filter((item) => item !== value)
-                : [...current, value]
-            )
-          }
+          onPick={(value) => setUses((current) => toggled(current, value))}
         />
         <Button
           type="submit"
