@@ -5,7 +5,7 @@ const PROFILES: Record<string, [label: string, url: string]> = {
   instagram: ["Instagram", "https://www.instagram.com/{handle}/"],
   tiktok: ["TikTok", "https://www.tiktok.com/@{handle}"],
   youtube: ["YouTube", "https://www.youtube.com/@{handle}"],
-  linkedin: ["LinkedIn", "https://www.linkedin.com/in/{handle}"],
+  linkedin: ["LinkedIn", "https://www.linkedin.com/company/{handle}"],
   reddit: ["Reddit", "https://www.reddit.com/user/{handle}/"],
   pinterest: ["Pinterest", "https://www.pinterest.com/{handle}/"],
   snapchat: ["Snapchat", "https://www.snapchat.com/add/{handle}"],
@@ -19,6 +19,16 @@ const PROFILES: Record<string, [label: string, url: string]> = {
   producthunt: ["Product Hunt", "https://www.producthunt.com/@{handle}"],
   discord: ["Discord", ""],
 }
+
+/** These turn automated visits away, so a report links to them instead of
+ *  answering. The API keeps the same list (services/social.py). */
+export const LINK_ONLY = [
+  "linkedin",
+  "snapchat",
+  "medium",
+  "behance",
+  "producthunt",
+]
 
 export function platformName(platform: string): string {
   return PROFILES[platform]?.[0] ?? platform

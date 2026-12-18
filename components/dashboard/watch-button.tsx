@@ -52,11 +52,11 @@ export const PLATFORM_OPTIONS = [
   "x",
   "tiktok",
   "youtube",
-  "linkedin",
   "reddit",
   "discord",
   "threads",
-  "producthunt",
+  "pinterest",
+  "twitch",
 ]
 export const MAX_TLDS = 5
 export const MAX_PLATFORMS = 3

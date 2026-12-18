@@ -1,6 +1,6 @@
 import { SocialIcon } from "@/components/dashboard/social-icons"
 import type { CheckReport } from "@/lib/api"
-import { profileUrl, platformName } from "@/lib/platforms"
+import { LINK_ONLY, profileUrl, platformName } from "@/lib/platforms"
 import { createBotUrl } from "@/lib/telegram"
 import { cn } from "@/lib/utils"
 
@@ -68,7 +68,11 @@ export default function HandleList({
                 ) : (
                   <>
                     <span className="block text-xs text-muted-foreground">
-                      {taken ? "Taken" : "Not confirmed"}
+                      {taken
+                        ? "Taken"
+                        : LINK_ONLY.includes(social.platform)
+                          ? "We can’t check this site"
+                          : "Not confirmed"}
                     </span>
                     {url ? (
                       <a

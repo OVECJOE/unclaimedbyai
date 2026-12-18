@@ -13,15 +13,17 @@ import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { getCheckPlan, setCheckPlan, type CheckPlan } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
+import { LINK_ONLY } from "@/lib/platforms"
 
 const TLDS =
   "com ai io co net org dev app xyz me so sh gg tv fm to site online store tech".split(
     " "
   )
-const PLATFORMS =
-  "github x instagram tiktok youtube linkedin reddit pinterest snapchat threads telegram telegrambot twitch medium behance dribbble producthunt".split(
+const CHECKED =
+  "github x instagram tiktok youtube reddit pinterest threads telegram telegrambot twitch dribbble".split(
     " "
   )
+const isLink = (platform: string) => LINK_ONLY.includes(platform)
 
 const SWITCHES = [
   ["apps", "App Store and Google Play"],
@@ -98,13 +100,27 @@ export default function CheckPlanEditor({ searchId }: { searchId: number }) {
               <ChipGroup
                 label="Usernames"
                 unit="handle"
-                options={PLATFORMS}
-                selected={plan.platforms}
-                max={PLATFORMS.length}
+                options={CHECKED}
+                selected={plan.platforms.filter((one) => !isLink(one))}
+                max={CHECKED.length}
                 onToggle={(value) =>
                   setPlan({ ...plan, platforms: toggle(plan.platforms, value) })
                 }
               />
+              <ChipGroup
+                label="Links to check yourself"
+                unit="handle"
+                options={LINK_ONLY}
+                selected={plan.platforms.filter(isLink)}
+                max={LINK_ONLY.length}
+                onToggle={(value) =>
+                  setPlan({ ...plan, platforms: toggle(plan.platforms, value) })
+                }
+              />
+              <p className="text-sm text-muted-foreground">
+                These sites do not let us look, so the report gives you the link
+                to the page. They do not change the score.
+              </p>
               {SWITCHES.map(([key, label]) => (
                 <label
                   key={key}
