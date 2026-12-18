@@ -59,6 +59,18 @@ const nextConfig: NextConfig = {
   // bookmarks and search engines.
   async redirects() {
     return [
+      // Plain http goes to https. Koyeb's edge writes this header itself, so
+      // it is the caller's real scheme; only the live address is matched, so
+      // a local server is left alone.
+      {
+        source: "/:path*",
+        has: [
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+          { type: "host", value: "www.unclaimedbyai.com" },
+        ],
+        destination: "https://www.unclaimedbyai.com/:path*",
+        permanent: true,
+      },
       // The 4-Letter Challenge has ended; its page is gone.
       { source: "/challenge", destination: "/", permanent: true },
       {
