@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
+          // A browser that has been here once never asks over plain http.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000",
+          },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // Only the site itself may frame its pages (the editor previews); this also keeps the sign-in consent
           // and Connect pages from being clicked through.
