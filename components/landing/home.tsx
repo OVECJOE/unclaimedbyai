@@ -9,6 +9,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import { Banner, Post, Story } from "@/components/check/brand-art"
 import CourtButton from "@/components/landing/court-button"
+import TryIdeaButton from "@/components/landing/try-idea-button"
 import FocusPrompterButton from "@/components/landing/focus-prompter-button"
 import Wordmark from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
@@ -175,9 +176,17 @@ export function IdeaSection() {
               <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
             </FocusPrompterButton>
           </Heading>
-          <blockquote className="border bg-background p-6 font-heading text-2xl leading-snug text-pretty sm:p-8 sm:text-3xl">
-            “{SAMPLE.idea}”
-          </blockquote>
+          <figure className="border border-foreground bg-background shadow-xl shadow-primary/15">
+            <blockquote className="p-6 font-heading text-2xl leading-snug text-pretty sm:p-8 sm:text-3xl">
+              “{SAMPLE.idea}”
+            </blockquote>
+            <figcaption className="flex flex-col gap-4 border-t p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+              <span className="text-muted-foreground">
+                The idea these names came from.
+              </span>
+              <TryIdeaButton idea={SAMPLE.idea} />
+            </figcaption>
+          </figure>
         </div>
         {/* Three on a phone, where each card fills the screen. */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 max-sm:[&>*:nth-child(n+4)]:hidden">

@@ -31,7 +31,12 @@ export const PROMPTER_NAME_MODE_EVENT = "prompter:name-mode"
  *  landing's specimen), switching mode and focusing the field. */
 export const PROMPTER_FILL_EVENT = "prompter:fill"
 
-export type PrompterFillDetail = { value: string; mode: PrompterMode }
+export type PrompterFillDetail = {
+  value: string
+  mode: PrompterMode
+  /** Send it at once, as if the visitor pressed the box's own button. */
+  submit?: boolean
+}
 
 export function fillPrompter(detail: PrompterFillDetail) {
   window.dispatchEvent(new CustomEvent(PROMPTER_FILL_EVENT, { detail }))
@@ -124,9 +129,18 @@ export default function Prompter({
   const [court, setCourt] = useState(false)
   const modeRef = useRef(mode)
   const courtRef = useRef(onCourtChange)
+  const fieldRef = useRef<HTMLTextAreaElement>(null)
+  const sendRef = useRef<(value: string, mode: PrompterMode) => void>(() => {})
   useEffect(() => {
     modeRef.current = mode
     courtRef.current = onCourtChange
+    // A fill that asks to send goes the way the box's own button does.
+    sendRef.current = (text, as) => {
+      if (pending) return
+      playSound("launch", `${as}:${text}`)
+      track("prompter_submit", as)
+      onSubmit?.(text, as, false)
+    }
   })
   const ghostText = useTypewriter(
     EXAMPLES,
@@ -157,7 +171,17 @@ export default function Prompter({
         setCourt(false)
         courtRef.current?.(false)
       }
-      setValue(detail.value.slice(0, detail.mode === "name" ? 60 : 400))
+      const text = detail.value.slice(0, detail.mode === "name" ? 60 : 400)
+      setValue(text)
+      // The home page holds two boxes; only the first, the one scrolled
+      // to, sends, or the idea would go twice.
+      const first = document.getElementById("prompt") === fieldRef.current
+      if (detail.submit && first) {
+        // Sent for naming, never to the court.
+        setCourt(false)
+        courtRef.current?.(false)
+        sendRef.current(text, detail.mode)
+      }
       const field = document.getElementById("prompt")
       if (field instanceof HTMLTextAreaElement) {
         field.focus({ preventScroll: true })
@@ -185,8 +209,6 @@ export default function Prompter({
       window.removeEventListener(PROMPTER_FILL_EVENT, onFill)
     }
   }, [])
-
-  const fieldRef = useRef<HTMLTextAreaElement>(null)
 
   function submit() {
     if (pending) return
