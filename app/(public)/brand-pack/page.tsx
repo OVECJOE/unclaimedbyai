@@ -118,7 +118,6 @@ export default function BrandPackPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,36rem)] lg:gap-16">
           <div className="space-y-8">
             <div className="space-y-5">
-              <p className="text-sm">The brand pack</p>
               <h1 className="font-heading text-6xl leading-[0.95] tracking-tight text-balance sm:text-7xl lg:text-8xl">
                 Every file to launch the name.
               </h1>
@@ -153,8 +152,7 @@ export default function BrandPackPage() {
               className="border shadow-2xl shadow-primary/20"
             />
             <p className="text-sm text-muted-foreground">
-              Everything on this page is the pack for {top.name}, a name from
-              one idea&rsquo;s run, exactly as the pack draws it.
+              Every file shown here is from the real pack for {top.name}
             </p>
           </div>
         </div>
