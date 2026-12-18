@@ -27,7 +27,6 @@ import {
   UsernameList,
 } from "@/components/product/visuals"
 import { Button } from "@/components/ui/button"
-import { getMeServer } from "@/lib/api-server"
 import { loadRow } from "@/lib/landing-sheets"
 
 export const metadata: Metadata = pageMetadata({
@@ -152,8 +151,7 @@ const CHAPTERS = [
 ]
 
 export default async function ProductPage() {
-  const [user, row, specimens, docket] = await Promise.all([
-    getMeServer().catch(() => null),
+  const [row, specimens, docket] = await Promise.all([
     loadRow(),
     loadRealSpecimens(4),
     loadDocket(3),
@@ -325,7 +323,7 @@ export default async function ProductPage() {
         </div>
       </section>
 
-      <PricingTeaser signedIn={Boolean(user)} />
+      <PricingTeaser />
 
       {/* Frequently asked questions */}
       <section id="faq" className="scroll-mt-20 border-b px-4 py-20 md:py-28">

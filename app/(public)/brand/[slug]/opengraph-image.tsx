@@ -5,6 +5,9 @@ import { PALETTES, compose, logo, toSvg } from "@/lib/wordmark"
 export const alt = "A brand sheet"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
+// Drawn once and kept, not drawn again for every link preview.
+export const revalidate = 60
+export const generateStaticParams = () => []
 
 export default async function Image({
   params,

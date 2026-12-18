@@ -1,5 +1,5 @@
 import { ApiError, type BrandSheet } from "@/lib/api"
-import { apiServer } from "@/lib/api-server"
+import { apiPublic } from "@/lib/api-public"
 import samples from "@/lib/sample-brands.json"
 import type { Design } from "@/lib/wordmark"
 
@@ -46,7 +46,10 @@ export const SAMPLE_SHEETS: FeaturedSheet[] = (
  *  mark when there are at least three, otherwise the examples. */
 export async function loadRow(): Promise<FeaturedSheet[]> {
   try {
-    const real = await apiServer<FeaturedSheet[]>("/api/v1/sheets/featured")
+    const real = await apiPublic<FeaturedSheet[]>(
+      "/api/v1/sheets/featured",
+      3600
+    )
     const drawn = real.filter((one) => one.mark?.art)
     if (drawn.length >= 3) return drawn
   } catch {}
@@ -58,8 +61,9 @@ export async function getSheet(slug: string): Promise<BrandSheet | null> {
   const example = SAMPLE_SHEETS.find((one) => one.slug === slug)
   if (example) return example
   try {
-    return await apiServer<BrandSheet>(
-      `/api/v1/sheets/${encodeURIComponent(slug)}`
+    return await apiPublic<BrandSheet>(
+      `/api/v1/sheets/${encodeURIComponent(slug)}`,
+      60
     )
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null

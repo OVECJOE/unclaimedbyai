@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons"
+import AccountLink from "@/components/app/account-link"
 import GsapReveal from "@/components/about/gsap-reveal"
 import { SectionHeader } from "@/components/public/section-header"
 import { Button } from "@/components/ui/button"
@@ -77,7 +78,7 @@ const TIERS = [
 ]
 
 /** The price story in one glance, so nobody has to leave to find it. */
-export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
+export default function PricingTeaser() {
   return (
     <section className="border-b px-4 py-20 md:py-28">
       <div className="mx-auto max-w-7xl space-y-12">
@@ -158,15 +159,14 @@ export default function PricingTeaser({ signedIn }: { signedIn: boolean }) {
                     "bg-primary-foreground text-primary hover:bg-primary-foreground/90"
                 )}
               >
-                <Link
-                  href={
-                    tier.name === "Free" && signedIn ? "/dashboard" : tier.href
-                  }
-                >
-                  {tier.name === "Free" && signedIn
-                    ? "Open dashboard"
-                    : tier.cta}
-                </Link>
+                {tier.name === "Free" ? (
+                  <AccountLink
+                    visitor={{ href: tier.href, label: tier.cta }}
+                    account={{ href: "/dashboard", label: "Open dashboard" }}
+                  />
+                ) : (
+                  <Link href={tier.href}>{tier.cta}</Link>
+                )}
               </Button>
             </article>
           ))}

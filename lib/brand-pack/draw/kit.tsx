@@ -8,6 +8,7 @@ import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { ImageResponse } from "next/og"
 import type { ReactElement } from "react"
+import sharp from "sharp"
 import { fontFile } from "@/lib/brand-pack/font-files"
 import { artWeights, type BrandTheme } from "@/lib/brand-pack/theme"
 import { svgBody, toSvg, type Composed } from "@/lib/wordmark"
@@ -112,18 +113,16 @@ export async function png(
   return new Uint8Array(await response.arrayBuffer())
 }
 
-/** A logo drawing alone as a PNG, filling the size given. */
-export function logoPng(
+/** A logo drawing alone as a PNG, filling the size given. It is shapes and
+ *  no text, so it skips the text renderer: sharp draws it many times faster
+ *  and away from the thread that serves everyone else's pages. */
+export async function logoPng(
   drawing: Composed,
   width: number,
   height?: number
 ): Promise<Uint8Array> {
-  const [, , vw, vh] = drawing.viewBox
+  const [x, y, vw, vh] = drawing.viewBox
   const h = height ?? Math.round((width * vh) / vw)
-  return png(
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={drawn(drawing)} width={width} height={h} alt="" />,
-    width,
-    h
-  )
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="${x} ${y} ${vw} ${vh}">${svgBody(drawing)}</svg>`
+  return new Uint8Array(await sharp(Buffer.from(svg)).png().toBuffer())
 }

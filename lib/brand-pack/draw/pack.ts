@@ -62,7 +62,7 @@ function readme(name: string, slug: string, report: CheckReport | null) {
 logo/      Every version of the logo. Use the SVG files wherever you can;
            the PNGs are for places that will not take SVG.
 icons/     The app icon, the home-screen icons and the favicon sizes.
-           favicon-16 and favicon-32 are drawn heavier on purpose, so they
+           favicon-16 and favicon-32 are cropped closer on purpose, so they
            stay clear when small.
 social/    Each platform's pictures at the size it asks for: the X header
            and profile picture, three Instagram posts and a story, the

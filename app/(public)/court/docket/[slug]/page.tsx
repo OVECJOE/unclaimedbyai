@@ -15,16 +15,20 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { ApiError } from "@/lib/api"
-import { apiServer } from "@/lib/api-server"
+import { apiPublic } from "@/lib/api-public"
 import type { CourtCase, DocketEntry } from "@/lib/court"
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site"
 
-export const dynamic = "force-dynamic"
+// Rendered on the first visit, then kept: the page is the same for everyone.
+// A minute, so a page its owner takes down is gone almost at once.
+export const revalidate = 60
+export const generateStaticParams = () => []
 
 async function loadCase(slug: string): Promise<CourtCase | null> {
   try {
-    return await apiServer<CourtCase>(
-      `/api/v1/courts/docket/${encodeURIComponent(slug)}`
+    return await apiPublic<CourtCase>(
+      `/api/v1/courts/docket/${encodeURIComponent(slug)}`,
+      60
     )
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return null
@@ -60,7 +64,7 @@ export default async function PublicCasePage({
   const { slug } = await params
   const courtCase = await loadCase(slug)
   if (!courtCase) notFound()
-  const others = await apiServer<DocketEntry[]>("/api/v1/courts/docket")
+  const others = await apiPublic<DocketEntry[]>("/api/v1/courts/docket", 60)
     .then((all) => all.filter((one) => one.slug !== slug).slice(0, 3))
     .catch(() => [] as DocketEntry[])
   const jsonLd = {

@@ -8,11 +8,9 @@ import { JsonLd } from "@/components/app/json-ld"
 import { SectionHeader } from "@/components/public/section-header"
 import { Button } from "@/components/ui/button"
 import { COUNT_TITLES } from "@/components/court/labels"
-import { apiServer } from "@/lib/api-server"
+import { apiPublic } from "@/lib/api-public"
 import type { DocketEntry } from "@/lib/court"
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site"
-
-export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = pageMetadata({
   title: "The docket: ideas that held up in court",
@@ -40,9 +38,10 @@ const CHARGES = [
 ]
 
 export default async function DocketPage() {
-  const entries = await apiServer<DocketEntry[]>("/api/v1/courts/docket").catch(
-    () => [] as DocketEntry[]
-  )
+  const entries = await apiPublic<DocketEntry[]>(
+    "/api/v1/courts/docket",
+    60
+  ).catch(() => [] as DocketEntry[])
 
   const jsonLd = {
     "@context": "https://schema.org",

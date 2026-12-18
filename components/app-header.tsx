@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
 import Logo from "@/components/app/logo"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Menu09Icon } from "@hugeicons/core-free-icons"
@@ -16,7 +15,7 @@ import {
   SheetTitle,
   SheetClose,
 } from "@/components/ui/sheet"
-import { getMe } from "@/lib/api"
+import { useSignedIn } from "@/hooks/use-signed-in"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
@@ -28,17 +27,7 @@ const navLinks = [
 
 export default function AppHeader() {
   const pathname = usePathname()
-  const [signedIn, setSignedIn] = useState(false)
-  useEffect(() => {
-    let cancelled = false
-    getMe(5000).then(
-      () => !cancelled && setSignedIn(true),
-      () => !cancelled && setSignedIn(false)
-    )
-    return () => {
-      cancelled = true
-    }
-  }, [pathname])
+  const signedIn = useSignedIn()
   const account = signedIn
     ? { href: "/dashboard", label: "Dashboard" }
     : { href: "/auth", label: "Sign in" }

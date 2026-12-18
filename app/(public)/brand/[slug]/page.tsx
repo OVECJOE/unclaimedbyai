@@ -10,7 +10,10 @@ import { SITE_NAME } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { PALETTES, type Palette } from "@/lib/wordmark"
 
-export const dynamic = "force-dynamic"
+// Rendered on the first visit, then kept: the page is the same for everyone.
+// A minute, so a page its owner takes down is gone almost at once.
+export const revalidate = 60
+export const generateStaticParams = () => []
 
 const load = cache(getSheet)
 

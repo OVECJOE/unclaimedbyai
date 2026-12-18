@@ -5,6 +5,7 @@ import { useState } from "react"
 import BuyButton from "@/components/dashboard/buy-button"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { useSignedIn } from "@/hooks/use-signed-in"
 import { CREDIT_COSTS, formatPrice, packPitch } from "@/lib/site"
 
 export type PickerPack = {
@@ -19,13 +20,8 @@ export type PickerPack = {
  * price, who it is for, and one button. The pack picker changes the
  * price in place.
  */
-export default function PackPlan({
-  packs,
-  signedIn,
-}: {
-  packs: PickerPack[]
-  signedIn: boolean
-}) {
+export default function PackPlan({ packs }: { packs: PickerPack[] }) {
+  const signedIn = useSignedIn()
   const [slug, setSlug] = useState(
     (packs[Math.floor(packs.length / 2)] ?? packs[0]).slug
   )

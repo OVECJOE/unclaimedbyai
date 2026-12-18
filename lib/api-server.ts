@@ -28,6 +28,8 @@ export function isLoggedOut(error: unknown): boolean {
 }
 
 export async function getMeServer(): Promise<ApiUser | null> {
+  // No session cookie, nobody to ask about: most visits, and every crawler.
+  if (!(await cookies()).has("sid")) return null
   try {
     return await apiServer<ApiUser>("/api/v1/me")
   } catch (error) {

@@ -15,8 +15,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Suspense } from "react"
 import { JsonLd } from "@/components/app/json-ld"
+import AccountLink from "@/components/app/account-link"
 import PaymentFlag from "@/components/dashboard/payment-flag"
-import { getMeServer } from "@/lib/api-server"
 import {
   CREDIT_COSTS,
   CURRENCY,
@@ -44,12 +44,11 @@ import type { Pack } from "@/lib/api"
 async function loadPacks(): Promise<Pack[]> {
   try {
     const base = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8007"
-    // Prices are the product's promise: an hour of stale cache after a
-    // price change shows wrong numbers on the very page selling them
-    // (checkout would still charge the truth from the row, so the page
-    // would even *lie* about what it charges).
+    // Prices are the product's promise, so they are asked for again every
+    // minute: a price change shows almost at once, and the page is still
+    // rendered once a minute at most, not once a visit.
     const res = await fetch(`${base}/api/v1/packs`, {
-      cache: "no-store",
+      next: { revalidate: 60 },
     })
     if (!res.ok) return []
     const packs = (await res.json()) as Pack[]
@@ -248,8 +247,6 @@ const PROMISES = [
 
 export default async function PricingPage() {
   const packs = await loadPacks()
-  const user = await getMeServer().catch(() => null)
-  const signedIn = Boolean(user)
 
   // Live packs when the API answers, the build-time mirror otherwise,
   // so the picker always has real numbers to work with.
@@ -316,9 +313,10 @@ export default async function PricingPage() {
                 variant="outline"
                 className="h-12 w-full"
               >
-                <Link href={signedIn ? "/dashboard" : "/auth"}>
-                  {signedIn ? "Open your dashboard" : "Start free"}
-                </Link>
+                <AccountLink
+                  visitor={{ href: "/auth", label: "Start free" }}
+                  account={{ href: "/dashboard", label: "Open your dashboard" }}
+                />
               </Button>
             </article>
 
@@ -346,9 +344,13 @@ export default async function PricingPage() {
                 taken.
               </p>
               <Button asChild size="lg" className="h-12 w-full">
-                <Link href={signedIn ? "/dashboard/billing" : "/auth"}>
-                  {signedIn ? "Upgrade to Pro" : "Start with Pro"}
-                </Link>
+                <AccountLink
+                  visitor={{ href: "/auth", label: "Start with Pro" }}
+                  account={{
+                    href: "/dashboard/billing",
+                    label: "Upgrade to Pro",
+                  }}
+                />
               </Button>
             </article>
 
@@ -356,7 +358,7 @@ export default async function PricingPage() {
               id="credits"
               className="flex min-w-0 scroll-mt-20 flex-col gap-6 border bg-card p-6 sm:p-8"
             >
-              <PackPlan packs={pickerPacks} signedIn={signedIn} />
+              <PackPlan packs={pickerPacks} />
             </article>
           </div>
 

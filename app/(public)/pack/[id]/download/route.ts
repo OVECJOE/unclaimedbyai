@@ -10,9 +10,9 @@ export const runtime = "nodejs"
 // Drawing a pack takes seconds, not minutes; this is the ceiling.
 export const maxDuration = 120
 
-// The last few packs drawn on this server, so a second click, or a
-// download manager asking twice, does not draw it again.
-const recent = new Map<string, Uint8Array>()
+// The last few packs drawn on this server, or being drawn now, so a second
+// click, or a download manager asking twice, does not draw it again.
+const recent = new Map<string, Promise<Uint8Array>>()
 const KEEP = 6
 
 export async function GET(
@@ -43,16 +43,19 @@ export async function GET(
 
   // Keyed by the logo too: a pack given another logo is drawn again.
   const key = `${id}:${JSON.stringify(pack.design)}`
-  let data = recent.get(key)
-  if (!data) {
-    data = await buildPack({
+  let drawing = recent.get(key)
+  if (!drawing) {
+    drawing = buildPack({
       name: pack.name,
       design: pack.design,
       report: pack.report,
     })
-    recent.set(key, data)
+    // A failed drawing is not kept, so the next click tries again.
+    drawing.catch(() => recent.delete(key))
+    recent.set(key, drawing)
     if (recent.size > KEEP) recent.delete(recent.keys().next().value!)
   }
+  const data = await drawing
   return new Response(data as BodyInit, {
     headers: {
       "Content-Type": "application/zip",

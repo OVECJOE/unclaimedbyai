@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import Prompter, { type PrompterMode } from "@/components/app/prompter"
+import { currentUser } from "@/hooks/use-signed-in"
 import { useTurnstile } from "@/components/public/turnstile"
 import { getAnonSessionId } from "@/lib/anon"
 import {
@@ -63,12 +64,10 @@ export default function PrompterCta({
 
   useEffect(() => {
     let cancelled = false
-    void getMe(5000)
-      .catch(() => null)
-      .then((user) => {
-        userRef.current = user
-        if (!cancelled) setVisitor(user === null)
-      })
+    void currentUser().then((user) => {
+      userRef.current = user
+      if (!cancelled) setVisitor(user === null)
+    })
     return () => {
       cancelled = true
     }
