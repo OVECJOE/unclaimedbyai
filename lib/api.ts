@@ -260,6 +260,8 @@ export type RunTrace = {
   screened: boolean
   stopped: boolean
   shortfall?: number
+  /** The names whose logos are drawn unasked, once the round is done. */
+  drawing?: string[]
 }
 
 export type SearchRound = {
@@ -831,6 +833,9 @@ export type PlanInfo = {
   /** Idea Court trials the plan covers a month, and how many are used. */
   max_trials: number
   used_trials: number
+  /** Extra logos the plan covers a month, and how many are used. */
+  max_logos: number
+  used_logos: number
   /** Names the person may keep under watch right now. */
   watch_slots: number
   credits: number

@@ -2,7 +2,13 @@ import {
   BASE_RATE,
   CREDIT_COSTS,
   PRO_PRICE,
+  FREE_LOGOS,
+  FREE_SEARCHES,
   FREE_TRIALS,
+  PACK_PRICE,
+  PACK_PRICE_PRO,
+  PRO_LIMITS,
+  PRO_LOGOS,
   PRO_TRIALS,
   PRO_WATCH_SLOTS,
 } from "@/lib/site"
@@ -17,7 +23,7 @@ export const FAQS: {
     id: "what-is-unclaimedbyai",
     question: "What is UnclaimedbyAI?",
     answer:
-      "A tool for finding a business name that is free. Describe what you are building and it suggests names whose .com is unregistered. Check any name for domains, social handles, app stores and what AI chatbots say about it. It can also draw a logo and test your idea in Idea Court.",
+      "A tool for finding a business name that is free. Describe what you are building and it suggests names whose .com is unregistered. Check any name for domains, social handles, app stores and what AI chatbots say about it. It also draws the name a logo, sells the brand files to launch with, and tests your idea in Idea Court.",
   },
   {
     id: "what-does-unclaimedbyai-check-when-i-enter-a-name",
@@ -103,14 +109,24 @@ export const FAQS: {
       "You describe your idea and we suggest names for it. Each name's .com and some usernames are checked as it is made, and names that are taken are left out. A search gives up to twelve names, and you can ask for changes in a new round: each search includes 2 free rounds.",
   },
   {
+    id: "do-i-get-a-logo",
+    question: "Do I get a logo?",
+    answer: `Yes. The best names for an idea come with an original logo, and any other name gets one when you check it. Want a different one? A free account draws ${FREE_LOGOS} more a month and Pro ${PRO_LOGOS}; after that each costs ${CREDIT_COSTS.logo} credit. The logo files download free with an account.`,
+  },
+  {
+    id: "what-is-the-brand-pack",
+    question: "What is the brand pack?",
+    answer: `Every file to launch a name, made from its logo: app icons, social pictures, a brand guide, and files AI coding tools can read. It costs $${PACK_PRICE} once for each name, or $${PACK_PRICE_PRO} with Pro. You can change the logo later and download it all again at no charge.`,
+  },
+  {
     id: "how-do-credits-work",
     question: "How do credits work?",
-    answer: `Credits pay for the extras. A search past your monthly allowance costs ${CREDIT_COSTS.search}. A re-check costs ${CREDIT_COSTS.recheck}, and so does a new round after the 2 free ones. An Idea Court trial costs ${CREDIT_COSTS.trial}, plus ${CREDIT_COSTS.visitingJudge} for a visiting judge. First checks and the Idea Court hearing are free. A credit costs $${BASE_RATE.toFixed(2)} alone and less in packs, and credits never expire. Your plan's monthly allowance is used first.`,
+    answer: `Credits pay for the extras. A search past your monthly allowance costs ${CREDIT_COSTS.search}. A re-check costs ${CREDIT_COSTS.recheck}, and so does a new round after the 2 free ones. An Idea Court trial costs ${CREDIT_COSTS.trial}, plus ${CREDIT_COSTS.visitingJudge} for a visiting judge. A new logo past your monthly ones costs ${CREDIT_COSTS.logo}. First checks and the Idea Court hearing are free. A credit costs $${BASE_RATE.toFixed(2)} alone and less in packs, and credits never expire. Your plan's monthly allowance is used first.`,
   },
   {
     id: "is-unclaimedbyai-free-to-use",
     question: "Is it free?",
-    answer: `Yes, to start. A free account has 3 searches and ${FREE_TRIALS} Idea Court trials a month, and the first check on every name is free. Credits buy more. Pro is $${PRO_PRICE} a month and has 50 searches, 5 checks per name, ${PRO_TRIALS} trials and a watchlist of ${PRO_WATCH_SLOTS} names. Without an account you can check a name, or confirm your email to get one set of name ideas. Chatbot answers need a free account.`,
+    answer: `Yes, to start. A free account has ${FREE_SEARCHES} searches, ${FREE_TRIALS} Idea Court trials and ${FREE_LOGOS} new logos a month, and the first check on every name is free. Credits buy more. Pro is $${PRO_PRICE} a month and has ${PRO_LIMITS.max_searches} searches, ${PRO_LIMITS.max_checks_per_name} checks per name, ${PRO_TRIALS} trials, ${PRO_LOGOS} new logos, a watchlist of ${PRO_WATCH_SLOTS} names and brand packs for $${PACK_PRICE_PRO}. Without an account you can check a name, or confirm your email to get one set of name ideas. Chatbot answers need a free account.`,
   },
   {
     id: "do-you-train-on-my-ideas-or-briefs",

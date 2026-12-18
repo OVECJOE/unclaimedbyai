@@ -32,7 +32,7 @@ export default function PaymentFlag({
     if (paid) {
       playSound("reward", "payment")
       track("payment_received")
-      toast.success("Payment received. Your credits are on the account.")
+      toast.success("Payment received. Your account is up to date.")
     } else if (canceled) {
       toast.warning("Checkout was canceled. No charge was made.")
     }

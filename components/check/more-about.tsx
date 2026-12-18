@@ -1,11 +1,22 @@
+"use client"
+
 /**
  * The rest of what the check found: what chatbots say about the name, and
  * the apps already using something like it. Then keeping it: watching.
  */
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import type { CheckReport } from "@/lib/api"
-import { PRO_PRICE, formatPrice } from "@/lib/site"
+import { directCheck, type CheckReport } from "@/lib/api"
+import { appsSearched } from "@/lib/check-view"
+import { toastApiError } from "@/lib/api-errors"
+import { PRO_PRICE, PRO_WATCH_SLOTS, formatPrice } from "@/lib/site"
+import { nameToSlug } from "@/lib/utils"
+
+/** Signing up from here comes back to this name. */
+const signUp = (name: string) =>
+  `/auth?next=${encodeURIComponent(`/check/${nameToSlug(name)}`)}`
 
 const BOTS = ["ChatGPT", "Claude", "Perplexity"]
 
@@ -18,6 +29,21 @@ function Chatbots({
   report: CheckReport
   signedIn: boolean
 }) {
+  const router = useRouter()
+  const [asking, setAsking] = useState(false)
+
+  // A check of their own asks the chatbots, and shows here as it runs.
+  async function ask() {
+    setAsking(true)
+    try {
+      const { search_id } = await directCheck({ name })
+      router.push(`/check/${nameToSlug(name)}?s=${search_id}`)
+    } catch (error) {
+      setAsking(false)
+      toastApiError(error, "Could not ask them. Try again.")
+    }
+  }
+
   if (report.chatbots !== "checked") {
     return (
       <div className="flex flex-col gap-6 border bg-card p-6 sm:p-8">
@@ -26,8 +52,8 @@ function Chatbots({
             What AI chatbots say about {name}
           </h3>
           <p className="text-pretty text-muted-foreground">
-            People now ask a chatbot before they search. We asked three whether
-            they already tie {name} to a company.
+            People now ask a chatbot before they search. Ask three of them
+            whether they already tie {name} to a company.
           </p>
         </div>
         <ul className="divide-y border-y">
@@ -35,24 +61,25 @@ function Chatbots({
             <li key={bot} className="flex items-center justify-between py-3">
               <span className="font-semibold">{bot}</span>
               <span className="text-sm text-muted-foreground">
-                {report.chatbots === "locked"
-                  ? "Answer ready"
-                  : "Asked when you sign in"}
+                Not asked yet
               </span>
             </li>
           ))}
         </ul>
-        <Button asChild size="lg" className="w-full">
-          <Link
-            href={
-              signedIn
-                ? "#"
-                : `/auth?next=${encodeURIComponent(`/check/${name.toLowerCase()}`)}`
-            }
+        {signedIn ? (
+          <Button
+            size="lg"
+            className="w-full"
+            disabled={asking}
+            onClick={() => void ask()}
           >
-            {signedIn ? "Ask them" : "Read the answers, free with an account"}
-          </Link>
-        </Button>
+            {asking ? "Asking them…" : "Ask them"}
+          </Button>
+        ) : (
+          <Button asChild size="lg" className="w-full">
+            <Link href={signUp(name)}>Sign up free to ask them</Link>
+          </Button>
+        )}
       </div>
     )
   }
@@ -108,6 +135,10 @@ function Apps({ name, report }: { name: string; report: CheckReport }) {
             </li>
           ))}
         </ul>
+      ) : !appsSearched(report) ? (
+        <p className="text-pretty text-muted-foreground">
+          The App Store was not searched on this check, so we do not guess.
+        </p>
       ) : (
         <p className="text-pretty text-muted-foreground">
           No app on the App Store goes by {name} or anything close. Nobody will
@@ -146,10 +177,9 @@ export default function MoreAbout({
                 Not ready to claim everything today?
               </h2>
               <p className="text-lg text-pretty text-muted-foreground">
-                Save {name} to your account and we keep checking it. The moment
-                an address or username you have not taken yet goes, you hear
-                about it. Watching comes with Pro, {formatPrice(PRO_PRICE)} a
-                month.
+                We keep checking {name} and email you the moment an address or
+                username goes. Watching comes with Pro, {formatPrice(PRO_PRICE)}{" "}
+                a month for up to {PRO_WATCH_SLOTS} names.
               </p>
             </div>
             <Button
@@ -158,8 +188,12 @@ export default function MoreAbout({
               variant="outline"
               className="max-sm:w-full"
             >
-              <Link href={signedIn ? "/dashboard/watchlist" : "/auth"}>
-                {signedIn ? `Watch ${name}` : `Save ${name}, free`}
+              <Link
+                href={
+                  signedIn ? "/dashboard/watchlist?tab=browse" : signUp(name)
+                }
+              >
+                {signedIn ? `Watch ${name}` : "Sign up to watch it"}
               </Link>
             </Button>
           </div>

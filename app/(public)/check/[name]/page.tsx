@@ -1,10 +1,10 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import { notFound, redirect } from "next/navigation"
 import { cache } from "react"
 import LiveCheck from "@/components/check/live-check"
 import DirectCheckKickoff from "@/components/public/direct-check-kickoff"
 import CopyPermalink from "@/components/public/copy-permalink"
-import NewsletterStrip from "@/components/public/newsletter-strip"
 import PrompterCta from "@/components/public/prompter-cta"
 import CheckFaq from "@/components/public/check-faq"
 import TelegramStrip from "@/components/public/telegram-strip"
@@ -22,6 +22,7 @@ import {
 import { answerLine, faqOf } from "@/lib/name-facts"
 import ResultHero, { toTier } from "@/components/public/result-hero"
 import LetterField from "@/components/fields/letter-field"
+import PaymentFlag from "@/components/dashboard/payment-flag"
 import ReportLeaderboard from "@/components/public/report-leaderboard"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
@@ -299,6 +300,10 @@ export default async function CheckNamePage({
           }}
         />
 
+        {/* A credit pack or Pro bought from here comes back here. */}
+        <Suspense fallback={null}>
+          <PaymentFlag />
+        </Suspense>
         <div className="px-4 pt-4">
           <Breadcrumb className="mx-auto max-w-7xl">
             <BreadcrumbList>
@@ -386,7 +391,6 @@ export default async function CheckNamePage({
             <PrompterCta />
           </div>
         </section>
-        <NewsletterStrip source="result" />
       </>
     )
   }

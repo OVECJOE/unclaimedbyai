@@ -12,11 +12,11 @@ import ClaimList from "@/components/check/claim-list"
 import MoreAbout from "@/components/check/more-about"
 import { useDesigns } from "@/components/check/use-designs"
 import Verdict from "@/components/check/verdict"
+import ShortageDialog from "@/components/dashboard/shortage-dialog"
 import { Button } from "@/components/ui/button"
 import type { CheckReport } from "@/lib/api"
 import type { VisitorDesign } from "@/lib/guest"
 import { checkView } from "@/lib/check-view"
-import { PACK_PRICE } from "@/lib/site"
 import type { Design } from "@/lib/wordmark"
 import { cn } from "@/lib/utils"
 
@@ -36,7 +36,11 @@ export default function CheckPage({
   signedIn?: boolean
 }) {
   const view = checkView(name, report)
-  const designs = useDesigns(name, publicDesign, shared, signedIn)
+  // A logo is drawn within minutes of the check, or not at all.
+  const [expected] = useState(
+    () => Date.now() - new Date(report.created_at).getTime() < 5 * 60_000
+  )
+  const designs = useDesigns(name, publicDesign, shared, signedIn, expected)
   const design = designs.design
   const top = useRef<HTMLDivElement>(null)
   const [past, setPast] = useState(false)
@@ -83,6 +87,12 @@ export default function CheckPage({
         keep={strong}
       />
 
+      <ShortageDialog
+        open={designs.short}
+        kind="logos"
+        onOpenChange={designs.setShort}
+      />
+
       {strong ? (
         <div
           aria-hidden={!past}
@@ -99,12 +109,20 @@ export default function CheckPage({
               </span>
             </p>
             <div className="flex shrink-0 gap-2">
-              <Button asChild variant="outline" className="max-sm:hidden">
-                <a href="#claim">Claim it</a>
-              </Button>
-              <Button asChild>
-                <a href="#brand">Brand pack, ${PACK_PRICE}</a>
-              </Button>
+              {design ? (
+                <>
+                  <Button asChild variant="outline" className="max-sm:hidden">
+                    <a href="#claim">Claim it</a>
+                  </Button>
+                  <Button asChild>
+                    <a href="#brand">Get the brand pack</a>
+                  </Button>
+                </>
+              ) : (
+                <Button asChild>
+                  <a href="#claim">Claim it</a>
+                </Button>
+              )}
             </div>
           </div>
         </div>

@@ -12,6 +12,7 @@
  */
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
+import { toast } from "sonner"
 import { ApiError, searchByQuery } from "@/lib/api"
 import {
   designInterest,
@@ -19,6 +20,7 @@ import {
   myDesigns,
   type VisitorDesign,
 } from "@/lib/guest"
+import { drawnLine } from "@/lib/site"
 import type { Design } from "@/lib/wordmark"
 
 export type Designs = {
@@ -36,6 +38,9 @@ export type Designs = {
   designing: boolean
   /** New logos need an account; without one a press goes to sign up. */
   signedIn: boolean
+  /** They asked for another with no free logo or credit left. */
+  short: boolean
+  setShort: (short: boolean) => void
   redesign: (brief?: string) => Promise<void>
   choose: (id: string | null) => void
 }
@@ -61,7 +66,9 @@ export function useDesigns(
   name: string,
   given: Design | null,
   shared: VisitorDesign | null = null,
-  signedIn = false
+  signedIn = false,
+  /** The name was checked moments ago, so its logo may be on its way. */
+  expected = false
 ): Designs {
   const publicDesign = drawn(given)
   const [mine, setMine] = useState<VisitorDesign[]>([])
@@ -72,10 +79,12 @@ export function useDesigns(
   // A name checked moments ago has its mark drawn after the check, which
   // takes up to a minute or two: until then, ask for it now and then.
   const [arrived, setArrived] = useState<Design | null>(null)
-  const [gaveUp, setGaveUp] = useState(false)
+  const [gaveUp, setGaveUp] = useState(!expected)
+  /** No free logo and no credit left for another. */
+  const [short, setShort] = useState(false)
 
   useEffect(() => {
-    if (publicDesign) return
+    if (publicDesign || !expected) return
     let tries = 0
     const timer = window.setInterval(async () => {
       tries += 1
@@ -96,7 +105,7 @@ export function useDesigns(
       }
     }, 3000)
     return () => window.clearInterval(timer)
-  }, [name, publicDesign])
+  }, [name, publicDesign, expected])
 
   useEffect(() => {
     let live = true
@@ -125,10 +134,13 @@ export function useDesigns(
         setMine((list) => [made, ...list])
         setCurrent(made)
         showInAddress(made.id)
+        if (!made.owned) toast.success(drawnLine(made.free_left, made.credits))
       } catch (error) {
         // Signed out in another tab since the page loaded.
         if (error instanceof ApiError && error.status === 401)
           return router.push(signUpHref())
+        if (error instanceof ApiError && error.status === 402)
+          return setShort(true)
         throw error
       } finally {
         setDesigning(false)
@@ -155,6 +167,8 @@ export function useDesigns(
     people,
     designing,
     signedIn,
+    short,
+    setShort,
     redesign: run,
     choose,
   }

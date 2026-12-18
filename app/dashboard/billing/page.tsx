@@ -1,5 +1,4 @@
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { CheckmarkBadge01Icon, InfoIcon } from "@hugeicons/core-free-icons"
+import { CheckmarkBadge01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
@@ -21,6 +20,9 @@ import {
   PRO_LIMITS,
   PRO_PRICE,
   CREDIT_COSTS,
+  PACK_PRICE,
+  PACK_WITH_PRO,
+  formatPrice,
   PRO_TRIALS,
   creditPackBenefits,
   packPitch,
@@ -154,6 +156,11 @@ export default async function BillingPage({
                       Pro includes {PRO_TRIALS} a month.
                     </p>
                   )}
+                  <UsageBar
+                    label="New logos"
+                    used={plan.used_logos}
+                    max={plan.max_logos}
+                  />
                   {plan.watch_slots > 0 ? (
                     <p className="text-sm text-muted-foreground">
                       You can watch up to {plan.watch_slots} names.
@@ -171,31 +178,19 @@ export default async function BillingPage({
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
               {user.credits > 1
-                ? `Enough for ${user.credits} re-checks or ${extraSearches} extra ${extraSearches === 1 ? "search" : "searches"}.`
+                ? `Enough for ${user.credits} re-checks or new logos, or ${extraSearches} extra ${extraSearches === 1 ? "search" : "searches"}.`
                 : user.credits === 1
-                  ? "Enough for 1 re-check or 1 new round of names."
-                  : "A re-check or a new round costs 1 credit and an extra search 2."}
+                  ? "Enough for 1 re-check, 1 new logo or 1 new round of names."
+                  : "A re-check, a new logo or a new round costs 1 credit, and an extra search 2."}
             </p>
           </div>
 
           {invite ? <InviteCard invite={invite} /> : null}
 
           {!isPro && plan && !plan.payment_due ? (
-            /* The one place billing gets the boiling aura: the upsell
-               borrows the hero prompter's sanctioned flourish, at low
-               opacity behind glass so the offer stays readable. The
-               blobs stop under prefers-reduced-motion like everywhere
-               else. */
-            <div className="relative overflow-hidden border border-primary">
-              <div aria-hidden className="prompter-aura opacity-50">
-                <span className="prompter-blob prompter-blob-violet" />
-                <span className="prompter-blob prompter-blob-amber" />
-              </div>
-              <div className="relative grid gap-6 bg-card/80 p-6 backdrop-blur-sm md:grid-cols-2 md:items-center">
+            <div className="border border-primary bg-primary/5">
+              <div className="grid gap-6 p-6 md:grid-cols-2 md:items-center">
                 <div className="space-y-2 self-start">
-                  <p className="text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
-                    Most popular
-                  </p>
                   <p className="font-heading text-3xl font-semibold">Pro</p>
                   <p className="flex items-baseline gap-2">
                     <span className="font-heading text-5xl font-semibold">
@@ -207,7 +202,9 @@ export default async function BillingPage({
                     </span>
                   </p>
                   <p className="max-w-prose text-sm text-muted-foreground">
-                    Watch your names and get more searches and trials.
+                    Buying a brand pack? Pro and a pack come to{" "}
+                    {formatPrice(PACK_WITH_PRO)} together. The pack alone is $
+                    {PACK_PRICE}.
                   </p>
                 </div>
                 <div className="space-y-4">
@@ -275,14 +272,10 @@ export default async function BillingPage({
             </div>
           </div>
 
-          <Alert className="bg-secondary">
-            <HugeiconsIcon icon={InfoIcon} size={48} />
-            <AlertDescription>
-              Credits never expire and sit on top of your plan. A search beyond
-              your monthly allowance draws from credits, so running out of plan
-              never blocks you while credits last.
-            </AlertDescription>
-          </Alert>
+          <p className="text-sm text-muted-foreground">
+            Credits never expire. They are used only once your monthly allowance
+            runs out.
+          </p>
         </div>
       </section>
     </>

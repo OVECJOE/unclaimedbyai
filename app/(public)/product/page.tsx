@@ -56,7 +56,7 @@ const productJsonLd = {
         "App Store search for the same or a look-alike name",
         "What ChatGPT, Claude and Perplexity already say about a name",
         "Name ideas from a description of your idea",
-        "Logo and brand kit",
+        "An original logo, and a brand pack with every file to launch with",
         "Idea Court: a verdict on the idea before you build it",
         "Watchlist emails when a name gets taken",
       ],

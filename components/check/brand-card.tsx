@@ -164,7 +164,9 @@ export default function BrandCard({
             >
               <HugeiconsIcon icon={RefreshIcon} data-icon="inline-start" />
               {!designs.signedIn
-                ? "Sign up to draw another"
+                ? design
+                  ? "Sign up free to draw another"
+                  : "Sign up free to draw one"
                 : design
                   ? "Another"
                   : "Draw a logo"}

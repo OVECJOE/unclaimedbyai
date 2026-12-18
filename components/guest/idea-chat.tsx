@@ -65,8 +65,8 @@ function Stage({
               {brief}
             </blockquote>
             <figcaption className="border-t px-8 py-4 text-sm sm:px-10">
-              Your idea. Names come back with a free .com, each drawn as a
-              brand.
+              Your idea. Names come back with a free .com, the best already
+              drawn as brands.
             </figcaption>
           </figure>
         ) : null}

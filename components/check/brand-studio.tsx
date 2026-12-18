@@ -12,6 +12,7 @@ import {
   useBrand,
   type Brand,
 } from "@/components/brand/brand-previews"
+import { PRO_PACK_LINE } from "@/components/check/pack-offer"
 import PackTabs from "@/components/check/pack-tabs"
 import { signUpHref } from "@/components/check/use-designs"
 import { Drawing } from "@/components/report/wordmark"
@@ -31,7 +32,7 @@ import {
   startPack,
 } from "@/lib/pack"
 import { stack } from "@/lib/brand-pack/theme"
-import { PACK_PRICE, PACK_PRICE_PRO } from "@/lib/site"
+import { PACK_PRICE } from "@/lib/site"
 import { compose, type Design } from "@/lib/wordmark"
 import { cn } from "@/lib/utils"
 
@@ -352,7 +353,7 @@ export default function BrandStudio({
                   {yours ? "Your" : "The"} {name} brand pack, ${price}
                 </p>
                 <p className="max-w-2xl text-pretty text-background/80">
-                  {`Paid once, yours for good${pro ? ", at the Pro price" : ""}. Change the logo whenever you like and download everything again at no charge.${pro ? "" : ` $${PACK_PRICE_PRO} with Pro.`}`}
+                  {`Paid once, yours for good${pro ? ", at the Pro price" : ""}. Change the logo whenever you like and download everything again at no charge.${pro ? "" : ` ${PRO_PACK_LINE}`}`}
                 </p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">

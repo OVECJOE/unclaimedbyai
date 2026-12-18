@@ -7,6 +7,7 @@ import ActivityChart from "@/components/dashboard/activity-chart"
 import DailyNameCard from "@/components/dashboard/daily-name-card"
 import OnboardingChecklist from "@/components/dashboard/onboarding-checklist"
 import CourtWaiting from "@/components/dashboard/court-waiting"
+import MyPacks, { type BoughtPack } from "@/components/dashboard/my-packs"
 import RecentChecks from "@/components/dashboard/recent-checks"
 import DashboardPageHeader from "@/components/dashboard/page-header"
 import { getMeServer, apiServer } from "@/lib/api-server"
@@ -17,7 +18,7 @@ import {
   type PlanInfo,
 } from "@/lib/api"
 import type { CaseList } from "@/lib/court"
-import { PRO_LIMITS } from "@/lib/site"
+import { PACK_PRICE, PACK_PRICE_PRO, PRO_LIMITS, PRO_LOGOS } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
 
@@ -33,7 +34,7 @@ function greeting(name: string | null, email: string): string {
  * Every fetch fires together so the page paints in one pass.
  */
 export default async function DashboardHomePage() {
-  const [user, stats, plan, checked, cases] = await Promise.all([
+  const [user, stats, plan, checked, cases, packs] = await Promise.all([
     getMeServer().catch((error: unknown) => {
       if (error instanceof ApiError && error.status === 401) return null
       throw error
@@ -44,6 +45,9 @@ export default async function DashboardHomePage() {
       (): CheckedList | null => null
     ),
     apiServer<CaseList>("/api/v1/courts").catch((): CaseList | null => null),
+    apiServer<BoughtPack[]>("/api/v1/packs/bought").catch(
+      (): BoughtPack[] => []
+    ),
   ])
   if (!user) redirect("/auth")
 
@@ -69,11 +73,12 @@ export default async function DashboardHomePage() {
           actions={
             !isPro ? (
               <>
-                <p className="max-w-56 text-sm text-muted-foreground">
-                  Pro gives you {PRO_LIMITS.max_searches} searches a month and
-                  the watchlist.
+                <p className="max-w-64 text-sm text-muted-foreground">
+                  {PRO_LIMITS.max_searches} searches and {PRO_LOGOS} logos a
+                  month, alerts when a name is taken, and brand packs for $
+                  {PACK_PRICE_PRO}, not ${PACK_PRICE}.
                 </p>
-                <UpgradeButton />
+                <UpgradeButton className="max-sm:w-full" />
               </>
             ) : null
           }
@@ -107,6 +112,8 @@ export default async function DashboardHomePage() {
             <RecentChecks items={checked?.items ?? []} />
           </div>
         </div>
+
+        <MyPacks packs={packs} />
 
         <OnboardingChecklist
           hasSearched={stats?.ever_searched ?? Boolean(stats?.searches_used)}

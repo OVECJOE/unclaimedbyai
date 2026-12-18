@@ -62,7 +62,7 @@ function homeSteps(navigate: Navigate): DriveStep[] {
       popover: {
         title: "Start with a brief",
         description:
-          "Describe what you are building and press Generate. You watch the names being suggested and ranked, step by step, then ask for changes: two more rounds are free on each search, and anything you tell us, like shorter, no suffixes, a different feel, shapes the next names. Name mode checks one exact name instead.",
+          "Describe what you are building and names with a free .com come back, the best already drawn as brands. Two more rounds are free on each search: say shorter, warmer, or anything else. Got a name already? Switch to Name and check it.",
         side: "bottom",
         align: "center",
       },
@@ -73,7 +73,7 @@ function homeSteps(navigate: Navigate): DriveStep[] {
       popover: {
         title: "Your month at a glance",
         description:
-          "Searches, checks, and credits. Every number links to the place you act on it, so a dry allowance is one click from a top-up.",
+          "Searches, checks and credits. Each number opens the page it is about.",
         side: "bottom",
         align: "center",
       },
@@ -82,8 +82,7 @@ function homeSteps(navigate: Navigate): DriveStep[] {
       element: '[data-tour="activity"]',
       popover: {
         title: "Last 30 days",
-        description:
-          "Your searches and checks, day by day. The line climbs while you work and rests when you do not.",
+        description: "Your searches, checks, trials and logos, day by day.",
         side: "left",
         align: "center",
         nextBtnText: "Next: keep a name",
@@ -98,9 +97,9 @@ function watchlistSteps(): DriveStep[] {
     {
       element: '[data-tour="watchlist-tabs"]',
       popover: {
-        title: "Park a name, sleep at night",
+        title: "Keep an eye on a name",
         description:
-          "Star any name you are considering. We recheck its domains and handles every few hours and email you the morning something changes. That is the whole loop: think, name, check, watch.",
+          "With Pro, we recheck the names you watch every few hours and email you when something is taken. On any plan, the names you checked are listed here.",
         side: "top",
         align: "center",
         doneBtnText: "Start building",

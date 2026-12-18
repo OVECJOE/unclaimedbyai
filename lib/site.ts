@@ -11,6 +11,8 @@ export const PRO_PRICE = 4.99
 /** The brand pack, paid once per name, and what Pro members pay for it. */
 export const PACK_PRICE = 25
 export const PACK_PRICE_PRO = 15
+/** A month of Pro and a pack at its price: less than the pack on its own. */
+export const PACK_WITH_PRO = PRO_PRICE + PACK_PRICE_PRO
 export const CURRENCY = "USD"
 export const CURRENCY_SYMBOL = "$"
 
@@ -41,6 +43,7 @@ export const CREDIT_COSTS = {
   round: 1,
   trial: 8,
   visitingJudge: 4,
+  logo: 1,
 } as const
 
 /** Court trials a month on each plan, and Pro's watch slots, mirroring the
@@ -48,21 +51,19 @@ export const CREDIT_COSTS = {
 export const FREE_TRIALS = 3
 /** Credits a new account starts with (the API's SIGNUP_CREDIT_GRANT). */
 export const SIGNUP_CREDITS = 15
-/** Original logos drawn a month before each costs a credit, by plan. */
+/** New logos a month, past the one a name comes with, before each costs a
+ *  credit, by plan. */
 export const FREE_LOGOS = 3
 export const PRO_LOGOS = 30
 export const PRO_TRIALS = 10
 export const PRO_WATCH_SLOTS = 25
 
-/** What the free plan gives, in the words a founder would use. */
-export const FREE_BENEFITS = [
-  "Check any name: .com, .ai, .io, .co, social handles and app stores",
-  "See what ChatGPT, Claude and Perplexity say about a name",
-  `${FREE_SEARCHES} searches a month: describe your idea, get checked names`,
-  "Idea Court hearing: see who already builds your idea",
-  `${FREE_TRIALS} Idea Court trials a month`,
-  "Telegram bot and browser extension",
-]
+/** Said after a new logo is drawn: what is left to draw with. */
+export function drawnLine(freeLeft: number, credits: number): string {
+  return freeLeft > 0
+    ? `Drawn. ${freeLeft} free ${freeLeft === 1 ? "logo" : "logos"} left this month.`
+    : `Drawn. You have ${credits} ${credits === 1 ? "credit" : "credits"} left. Another logo costs 1.`
+}
 
 /** What a credit pack buys, said as things done rather than a unit. */
 export function creditPackBenefits(credits: number): string[] {
@@ -93,7 +94,8 @@ export function proBenefits(limits: {
     `${limits.max_checks_per_name} checks per name`,
     `Watch ${PRO_WATCH_SLOTS} names and hear the moment one is taken`,
     `${PRO_TRIALS} Idea Court trials a month`,
-    `${PRO_LOGOS} original logos drawn a month`,
+    `${PRO_LOGOS} new logos a month`,
+    `Brand packs for $${PACK_PRICE_PRO} instead of $${PACK_PRICE}`,
     "Higher daily limits",
   ]
 }

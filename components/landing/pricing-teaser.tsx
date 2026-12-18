@@ -17,6 +17,8 @@ import {
   formatPrice,
   SIGNUP_CREDITS,
   FREE_LOGOS,
+  PACK_PRICE,
+  PACK_PRICE_PRO,
   PRO_LOGOS,
 } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -36,7 +38,7 @@ const TIERS = [
       "Hear who already builds your idea, free",
       `${FREE_SEARCHES} searches a month`,
       `${FREE_TRIALS} Idea Court trials a month, with a free account`,
-      `${FREE_LOGOS} original logos drawn a month`,
+      `${FREE_LOGOS} new logos a month, past the one a name comes with`,
       "What AI chatbots say about it, with a free account",
     ],
     cta: "Start free",
@@ -52,7 +54,8 @@ const TIERS = [
       `Watch ${PRO_WATCH_SLOTS} names and hear the moment one is taken`,
       `${PRO_LIMITS.max_searches} searches a month`,
       `${PRO_TRIALS} Idea Court trials a month`,
-      `${PRO_LOGOS} original logos drawn a month`,
+      `${PRO_LOGOS} new logos a month`,
+      `Brand packs for $${PACK_PRICE_PRO} instead of $${PACK_PRICE}`,
       `${PRO_LIMITS.max_checks_per_name} checks per name`,
     ],
     cta: "Go Pro",
@@ -68,7 +71,7 @@ const TIERS = [
       `Extra search: ${CREDIT_COSTS.search} credits`,
       `Re-check a name: ${CREDIT_COSTS.recheck} credit`,
       `Idea Court trial past your plan: ${CREDIT_COSTS.trial} credits`,
-      "Original logo past your plan: 1 credit",
+      "New logo past your plan: 1 credit",
       "Spend them on the site, in Telegram or in the extension",
     ],
     cta: "See packs",
@@ -106,11 +109,6 @@ export default function PricingTeaser() {
                 <p className="font-mono text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
                   {tier.name}
                 </p>
-                {tier.featured ? (
-                  <span className="bg-primary-foreground px-2 py-0.5 font-mono text-[0.625rem] font-semibold tracking-widest text-primary uppercase">
-                    Best value
-                  </span>
-                ) : null}
               </div>
               <div>
                 <p className="font-heading text-5xl leading-none">

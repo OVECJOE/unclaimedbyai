@@ -18,7 +18,7 @@ const COPY: Record<
   idea: {
     question: "Find a business name",
     answer: "that is actually free.",
-    body: "Free .com, free usernames, and an original logo for each name.",
+    body: "Names with a free .com, checked usernames, and an original logo.",
   },
   name: {
     question: "Got a name?",

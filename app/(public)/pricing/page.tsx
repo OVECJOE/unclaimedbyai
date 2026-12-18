@@ -61,6 +61,8 @@ async function loadPacks(): Promise<Pack[]> {
 const PRICING_FAQ_IDS = [
   "is-unclaimedbyai-free-to-use",
   "how-do-credits-work",
+  "do-i-get-a-logo",
+  "what-is-the-brand-pack",
   "why-would-i-check-the-same-name-more-than-once",
   "what-happens-to-my-work-if-i-stop-paying",
   "can-i-buy-the-domain-through-you",
@@ -117,7 +119,7 @@ const CHEAPEST = Math.min(...PLANS.map((plan) => plan.amount))
 
 export const metadata: Metadata = pageMetadata({
   title: `Pricing: free name checks, Pro ${formatPrice(PRO_PRICE)} a month`,
-  description: `Checking a name is free. Pro is ${formatPrice(PRO_PRICE)} a month: ${PRO_LIMITS.max_searches} searches, ${PRO_TRIALS} Idea Court trials, ${PRO_LOGOS} logos and a watchlist of ${PRO_WATCH_SLOTS} names. Or buy credits from ${formatPrice(CHEAPEST)}, which never expire.`,
+  description: `Checking a name is free. Pro is ${formatPrice(PRO_PRICE)} a month: ${PRO_LIMITS.max_searches} searches, ${PRO_TRIALS} Idea Court trials, ${PRO_LOGOS} new logos and a watchlist of ${PRO_WATCH_SLOTS} names. Or buy credits from ${formatPrice(CHEAPEST)}, which never expire.`,
   path: "/pricing",
 })
 
@@ -193,10 +195,10 @@ const ROWS: { what: string; free: string; pro: string; extra: string }[] = [
     extra: "Pro only",
   },
   {
-    what: "Original logos drawn",
+    what: "New logos, past the one a name comes with",
     free: `${FREE_LOGOS} a month`,
     pro: `${PRO_LOGOS} a month`,
-    extra: `${credits(1)} each`,
+    extra: `${credits(CREDIT_COSTS.logo)} each`,
   },
   {
     what: "Brand pack: every file to launch a name",
@@ -304,8 +306,9 @@ export default async function PricingPage() {
                 </p>
               </div>
               <p className="flex-1 text-sm">
-                The first check on every name, {FREE_SEARCHES} searches a month,
-                and {SIGNUP_CREDITS} credits when you sign up.
+                The first check on every name, {FREE_SEARCHES} searches a month,{" "}
+                {FREE_LOGOS} new logos a month, and {SIGNUP_CREDITS} credits
+                when you sign up.
               </p>
               <Button
                 asChild
@@ -341,7 +344,8 @@ export default async function PricingPage() {
               <p className="flex-1 text-sm">
                 {PRO_LIMITS.max_searches} searches a month, and we re-check{" "}
                 {PRO_WATCH_SLOTS} of your names and email you the moment one is
-                taken.
+                taken. Brand packs are ${PACK_PRICE_PRO} instead of $
+                {PACK_PRICE}: buying one pack pays for the month.
               </p>
               <Button asChild size="lg" className="h-12 w-full">
                 <AccountLink

@@ -3,7 +3,7 @@ import { FaqItem, FaqList } from "@/components/ui/faq-list"
 import { SectionHeader } from "@/components/public/section-header"
 import CompareTable from "@/components/public/compare-table"
 import { FAQS } from "@/app/(public)/product/constants"
-import { SIGNUP_CREDITS } from "@/lib/site"
+import { FREE_LOGOS, SIGNUP_CREDITS } from "@/lib/site"
 
 /** Six one-line answers. The page and its FAQ schema read the same list. */
 export const LANDING_FAQS = [
@@ -21,8 +21,7 @@ export const LANDING_FAQS = [
   {
     id: "logo",
     question: "Do I get a logo?",
-    answer:
-      "Every name gets one, and you can have an original logo drawn for the ones you like.",
+    answer: `Yes. The best names for an idea come with one, and any other name gets its own when you check it. A free account draws ${FREE_LOGOS} more a month.`,
   },
   {
     id: "time",

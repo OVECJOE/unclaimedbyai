@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import LegalDoc, { type LegalSection } from "@/components/legal/legal-doc"
-import { FREE_SEARCHES, pageMetadata } from "@/lib/site"
+import { FREE_LOGOS, FREE_SEARCHES, PRO_LOGOS, pageMetadata } from "@/lib/site"
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
@@ -10,12 +10,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/terms",
 })
 
-const UPDATED = "December 4, 2026"
+const UPDATED = "December 18, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
   "Our checks are signals to help you decide. They are not legal advice or trademark clearance, so do a proper trademark search before you invest in a name.",
-  `You start with ${FREE_SEARCHES} free searches a month, and the first check on every name is free. After that you pay with credits or a Pro subscription.`,
+  `You start with ${FREE_SEARCHES} free searches a month, and the first check on every name is free. After that you pay with credits or a Pro subscription. A brand pack is a separate, one-time purchase for one name.`,
   "Credits never expire. They are generally not refundable once used, but if something went wrong on our side we'll make it right.",
   "Use the service for lawful naming work. Don't scrape it, attack it, or put secrets in it.",
   "Without an account you can ask for one set of name ideas and one new round, once per email address.",
@@ -98,26 +98,34 @@ const sections: LegalSection[] = [
   {
     id: "credits-payments",
     title: "Credits and payments",
-    plain: `You start with ${FREE_SEARCHES} free searches a month and a free first check on every name. Credits buy extra searches, re-checks and new rounds of names, and never expire. Pro is a monthly subscription that renews until you cancel.`,
+    plain: `You start with ${FREE_SEARCHES} free searches a month and a free first check on every name. Credits buy extra searches, re-checks, logos and new rounds of names, and never expire. Pro is a monthly subscription that renews until you cancel. A brand pack is bought once for one name.`,
     body: (
       <>
         <p>
-          After the free allowance there are two ways to pay, and they work
-          independently.
+          After the free allowance there are three things you can buy, and they
+          work independently.
         </p>
         <ul>
           <li>
             <strong>Credits</strong> are pay-as-you-go and never expire. A
             search past your monthly allowance costs 2 and re-checking a name
             costs 1. Each search with an account includes 2 free new rounds of
-            names, and each further round costs 1. Pack prices are on the{" "}
-            <Link href="/pricing">pricing page</Link>.
+            names, and each further round costs 1. New logos past your monthly
+            ones ({FREE_LOGOS} on Free, {PRO_LOGOS} on Pro) cost 1 each. Pack
+            prices are on the <Link href="/pricing">pricing page</Link>.
           </li>
           <li>
             <strong>Pro</strong> is a monthly subscription at the price on the
             pricing page. It renews each month until you cancel, which you can
-            do yourself from the billing page. Its allowances (searches and
-            checks per name) reset every billing period.
+            do yourself from the billing page. Its monthly allowances reset on
+            the first of each month.
+          </li>
+          <li>
+            <strong>A brand pack</strong> is the set of files for one name, made
+            from its logo. You pay once, at the price shown at checkout. The
+            link to it is emailed to you, and anyone with that link can open it,
+            so keep it to yourself. Changing the logo in a pack and downloading
+            it again are free.
           </li>
         </ul>
         <p>Some details that matter:</p>

@@ -13,7 +13,7 @@ import BrandCard from "@/components/check/brand-card"
 import type { Designs } from "@/components/check/use-designs"
 import { Button } from "@/components/ui/button"
 import type { CheckReport } from "@/lib/api"
-import type { CheckView } from "@/lib/check-view"
+import { appsSearched, type CheckView } from "@/lib/check-view"
 import type { Design } from "@/lib/wordmark"
 
 function ago(iso: string): string {
@@ -45,15 +45,19 @@ function readouts(report: CheckReport) {
     },
     {
       label: "Usernames",
-      value: `${free(socials)} of ${socials.length} free`,
+      value: socials.length
+        ? `${free(socials)} of ${socials.length} free`
+        : "No answer",
       good: free(socials) >= socials.length / 2,
     },
     {
       label: "App stores",
       value: related.length
         ? `${related.length} doing the same job`
-        : "No look-alikes",
-      good: related.length === 0,
+        : appsSearched(report)
+          ? "No look-alikes"
+          : "Not checked",
+      good: related.length === 0 && appsSearched(report),
     },
     {
       label: "AI chatbots",
@@ -62,7 +66,7 @@ function readouts(report: CheckReport) {
           ? report.ai.some((row) => (row.collision_confidence ?? 0) >= 30)
             ? "Tie it to someone"
             : "Know nothing of it"
-          : "Free account to read",
+          : "Not asked yet",
       good:
         report.chatbots === "checked" &&
         !report.ai.some((row) => (row.collision_confidence ?? 0) >= 30),
@@ -133,14 +137,16 @@ export default function Verdict({
                     />
                   </a>
                 </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="max-sm:w-full"
-                >
-                  <a href="#brand">See the brand</a>
-                </Button>
+                {design || designs?.design ? (
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="max-sm:w-full"
+                  >
+                    <a href="#brand">See the brand</a>
+                  </Button>
+                ) : null}
               </>
             )}
           </div>
@@ -153,7 +159,7 @@ export default function Verdict({
             </p>
             <p className="text-pretty text-muted-foreground">
               Tell us what {name} was for and we come back with names that are
-              free on the .com and the usernames, each with its own logo.
+              free on the .com and the usernames, the best already with a logo.
             </p>
             <Button asChild variant="outline" className="w-full">
               <Link href="/?mode=idea">Describe the idea instead</Link>

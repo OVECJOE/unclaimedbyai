@@ -122,9 +122,7 @@ export function CheckSection() {
                 </div>
                 <div className="space-y-1">
                   <dt className="text-sm">AI chatbots</dt>
-                  <dd className="text-lg font-semibold">
-                    Free account to read
-                  </dd>
+                  <dd className="text-lg font-semibold">Free account to ask</dd>
                 </div>
               </dl>
             </div>
@@ -168,7 +166,7 @@ export function IdeaSection() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-end lg:gap-16">
           <Heading
             title="No name yet? Describe the idea."
-            text={`About a minute later: names whose .com is confirmed free, each drawn as a brand. For this idea, ${SAMPLE.written} names were written, ${SAMPLE.comTaken} had a taken .com, and ${SAMPLE.names.length} were kept.`}
+            text={`About a minute later: names whose .com is confirmed free, the best already drawn as brands. Open any other and its logo is drawn too. For this idea, ${SAMPLE.written} names were written, ${SAMPLE.comTaken} had a taken .com, and ${SAMPLE.names.length} were kept.`}
           >
             <FocusPrompterButton mode="idea" className="max-sm:w-full">
               Name your idea

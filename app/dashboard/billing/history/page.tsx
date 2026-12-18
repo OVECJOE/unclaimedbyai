@@ -23,7 +23,12 @@ const REASON_LABELS: Record<string, string> = {
   search_created: "Search",
   recheck: "Re-check",
   round: "New round of names",
-  refund: "Refund — that one didn't go through",
+  trial_started: "Idea Court trial",
+  logo_drawn: "New logo",
+  launch_bonus: "Launch credits",
+  invite_bonus: "Joined from an invite",
+  invite_reward: "A friend joined",
+  refund: "Refund, that one didn't go through",
   adjustment: "Adjustment",
   legacy_conversion: "Converted balance",
 }

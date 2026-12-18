@@ -24,15 +24,17 @@ function Tile({ item, current }: { item: ListedName; current: boolean }) {
         current && "border-primary ring-2 ring-primary"
       )}
     >
-      <Wordmark
-        name={item.name}
-        design={item.mark}
-        aspect={5 / 3}
-        className="rounded-md"
-      />
-      <span className="mt-1.5 flex items-baseline justify-between gap-2 px-0.5">
+      {item.mark?.art ? (
+        <Wordmark name={item.name} design={item.mark} aspect={5 / 3} />
+      ) : (
+        // No logo: the name itself fills the tile, and is not said twice.
+        <span className="flex aspect-[5/3] items-center justify-center bg-muted px-2">
+          <span className="truncate font-heading text-2xl">{item.name}</span>
+        </span>
+      )}
+      <span className="mt-1.5 flex h-5 items-baseline justify-between gap-2 px-0.5">
         <span className="truncate font-heading text-base leading-tight font-semibold">
-          {item.name}
+          {item.mark?.art ? item.name : null}
         </span>
         <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
           {item.score === null ? (

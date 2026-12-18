@@ -122,9 +122,17 @@ export type VisitorDesign = {
 
 /** A new logo for a checked name, for this account alone: a new look and
  *  a newly drawn mark, which takes up to a minute or two. A 401 means the
- *  caller is not signed in. */
+ *  caller is not signed in, a 402 that they have no logo or credit left. */
 export const makeDesign = (name: string, brief?: string) =>
-  apiRequest<VisitorDesign>("/api/v1/designs", {
+  apiRequest<
+    VisitorDesign & {
+      /** Free logos left this month, then the credits that pay for more. */
+      free_left: number
+      credits: number
+      /** They bought this name's pack, so its logos are free to change. */
+      owned: boolean
+    }
+  >("/api/v1/designs", {
     method: "POST",
     body: { name, brief: brief || undefined },
     timeoutMs: 150000,

@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 })
 
-const UPDATED = "December 10, 2026"
+const UPDATED = "December 18, 2026"
 const EMAIL = "hello@unclaimedbyai.com"
 
 const summary = [
@@ -77,7 +77,8 @@ const sections: LegalSection[] = [
           you run, with the results we produce.
         </li>
         <li>
-          <strong>Purchases.</strong> Which credit packs you buy and your
+          <strong>Purchases.</strong> Which credit packs, brand packs and
+          subscriptions you buy, the email you give at checkout, and your
           balance. Stripe takes the payment. We never see or store your card
           number.
         </li>
@@ -216,9 +217,9 @@ const sections: LegalSection[] = [
         <p>
           <strong>Name checks without an account.</strong> If you check a name
           without signing in, the result is treated as a public report. Anyone
-          with the link can read it, and it can appear on the site, for example
-          in the &ldquo;fresh from the wild&rdquo; list on the home page. These
-          reports don&apos;t show your email or any account details.
+          with the link can read it, and it can appear in search engines and as
+          an example on the site. These reports don&apos;t show your email or
+          any account details.
         </p>
         <p>
           <strong>Idea searches without an account.</strong> Private. The idea
@@ -267,8 +268,11 @@ const sections: LegalSection[] = [
         </ul>
         <p>
           Some pages use Cloudflare Turnstile to check that a request comes from
-          a person. We also use simple first-party analytics with no cross-site
-          identifiers, and it only loads once you press OK on the cookie notice.
+          a person. We count visits with Cloudflare Web Analytics, which sets no
+          cookies and doesn&apos;t follow you to other sites. It only loads once
+          you press OK on the cookie notice, and then Cloudflare receives the
+          address of the page you are on and basic details of your browser and
+          connection.
         </p>
         <p>
           The app also sends a few usage events to our own servers, such as
@@ -289,7 +293,7 @@ const sections: LegalSection[] = [
     id: "sharing",
     title: "Who we share data with",
     plain:
-      "Only the companies that help run the service: hosting, email, payments, AI and lookups. Nobody else, and never for sale.",
+      "Only the companies that help run the service: hosting, email, payments, visit counts, AI and lookups. Nobody else, and never for sale.",
     body: (
       <>
         <ul>
@@ -298,6 +302,9 @@ const sections: LegalSection[] = [
             Resend, which sends sign-in links, codes, receipts and alerts.
           </li>
           <li>Stripe, which handles payment.</li>
+          <li>
+            Cloudflare, which checks that visitors are people and counts visits.
+          </li>
           <li>
             OpenRouter and the AI companies behind it, for the AI checks
             described above.

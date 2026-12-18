@@ -1,8 +1,11 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
 import Wordmark from "@/components/report/wordmark"
 import { SectionHeader } from "@/components/public/section-header"
+import { Button } from "@/components/ui/button"
+import { PACK_PRICE } from "@/lib/site"
 import type { FeaturedSheet } from "@/lib/landing-sheets"
 import { cn } from "@/lib/utils"
 import { PALETTES } from "@/lib/wordmark"
@@ -51,9 +54,14 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
     <section className="border-b px-4 py-16 md:py-24">
       <div className="mx-auto max-w-7xl space-y-10">
         <SectionHeader
-          title="Get an original logo and brand kit."
-          lede="Colours, a typeface and an app icon, all ready to download. Click any logo to see its brand."
+          title="Get an original logo and its whole brand."
+          lede={`Pick any logo to see its brand. The logo files are free with an account; the brand pack, $${PACK_PRICE} a name, has every file to launch with.`}
         />
+        <div className="flex sm:justify-center">
+          <Button asChild variant="outline" className="max-sm:w-full">
+            <Link href="/brand-pack">See the brand pack</Link>
+          </Button>
+        </div>
 
         <div
           key={sheet.slug}
@@ -61,21 +69,11 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
           aria-label={`${sheet.name} brand board`}
         >
           <div className="col-span-2 row-span-2">
-            <Wordmark fixed {...common} className="w-full rounded-2xl" />
+            <Wordmark fixed {...common} className="w-full" />
           </div>
-          <Wordmark
-            fixed
-            {...common}
-            kind="reversed"
-            className="rounded-2xl border"
-          />
-          <Wordmark
-            fixed
-            {...common}
-            kind="compact"
-            className="rounded-2xl border"
-          />
-          <div className="flex aspect-square items-center justify-center rounded-2xl border bg-muted">
+          <Wordmark fixed {...common} kind="reversed" className="border" />
+          <Wordmark fixed {...common} kind="compact" className="border" />
+          <div className="flex aspect-square items-center justify-center border bg-muted">
             <Wordmark
               fixed
               name={sheet.name}
@@ -84,7 +82,7 @@ export default function BrandBoard({ sheets }: { sheets: FeaturedSheet[] }) {
               className="w-3/5"
             />
           </div>
-          <div className="flex aspect-square flex-col overflow-hidden rounded-2xl border">
+          <div className="flex aspect-square flex-col overflow-hidden border">
             {swatches.map((swatch, index) => (
               <div
                 key={index}

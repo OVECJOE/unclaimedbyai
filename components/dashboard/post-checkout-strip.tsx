@@ -9,8 +9,8 @@ import { affiliateLink } from "@/lib/affiliate"
  * the frame of mind that just spent money on naming. It is deliberately not
  * an interruption before checkout, and it names no particular domain, because
  * the redirect back from Stripe only carries that a purchase happened, not
- * which name it was for. The claim it makes is the honest one: the report is
- * useless until the domain is registered, and this is where you do that.
+ * which name it was for. The claim it makes is the honest one: a name is
+ * not yours until its domain is registered, and this is where you do that.
  *
  * `PaymentFlag` leaves the `paid` param alone on this page, so the strip and
  * the banner stay until the visitor navigates away or refreshes. That is
@@ -26,8 +26,8 @@ export default function PostCheckoutStrip() {
         One thing founders do next
       </p>
       <p className="mx-auto max-w-prose text-sm text-muted-foreground">
-        The name you just bought reports for is only yours once the domain is
-        registered, and extensions people wait on get taken.{" "}
+        A name is only yours once its domain is registered, and good ones go
+        while people decide.{" "}
         <a
           href={href}
           target="_blank"

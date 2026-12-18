@@ -9,12 +9,14 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import EditLogoButton from "@/components/logo-editor/edit-button"
+import ShortageDialog from "@/components/dashboard/shortage-dialog"
 import Wordmark, { shownDesign } from "@/components/report/wordmark"
 import { Button } from "@/components/ui/button"
-import { drawLogo, shareSheet, unshareSheet } from "@/lib/api"
+import { ApiError, drawLogo, shareSheet, unshareSheet } from "@/lib/api"
+import { drawnLine } from "@/lib/site"
 import { toastApiError } from "@/lib/api-errors"
 import { buildKit } from "@/lib/logo-kit"
 import { useEdit } from "@/lib/logo-edit"
@@ -36,17 +38,35 @@ export default function LogoPanel({
   nameId,
   design,
   canDraw = false,
+  coming = false,
 }: {
   name: string
   nameId?: number
   design?: Design | null
   /** True when the person is signed in and may ask for a drawing. */
   canDraw?: boolean
+  /** Checked moments ago: its free logo is being drawn. */
+  coming?: boolean
 }) {
   const router = useRouter()
   const edited = useEdit(name)
   const [drawing, setDrawing] = useState(false)
+  const [short, setShort] = useState(false)
   const drawn = !!design?.art
+  const [waiting, setWaiting] = useState(coming && !drawn)
+
+  // The check is done before its logo is: look again until it is here, and
+  // offer to draw one only when it has not come.
+  useEffect(() => {
+    if (!waiting || drawn) return
+    let tries = 0
+    const timer = window.setInterval(() => {
+      tries += 1
+      if (tries > 30) setWaiting(false)
+      else router.refresh()
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [waiting, drawn, router])
 
   async function share() {
     if (!nameId) return
@@ -76,28 +96,28 @@ export default function LogoPanel({
     setDrawing(true)
     try {
       const made = await drawLogo(nameId, drawn)
-      toast.success(
-        made.free_left > 0
-          ? `Drawn. ${made.free_left} free ${made.free_left === 1 ? "drawing" : "drawings"} left this month.`
-          : `Drawn. You have ${made.credits} ${made.credits === 1 ? "credit" : "credits"} left.`
-      )
+      toast.success(drawnLine(made.free_left, made.credits))
       router.refresh()
     } catch (error) {
-      toastApiError(error, "Could not draw the logo. Try again.")
+      if (error instanceof ApiError && error.status === 402) setShort(true)
+      else toastApiError(error, "Could not draw the logo. Try again.")
     } finally {
       setDrawing(false)
     }
   }
   return (
     <section aria-label="Logo" className="space-y-3 border bg-card p-3 sm:p-6">
+      <ShortageDialog open={short} kind="logos" onOpenChange={setShort} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
           {drawn
             ? `A first idea of how ${name} could look.`
-            : `${name} has no logo yet. Draw one to see it here.`}
+            : waiting
+              ? `Drawing a logo for ${name}. This takes up to a minute.`
+              : `${name} has no logo yet. Draw one to see it here.`}
         </p>
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
-          {canDraw && nameId ? (
+          {canDraw && nameId && (drawn || !waiting) ? (
             <Button
               variant="outline"
               className="min-w-fit flex-1"
@@ -117,7 +137,7 @@ export default function LogoPanel({
                   : "Draw an original logo"}
             </Button>
           ) : null}
-          {canDraw && nameId ? (
+          {canDraw && nameId && drawn ? (
             <Button
               variant="outline"
               className="min-w-fit flex-1"
@@ -127,11 +147,10 @@ export default function LogoPanel({
               Share brand sheet
             </Button>
           ) : null}
-          {canDraw ? (
+          {!drawn ? null : canDraw ? (
             <Button
               variant="outline"
               className="min-w-fit flex-1"
-              disabled={!drawn}
               onClick={() => save(name, shownDesign(design, edited))}
             >
               <HugeiconsIcon icon={Download01Icon} data-icon="inline-start" />
@@ -149,54 +168,61 @@ export default function LogoPanel({
       </div>
       {/* Three views the big logo above is not: on the other background,
           stacked for square spaces, and as an app icon. */}
-      <div className="grid gap-2 sm:grid-cols-3">
-        <div className="relative">
-          <Wordmark
-            name={name}
-            design={design}
-            kind="reversed"
-            aspect={4 / 3}
-            className="rounded-2xl border"
-          />
-          <EditLogoButton
-            name={name}
-            design={design}
-            nameId={nameId}
-            label="Edit logo on the other background"
-            compact
-            className="right-2 bottom-2"
-          />
+      {drawn ? (
+        <div className="grid gap-2 sm:grid-cols-3">
+          <div className="relative">
+            <Wordmark
+              name={name}
+              design={design}
+              kind="reversed"
+              aspect={4 / 3}
+              className="border"
+            />
+            <EditLogoButton
+              name={name}
+              design={design}
+              nameId={nameId}
+              label="Edit logo on the other background"
+              compact
+              className="right-2 bottom-2"
+            />
+          </div>
+          <div className="relative">
+            <Wordmark
+              name={name}
+              design={design}
+              kind="compact"
+              aspect={4 / 3}
+              className="border"
+            />
+            <EditLogoButton
+              name={name}
+              design={design}
+              nameId={nameId}
+              label="Edit stacked logo"
+              compact
+              className="right-2 bottom-2"
+            />
+          </div>
+          <div className="relative flex aspect-[4/3] items-center justify-center border bg-muted">
+            <Wordmark
+              name={name}
+              design={design}
+              kind="icon"
+              className="w-2/5"
+            />
+            <EditLogoButton
+              name={name}
+              design={design}
+              nameId={nameId}
+              tab="pixels"
+              label="Edit icon"
+              compact
+              className="right-2 bottom-2"
+            />
+          </div>
         </div>
-        <div className="relative">
-          <Wordmark
-            name={name}
-            design={design}
-            kind="compact"
-            aspect={4 / 3}
-            className="rounded-2xl border"
-          />
-          <EditLogoButton
-            name={name}
-            design={design}
-            nameId={nameId}
-            label="Edit stacked logo"
-            compact
-            className="right-2 bottom-2"
-          />
-        </div>
-        <div className="relative flex aspect-[4/3] items-center justify-center rounded-2xl border bg-muted">
-          <Wordmark name={name} design={design} kind="icon" className="w-2/5" />
-          <EditLogoButton
-            name={name}
-            design={design}
-            nameId={nameId}
-            tab="pixels"
-            label="Edit icon"
-            compact
-            className="right-2 bottom-2"
-          />
-        </div>
-      </div>
+      ) : null}
     </section>
   )
 }

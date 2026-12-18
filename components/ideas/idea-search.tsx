@@ -20,7 +20,7 @@ import {
   type SearchResultsPayload,
 } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
-import { ideaView } from "@/lib/idea-view"
+import { ideaView, type IdeaName } from "@/lib/idea-view"
 
 type Loaded = { header: SearchHeader; data: SearchResultsPayload }
 
@@ -43,7 +43,8 @@ export default function IdeaSearch({
 }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [failed, setFailed] = useState(false)
-  const [drawing, setDrawing] = useState(false)
+  /** Logos that have not come in all this time are not waited for. */
+  const [gaveUp, setGaveUp] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const turnstile = useTurnstile("anonymous_generate")
   const doneAt = useRef<number | null>(null)
@@ -72,13 +73,13 @@ export default function IdeaSearch({
         const view = ideaView(next.header, next.data)
         if (view.running) doneAt.current = null
         else doneAt.current ??= Date.now()
-        // Each kept name's mark is drawn after the names come: keep reading
-        // until every one has it, or long enough that the rest will not come.
-        const unmarked = view.names.some((name) => !name.mark?.art)
+        // The best names' logos are drawn after the names come: keep reading
+        // until they are in, or long enough that the rest will not come. A
+        // page opened on an old search waits no longer than that either.
+        const late = Date.now() - (doneAt.current ?? 0) >= MARKS_WAIT_MS
         const waiting =
-          view.running ||
-          (unmarked && Date.now() - (doneAt.current ?? 0) < MARKS_WAIT_MS)
-        setDrawing(unmarked && waiting)
+          view.running || (!late && view.names.some((name) => name.drawing))
+        setGaveUp(!waiting)
         if (waiting) timer = setTimeout(tick, view.running ? 1500 : 3000)
       } catch (error) {
         if (controller.signal.aborted) return
@@ -97,10 +98,21 @@ export default function IdeaSearch({
     }
   }, [read, attempt])
 
-  const view = useMemo(
-    () => (loaded ? ideaView(loaded.header, loaded.data) : null),
-    [loaded]
-  )
+  const view = useMemo(() => {
+    if (!loaded) return null
+    const read = ideaView(loaded.header, loaded.data)
+    if (!gaveUp) return read
+    const settled = (name: IdeaName) => ({ ...name, drawing: false })
+    return {
+      ...read,
+      names: read.names.map(settled),
+      rounds: read.rounds.map((round) => ({
+        ...round,
+        names: round.names.map(settled),
+      })),
+      top: read.top && settled(read.top),
+    }
+  }, [loaded, gaveUp])
 
   async function ask(request: string) {
     try {
@@ -195,7 +207,7 @@ export default function IdeaSearch({
   return (
     <>
       <IdeaResults
-        view={{ ...view, drawing }}
+        view={view}
         query={loaded.header.query}
         crowded={loaded.header.brief_attributes?.market?.crowded ?? []}
         refine={loaded.header.refine ?? null}

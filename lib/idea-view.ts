@@ -20,8 +20,11 @@ export type IdeaName = {
   name: string
   /** The round that listed it. */
   round: number
-  /** Its logo, once designed. */
+  /** Its logo, once drawn. */
   mark: Design | null
+  /** Its logo is being drawn now. The best names get one unasked; any
+   *  other gets it when the name is checked. */
+  drawing: boolean
   /** Free on the .com, or, when too few were, only on a .io or .co. */
   com: boolean
   why: string | null
@@ -46,8 +49,6 @@ export type Fate = { outcome: IdeaOutcome; count: number; examples: string[] }
 
 export type IdeaView = {
   running: boolean
-  /** Some kept names' marks are still being drawn. */
-  drawing: boolean
   failed: boolean
   /** 0 to 100 while names are being made. */
   progress: number
@@ -92,7 +93,7 @@ function stepOf(trace: RunTrace | null): string {
   if (!trace.ideas.some((idea) => idea.score != null)) {
     return "Putting the free ones in order…"
   }
-  return "Designing a logo for each name…"
+  return "Finishing the list…"
 }
 
 function tally(rows: { available: boolean | null }[]) {
@@ -122,16 +123,19 @@ export function ideaView(
     const ideas = (round.trace?.ideas ?? [])
       .filter(listed)
       .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
+    const drawing = new Set((round.trace?.drawing ?? []).map(key))
     const names: IdeaName[] = []
     for (const idea of ideas) {
       if (seen.has(key(idea.name))) continue
       seen.add(key(idea.name))
       const item = items.get(key(idea.name))
       const waiting = pending.get(key(idea.name))
+      const mark = item?.mark ?? waiting?.mark ?? null
       names.push({
         name: item?.name ?? waiting?.name ?? idea.name,
         round: round.number,
-        mark: item?.mark ?? waiting?.mark ?? null,
+        mark,
+        drawing: !mark?.art && drawing.has(key(idea.name)),
         com: idea.outcome === "listed",
         why: idea.why ?? null,
         say: idea.say ?? null,
@@ -172,7 +176,6 @@ export function ideaView(
 
   return {
     running,
-    drawing: false,
     failed:
       !running &&
       (header.generation.status === "failed" || latest?.status === "failed"),

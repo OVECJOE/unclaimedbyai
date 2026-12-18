@@ -84,7 +84,7 @@ export default function StatsRow({ stats }: { stats: MeStats }) {
       <StatCard
         label="Credits"
         value={String(stats.credits)}
-        note="Spend on searches and re-checks."
+        note="Spend on searches, re-checks and logos."
         href="/dashboard/billing"
       />
     </div>

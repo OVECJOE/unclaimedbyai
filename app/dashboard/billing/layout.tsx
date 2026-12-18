@@ -5,6 +5,7 @@ import { headers } from "next/headers"
 import { getMeServer, apiServer, isLoggedOut } from "@/lib/api-server"
 import type { OrderItem } from "@/lib/api"
 import { redirect } from "next/navigation"
+import type { BoughtPack } from "@/components/dashboard/my-packs"
 
 export default async function BillingLayout({
   children,
@@ -22,10 +23,17 @@ export default async function BillingLayout({
   })
   if (user) {
     try {
-      const orders = await apiServer<OrderItem[]>("/api/v1/orders")
-      totalSpent = orders
-        .filter((order) => order.status === "paid")
-        .reduce((sum, order) => sum + order.amount_minor / 100, 0)
+      const [orders, packs] = await Promise.all([
+        apiServer<OrderItem[]>("/api/v1/orders"),
+        apiServer<BoughtPack[]>("/api/v1/packs/bought").catch(
+          (): BoughtPack[] => []
+        ),
+      ])
+      totalSpent =
+        [...orders.filter((order) => order.status === "paid"), ...packs].reduce(
+          (sum, paid) => sum + paid.amount_minor,
+          0
+        ) / 100
     } catch {
       totalSpent = 0
     }

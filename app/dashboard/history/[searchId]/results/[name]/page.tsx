@@ -8,6 +8,7 @@ import {
   ArrowUpRight01Icon,
 } from "@hugeicons/core-free-icons"
 import { ScoreGauge } from "@/components/app/score-gauge"
+import PackOffer from "@/components/check/pack-offer"
 import CheckPlanEditor from "@/components/report/check-plan"
 import AppStoreMatches from "@/components/dashboard/app-store-matches"
 import CopySummaryButton from "@/components/dashboard/copy-summary-button"
@@ -56,6 +57,10 @@ export const dynamic = "force-dynamic"
 
 function daysSince(iso: string): number {
   return Math.floor((Date.now() - new Date(iso).getTime()) / 864e5)
+}
+
+function minutesSince(iso: string): number {
+  return (Date.now() - new Date(iso).getTime()) / 6e4
 }
 
 const EYEBROW =
@@ -155,6 +160,7 @@ export default async function SearchResultNamePage({
   }
 
   const view = report ? readReport(report) : null
+  const hasLogo = Boolean(nameItem.mark?.art)
   const step = view ? nextStep(view, nameItem.name) : null
   const domain = `${nameItem.name.toLowerCase()}.com`
   const buyHref = step?.buy
@@ -248,12 +254,20 @@ export default async function SearchResultNamePage({
 
           <div className="grid items-start gap-4 md:gap-6">
             <div className="min-w-0 space-y-4 md:space-y-6">
-              <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
-                <HeroLogo
-                  name={nameItem.name}
-                  design={nameItem.mark}
-                  nameId={nameItem.id}
-                />
+              <div
+                className={
+                  hasLogo
+                    ? "grid items-stretch gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6"
+                    : undefined
+                }
+              >
+                {hasLogo ? (
+                  <HeroLogo
+                    name={nameItem.name}
+                    design={nameItem.mark}
+                    nameId={nameItem.id}
+                  />
+                ) : null}
                 <div className="min-w-0">
                   <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-3 border bg-card p-3 sm:p-6 md:gap-x-8">
                     <div className="min-w-0 space-y-2">
@@ -293,8 +307,9 @@ export default async function SearchResultNamePage({
                     ) : null}
                     {report ? null : (
                       <p className="col-span-full border-t pt-3 text-sm text-muted-foreground">
-                        Not checked yet. Run the check to see who already has
-                        this name.
+                        {hasLogo
+                          ? "Not checked yet. Run the check to see who already has this name."
+                          : "Not checked yet. The check shows who already has this name, and draws its logo."}
                       </p>
                     )}
                   </header>
@@ -385,12 +400,24 @@ export default async function SearchResultNamePage({
                 </div>
               </div>
 
-              <LogoPanel
-                name={nameItem.name}
-                nameId={nameItem.id}
-                design={nameItem.mark}
-                canDraw
-              />
+              {hasLogo || report ? (
+                <LogoPanel
+                  name={nameItem.name}
+                  nameId={nameItem.id}
+                  design={nameItem.mark}
+                  canDraw
+                  coming={
+                    report !== null && minutesSince(report.created_at) < 5
+                  }
+                />
+              ) : null}
+
+              {report && view && view.verdict !== "hard" ? (
+                <PackOffer
+                  name={nameItem.name}
+                  design={nameItem.mark ?? null}
+                />
+              ) : null}
 
               {report && view ? (
                 <>

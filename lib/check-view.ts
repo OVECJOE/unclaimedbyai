@@ -66,6 +66,10 @@ const list = (items: string[]) =>
     ? (items[0] ?? "")
     : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`
 
+/** Whether the App Store answered. Only then can a page say it is clear. */
+export const appsSearched = (report: CheckReport) =>
+  report.apps?.status === "ok"
+
 export function checkView(name: string, report: CheckReport): CheckView {
   const domains = [...report.domains].sort(
     (a, b) => rank(DOMAIN_ORDER, a.tld) - rank(DOMAIN_ORDER, b.tld)
@@ -122,7 +126,7 @@ export function checkView(name: string, report: CheckReport): CheckView {
     .map((h) => platformName(h.platform))
   const score = report.overall_score
   const standing: Standing =
-    freeDomains.length === 0 || score < 35
+    freeDomains.length === 0 || (score < 35 && com !== "available")
       ? "taken"
       : score >= 80 && com !== "taken"
         ? "strong"
@@ -132,7 +136,9 @@ export function checkView(name: string, report: CheckReport): CheckView {
   const headline =
     standing === "taken"
       ? `${name} is already someone else’s.`
-      : com === "available" && takenHandles.length === 0
+      : com === "available" &&
+          takenHandles.length === 0 &&
+          freeHandles.length > 0
         ? `${name} is yours to take.`
         : com === "available"
           ? `${domains.find((d) => d.tld === "com")!.domain.toLowerCase()} is free.`
@@ -151,7 +157,11 @@ export function checkView(name: string, report: CheckReport): CheckView {
       ? `${taken.length} of the places we checked already have it, including ${list(taken.slice(0, 3))}.`
       : catches.length
         ? `${catches.join(", and ").replace(/^./, (c) => c.toUpperCase())}. Claim the rest before someone else does.`
-        : `Every address and username that matters is open. Claim them before someone else does.`
+        : freeHandles.length === 0
+          ? `${bestFree ? `The ${bestFree} is free. ` : ""}The social sites did not answer, so check the usernames before you commit.`
+          : com === "available"
+            ? `The .com and every username we checked are open. Claim them before someone else does.`
+            : `Every username we checked is open. Claim them before someone else does.`
 
   return { standing, headline, detail, first, alsoFree, taken, unsure }
 }

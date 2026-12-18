@@ -2,8 +2,8 @@
 
 /**
  * The page an idea ends on. It answers first: the name to start with,
- * drawn as a brand, with what was found about it. Then every name kept,
- * each as its own brand, each opening its full check. Then a way to keep
+ * drawn as a brand, with what was found about it. Then every name kept, the
+ * best drawn as brands, each opening its full check, which draws its logo. Then a way to keep
  * them, a way to ask for different ones, and, for whoever doubts it, how
  * the names were made and what happened to the rest.
  */
@@ -95,13 +95,10 @@ function Writing({ ideas }: { ideas: TraceIdea[] }) {
 function Logo({
   name,
   big = false,
-  drawing = false,
   className,
 }: {
   name: IdeaName | null
   big?: boolean
-  /** The mark is still being drawn. */
-  drawing?: boolean
   className?: string
 }) {
   if (name?.mark?.art) {
@@ -131,10 +128,10 @@ function Logo({
           <span
             className={cn(
               "block text-xs text-muted-foreground",
-              drawing && "animate-pulse"
+              name.drawing && "animate-pulse"
             )}
           >
-            {drawing ? "Drawing the logo" : "No logo yet"}
+            {name.drawing ? "Drawing the logo" : "No logo yet"}
           </span>
         </span>
       ) : (
@@ -285,7 +282,7 @@ function Answer({ view, onRetry }: { view: IdeaView; onRetry: () => void }) {
             {!top && view.running ? (
               <Writing ideas={view.recent} />
             ) : (
-              <Logo name={top} big drawing={view.drawing} />
+              <Logo name={top} big />
             )}
             <figcaption className="space-y-1 border-t px-5 py-4">
               {top ? (
@@ -312,26 +309,29 @@ function Answer({ view, onRetry }: { view: IdeaView; onRetry: () => void }) {
   )
 }
 
-function NameCard({
-  name,
-  index,
-  drawing,
-}: {
-  name: IdeaName
-  index: number
-  drawing: boolean
-}) {
+/** A name with its logo, or with no picture at all when it has none: the
+ *  check draws one, so the card says that instead. */
+function NameCard({ name, index }: { name: IdeaName; index: number }) {
+  const pictured = !!name.mark?.art || name.drawing
   return (
     <Link
       href={checkHref(name.name)}
       className="group row-in flex flex-col border bg-card transition-shadow hover:shadow-xl hover:shadow-primary/15 focus-visible:ring-4 focus-visible:ring-primary/25 focus-visible:outline-none"
       style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
     >
-      <Logo name={name} drawing={drawing} />
-      <div className="flex flex-1 flex-col gap-2 border-t p-5">
+      {pictured ? <Logo name={name} /> : null}
+      <div
+        className={cn("flex flex-1 flex-col gap-2 p-5", pictured && "border-t")}
+      >
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-lg leading-snug font-semibold break-words">
-            <span className="sr-only">{name.name}: </span>
+          <h3 className="min-w-0 text-lg leading-snug font-semibold break-words">
+            {pictured ? (
+              <span className="sr-only">{name.name}: </span>
+            ) : (
+              <span className="mb-2 block font-heading text-4xl leading-none font-normal">
+                {name.name}
+              </span>
+            )}
             {standing(name)}
           </h3>
           <HugeiconsIcon
@@ -349,6 +349,16 @@ function NameCard({
             Say it {name.say}
           </p>
         ) : null}
+        {pictured ? null : (
+          <p
+            className={cn(
+              "text-sm font-semibold text-primary",
+              !name.say && "mt-auto pt-2"
+            )}
+          >
+            Check it and get its logo
+          </p>
+        )}
       </div>
     </Link>
   )
@@ -364,12 +374,14 @@ function Names({ view }: { view: IdeaView }) {
       <div className="mx-auto max-w-7xl space-y-12">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-end lg:gap-16">
           <h2 className="font-heading text-5xl leading-none tracking-tight text-balance md:text-6xl">
-            {spelled(view.kept)} names, each drawn as a brand.
+            {view.kept === 1
+              ? "One name, ready to check."
+              : `${spelled(view.kept)} names to choose from.`}
           </h2>
           <p className="text-lg text-pretty text-muted-foreground">
-            Open one for its full check, free: every website ending, the
-            usernames, the app stores and what AI chatbots already think it is.
-            Its logo comes with it.
+            The best are already drawn as brands. Open any name for its full
+            check, free: every website ending, the usernames, the app stores and
+            what AI chatbots already think it is. Its logo is drawn with it.
           </p>
         </div>
         {[...shown].reverse().map((round) => (
@@ -383,21 +395,28 @@ function Names({ view }: { view: IdeaView }) {
                     : `Round ${round.number}`}
               </h3>
             ) : null}
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {round.names.map((name, index) => (
-                <NameCard
-                  key={name.name}
-                  name={name}
-                  index={index}
-                  drawing={view.drawing}
-                />
-              ))}
-              {round.status === "generating" ? (
-                <div className="flex aspect-[1.6] items-center justify-center border border-dashed p-6 text-center text-sm text-muted-foreground">
-                  More names are being written…
+            {/* Pictured names keep to rows of their own, so no card is
+                stretched to the height of a logo beside it. */}
+            {[
+              round.names.filter((name) => name.mark?.art || name.drawing),
+              round.names.filter((name) => !name.mark?.art && !name.drawing),
+            ].map((names, group) =>
+              names.length ? (
+                <div
+                  key={group}
+                  className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                >
+                  {names.map((name, index) => (
+                    <NameCard key={name.name} name={name} index={index} />
+                  ))}
                 </div>
-              ) : null}
-            </div>
+              ) : null
+            )}
+            {round.status === "generating" ? (
+              <div className="border border-dashed p-6 text-center text-sm text-muted-foreground">
+                More names are being written…
+              </div>
+            ) : null}
           </div>
         ))}
       </div>
@@ -610,7 +629,12 @@ function Made({ view }: { view: IdeaView }) {
           </div>
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Why the rest went</h3>
-            <ul className="divide-y border-y">
+            {view.fates.length === 0 ? (
+              <p className="text-muted-foreground">
+                None went. Every name written was kept.
+              </p>
+            ) : null}
+            <ul className="divide-y border-y empty:hidden">
               {view.fates.map((fate) => (
                 <li key={fate.outcome} className="space-y-0.5 py-2.5">
                   <p className="flex justify-between gap-4">
