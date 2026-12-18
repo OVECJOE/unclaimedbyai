@@ -19,22 +19,32 @@ export function EmailAsk({
   busy,
   onSend,
   note = "Free. No password. We also email you when your names are ready.",
+  plain = false,
 }: {
   busy: boolean
   onSend: (email: string) => void
+  /** A plain box the width of its column, for a page section. */
+  plain?: boolean
   /** The line under the field: what the address is used for. */
   note?: string
 }) {
   const [email, setEmail] = useState("")
   return (
     <form
-      className="max-w-lg space-y-2"
+      className={cn("space-y-2", !plain && "max-w-lg")}
       onSubmit={(event) => {
         event.preventDefault()
         if (!busy) onSend(email.trim())
       }}
     >
-      <div className={cn(BOX, "flex flex-col gap-3 sm:flex-row")}>
+      <div
+        className={cn(
+          plain
+            ? "border p-3 transition-colors focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15"
+            : BOX,
+          "flex flex-col gap-3 sm:flex-row"
+        )}
+      >
         <Input
           type="email"
           required
@@ -47,7 +57,9 @@ export function EmailAsk({
         />
         <Button type="submit" disabled={busy} className="gap-2">
           {busy ? "Sending…" : "Send my code"}
-          <HugeiconsIcon icon={ArrowUpIcon} className="size-4" />
+          {plain ? null : (
+            <HugeiconsIcon icon={ArrowUpIcon} className="size-4" />
+          )}
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">{note}</p>

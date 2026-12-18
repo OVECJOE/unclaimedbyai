@@ -9,9 +9,7 @@ const SORT = "overall-score-high-to-low"
 
 /** The website's own email-code chat. */
 export function Idea({ id }: { id: string }) {
-  return (
-    <IdeaChat key={id} id={id} filters={{ availableOnly: false, sort: SORT }} />
-  )
+  return <IdeaChat key={id} id={id} />
 }
 
 /** One name checked without an account, as the public check page shows it. */
