@@ -26,13 +26,16 @@ export async function generateMetadata({
   if (!info) return {}
 
   const display = tagToDisplay(info.tag)
-  return pageMetadata({
+  const meta = pageMetadata({
     title: `${display} — ${BLOG_TITLE}`,
     description: `${info.count} post${
       info.count === 1 ? "" : "s"
     } on ${display.toLowerCase()} from the UnclaimedbyAI blog: field notes on domains, social handles, and what AI models already believe about your name.`,
     path: `/blog/tag/${info.slug}`,
   })
+  // A list of links to posts search engines already have: kept out of
+  // results, but still followed.
+  return { ...meta, robots: { index: false, follow: true } }
 }
 
 export default async function BlogTagPage({ params }: PageProps) {
