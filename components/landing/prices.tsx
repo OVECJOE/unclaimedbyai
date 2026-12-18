@@ -12,6 +12,7 @@ import {
   SIGNUP_CREDITS,
   formatPrice,
 } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
 const cheapestCredit = Math.min(
   ...PLANS.map((plan) => plan.amount / plan.credits)
@@ -24,6 +25,7 @@ const PRICES = [
     text: `The first check of every name, ${FREE_SEARCHES} idea searches a month, and ${SIGNUP_CREDITS} credits when you sign up.`,
     href: "/auth",
     cta: "Start free",
+    ground: "border bg-card",
   },
   {
     name: "Pro",
@@ -31,6 +33,7 @@ const PRICES = [
     text: `More searches and logos, a watch on ${PRO_WATCH_SLOTS} names that emails you the moment one is taken, and the brand pack for $${PACK_PRICE_PRO}.`,
     href: "/pricing#plan-pro",
     cta: "See Pro",
+    ground: "border border-primary bg-tint",
   },
   {
     name: "Credits",
@@ -38,6 +41,7 @@ const PRICES = [
     text: "Pay as you go past the free allowance. They never expire.",
     href: "/pricing#credits",
     cta: "See credit packs",
+    ground: "border bg-muted/60",
   },
   {
     name: "Brand pack",
@@ -45,6 +49,7 @@ const PRICES = [
     text: "Paid once. Every file to launch the name, drawn from its logo.",
     href: "/brand-pack",
     cta: "See the brand pack",
+    ground: "border border-foreground bg-foreground text-background",
   },
 ] as const
 
@@ -66,28 +71,39 @@ export default function Prices() {
             <Link href="/pricing">Every limit, in one table</Link>
           </Button>
         </div>
-        <div className="grid gap-px border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {PRICES.map((option) => (
-            <article
-              key={option.name}
-              className="flex flex-col gap-4 bg-background p-6 sm:p-8"
-            >
-              <h3 className="text-lg font-semibold">{option.name}</h3>
-              <p className="font-heading text-4xl leading-none">
-                {option.price}
-              </p>
-              <p className="flex-1 text-pretty text-muted-foreground">
-                {option.text}
-              </p>
-              <Link
-                href={option.href}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {PRICES.map((option) => {
+            const dark = option.name === "Brand pack"
+            return (
+              <article
+                key={option.name}
+                className={cn("flex flex-col gap-4 p-6 sm:p-8", option.ground)}
               >
-                {option.cta}
-                <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
-              </Link>
-            </article>
-          ))}
+                <h3 className="text-lg font-semibold">{option.name}</h3>
+                <p className="font-heading text-4xl leading-none">
+                  {option.price}
+                </p>
+                <p
+                  className={cn(
+                    "flex-1 text-pretty",
+                    dark ? "text-background/75" : "text-muted-foreground"
+                  )}
+                >
+                  {option.text}
+                </p>
+                <Link
+                  href={option.href}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 text-sm font-semibold hover:underline",
+                    dark ? "text-background" : "text-primary"
+                  )}
+                >
+                  {option.cta}
+                  <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
+                </Link>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
