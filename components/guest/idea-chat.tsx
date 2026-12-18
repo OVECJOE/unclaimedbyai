@@ -6,11 +6,11 @@ import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { IdeaSkeleton, KeepPanel } from "@/components/ideas/idea-results"
 import IdeaSearch from "@/components/ideas/idea-search"
-import { Reply, SaidThen, UserTurn } from "@/components/chat/turns"
 import { useTurnstile } from "@/components/public/turnstile"
 import { Button } from "@/components/ui/button"
 import { ApiError } from "@/lib/api"
 import { toastApiError } from "@/lib/api-errors"
+import { cn } from "@/lib/utils"
 import {
   ideaKey,
   openIdea,
@@ -22,30 +22,56 @@ import {
 } from "@/lib/guest"
 import { CodeAsk, EmailAsk } from "./email-gate"
 
-/** The same column the chat uses once names arrive. */
-function Thread({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mx-auto min-h-[calc(100svh-8rem)] w-full max-w-7xl space-y-8 px-4 pt-6 pb-10">
-      {children}
-    </div>
-  )
-}
-
-function Ask({
+/** A step before the names, in the layout the names arrive in: what to
+ *  do on the left, the idea itself beside it. */
+function Stage({
+  line,
   title,
   text,
+  brief,
   children,
 }: {
+  line: string
   title: string
   text: string
+  brief?: string | null
   children?: React.ReactNode
 }) {
   return (
-    <Reply>
-      <SaidThen key={title} instant title={title} text={text}>
-        {children}
-      </SaidThen>
-    </Reply>
+    <section className="px-4 pt-10 pb-16 md:pt-16 md:pb-24">
+      <div
+        className={cn(
+          "mx-auto grid min-h-[calc(100svh-16rem)] max-w-7xl items-center gap-12 lg:gap-16",
+          brief && "lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]"
+        )}
+      >
+        <div className="row-in max-w-2xl space-y-8">
+          <div className="space-y-5">
+            <p className="text-sm" role="status">
+              {line}
+            </p>
+            <h1 className="font-heading text-6xl leading-[0.95] tracking-tight text-balance sm:text-7xl">
+              {title}
+            </h1>
+            <p className="max-w-xl text-xl text-pretty text-muted-foreground">
+              {text}
+            </p>
+          </div>
+          {children}
+        </div>
+        {brief ? (
+          <figure className="row-in border bg-card shadow-2xl shadow-primary/20 [animation-delay:120ms]">
+            <blockquote className="p-8 font-heading text-3xl leading-snug text-pretty sm:p-10">
+              {brief}
+            </blockquote>
+            <figcaption className="border-t px-8 py-4 text-sm sm:px-10">
+              Your idea. Names come back with a free .com, each drawn as a
+              brand.
+            </figcaption>
+          </figure>
+        ) : null}
+      </div>
+    </section>
   )
 }
 
@@ -180,28 +206,33 @@ export default function IdeaChat({ id }: { id: string }) {
 
   if (problem) {
     return (
-      <Thread>
-        <Ask
-          title={
-            problem === "missing"
-              ? "This chat does not exist"
-              : "I couldn’t reach the server"
-          }
-          text={
-            problem === "missing"
-              ? "The link may be incomplete. Start again with your idea."
-              : "Check your connection and try again."
-          }
-        >
-          {problem === "missing" ? (
-            <Button asChild>
-              <Link href="/">Start with your idea</Link>
-            </Button>
-          ) : (
-            <Button onClick={() => void load()}>Try again</Button>
-          )}
-        </Ask>
-      </Thread>
+      <Stage
+        line={problem === "missing" ? "Not found" : "Offline"}
+        title={
+          problem === "missing"
+            ? "This link leads nowhere."
+            : "The server did not answer."
+        }
+        text={
+          problem === "missing"
+            ? "It may be incomplete. Start again with your idea; it takes a minute."
+            : "Your names are saved. Check your connection and try again."
+        }
+      >
+        {problem === "missing" ? (
+          <Button asChild size="lg" className="max-sm:w-full">
+            <Link href="/">Start with your idea</Link>
+          </Button>
+        ) : (
+          <Button
+            size="lg"
+            className="max-sm:w-full"
+            onClick={() => void load()}
+          >
+            Try again
+          </Button>
+        )}
+      </Stage>
     )
   }
   if (!idea || owned) return <IdeaSkeleton />
@@ -304,83 +335,130 @@ export default function IdeaChat({ id }: { id: string }) {
     />
   )
 
+  const sent = sentTo !== null
+  const to = sentTo || "your address"
+  const step =
+    idea.state === "email" || idea.state === "preview"
+      ? sent
+        ? {
+            line: "One step left",
+            title: "Check your email.",
+            text: `I sent a 6-digit code to ${to}. Type it and the names start straight away.`,
+            control: codeAsk,
+          }
+        : {
+            line: "One step first",
+            title:
+              idea.state === "preview"
+                ? "Open these names here."
+                : "Where should the names go?",
+            text:
+              idea.state === "preview"
+                ? "They were made in another browser. Confirm your email and they open here, and stay yours."
+                : "The names start once your email is confirmed: a 6-digit code, no password.",
+            control: (
+              <EmailAsk
+                plain
+                busy={busy}
+                note="Free. We email you this page, and when your names are ready."
+                onSend={(email) => void send(email)}
+              />
+            ),
+          }
+      : idea.state === "locked"
+        ? sent
+          ? {
+              line: "Private",
+              title: "Check your email.",
+              text: "I sent a code to the address that started this. Type it to open the names here.",
+              control: codeAsk,
+            }
+          : {
+              line: "Private",
+              title: "These names are someone's own.",
+              text: "If they are yours, a code goes to the address that started them, and they open on this device too.",
+              control: (
+                <Button
+                  size="lg"
+                  className="max-sm:w-full"
+                  disabled={busy}
+                  onClick={() => void send()}
+                >
+                  {busy ? "Sending…" : "Email me the code"}
+                </Button>
+              ),
+            }
+        : idea.state === "not_started"
+          ? {
+              line: "Email confirmed",
+              title: "Ready when you are.",
+              text: idea.error ?? "The names take about a minute.",
+              control: (
+                <Button
+                  size="lg"
+                  className="max-sm:w-full"
+                  disabled={busy}
+                  onClick={() => void start()}
+                >
+                  {busy ? "Starting…" : "Find my names"}
+                </Button>
+              ),
+            }
+          : idea.state === "used"
+            ? {
+                line: "Free search used",
+                title: "This idea needs a free account.",
+                text: "Your first search is still saved. Sign up in one tap with the email you confirmed and this idea runs too.",
+                control: (
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <Button
+                      size="lg"
+                      className="max-sm:w-full"
+                      disabled={busy}
+                      onClick={() => void signUp()}
+                    >
+                      {busy ? "One moment…" : "Sign up in one tap"}
+                    </Button>
+                    {idea.other_id ? (
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        className="max-sm:w-full"
+                        asChild
+                      >
+                        <Link href={`/ideas/${idea.other_id}`}>
+                          See my first names
+                        </Link>
+                      </Button>
+                    ) : null}
+                  </div>
+                ),
+              }
+            : {
+                line: "Welcome back",
+                title: "You already have an account.",
+                text: "This idea carries on in your dashboard, with everything else you named.",
+                control: (
+                  <Button
+                    size="lg"
+                    className="max-sm:w-full"
+                    disabled={busy}
+                    onClick={() => void signUp()}
+                  >
+                    {busy ? "One moment…" : "Continue to my account"}
+                  </Button>
+                ),
+              }
+
   return (
-    <Thread>
-      {idea.brief ? <UserTurn>{idea.brief}</UserTurn> : null}
-      {idea.state === "email" || idea.state === "preview" ? (
-        sentTo === null ? (
-          <Ask
-            title="Where should I send your names?"
-            text="I’ll email a 6-digit code first, then start straight away."
-          >
-            <EmailAsk busy={busy} onSend={(email) => void send(email)} />
-          </Ask>
-        ) : (
-          <Ask
-            title="Check your email"
-            text={`I sent a code to ${sentTo || "your address"}. Type it here and I’ll start.`}
-          >
-            {codeAsk}
-          </Ask>
-        )
-      ) : null}
-      {idea.state === "locked" ? (
-        sentTo === null ? (
-          <Ask
-            title="This chat is private"
-            text="I can email a code to the address that started it."
-          >
-            <Button size="lg" disabled={busy} onClick={() => void send()}>
-              {busy ? "Sending…" : "Email me the code"}
-            </Button>
-          </Ask>
-        ) : (
-          <Ask
-            title="Check your email"
-            text="I sent a code to the address that started this chat."
-          >
-            {codeAsk}
-          </Ask>
-        )
-      ) : null}
-      {idea.state === "not_started" ? (
-        <Ask
-          title="Your email is confirmed"
-          text={idea.error ?? "Start whenever you are ready."}
-        >
-          <Button size="lg" disabled={busy} onClick={() => void start()}>
-            {busy ? "Starting…" : "Find my names"}
-          </Button>
-        </Ask>
-      ) : null}
-      {idea.state === "used" ? (
-        <Ask
-          title="You have used your free search"
-          text="Sign up free to run this idea too. Your first names are still saved."
-        >
-          <div className="flex flex-wrap gap-2">
-            <Button size="lg" disabled={busy} onClick={() => void signUp()}>
-              Sign up in one tap
-            </Button>
-            {idea.other_id ? (
-              <Button size="lg" variant="outline" asChild>
-                <Link href={`/ideas/${idea.other_id}`}>See my first names</Link>
-              </Button>
-            ) : null}
-          </div>
-        </Ask>
-      ) : null}
-      {idea.state === "has_account" ? (
-        <Ask
-          title="You already have an account"
-          text="Carry on with this idea in your dashboard."
-        >
-          <Button size="lg" disabled={busy} onClick={() => void signUp()}>
-            Continue to my account
-          </Button>
-        </Ask>
-      ) : null}
+    <Stage
+      line={step.line}
+      title={step.title}
+      text={step.text}
+      brief={idea.brief}
+    >
+      {step.control}
       {turnstile.widget}
-    </Thread>
+    </Stage>
   )
 }
