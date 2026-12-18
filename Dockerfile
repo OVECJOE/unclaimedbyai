@@ -18,11 +18,11 @@ ARG NEXT_PUBLIC_NAMECHEAP_AFFILIATE_URL
 ARG NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN
 # The blog's pages are written at build time, from its database.
 ARG BLOG_DATABASE_URL
-ARG KOYEB_GIT_SHA
 ENV NEXT_TELEMETRY_DISABLED=1
 # Without it the build passes and every blog page is missing.
 RUN test -n "$BLOG_DATABASE_URL" || { echo "BLOG_DATABASE_URL is not set"; exit 1; }
-RUN npm run build
+# Each build names itself: see deploymentId in next.config.ts.
+RUN DEPLOY_ID=$(date +%s) npm run build
 
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app

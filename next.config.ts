@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // A browser holding a page from before a deploy reloads instead of asking
   // for files the new server does not have.
-  deploymentId: process.env.KOYEB_GIT_SHA?.slice(0, 12) || undefined,
+  deploymentId: process.env.DEPLOY_ID || undefined,
   env: { NEXT_PUBLIC_ON_VERCEL: process.env.VERCEL ? "1" : "" },
   // No remote hosts: with a wildcard here, anyone could use /_next/image as
   // a proxy and spend the free image-optimisation quota. Pictures from other
